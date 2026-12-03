@@ -34,12 +34,20 @@ def construir_prompt(caso: str) -> str:
     Debe incluir el caso, la lista de paradigmas posibles (los de ``PARADIGMAS``)
     y pedir una respuesta en JSON con los campos paradigma, tipo_modelo y justificacion.
     """
-    raise NotImplementedError("Completa este bloque")
+    lista = "\n".join(f"- {p}" for p in PARADIGMAS)
+    return (
+        f"Caso de uso: {caso}\n\n"
+        f"Elige el paradigma de IA más adecuado entre estos (usa el valor exacto):\n{lista}\n\n"
+        "Responde solo con un objeto JSON con tres campos:\n"
+        '- "paradigma": uno de los valores anteriores.\n'
+        '- "tipo_modelo": el tipo concreto de modelo o técnica (por ejemplo, "regresión" o "LLM con RAG").\n'
+        '- "justificacion": una frase que explique la elección.'
+    )
 
 
 def clasificar_con_llm(caso: str) -> Clasificacion:
     """Pide al modelo la clasificación de un caso y la devuelve validada."""
-    raise NotImplementedError("Completa este bloque")
+    return llm.estructurado(construir_prompt(caso), Clasificacion, sistema=SISTEMA)
 
 
 def comparar(manual: dict[str, dict], automatica: dict[str, dict]) -> dict:
@@ -48,7 +56,11 @@ def comparar(manual: dict[str, dict], automatica: dict[str, dict]) -> dict:
     Devuelve ``{"coincidencias": int, "total": int, "porcentaje": float, "discrepancias": [ids]}``.
     El porcentaje va de 0 a 100 con un decimal. Solo cuentan los casos presentes en ambas.
     """
-    raise NotImplementedError("Completa este bloque")
+    comunes = sorted(set(manual) & set(automatica))
+    discrepancias = [c for c in comunes if manual[c].get("paradigma") != automatica[c].get("paradigma")]
+    coincidencias = len(comunes) - len(discrepancias)
+    porcentaje = round(100 * coincidencias / len(comunes), 1) if comunes else 0.0
+    return {"coincidencias": coincidencias, "total": len(comunes), "porcentaje": porcentaje, "discrepancias": discrepancias}
 
 
 def main() -> None:
