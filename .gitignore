@@ -1,6 +1,7 @@
 # Entorno
 .venv/
 venv/
+Env/
 .env
 __pycache__/
 *.pyc
