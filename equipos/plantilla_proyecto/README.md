@@ -1,4 +1,4 @@
-# Asistente <reto> · Equipo <n>
+# Asistente PMO Copilot · Equipo 3 (R3)
 
 Plantilla de partida del repositorio de equipo. Sustituid los textos entre `< >`.
 
