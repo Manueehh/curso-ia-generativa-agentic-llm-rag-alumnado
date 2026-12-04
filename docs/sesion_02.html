@@ -948,6 +948,13 @@ sus vectores no son intercambiables.</p>
 real de chat y embeddings. Si Windows da errores por rutas demasiado largas al
 instalar los paquetes, crea un entorno virtual en una ruta corta, instala
 <code>requirements.txt</code> en él y selecciónalo con <strong>Python: Select Interpreter</strong>.</p>
+<p>Para cambiar de motor sin editar <code>.env</code> a mano, ejecuta <code>python cambiar_motor.py</code>
+desde la raíz y elige una opción. También puedes usar <code>python cambiar_motor.py ollama</code>
+o <code>python cambiar_motor.py lmstudio</code>; cada opción establece sus modelos de ejemplo.
+Si usas otros modelos, indica sus identificadores con <code>--chat</code> y <code>--embeddings</code>.
+El selector no inicia los servidores ni descarga modelos. Reinicia los programas
+que ya estaban abiertos: la configuración se lee al iniciar. Las variables de
+entorno ya definidas pueden prevalecer sobre <code>.env</code>.</p>
 <p>Esta independencia del motor es una decisión de arquitectura que conviene tomar
 en todos los proyectos. Algunos ejemplos de comparación indican modelos o URL
 explícitamente en el código y requieren adaptarlos al servidor utilizado.</p>

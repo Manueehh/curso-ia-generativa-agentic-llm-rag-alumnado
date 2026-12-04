@@ -242,6 +242,14 @@ real de chat y embeddings. Si Windows da errores por rutas demasiado largas al
 instalar los paquetes, crea un entorno virtual en una ruta corta, instala
 `requirements.txt` en él y selecciónalo con **Python: Select Interpreter**.
 
+Para cambiar de motor sin editar `.env` a mano, ejecuta `python cambiar_motor.py`
+desde la raíz y elige una opción. También puedes usar `python cambiar_motor.py ollama`
+o `python cambiar_motor.py lmstudio`; cada opción establece sus modelos de ejemplo.
+Si usas otros modelos, indica sus identificadores con `--chat` y `--embeddings`.
+El selector no inicia los servidores ni descarga modelos. Reinicia los programas
+que ya estaban abiertos: la configuración se lee al iniciar. Las variables de
+entorno ya definidas pueden prevalecer sobre `.env`.
+
 Esta independencia del motor es una decisión de arquitectura que conviene tomar
 en todos los proyectos. Algunos ejemplos de comparación indican modelos o URL
 explícitamente en el código y requieren adaptarlos al servidor utilizado.
