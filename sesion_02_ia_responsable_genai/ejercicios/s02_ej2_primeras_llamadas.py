@@ -18,7 +18,7 @@ SISTEMA_ATLANTICA = (
 
 def preguntar(pregunta: str, sistema: str | None = SISTEMA_ATLANTICA, temperatura: float = 0.2) -> str:
     """Hace una pregunta suelta al modelo y devuelve el texto de la respuesta."""
-    raise NotImplementedError("Completa este bloque")
+    return llm.chat(pregunta, sistema=sistema, temperatura=temperatura)
 
 
 class Conversacion:
@@ -30,17 +30,22 @@ class Conversacion:
     def enviar(self, texto: str) -> str:
         """Añade el mensaje del usuario, llama al modelo con TODO el historial,
         añade la respuesta como mensaje ``assistant`` y la devuelve."""
-        raise NotImplementedError("Completa este bloque")
+        self.historial.append({"role": "user", "content": texto})
+        respuesta = llm.chat(self.historial)
+        self.historial.append({"role": "assistant", "content": respuesta})
+        return respuesta
 
     @property
     def turnos(self) -> int:
         """Número de mensajes del usuario enviados."""
-        raise NotImplementedError("Completa este bloque")
+        return sum(1 for m in self.historial if m["role"] == "user")
 
 
 def medir(funcion: Callable[..., Any], *args: Any, **kwargs: Any) -> tuple[Any, float]:
     """Ejecuta ``funcion`` y devuelve ``(resultado, segundos)`` medidos con ``time.perf_counter``."""
-    raise NotImplementedError("Completa este bloque")
+    inicio = time.perf_counter()
+    resultado = funcion(*args, **kwargs)
+    return resultado, time.perf_counter() - inicio
 
 
 if __name__ == "__main__":
