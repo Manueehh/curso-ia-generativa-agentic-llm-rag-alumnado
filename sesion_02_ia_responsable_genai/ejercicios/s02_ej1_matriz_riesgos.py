@@ -9,6 +9,9 @@ from pydantic import BaseModel, Field
 Categoria = Literal["privacidad", "sesgo", "seguridad", "alucinacion", "autonomia", "propiedad_intelectual",
                     "transparencia", "cumplimiento", "operacional"]
 
+UMBRAL_MEDIO = 7   # desde 7 es «medio»
+UMBRAL_ALTO = 15   # desde 15 es «alto»
+
 
 class Riesgo(BaseModel):
     """Un riesgo de un caso de uso de IA."""
@@ -23,22 +26,40 @@ class Riesgo(BaseModel):
 
 def exposicion(riesgo: Riesgo) -> int:
     """Probabilidad × impacto (de 1 a 25)."""
-    raise NotImplementedError("Completa este bloque")
+    return riesgo.probabilidad * riesgo.impacto
 
 
 def nivel(valor_exposicion: int) -> str:
     """Nivel según la metodología de Atlántica: «bajo» hasta 6, «medio» de 7 a 14, «alto» desde 15."""
-    raise NotImplementedError("Completa este bloque")
+    if valor_exposicion >= UMBRAL_ALTO:
+        return "alto"
+    if valor_exposicion >= UMBRAL_MEDIO:
+        return "medio"
+    return "bajo"
 
 
 def ordenar(riesgos: list[Riesgo]) -> list[Riesgo]:
     """Devuelve los riesgos de mayor a menor exposición; a igual exposición, por id."""
-    raise NotImplementedError("Completa este bloque")
+    return sorted(riesgos, key=lambda r: (-exposicion(r), r.id))
+
+
+def _controles_reales(riesgo: Riesgo) -> list[str]:
+    """Controles no vacíos (un control en blanco no cuenta como control)."""
+    return [c.strip() for c in riesgo.controles if c and c.strip()]
 
 
 def sin_control(riesgos: list[Riesgo]) -> list[str]:
     """Ids de los riesgos de nivel medio o alto que no tienen ningún control."""
-    raise NotImplementedError("Completa este bloque")
+    return [
+        r.id
+        for r in riesgos
+        if nivel(exposicion(r)) in ("medio", "alto") and not _controles_reales(r)
+    ]
+
+
+def _celda(texto: object) -> str:
+    """Escapa un valor para que no rompa la tabla Markdown."""
+    return str(texto).replace("|", "\\|").replace("\n", " ").strip()
 
 
 def a_markdown(riesgos: list[Riesgo]) -> str:
@@ -47,7 +68,16 @@ def a_markdown(riesgos: list[Riesgo]) -> str:
     Columnas: | Id | Riesgo | Categoría | P | I | Exposición | Nivel | Controles |
     Los controles se separan con «; ». Si no hay, se escribe «(ninguno)».
     """
-    raise NotImplementedError("Completa este bloque")
+    lineas = [
+        "| Id | Riesgo | Categoría | P | I | Exposición | Nivel | Controles |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for r in ordenar(riesgos):
+        valor = exposicion(r)
+        controles = "; ".join(_controles_reales(r)) or "(ninguno)"
+        celdas = (r.id, r.descripcion, r.categoria, r.probabilidad, r.impacto, valor, nivel(valor), controles)
+        lineas.append("| " + " | ".join(_celda(c) for c in celdas) + " |")
+    return "\n".join(lineas)
 
 
 def riesgos_ejemplo() -> list[Riesgo]:

@@ -26,20 +26,59 @@ def ejecutar_en_modelo(pregunta: str, modelo: str) -> dict:
 
     Usa ``llm.chat(..., modelo=modelo, temperatura=0)`` y lee las métricas de ``llm.ultima_llamada``.
     """
-    raise NotImplementedError("Completa este bloque")
+    respuesta = llm.chat(pregunta, modelo=modelo, temperatura=0)
+    metricas = llm.ultima_llamada
+    return {
+        "modelo": modelo,
+        "respuesta": respuesta,
+        "segundos": metricas.segundos,
+        "tokens_salida": metricas.tokens_salida,
+        "tokens_por_segundo": round(metricas.tokens_por_segundo, 1),
+    }
 
 
 def comparar_modelos(pregunta: str, modelos: list[str]) -> list[dict]:
     """Ejecuta la pregunta en cada modelo. Si un modelo falla, su ``respuesta`` empieza por ``ERROR:``
     y los números valen 0 (la comparación continúa con los demás)."""
-    raise NotImplementedError("Completa este bloque")
+    resultados: list[dict] = []
+    for modelo in modelos:
+        try:
+            resultados.append(ejecutar_en_modelo(pregunta, modelo))
+        except Exception as error:  # noqa: BLE001 - un modelo caído no debe parar la comparación
+            resultados.append({
+                "modelo": modelo,
+                "respuesta": f"ERROR: {type(error).__name__}: {error}",
+                "segundos": 0,
+                "tokens_salida": 0,
+                "tokens_por_segundo": 0,
+            })
+    return resultados
+
+
+def _recortar(texto: str, ancho: int) -> str:
+    """Quita saltos de línea y recorta a ``ancho`` caracteres añadiendo «…» si hace falta."""
+    plano = str(texto or "").replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
+    return plano[:ancho] + "…" if len(plano) > ancho else plano
 
 
 def tabla_markdown(resultados: list[dict], ancho: int = 60) -> str:
     """Tabla: | Modelo | Segundos | Tokens | Tokens/s | Respuesta |
     Segundos con 1 decimal. La respuesta se recorta a ``ancho`` caracteres, sin saltos de línea
     (sustituidos por espacios) y añadiendo «…» si se ha recortado."""
-    raise NotImplementedError("Completa este bloque")
+    lineas = [
+        "| Modelo | Segundos | Tokens | Tokens/s | Respuesta |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for r in resultados:
+        respuesta = _recortar(r.get("respuesta", ""), ancho).replace("|", "\\|")
+        lineas.append(
+            f"| {r.get('modelo', '')} "
+            f"| {float(r.get('segundos', 0)):.1f} "
+            f"| {r.get('tokens_salida', 0)} "
+            f"| {r.get('tokens_por_segundo', 0)} "
+            f"| {respuesta} |"
+        )
+    return "\n".join(lineas)
 
 
 if __name__ == "__main__":
