@@ -1,4 +1,4 @@
-"""Sesión 4 - Ejercicio 5: evaluar y comparar versiones de un prompt.
+"""Sesión 4 - Ejercicio 5: evaluar y comparar versiones de un prompt. SOLUCIÓN.
 
     python sesion_04_alucinaciones_prompting/ejercicios/s04_ej5_evaluar_prompts.py
 """
@@ -22,7 +22,10 @@ PALABRAS_VACIAS = {"para", "como", "cada", "este", "esta", "estos", "estas", "de
 
 def cargar_golden(ruta: Path | str) -> list[dict]:
     """Lee un conjunto dorado en JSONL."""
-    raise NotImplementedError("Completa este bloque")
+    # >>> SOLUCION
+    with Path(ruta).open(encoding="utf-8") as f:
+        return [json.loads(l) for l in f if l.strip()]
+    # <<< SOLUCION
 
 
 def _normal(texto: str) -> str:
@@ -33,24 +36,40 @@ def _normal(texto: str) -> str:
 def palabras_clave(texto: str) -> set[str]:
     """Palabras de más de 3 caracteres, en minúsculas y sin tildes, sin signos de puntuación
     en los extremos y que no estén en ``PALABRAS_VACIAS`` (comparadas también sin tildes)."""
-    raise NotImplementedError("Completa este bloque")
+    # >>> SOLUCION
+    vacias = {_normal(p) for p in PALABRAS_VACIAS}
+    palabras = {_normal(p).strip(".,;:()[]{}«»\"'¿?¡!") for p in texto.split()}
+    return {p for p in palabras if len(p) > 3 and p not in vacias}
+    # <<< SOLUCION
 
 
 def puntuar(respuesta: str, esperado: str) -> float:
     """Fracción de palabras clave del texto esperado que aparecen en la respuesta (2 decimales).
     Si el esperado no tiene palabras clave, 1.0."""
-    raise NotImplementedError("Completa este bloque")
+    # >>> SOLUCION
+    clave = palabras_clave(esperado)
+    if not clave:
+        return 1.0
+    return round(len(clave & palabras_clave(respuesta)) / len(clave), 2)
+    # <<< SOLUCION
 
 
 def evaluar_version(nombre: str, responder: Callable[[str], str], casos: list[dict]) -> dict:
     """Ejecuta ``responder(caso["entrada"])`` en todos los casos y devuelve
     ``{"version": nombre, "media": media con 2 decimales, "por_caso": {id: puntuación}}``."""
-    raise NotImplementedError("Completa este bloque")
+    # >>> SOLUCION
+    por_caso = {c["id"]: puntuar(responder(c["entrada"]), c["esperado"]) for c in casos}
+    return {"version": nombre, "media": round(statistics.mean(por_caso.values()), 2) if por_caso else 0.0, "por_caso": por_caso}
+    # <<< SOLUCION
 
 
 def comparar(resultados: list[dict]) -> str:
     """Tabla Markdown | Versión | Media | ordenada de mejor a peor, y una última línea «Mejor: <versión>»."""
-    raise NotImplementedError("Completa este bloque")
+    # >>> SOLUCION
+    ordenados = sorted(resultados, key=lambda r: -r["media"])
+    filas = ["| Versión | Media |", "| --- | --- |"] + [f"| {r['version']} | {r['media']:.2f} |" for r in ordenados]
+    return "\n".join(filas) + f"\n\nMejor: {ordenados[0]['version']}"
+    # <<< SOLUCION
 
 
 if __name__ == "__main__":
