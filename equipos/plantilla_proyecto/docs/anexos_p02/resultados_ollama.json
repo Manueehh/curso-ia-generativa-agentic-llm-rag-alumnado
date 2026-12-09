@@ -1,0 +1,114 @@
+{
+  "preguntas": {
+    "P1 acciones": [
+      {
+        "modelo": "granite4:micro",
+        "segundos": 28.7,
+        "tokens_salida": 155,
+        "tokens_por_segundo": 5.8
+      },
+      {
+        "modelo": "gemma3:4b",
+        "segundos": 34.7,
+        "tokens_salida": 177,
+        "tokens_por_segundo": 5.3
+      },
+      {
+        "modelo": "qwen3:4b",
+        "respuesta": "[\n  {\n    \"accion\": \"Pide el certificado de correo\",\n    \"responsable\": \"Lucía\",\n    \"fecha\": \"25/11\"\n  },\n  {\n    \"accion\": \"Habla con diseño del portal de empleados\",\n    \"responsable\": \"Lucía\",\n    \"fecha\": \"26/11\"\n  },\n  {\n    \"accion\": \"Fusiona las historias duplicadas\",\n    \"responsable\": \"Andrés\",\n    \"fecha\": \"26/11\"\n  },\n  {\n    \"accion\": \"Prepara el entorno de pruebas de carga\",\n    \"responsable\": \"Iván\",\n    \"fecha\": \"28/11\"\n  }\n]",
+        "segundos": 364.5,
+        "tokens_salida": 2025,
+        "tokens_por_segundo": 5.6
+      }
+    ],
+    "P2 historia": [
+      {
+        "modelo": "granite4:micro",
+        "segundos": 33.2,
+        "tokens_salida": 256,
+        "tokens_por_segundo": 7.8
+      },
+      {
+        "modelo": "gemma3:4b",
+        "segundos": 72.8,
+        "tokens_salida": 424,
+        "tokens_por_segundo": 5.8
+      },
+      {
+        "modelo": "qwen3:4b",
+        "respuesta": "«Como dueño de la tienda quiero recibir un correo electrónico 30 minutos antes de que llegue el camión para preparar el espacio y los recursos necesarios para recibir el camión de manera eficiente»\n\n**Criterios de aceptación en Gherkin:**  \n1. Dado que el sistema tiene registrado la hora estimada de llegada del camión, cuando el tiempo actual es 30 minutos antes de esa hora, entonces se envía un correo electrónico a la tienda.  \n2. Dado que la tienda tiene un correo electrónico registrado, cuando el sistema calcula que es 30 minutos antes de la llegada del camión, entonces se envía el correo electrónico a dicho correo.  \n\n**Estimación:** 1 punto",
+        "segundos": 1195.9,
+        "tokens_salida": 3874,
+        "tokens_por_segundo": 3.8
+      }
+    ],
+    "P3 semaforo": [
+      {
+        "modelo": "granite4:micro",
+        "segundos": 4.9,
+        "tokens_salida": 25,
+        "tokens_por_segundo": 6.1
+      },
+      {
+        "modelo": "gemma3:4b",
+        "segundos": 5.2,
+        "tokens_salida": 26,
+        "tokens_por_segundo": 5.0
+      },
+      {
+        "modelo": "qwen3:4b",
+        "respuesta": "11.76% de desviación y ámbar",
+        "segundos": 270.6,
+        "tokens_salida": 1786,
+        "tokens_por_segundo": 6.7
+      }
+    ],
+    "P4 riesgo": [
+      {
+        "modelo": "granite4:micro",
+        "segundos": 2.9,
+        "tokens_salida": 20,
+        "tokens_por_segundo": 7.2
+      },
+      {
+        "modelo": "gemma3:4b",
+        "segundos": 3.3,
+        "tokens_salida": 18,
+        "tokens_por_segundo": 5.5
+      },
+      {
+        "modelo": "qwen3:4b",
+        "respuesta": "La exposición es 5 × 3 = 15 y sí se debe escalar al comité de dirección.",
+        "segundos": 52.4,
+        "tokens_salida": 366,
+        "tokens_por_segundo": 7.0
+      }
+    ],
+    "P5 resumen": [
+      {
+        "modelo": "granite4:micro",
+        "segundos": 30.2,
+        "tokens_salida": 224,
+        "tokens_por_segundo": 7.5
+      },
+      {
+        "modelo": "gemma3:4b",
+        "segundos": 19.5,
+        "tokens_salida": 116,
+        "tokens_por_segundo": 6.1
+      },
+      {
+        "modelo": "qwen3:4b",
+        "respuesta": "Se cerró sprint 22 con 30/34 puntos; FARO-142 pasa a sprint 23 por retraso en certificado de correo (Sistemas tarda 1 semana).  \nSprint 23 compromete 32 puntos (5 para pruebas de carga) y se avanza diseño de pantallas de errores ante baja de Nerea (9-20/12).  \nAcciones clave (25-28/11): certificado, fusión historias y entorno carga. Riesgo: ausencia de la única diseñadora (2 semanas antes de congelación, impacto 3, probabilidad 5).",
+        "segundos": 523.7,
+        "tokens_salida": 2456,
+        "tokens_por_segundo": 4.7
+      }
+    ]
+  },
+  "herramientas": {
+    "qwen3:4b": "sí: crear_historia({\"titulo\":\"Como tienda quiero exportar mis envíos a CSV para analizarlos\",\"puntos\":3,\"responsable\":\"Iván Seoane\"})",
+    "granite4:micro": "sí: crear_historia({\"responsable\":\"Iván Seoane\",\"titulo\":\"Como tienda quiero exportar mis envíos a CSV para analizarlos\",\"puntos\":3})",
+    "gemma3:4b": "error: Error code: 400 - registry.ollama.ai/library/gemma3:4b does not support tools"
+  }
+}

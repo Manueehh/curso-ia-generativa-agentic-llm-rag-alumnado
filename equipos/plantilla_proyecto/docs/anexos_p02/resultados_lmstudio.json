@@ -1,0 +1,52 @@
+{
+  "preguntas": {
+    "P1 acciones": [
+      {
+        "modelo": "granite-4.0-micro",
+        "respuesta": "[\n    {\n        \"accion\": \"Pide el certificado de correo\",\n        \"responsible\": \"Lucía\",\n        \"date\": \"25/11\"\n    },\n    {\n        \"accion\": \"Hable con diseño del portal de empleados\",\n        \"responsible\": \"Lucía\",\n        \"date\": \"26/11\"\n    },\n    {\n        \"accion\": \"Fusiona las historias duplicadas\",\n        \"responsible\": \"Andrés\",\n        \"date\": \"26/11\"\n    },\n    {\n        \"accion\": \"Prepara el entorno de pruebas de carga\",\n        \"responsible\": \"Iván\",\n        \"date\": \"28/11\"\n    }\n]",
+        "segundos": 32.8,
+        "tokens_salida": 151,
+        "tokens_por_segundo": 4.6
+      }
+    ],
+    "P2 historia": [
+      {
+        "modelo": "granite-4.0-micro",
+        "respuesta": "**Historia de Usuario:**\n\nComo comprador, quiero recibir un correo electrónico 30 minutos antes de que llegue el camión con los productos para mi tienda, para poder preparar la recepción y asegurarme de estar disponible en el momento exacto de la entrega.\n\n**Criterios de Aceptación (Gherkin):**\n\nDado que soy un comprador registrado en Faro 2.0,\nCuando el sistema detecte la llegada del camión con los productos para mi tienda dentro de las próximas 30 horas,\nEntonces, se debe enviar automáticamente un correo electrónico a mi dirección de contacto especificada en la cuenta, indicando la hora aproximada de la llegada y los detalles del envío.\n\n**Estimación:**\n\n- Tarea 1 (5 puntos): Diseñar el sistema de notificación por correo electrónico.\n- Tarea 2 (3 puntos): Integrar la función con el calendario de entrega de camiones.\n- Tarea 3 (8 puntos): Implementar la interfaz de usuario para configurar y ver las notificaciones previas a la llegada del camión.\n- Tarea 4 (13 puntos): Probar la funcionalidad en diferentes escenarios de tienda y horarios de entrega.",
+        "segundos": 46.2,
+        "tokens_salida": 268,
+        "tokens_por_segundo": 6.0
+      }
+    ],
+    "P3 semaforo": [
+      {
+        "modelo": "granite-4.0-micro",
+        "respuesta": "El porcentaje de desviación es del 6,9% y corresponde al color amarillo (ámbar).",
+        "segundos": 3.9,
+        "tokens_salida": 27,
+        "tokens_por_segundo": 7.1
+      }
+    ],
+    "P4 riesgo": [
+      {
+        "modelo": "granite-4.0-micro",
+        "respuesta": "La exposición es 5 x 3 = 15, por lo tanto, debe ser escalado al comité de dirección.",
+        "segundos": 4.0,
+        "tokens_salida": 28,
+        "tokens_por_segundo": 7.1
+      }
+    ],
+    "P5 resumen": [
+      {
+        "modelo": "granite-4.0-micro",
+        "respuesta": "Resumen Acta:\n\n1. Reunión de seguimiento Faro 2.0 — 24/11/2026: Participantes Lucía, Andrés, Iván y Nerea; Paula no pudo asistir.\n2. Cierre del sprint 22 con 30 de 34 puntos; 4 puntos faltantes asignados al sprint 23 debido a certificado de Sistemas.\n3. Adecuación acciones: peticion certificado (25/11), consulta diseño portal empleados (26/11), preparación entorno pruebas carga (28/11).",
+        "segundos": 20.9,
+        "tokens_salida": 146,
+        "tokens_por_segundo": 7.0
+      }
+    ]
+  },
+  "herramientas": {
+    "granite-4.0-micro": "sí: crear_historia({\"titulo\":\"Como tienda quiero exportar mis envíos a CSV para analizarlos\",\"puntos\":3,\"responsable\":\"Iván Seoane\"})"
+  }
+}
