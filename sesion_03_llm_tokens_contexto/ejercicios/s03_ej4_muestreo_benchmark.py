@@ -17,23 +17,27 @@ from comun import llm  # noqa: E402
 
 def generar_varias(prompt: str, temperatura: float, n: int) -> list[str]:
     """Genera ``n`` respuestas al mismo prompt con la temperatura indicada (máximo 30 tokens cada una)."""
-    raise NotImplementedError("Completa este bloque")
+    return [llm.chat(prompt, temperatura=temperatura, max_tokens=30) for _ in range(n)]
 
 
 def diversidad(respuestas: list[str]) -> float:
     """Proporción de respuestas distintas (sin distinguir mayúsculas ni espacios de los extremos).
     Con 2 decimales; 0.0 si la lista está vacía."""
-    raise NotImplementedError("Completa este bloque")
+    if not respuestas:
+        return 0.0
+    return round(len({r.strip().lower() for r in respuestas}) / len(respuestas), 2)
 
 
 def experimento_temperatura(prompt: str, temperaturas: list[float], n: int = 5) -> dict[float, float]:
     """Diversidad para cada temperatura."""
-    raise NotImplementedError("Completa este bloque")
+    return {t: diversidad(generar_varias(prompt, t, n)) for t in temperaturas}
 
 
 def resumen(muestras: list[float]) -> dict[str, float]:
     """``{"media", "minimo", "maximo"}`` de una lista de velocidades, con 1 decimal. Lista vacía: todo 0.0."""
-    raise NotImplementedError("Completa este bloque")
+    if not muestras:
+        return {"media": 0.0, "minimo": 0.0, "maximo": 0.0}
+    return {"media": round(statistics.mean(muestras), 1), "minimo": round(min(muestras), 1), "maximo": round(max(muestras), 1)}
 
 
 def benchmark(url: str, clave: str, modelo: str, prompt: str, repeticiones: int = 3) -> dict[str, float]:

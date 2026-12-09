@@ -502,7 +502,31 @@
 </tr>
 </tbody>
 </table></div></div></section>
-<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor</h2></header><div class="cuerpo"><p>Abre LM Studio, ve a <em>Developer</em> y pulsa <em>Start Server</em>. Cambia en <code>.env</code>:</p><div class="codigo plano"><div class="barra-codigo"><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>LLM_BASE_URL=http://localhost:1234/v1</code></pre></div><p>Ejecuta el mismo programa: ahora responde LM Studio. Esta independencia del motor es una decisión de arquitectura que conviene tomar en todos los proyectos.</p></div></section>
+<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor <span class="parte">1/3</span></h2></header><div class="cuerpo"><p>Abre LM Studio, descarga y carga un modelo de chat, ve a <em>Developer</em> y pulsa
+<em>Start Server</em>. En <code>.env</code>, indica la URL y el identificador exacto del modelo
+que muestra LM Studio. Si aún no tienes <code>.env</code>, copia <code>.env.example</code> como <code>.env</code>.
+Por ejemplo, con estos modelos descargados en LM Studio:</p><div class="codigo plano"><div class="barra-codigo"><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>LLM_BASE_URL=http://localhost:1234/v1
+LLM_API_KEY=lm-studio
+CHAT_MODEL=qwen/qwen3.5-2b
+EMBED_MODEL=text-embedding-nomic-embed-text-v1.5</code></pre></div></div></section>
+<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor <span class="parte">2/3</span></h2></header><div class="cuerpo"><p>Ejecuta el mismo programa: ahora responde LM Studio. Para los ejercicios que
+calculan embeddings, carga también el modelo de embeddings configurado. Los
+identificadores disponibles se pueden consultar en <code>http://localhost:1234/v1/models</code>.
+Al cambiar de modelo de embeddings, reconstruye los índices previamente creados:
+sus vectores no son intercambiables.</p><p>Con el entorno virtual del curso seleccionado en VS Code, ejecuta desde la raíz
+<code>python comprobar_entorno.py</code>: comprueba los paquetes, la conexión y una llamada
+real de chat y embeddings. Si Windows da errores por rutas demasiado largas al
+instalar los paquetes, crea un entorno virtual en una ruta corta, instala
+<code>requirements.txt</code> en él y selecciónalo con <strong>Python: Select Interpreter</strong>.</p></div></section>
+<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor <span class="parte">3/3</span></h2></header><div class="cuerpo"><p>Para cambiar de motor sin editar <code>.env</code> a mano, ejecuta <code>python cambiar_motor.py</code>
+desde la raíz y elige una opción. También puedes usar <code>python cambiar_motor.py ollama</code>
+o <code>python cambiar_motor.py lmstudio</code>; cada opción establece sus modelos de ejemplo.
+Si usas otros modelos, indica sus identificadores con <code>--chat</code> y <code>--embeddings</code>.
+El selector no inicia los servidores ni descarga modelos. Reinicia los programas
+que ya estaban abiertos: la configuración se lee al iniciar. Las variables de
+entorno ya definidas pueden prevalecer sobre <code>.env</code>.</p><p>Esta independencia del motor es una decisión de arquitectura que conviene tomar
+en todos los proyectos. Algunos ejemplos de comparación indican modelos o URL
+explícitamente en el código y requieren adaptarlos al servidor utilizado.</p></div></section>
 <section data-menu="Errores frecuentes"><header class="cabecera"><p class="antetitulo">Sesión 2</p><h2>Errores frecuentes</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>

@@ -218,13 +218,41 @@ print(llm.chat(mensajes))
 
 ### El mismo código con otro motor
 
-Abre LM Studio, ve a *Developer* y pulsa *Start Server*. Cambia en `.env`:
+Abre LM Studio, descarga y carga un modelo de chat, ve a *Developer* y pulsa
+*Start Server*. En `.env`, indica la URL y el identificador exacto del modelo
+que muestra LM Studio. Si aún no tienes `.env`, copia `.env.example` como `.env`.
+Por ejemplo, con estos modelos descargados en LM Studio:
 
 ```
 LLM_BASE_URL=http://localhost:1234/v1
+LLM_API_KEY=lm-studio
+CHAT_MODEL=qwen/qwen3.5-2b
+EMBED_MODEL=text-embedding-nomic-embed-text-v1.5
 ```
 
-Ejecuta el mismo programa: ahora responde LM Studio. Esta independencia del motor es una decisión de arquitectura que conviene tomar en todos los proyectos.
+Ejecuta el mismo programa: ahora responde LM Studio. Para los ejercicios que
+calculan embeddings, carga también el modelo de embeddings configurado. Los
+identificadores disponibles se pueden consultar en `http://localhost:1234/v1/models`.
+Al cambiar de modelo de embeddings, reconstruye los índices previamente creados:
+sus vectores no son intercambiables.
+
+Con el entorno virtual del curso seleccionado en VS Code, ejecuta desde la raíz
+`python comprobar_entorno.py`: comprueba los paquetes, la conexión y una llamada
+real de chat y embeddings. Si Windows da errores por rutas demasiado largas al
+instalar los paquetes, crea un entorno virtual en una ruta corta, instala
+`requirements.txt` en él y selecciónalo con **Python: Select Interpreter**.
+
+Para cambiar de motor sin editar `.env` a mano, ejecuta `python cambiar_motor.py`
+desde la raíz y elige una opción. También puedes usar `python cambiar_motor.py ollama`
+o `python cambiar_motor.py lmstudio`; cada opción establece sus modelos de ejemplo.
+Si usas otros modelos, indica sus identificadores con `--chat` y `--embeddings`.
+El selector no inicia los servidores ni descarga modelos. Reinicia los programas
+que ya estaban abiertos: la configuración se lee al iniciar. Las variables de
+entorno ya definidas pueden prevalecer sobre `.env`.
+
+Esta independencia del motor es una decisión de arquitectura que conviene tomar
+en todos los proyectos. Algunos ejemplos de comparación indican modelos o URL
+explícitamente en el código y requieren adaptarlos al servidor utilizado.
 
 ---
 
