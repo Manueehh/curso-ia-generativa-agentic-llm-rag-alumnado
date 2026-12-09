@@ -22,7 +22,8 @@ PALABRAS_VACIAS = {"para", "como", "cada", "este", "esta", "estos", "estas", "de
 
 def cargar_golden(ruta: Path | str) -> list[dict]:
     """Lee un conjunto dorado en JSONL."""
-    raise NotImplementedError("Completa este bloque")
+    with open(ruta, encoding="utf-8") as fichero:
+        return [json.loads(linea) for linea in fichero if linea.strip()]
 
 
 def _normal(texto: str) -> str:
@@ -33,24 +34,40 @@ def _normal(texto: str) -> str:
 def palabras_clave(texto: str) -> set[str]:
     """Palabras de más de 3 caracteres, en minúsculas y sin tildes, sin signos de puntuación
     en los extremos y que no estén en ``PALABRAS_VACIAS`` (comparadas también sin tildes)."""
-    raise NotImplementedError("Completa este bloque")
+    vacias = {_normal(p) for p in PALABRAS_VACIAS}
+    claves = set()
+    for palabra in texto.split():
+        palabra = _normal(palabra).strip(".,;:¿?¡!()[]{}\"'«»-—…/")
+        if len(palabra) > 3 and palabra not in vacias:
+            claves.add(palabra)
+    return claves
 
 
 def puntuar(respuesta: str, esperado: str) -> float:
     """Fracción de palabras clave del texto esperado que aparecen en la respuesta (2 decimales).
     Si el esperado no tiene palabras clave, 1.0."""
-    raise NotImplementedError("Completa este bloque")
+    esperadas = palabras_clave(esperado)
+    if not esperadas:
+        return 1.0
+    return round(len(esperadas & palabras_clave(respuesta)) / len(esperadas), 2)
 
 
 def evaluar_version(nombre: str, responder: Callable[[str], str], casos: list[dict]) -> dict:
     """Ejecuta ``responder(caso["entrada"])`` en todos los casos y devuelve
     ``{"version": nombre, "media": media con 2 decimales, "por_caso": {id: puntuación}}``."""
-    raise NotImplementedError("Completa este bloque")
+    por_caso = {caso["id"]: puntuar(responder(caso["entrada"]), caso["esperado"]) for caso in casos}
+    media = round(statistics.mean(por_caso.values()), 2) if por_caso else 0.0
+    return {"version": nombre, "media": media, "por_caso": por_caso}
 
 
 def comparar(resultados: list[dict]) -> str:
     """Tabla Markdown | Versión | Media | ordenada de mejor a peor, y una última línea «Mejor: <versión>»."""
-    raise NotImplementedError("Completa este bloque")
+    ordenados = sorted(resultados, key=lambda r: r["media"], reverse=True)
+    filas = ["| Versión | Media |", "| --- | --- |"]
+    filas += [f"| {r['version']} | {r['media']:.2f} |" for r in ordenados]
+    if ordenados:
+        filas += ["", f"Mejor: {ordenados[0]['version']}"]
+    return "\n".join(filas)
 
 
 if __name__ == "__main__":

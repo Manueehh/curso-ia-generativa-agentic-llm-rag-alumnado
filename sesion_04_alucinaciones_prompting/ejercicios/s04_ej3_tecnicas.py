@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -24,34 +25,56 @@ def normalizar_categoria(texto: str) -> str | None:
     """Categoría de ``CATEGORIAS`` que aparece antes en el texto (la de menor posición, sin
     distinguir mayúsculas), o None si no aparece ninguna. No es la primera de la lista: en
     «transporte o sistemas» devuelve "transporte"."""
-    raise NotImplementedError("Completa este bloque")
+    def sin_tildes(t: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+    normal = sin_tildes(texto)
+    posiciones = {c: normal.find(sin_tildes(c)) for c in CATEGORIAS}
+    encontradas = {c: p for c, p in posiciones.items() if p >= 0}
+    return min(encontradas, key=encontradas.get) if encontradas else None
 
 
 def zero_shot(incidencia: str) -> str | None:
     """Clasifica la incidencia sin ejemplos, con temperatura 0. Devuelve la categoría normalizada."""
-    raise NotImplementedError("Completa este bloque")
+    prompt = (f"Clasifica esta incidencia de Atlántica Logística en una de estas categorías: {', '.join(CATEGORIAS)}.\n"
+              f"Responde solo con la categoría.\n\nIncidencia: {incidencia}")
+    return normalizar_categoria(llm.chat(prompt, temperatura=0))
 
 
 def mensajes_few_shot(incidencia: str) -> list[dict]:
     """Mensajes: uno de sistema con la instrucción y las categorías, un par user/assistant por
     cada ejemplo de ``EJEMPLOS`` y, al final, la incidencia como mensaje user."""
-    raise NotImplementedError("Completa este bloque")
+    mensajes = [{"role": "system", "content": (
+        "Clasificas incidencias de Atlántica Logística. Responde solo con una de estas categorías: "
+        + ", ".join(CATEGORIAS) + ".")}]
+    for ejemplo, categoria in EJEMPLOS:
+        mensajes.append({"role": "user", "content": ejemplo})
+        mensajes.append({"role": "assistant", "content": categoria})
+    mensajes.append({"role": "user", "content": incidencia})
+    return mensajes
 
 
 def few_shot(incidencia: str) -> str | None:
     """Clasifica con los mensajes few-shot y temperatura 0."""
-    raise NotImplementedError("Completa este bloque")
+    return normalizar_categoria(llm.chat(mensajes_few_shot(incidencia), temperatura=0))
 
 
 def extraer_respuesta_final(texto: str) -> str:
     """Devuelve lo que va detrás de la ÚLTIMA aparición de «Respuesta final:» (sin distinguir
     mayúsculas), sin espacios en los extremos. Si no aparece, devuelve la última línea no vacía."""
-    raise NotImplementedError("Completa este bloque")
+    coincidencias = list(re.finditer(r"respuesta final:", texto, flags=re.IGNORECASE))
+    if coincidencias:
+        return texto[coincidencias[-1].end():].strip()
+    lineas = [l.strip() for l in texto.splitlines() if l.strip()]
+    return lineas[-1] if lineas else ""
 
 
 def con_razonamiento(pregunta: str) -> tuple[str, str]:
     """Pide razonar paso a paso y terminar con «Respuesta final: …». Devuelve ``(texto_completo, respuesta_final)``."""
-    raise NotImplementedError("Completa este bloque")
+    prompt = (f"{pregunta}\n\nRazona paso a paso, mostrando cada cálculo. "
+              "Termina con una última línea con el formato «Respuesta final: <resultado>».")
+    texto = llm.chat(prompt, temperatura=0)
+    return texto, extraer_respuesta_final(texto)
 
 
 if __name__ == "__main__":
