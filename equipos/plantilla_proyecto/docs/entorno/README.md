@@ -4,4 +4,7 @@ Captura de `python comprobar_entorno.py` sin errores de cada persona del equipo 
 
 | Persona | Captura |
 | --- | --- |
-| <nombre> | `<nombre>.png` |
+| Adrián | [adrian.jpeg](adrian.jpeg) |
+| Jorge | [jorge.jpeg](jorge.jpeg) |
+| Manuel | [manuel.png](manuel.png) |
+| Raúl | [raul.jpeg](raul.jpeg) |
