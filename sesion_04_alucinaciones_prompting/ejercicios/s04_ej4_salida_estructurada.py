@@ -35,7 +35,7 @@ SISTEMA = (
 
 def clasificar(texto: str) -> ClasificacionIncidencia:
     """Clasifica la incidencia con ``llm.estructurado`` usando ``SISTEMA``."""
-    raise NotImplementedError("Completa este bloque")
+    return llm.estructurado(texto, ClasificacionIncidencia, sistema=SISTEMA)
 
 
 def problemas_de_negocio(c: ClasificacionIncidencia) -> list[str]:
@@ -45,12 +45,19 @@ def problemas_de_negocio(c: ClasificacionIncidencia) -> list[str]:
     - «P3 y P4 no deberían escalar» si es P3 o P4 y ``requiere_humano`` es True.
     - «Resumen vacío» si el resumen está vacío o solo tiene espacios.
     """
-    raise NotImplementedError("Completa este bloque")
+    problemas = []
+    if c.prioridad in ("P1", "P2") and not c.requiere_humano:
+        problemas.append("P1 y P2 requieren intervención humana")
+    if c.prioridad in ("P3", "P4") and c.requiere_humano:
+        problemas.append("P3 y P4 no deberían escalar")
+    if not c.resumen.strip():
+        problemas.append("Resumen vacío")
+    return problemas
 
 
 def corregir(c: ClasificacionIncidencia) -> ClasificacionIncidencia:
     """Devuelve una copia con ``requiere_humano`` coherente con la prioridad (P1/P2 → True; P3/P4 → False)."""
-    raise NotImplementedError("Completa este bloque")
+    return c.model_copy(update={"requiere_humano": c.prioridad in ("P1", "P2")})
 
 
 if __name__ == "__main__":
