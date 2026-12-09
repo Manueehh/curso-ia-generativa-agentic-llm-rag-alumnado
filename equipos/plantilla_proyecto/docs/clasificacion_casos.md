@@ -30,7 +30,7 @@ Paradigmas posibles: `reglas_optimizacion`, `ml_supervisado`, `ml_no_supervisado
 
 ## Clasificación del modelo
 
-Modelo: `granite4:micro`, temperatura 0, con `clasificar_con_llm` del ejercicio 2 (script `clasificar_casos_pmo.py`).
+Modelo: `granite4:micro`, temperatura 0, con `clasificar_con_llm` del ejercicio 2 (script `clasificar_casos.py` de la sesión 1).
 
 | Caso | Equipo | Modelo | Tipo de modelo (modelo) | ¿Coincide? |
 | --- | --- | --- | --- | --- |
