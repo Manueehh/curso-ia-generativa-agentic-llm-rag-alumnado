@@ -1,6 +1,6 @@
 # Cuaderno de experimentos · R3 · PMO Copilot
 
-Fecha de ejecución: 4 de diciembre de 2026. Entorno local Windows, Ollama 0.40.19.
+Ejecución inicial: 4 de diciembre de 2026, Windows y Ollama 0.40.19. Adenda de memoria: 9 de diciembre de 2026, Ollama 0.40.21.
 
 ## Experimento 1. Tokens en documentos de PMO
 
@@ -35,7 +35,7 @@ Para estimar el tamaño de los documentos reales del reto, las cuatro actas suma
 ## Experimento 2. Memoria calculada frente a medida
 
 - **Hipótesis:** el cálculo de pesos más caché KV aproximará la memoria del modelo; el consumo crecerá con el contexto.
-- **Método:** los tres modelos son Q4_K_M (4,8 bits/parámetro). Se obtuvieron parámetros y arquitectura mediante `/api/show`. La estimación aplica `memoria_total_gb` del ejercicio 2: pesos + caché KV, con un margen del 10 %. La medida es `size` de `/api/ps`, después de cargar cada modelo con un prompt corto y el contexto indicado. GiB; entre paréntesis, memoria VRAM.
+- **Método:** los tres modelos requeridos son `granite4:micro` (3,40B), `qwen3:4b` (4,02B) y un modelo de 8B; se conserva `gemma3:4b` como comparación adicional. Los modelos son Q4_K_M (4,8 bits/parámetro). Se obtuvieron parámetros y arquitectura mediante `/api/show`. La estimación aplica `memoria_total_gb` del ejercicio 2: pesos + caché KV, con un margen del 10 %. La medida es `size` de `/api/ps`, después de cargar cada modelo con un prompt corto y el contexto indicado. GiB; entre paréntesis, memoria VRAM.
 
 | Modelo | Parámetros / capas / cabezas KV / dimensión | Contexto | Calculada | Ollama medida |
 | --- | --- | ---: | ---: | ---: |
@@ -48,8 +48,13 @@ Para estimar el tamaño de los documentos reales del reto, las cuatro actas suma
 | qwen3:4b | 4,02B / 36 / 8 / 128 | 4.096 | 3,09 | 3,29 (2,18) |
 | qwen3:4b | 4,02B / 36 / 8 / 128 | 8.192 | 3,71 | 3,87 (2,14) |
 | qwen3:4b | 4,02B / 36 / 8 / 128 | 32.768 | 7,43 | 7,37 (2,14) |
+| qwen3:8b | 8,19B / 36 / 8 / 128 | 4.096 | 5,65 | Pendiente¹ |
+| qwen3:8b | 8,19B / 36 / 8 / 128 | 8.192 | 6,27 | Pendiente¹ |
+| qwen3:8b | 8,19B / 36 / 8 / 128 | 32.768 | 9,98 | Pendiente¹ |
 
-- **Conclusión:** el consumo aumenta con el contexto en Granite y Qwen y el cálculo se aproxima bien a 32K. En Gemma, Ollama mide un crecimiento mucho menor que el modelo simplificado de caché KV; el cálculo sirve como cota orientativa, no sustituye la medición del runner.
+¹ Adenda del 9/12: `qwen3:8b` se descargó y se verificó como Q4_K_M (8.190.735.360 parámetros, 36 capas, 8 cabezas KV y dimensión 128). Las estimaciones usan esos datos, 2 bytes por valor KV y un margen del 10 %. No se midió su carga: el equipo tenía 2,06 GiB de RAM libre, por lo que se evitó iniciar una inferencia que podía saturarlo. Hardware comprobado en esa adenda: 15,68 GiB de RAM, NVIDIA GeForce RTX 3050 Laptop GPU con 4.096 MiB de VRAM e Intel UHD. Ollama midió la memoria de los modelos anteriores; las tres filas de `qwen3:8b` son solo cálculos.
+
+- **Conclusión:** el consumo medido aumenta con el contexto en Granite y `qwen3:4b`; el cálculo se aproxima bien a 32K en esos modelos. En Gemma, Ollama mide un crecimiento mucho menor que el modelo simplificado de caché KV. Para `qwen3:8b`, el cálculo estima 5,65, 6,27 y 9,98 GiB respectivamente; según la RAM libre estimada por el ejercicio (16−7=9 GiB), 32K no cabría. Esta última comparación es provisional hasta medirlo con Ollama.
 - **Decisión:** para el corpus actual, usar `granite4:micro` con `num_ctx=8192`: las actas y el backlog caben con margen y el proceso midió 2,88 GiB.
 
 ## Experimento 3. La aguja en el pajar
