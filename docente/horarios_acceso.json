@@ -1,0 +1,341 @@
+{
+  "politica_seguridad": {
+    "titulo": "Política de Acceso Compartido - Curso IA Generativa",
+    "version": "1.0",
+    "fecha_inicio": "2026-12-02",
+    "fecha_fin": "2026-12-23",
+    "equipos": [
+      {
+        "id": "e1",
+        "nombre": "E1_DevAssist",
+        "miembros": 4,
+        "color": "#FF6B6B",
+        "contacto_lider": ""
+      },
+      {
+        "id": "e2",
+        "nombre": "E2_InfraPilot",
+        "miembros": 4,
+        "color": "#4ECDC4",
+        "contacto_lider": ""
+      },
+      {
+        "id": "e3",
+        "nombre": "E3_PMO_Copilot",
+        "miembros": 4,
+        "color": "#FFE66D",
+        "contacto_lider": ""
+      }
+    ],
+    "horarios_acceso": [
+      {
+        "sesion": 3,
+        "fecha": "2026-12-04",
+        "dia": "Viernes",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e1",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:30",
+          "duracion_minutos": 210,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e2",
+          "hora_inicio": "12:30",
+          "hora_fin": "15:00",
+          "duracion_minutos": 150,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 4,
+        "fecha": "2026-12-09",
+        "dia": "Lunes",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e3",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:00",
+          "duracion_minutos": 180,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e1",
+          "hora_inicio": "12:00",
+          "hora_fin": "15:00",
+          "duracion_minutos": 180,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 5,
+        "fecha": "2026-12-10",
+        "dia": "Martes",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e2",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:30",
+          "duracion_minutos": 210,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e3",
+          "hora_inicio": "12:30",
+          "hora_fin": "15:00",
+          "duracion_minutos": 150,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 6,
+        "fecha": "2026-12-11",
+        "dia": "Miércoles",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e1",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:30",
+          "duracion_minutos": 210,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e2",
+          "hora_inicio": "12:30",
+          "hora_fin": "15:00",
+          "duracion_minutos": 150,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 8,
+        "fecha": "2026-12-15",
+        "dia": "Lunes",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e3",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:00",
+          "duracion_minutos": 180,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e1",
+          "hora_inicio": "12:00",
+          "hora_fin": "15:00",
+          "duracion_minutos": 180,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 9,
+        "fecha": "2026-12-16",
+        "dia": "Martes",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e2",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:30",
+          "duracion_minutos": 210,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e3",
+          "hora_inicio": "12:30",
+          "hora_fin": "15:00",
+          "duracion_minutos": 150,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 10,
+        "fecha": "2026-12-17",
+        "dia": "Miércoles",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e1",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:30",
+          "duracion_minutos": 210,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e2",
+          "hora_inicio": "12:30",
+          "hora_fin": "15:00",
+          "duracion_minutos": 150,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 11,
+        "fecha": "2026-12-18",
+        "dia": "Jueves",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e3",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:00",
+          "duracion_minutos": 180,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e1",
+          "hora_inicio": "12:00",
+          "hora_fin": "15:00",
+          "duracion_minutos": 180,
+          "usuarios_max": 4
+        }
+      },
+      {
+        "sesion": 12,
+        "fecha": "2026-12-21",
+        "dia": "Domingo",
+        "modalidad": "Remoto",
+        "franja_1": {
+          "equipo": "e2",
+          "hora_inicio": "09:00",
+          "hora_fin": "12:30",
+          "duracion_minutos": 210,
+          "usuarios_max": 4
+        },
+        "franja_2": {
+          "equipo": "e3",
+          "hora_inicio": "12:30",
+          "hora_fin": "15:00",
+          "duracion_minutos": 150,
+          "usuarios_max": 4
+        }
+      }
+    ],
+    "sesiones_presenciales": [
+      {
+        "sesion": 1,
+        "fecha": "2026-12-02",
+        "dia": "Miércoles",
+        "descripcion": "Acceso simultáneo permitido para todos los equipos",
+        "todos_equipos": true
+      },
+      {
+        "sesion": 7,
+        "fecha": "2026-12-14",
+        "dia": "Domingo",
+        "descripcion": "Acceso simultáneo permitido para todos los equipos",
+        "todos_equipos": true
+      },
+      {
+        "sesion": 14,
+        "fecha": "2026-12-23",
+        "dia": "Martes",
+        "descripcion": "Acceso simultáneo permitido para todos los equipos",
+        "todos_equipos": true
+      }
+    ],
+    "resumen_horas": {
+      "equipo_e1": {
+        "horas_totales": 21.5,
+        "porcentaje": 33.3,
+        "franja_horaria": "09:00-15:00 rotativa"
+      },
+      "equipo_e2": {
+        "horas_totales": 21.5,
+        "porcentaje": 33.3,
+        "franja_horaria": "09:00-15:00 rotativa"
+      },
+      "equipo_e3": {
+        "horas_totales": 21.0,
+        "porcentaje": 33.3,
+        "franja_horaria": "09:00-15:00 rotativa"
+      }
+    },
+    "medidas_seguridad": {
+      "autenticacion": {
+        "tipo": "Tailscale + Windows Credentials",
+        "mfa_obligatorio": true,
+        "cambio_password_minutos": 2592000,
+        "politica_contraseña": {
+          "longitud_minima": 12,
+          "caracteres_especiales": true,
+          "numeros": true,
+          "mayusculas": true
+        }
+      },
+      "firewall": {
+        "habilitado": true,
+        "puertos_permitidos": [3389, 445, 22],
+        "restriccion_ip": "100.0.0.0/8"
+      },
+      "logging": {
+        "activado": true,
+        "ubicacion": "C:\\Logs\\Tailscale\\",
+        "retention_dias": 90,
+        "frecuencia_backup": "diaria"
+      },
+      "permisos_carpetas": {
+        "equipo1": "C:\\EquiposShared\\Equipo1",
+        "equipo2": "C:\\EquiposShared\\Equipo2",
+        "equipo3": "C:\\EquiposShared\\Equipo3",
+        "acceso_exclusivo": true
+      }
+    },
+    "incidentes": {
+      "tipos_comunes": [
+        {
+          "tipo": "Acceso no autorizado",
+          "prioridad": "CRITICA",
+          "accion_inmediata": "Desconectar, investigar logs"
+        },
+        {
+          "tipo": "Sesión excedida de tiempo",
+          "prioridad": "MEDIA",
+          "accion_inmediata": "Aviso, corte gradual"
+        },
+        {
+          "tipo": "Fallo de autenticación (5+ intentos)",
+          "prioridad": "MEDIA",
+          "accion_inmediata": "Bloquear temporalmente"
+        },
+        {
+          "tipo": "Modificación no autorizada de archivos",
+          "prioridad": "ALTA",
+          "accion_inmediata": "Restaurar desde backup"
+        }
+      ]
+    },
+    "contactos": {
+      "administrador": {
+        "rol": "Docente",
+        "nombre": "Por definir",
+        "email": "docente@email.com",
+        "telefono": "+34-XXX-XXX-XXX"
+      },
+      "soporte_tecnico": {
+        "rol": "TI",
+        "nombre": "Por definir",
+        "email": "ti@email.com",
+        "telefono": "+34-XXX-XXX-XXX"
+      },
+      "lideres_equipos": [
+        {
+          "equipo": "E1_DevAssist",
+          "nombre": "Por definir",
+          "email": "",
+          "telefono": ""
+        },
+        {
+          "equipo": "E2_InfraPilot",
+          "nombre": "Por definir",
+          "email": "",
+          "telefono": ""
+        },
+        {
+          "equipo": "E3_PMO_Copilot",
+          "nombre": "Por definir",
+          "email": "",
+          "telefono": ""
+        }
+      ]
+    }
+  }
+}
