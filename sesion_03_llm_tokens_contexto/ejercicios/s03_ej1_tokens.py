@@ -13,22 +13,27 @@ def _codificador(nombre: str = CODIFICACION):
 
 def contar_tokens(texto: str, codificacion: str = CODIFICACION) -> int:
     """Número de tokens del texto con la codificación indicada."""
-    raise NotImplementedError("Completa este bloque")
+    return len(_codificador(codificacion).encode(texto))
 
 
 def trozos(texto: str, codificacion: str = CODIFICACION) -> list[str]:
     """Lista de tokens como texto (cada id decodificado por separado)."""
-    raise NotImplementedError("Completa este bloque")
+    cod = _codificador(codificacion)
+    return [cod.decode([i]) for i in cod.encode(texto)]
 
 
 def tokens_por_palabra(texto: str) -> float:
     """Tokens divididos entre palabras (separadas por espacios), con 2 decimales. 0.0 si no hay palabras."""
-    raise NotImplementedError("Completa este bloque")
+    palabras = len(texto.split())
+    if palabras == 0:
+        return 0.0
+    return round(contar_tokens(texto) / palabras, 2)
 
 
 def estimar_coste(tokens_entrada: int, tokens_salida: int, precio_entrada: float, precio_salida: float) -> float:
     """Coste en euros con precios por millón de tokens, redondeado a 4 decimales."""
-    raise NotImplementedError("Completa este bloque")
+    coste = (tokens_entrada * precio_entrada + tokens_salida * precio_salida) / 1_000_000
+    return round(coste, 4)
 
 
 def coste_mensual(peticiones_dia: int, tokens_entrada: int, tokens_salida: int,
@@ -36,12 +41,21 @@ def coste_mensual(peticiones_dia: int, tokens_entrada: int, tokens_salida: int,
     """Coste de un mes de uso (por defecto 22 días laborables), redondeado a 2 decimales.
 
     Redondea solo el resultado final: usar el coste por petición ya redondeado a 4 decimales acumula error."""
-    raise NotImplementedError("Completa este bloque")
+    coste_peticion = (tokens_entrada * precio_entrada + tokens_salida * precio_salida) / 1_000_000
+    return round(peticiones_dia * dias * coste_peticion, 2)
 
 
 def comparar_textos(textos: dict[str, str]) -> list[dict]:
     """Para cada texto devuelve ``{"nombre", "palabras", "tokens", "tokens_por_palabra"}``, en el mismo orden."""
-    raise NotImplementedError("Completa este bloque")
+    filas = []
+    for nombre, texto in textos.items():
+        filas.append({
+            "nombre": nombre,
+            "palabras": len(texto.split()),
+            "tokens": contar_tokens(texto),
+            "tokens_por_palabra": tokens_por_palabra(texto),
+        })
+    return filas
 
 
 if __name__ == "__main__":
