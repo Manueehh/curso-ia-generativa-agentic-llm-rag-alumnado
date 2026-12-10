@@ -29,29 +29,54 @@ def tokenizar(texto: str) -> list[str]:
     Ejemplo: ``"¿Qué tipos de instancia, t3.medium o m6i.large?"`` →
     ``["tipos", "instancia", "t3.medium", "m6i.large"]``
     """
-    raise NotImplementedError("Completa este bloque")
+    sin_tildes = "".join(
+        c if c == "ñ" else "".join(x for x in unicodedata.normalize("NFD", c) if unicodedata.category(x) != "Mn")
+        for c in texto.lower()
+    )
+    terminos = []
+    # \w incluye el guion bajo, pero el enunciado lo trata como separador.
+    for bruto in re.split(r"[^\w.\-]+|_+", sin_tildes):
+        termino = bruto.strip(".-")
+        if len(termino) >= 2 and termino not in PALABRAS_VACIAS:
+            terminos.append(termino)
+    return terminos
 
 
 class BuscadorBM25:
     def __init__(self, trozos: list[Trozo]) -> None:
         """Crea el índice ``BM25Okapi`` con los textos tokenizados de los trozos."""
         self.trozos = trozos
-        raise NotImplementedError("Completa este bloque")
+        self.bm25 = BM25Okapi([tokenizar(t.texto) for t in trozos]) if trozos else None
 
     def buscar(self, consulta: str, k: int = 5) -> list[tuple[Trozo, float]]:
         """Los ``k`` trozos con mayor puntuación BM25 (``get_scores``), de mayor a menor."""
-        raise NotImplementedError("Completa este bloque")
+        if not self.trozos:
+            return []
+        puntuaciones = self.bm25.get_scores(tokenizar(consulta))
+        orden = np.argsort(-puntuaciones, kind="stable")[:k]
+        return [(self.trozos[i], float(puntuaciones[i])) for i in orden]
 
 
 class BuscadorSemantico:
     def __init__(self, trozos: list[Trozo]) -> None:
         """Calcula y normaliza los embeddings de todos los trozos (una llamada a ``llm.embeddings``)."""
         self.trozos = trozos
-        raise NotImplementedError("Completa este bloque")
+        matriz = np.array(llm.embeddings([t.texto for t in trozos]) if trozos else [], dtype=float)
+        if matriz.size:
+            normas = np.linalg.norm(matriz, axis=1, keepdims=True)
+            normas[normas == 0] = 1.0
+            matriz = matriz / normas
+        self.matriz = matriz
 
     def buscar(self, consulta: str, k: int = 5) -> list[tuple[Trozo, float]]:
         """Los ``k`` trozos con mayor similitud coseno, de mayor a menor."""
-        raise NotImplementedError("Completa este bloque")
+        if not self.trozos:
+            return []
+        vector = np.array(llm.embeddings([consulta])[0], dtype=float)
+        vector /= np.linalg.norm(vector) or 1.0
+        similitudes = self.matriz @ vector
+        orden = np.argsort(-similitudes, kind="stable")[:k]
+        return [(self.trozos[i], float(similitudes[i])) for i in orden]
 
 
 def fusion_rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
@@ -60,7 +85,12 @@ def fusion_rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]
     Devuelve ``(id, puntuación)`` de mayor a menor puntuación; a igualdad, por orden de primera
     aparición (recorriendo los rankings en orden).
     """
-    raise NotImplementedError("Completa este bloque")
+    puntuaciones: dict[str, float] = {}  # los dict conservan el orden de primera aparición
+    for ranking in rankings:
+        for posicion, ident in enumerate(ranking, 1):
+            puntuaciones[ident] = puntuaciones.get(ident, 0.0) + 1 / (k + posicion)
+    orden_aparicion = {ident: i for i, ident in enumerate(puntuaciones)}
+    return sorted(puntuaciones.items(), key=lambda par: (-par[1], orden_aparicion[par[0]]))
 
 
 class BuscadorHibrido:
@@ -70,7 +100,9 @@ class BuscadorHibrido:
 
     def buscar(self, consulta: str, k: int = 5) -> list[tuple[Trozo, float]]:
         """Fusiona con RRF los ``candidatos`` primeros de cada buscador y devuelve los ``k`` mejores."""
-        raise NotImplementedError("Completa este bloque")
+        rankings = [[t.id for t, _ in buscador.buscar(consulta, self.candidatos)]
+                    for buscador in (self.lexico, self.semantico)]
+        return [(self.por_id[ident], puntuacion) for ident, puntuacion in fusion_rrf(rankings)[:k]]
 
 
 if __name__ == "__main__":

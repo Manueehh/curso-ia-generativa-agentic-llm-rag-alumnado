@@ -17,17 +17,19 @@ RUTA_PREGUNTAS = Path(__file__).resolve().parents[2] / "datos" / "atlantica" / "
 
 def acierto_en_k(documentos: list[str], relevante: str, k: int) -> bool:
     """True si ``relevante`` está entre los ``k`` primeros documentos."""
-    raise NotImplementedError("Completa este bloque")
+    return relevante in documentos[:k]
 
 
 def rango_reciproco(documentos: list[str], relevante: str) -> float:
     """1 / posición de la primera aparición de ``relevante`` (posiciones desde 1). 0.0 si no aparece."""
-    raise NotImplementedError("Completa este bloque")
+    return 1 / (documentos.index(relevante) + 1) if relevante in documentos else 0.0
 
 
 def cargar_preguntas(ruta: Path = RUTA_PREGUNTAS) -> list[dict]:
     """Preguntas del JSONL que tienen ``fuente`` (se descartan las de fuente null)."""
-    raise NotImplementedError("Completa este bloque")
+    with open(ruta, encoding="utf-8") as f:
+        preguntas = [json.loads(linea) for linea in f if linea.strip()]
+    return [p for p in preguntas if p.get("fuente")]
 
 
 def evaluar(buscar: Callable[[str, int], list], preguntas: list[dict], k: int = 5) -> dict:
@@ -37,13 +39,28 @@ def evaluar(buscar: Callable[[str, int], list], preguntas: list[dict], k: int = 
     Devuelve ``{"hit@k": proporción con 3 decimales, "mrr": media con 3 decimales,
     "fallos": [ids de las preguntas sin acierto en k]}``.
     """
-    raise NotImplementedError("Completa este bloque")
+    aciertos, rangos, fallos = 0, [], []
+    for p in preguntas:
+        documentos = [trozo.documento for trozo, _ in buscar(p["pregunta"], k)]
+        if acierto_en_k(documentos, p["fuente"], k):
+            aciertos += 1
+        else:
+            fallos.append(p["id"])
+        rangos.append(rango_reciproco(documentos, p["fuente"]))
+    n = len(preguntas)
+    return {"hit@k": round(aciertos / n, 3) if n else 0.0,
+            "mrr": round(sum(rangos) / n, 3) if n else 0.0,
+            "fallos": fallos}
 
 
 def tabla(resultados: dict[str, dict], k: int) -> str:
     """Tabla Markdown ``| Estrategia | Hit@<k> | MRR | Fallos |`` en el orden del diccionario.
     Hit y MRR con 3 decimales; los fallos separados por comas o «—» si no hay."""
-    raise NotImplementedError("Completa este bloque")
+    lineas = [f"| Estrategia | Hit@{k} | MRR | Fallos |", "| --- | --- | --- | --- |"]
+    for nombre, r in resultados.items():
+        fallos = ", ".join(r["fallos"]) or "—"
+        lineas.append(f"| {nombre} | {r['hit@k']:.3f} | {r['mrr']:.3f} | {fallos} |")
+    return "\n".join(lineas)
 
 
 if __name__ == "__main__":
