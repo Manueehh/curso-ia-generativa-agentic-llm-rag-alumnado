@@ -1,0 +1,734 @@
+{
+  "inventario": [
+    {
+      "fuente": "09_metodologia_proyectos.md",
+      "ficheros": 1,
+      "tokens": 746,
+      "tokens_por_fichero": [
+        746
+      ],
+      "con_secciones_##": [
+        true
+      ]
+    },
+    {
+      "fuente": "actas (4 ficheros)",
+      "ficheros": 4,
+      "tokens": 1751,
+      "tokens_por_fichero": [
+        501,
+        405,
+        481,
+        364
+      ],
+      "con_secciones_##": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "fuente": "informe_estado_2026-11-20.md",
+      "ficheros": 1,
+      "tokens": 459,
+      "tokens_por_fichero": [
+        459
+      ],
+      "con_secciones_##": [
+        true
+      ]
+    },
+    {
+      "fuente": "backlog.json",
+      "ficheros": 1,
+      "tokens": 1236,
+      "tokens_por_fichero": [
+        1236
+      ],
+      "con_secciones_##": [
+        false
+      ]
+    },
+    {
+      "fuente": "03_politica_uso_ia.md",
+      "ficheros": 1,
+      "tokens": 797,
+      "tokens_por_fichero": [
+        797
+      ],
+      "con_secciones_##": [
+        true
+      ]
+    },
+    {
+      "fuente": "02_politica_seguridad_informacion.md",
+      "ficheros": 1,
+      "tokens": 821,
+      "tokens_por_fichero": [
+        821
+      ],
+      "con_secciones_##": [
+        true
+      ]
+    }
+  ],
+  "troceado": {
+    "caracteres_800_100": {
+      "tamanos": {
+        "n": 16,
+        "media": 668,
+        "min": 168,
+        "max": 800
+      },
+      "n_preguntas": 11,
+      "hit@1": 0.27,
+      "hit@3": 0.64,
+      "hit@5": 0.82,
+      "detalle": [
+        {
+          "id": "E3-01",
+          "debe_citar": "2026-11-17_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "2026-11-10_seguimiento_faro2.md › caracteres 700 (0.321)",
+            "09_metodologia_proyectos.md › caracteres 2100 (0.319)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.296)"
+          ],
+          "max_coseno": 0.3213
+        },
+        {
+          "id": "E3-02",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 2,
+          "top3": [
+            "09_metodologia_proyectos.md › caracteres 2100 (0.382)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 0 (0.332)",
+            "2026-11-03_seguimiento_faro2.md › caracteres 700 (0.330)"
+          ],
+          "max_coseno": 0.3817
+        },
+        {
+          "id": "E3-03",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": null,
+          "top3": [
+            "2026-11-03_seguimiento_faro2.md › caracteres 700 (0.503)",
+            "2026-11-10_seguimiento_faro2.md › caracteres 700 (0.419)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.378)"
+          ],
+          "max_coseno": 0.503
+        },
+        {
+          "id": "E3-04",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › caracteres 2100 (0.473)",
+            "informe_estado_2026-11-20.md › caracteres 700 (0.467)",
+            "2026-11-03_seguimiento_faro2.md › caracteres 1400 (0.399)"
+          ],
+          "max_coseno": 0.4733
+        },
+        {
+          "id": "E3-05",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 3,
+          "top3": [
+            "2026-11-17_seguimiento_faro2.md › caracteres 700 (0.395)",
+            "informe_estado_2026-11-20.md › caracteres 700 (0.375)",
+            "09_metodologia_proyectos.md › caracteres 1400 (0.365)"
+          ],
+          "max_coseno": 0.395
+        },
+        {
+          "id": "E3-06",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › caracteres 700 (0.461)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.387)",
+            "09_metodologia_proyectos.md › caracteres 0 (0.321)"
+          ],
+          "max_coseno": 0.4609
+        },
+        {
+          "id": "E3-07",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 2,
+          "top3": [
+            "informe_estado_2026-11-20.md › caracteres 0 (0.422)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 0 (0.348)",
+            "2026-11-03_seguimiento_faro2.md › caracteres 0 (0.302)"
+          ],
+          "max_coseno": 0.4225
+        },
+        {
+          "id": "E3-08",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 2,
+          "top3": [
+            "informe_estado_2026-11-20.md › caracteres 0 (0.433)",
+            "09_metodologia_proyectos.md › caracteres 1400 (0.392)",
+            "2026-11-03_seguimiento_faro2.md › caracteres 700 (0.363)"
+          ],
+          "max_coseno": 0.4328
+        },
+        {
+          "id": "E3-09",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 4,
+          "top3": [
+            "09_metodologia_proyectos.md › caracteres 700 (0.299)",
+            "2026-11-17_seguimiento_faro2.md › caracteres 0 (0.283)",
+            "2026-11-03_seguimiento_faro2.md › caracteres 0 (0.270)"
+          ],
+          "max_coseno": 0.299
+        },
+        {
+          "id": "E3-12",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › caracteres 700 (0.373)",
+            "09_metodologia_proyectos.md › caracteres 0 (0.350)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.348)"
+          ],
+          "max_coseno": 0.3729
+        },
+        {
+          "id": "E3-14",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 4,
+          "top3": [
+            "2026-11-17_seguimiento_faro2.md › caracteres 1400 (0.555)",
+            "informe_estado_2026-11-20.md › caracteres 700 (0.511)",
+            "2026-11-17_seguimiento_faro2.md › caracteres 700 (0.508)"
+          ],
+          "max_coseno": 0.5555
+        }
+      ],
+      "fuera_de_alcance": [
+        {
+          "id": "E3-10",
+          "max_coseno": 0.5208
+        },
+        {
+          "id": "E3-15",
+          "max_coseno": 0.394
+        }
+      ]
+    },
+    "secciones_curso": {
+      "tamanos": {
+        "n": 25,
+        "media": 429,
+        "min": 122,
+        "max": 1459
+      },
+      "n_preguntas": 11,
+      "hit@1": 0.36,
+      "hit@3": 0.55,
+      "hit@5": 0.73,
+      "detalle": [
+        {
+          "id": "E3-01",
+          "debe_citar": "2026-11-17_seguimiento_faro2.md",
+          "posicion": 1,
+          "top3": [
+            "2026-11-17_seguimiento_faro2.md › Acciones (0.377)",
+            "09_metodologia_proyectos.md › 6. Actas (0.374)",
+            "2026-11-17_seguimiento_faro2.md › Introducción (0.355)"
+          ],
+          "max_coseno": 0.3767
+        },
+        {
+          "id": "E3-02",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 4,
+          "top3": [
+            "09_metodologia_proyectos.md › 6. Actas (0.455)",
+            "2026-11-17_seguimiento_faro2.md › Acciones (0.440)",
+            "2026-11-03_seguimiento_faro2.md › Acciones (0.424)"
+          ],
+          "max_coseno": 0.4553
+        },
+        {
+          "id": "E3-03",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 5,
+          "top3": [
+            "2026-11-03_seguimiento_faro2.md › Puntos tratados (0.364)",
+            "2026-11-03_seguimiento_faro2.md › Acciones (0.356)",
+            "2026-11-10_seguimiento_faro2.md › Introducción (0.341)"
+          ],
+          "max_coseno": 0.364
+        },
+        {
+          "id": "E3-04",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 5. Riesgos (0.469)",
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.390)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.363)"
+          ],
+          "max_coseno": 0.4691
+        },
+        {
+          "id": "E3-05",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 2,
+          "top3": [
+            "informe_estado_2026-11-20.md › 2. Semáforo (0.441)",
+            "09_metodologia_proyectos.md › 4. Informe de estado semanal (0.422)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.374)"
+          ],
+          "max_coseno": 0.4407
+        },
+        {
+          "id": "E3-06",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.400)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.373)",
+            "2026-11-24_seguimiento_faro2.md › Introducción (0.286)"
+          ],
+          "max_coseno": 0.4
+        },
+        {
+          "id": "E3-07",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "informe_estado_2026-11-20.md › 3. Avance del sprint 22 (0.562)",
+            "informe_estado_2026-11-20.md › 1. Resumen (0.431)",
+            "2026-11-03_seguimiento_faro2.md › Puntos tratados (0.338)"
+          ],
+          "max_coseno": 0.5625
+        },
+        {
+          "id": "E3-08",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 3,
+          "top3": [
+            "informe_estado_2026-11-20.md › 4. Hitos próximos (0.423)",
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.415)",
+            "09_metodologia_proyectos.md › 4. Informe de estado semanal (0.415)"
+          ],
+          "max_coseno": 0.4228
+        },
+        {
+          "id": "E3-09",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "2026-11-03_seguimiento_faro2.md › Acciones (0.299)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.298)",
+            "2026-11-17_seguimiento_faro2.md › Decisiones (0.297)"
+          ],
+          "max_coseno": 0.2994
+        },
+        {
+          "id": "E3-12",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.503)",
+            "09_metodologia_proyectos.md › 6. Actas (0.277)",
+            "2026-11-24_seguimiento_faro2.md › Introducción (0.244)"
+          ],
+          "max_coseno": 0.5032
+        },
+        {
+          "id": "E3-14",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "2026-11-17_seguimiento_faro2.md › Riesgos (0.482)",
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.429)",
+            "09_metodologia_proyectos.md › 5. Riesgos (0.405)"
+          ],
+          "max_coseno": 0.4818
+        }
+      ],
+      "fuera_de_alcance": [
+        {
+          "id": "E3-10",
+          "max_coseno": 0.5244
+        },
+        {
+          "id": "E3-15",
+          "max_coseno": 0.3781
+        }
+      ]
+    },
+    "hibrido_actas_completas": {
+      "tamanos": {
+        "n": 17,
+        "media": 607,
+        "min": 101,
+        "max": 1678
+      },
+      "n_preguntas": 11,
+      "hit@1": 0.36,
+      "hit@3": 0.73,
+      "hit@5": 0.82,
+      "detalle": [
+        {
+          "id": "E3-01",
+          "debe_citar": "2026-11-17_seguimiento_faro2.md",
+          "posicion": 2,
+          "top3": [
+            "09_metodologia_proyectos.md › 6. Actas (0.374)",
+            "2026-11-17_seguimiento_faro2.md › Acta completa (0.309)",
+            "informe_estado_2026-11-20.md › Introducción (0.299)"
+          ],
+          "max_coseno": 0.3743
+        },
+        {
+          "id": "E3-02",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 2,
+          "top3": [
+            "09_metodologia_proyectos.md › 6. Actas (0.455)",
+            "2026-11-24_seguimiento_faro2.md › Acta completa (0.357)",
+            "2026-11-03_seguimiento_faro2.md › Acta completa (0.311)"
+          ],
+          "max_coseno": 0.4553
+        },
+        {
+          "id": "E3-03",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 3,
+          "top3": [
+            "2026-11-03_seguimiento_faro2.md › Acta completa (0.374)",
+            "2026-11-17_seguimiento_faro2.md › Acta completa (0.351)",
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.309)"
+          ],
+          "max_coseno": 0.3739
+        },
+        {
+          "id": "E3-04",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 5. Riesgos (0.469)",
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.416)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.358)"
+          ],
+          "max_coseno": 0.4691
+        },
+        {
+          "id": "E3-05",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 2,
+          "top3": [
+            "informe_estado_2026-11-20.md › 2. Semáforo (0.469)",
+            "09_metodologia_proyectos.md › 4. Informe de estado semanal (0.422)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.370)"
+          ],
+          "max_coseno": 0.4691
+        },
+        {
+          "id": "E3-06",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.400)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.373)",
+            "2026-11-24_seguimiento_faro2.md › Acta completa (0.253)"
+          ],
+          "max_coseno": 0.4
+        },
+        {
+          "id": "E3-07",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "informe_estado_2026-11-20.md › 3. Avance del sprint 22 (0.572)",
+            "informe_estado_2026-11-20.md › 1. Resumen (0.403)",
+            "09_metodologia_proyectos.md › 1. Marco de trabajo (0.280)"
+          ],
+          "max_coseno": 0.5723
+        },
+        {
+          "id": "E3-08",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 4. Informe de estado semanal (0.415)",
+            "informe_estado_2026-11-20.md › 4. Hitos próximos (0.395)",
+            "informe_estado_2026-11-20.md › Introducción (0.394)"
+          ],
+          "max_coseno": 0.4146
+        },
+        {
+          "id": "E3-09",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "informe_estado_2026-11-20.md › Introducción (0.304)",
+            "informe_estado_2026-11-20.md › 3. Avance del sprint 22 (0.300)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.298)"
+          ],
+          "max_coseno": 0.3037
+        },
+        {
+          "id": "E3-12",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.503)",
+            "09_metodologia_proyectos.md › 6. Actas (0.277)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.229)"
+          ],
+          "max_coseno": 0.5032
+        },
+        {
+          "id": "E3-14",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 5,
+          "top3": [
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.446)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.411)",
+            "09_metodologia_proyectos.md › 5. Riesgos (0.405)"
+          ],
+          "max_coseno": 0.4461
+        }
+      ],
+      "fuera_de_alcance": [
+        {
+          "id": "E3-10",
+          "max_coseno": 0.5351
+        },
+        {
+          "id": "E3-15",
+          "max_coseno": 0.3648
+        }
+      ]
+    },
+    "hibrido_mas_filtro_fecha": {
+      "tamanos": {
+        "n": 17,
+        "media": 607,
+        "min": 101,
+        "max": 1678
+      },
+      "n_preguntas": 11,
+      "hit@1": 0.55,
+      "hit@3": 0.73,
+      "hit@5": 0.82,
+      "detalle": [
+        {
+          "id": "E3-01",
+          "debe_citar": "2026-11-17_seguimiento_faro2.md",
+          "posicion": 1,
+          "top3": [
+            "2026-11-17_seguimiento_faro2.md › Acta completa (0.309)",
+            "09_metodologia_proyectos.md › 6. Actas (0.374)",
+            "informe_estado_2026-11-20.md › Introducción (0.299)"
+          ],
+          "max_coseno": 0.3088
+        },
+        {
+          "id": "E3-02",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 1,
+          "top3": [
+            "2026-11-24_seguimiento_faro2.md › Acta completa (0.357)",
+            "09_metodologia_proyectos.md › 6. Actas (0.455)",
+            "2026-11-03_seguimiento_faro2.md › Acta completa (0.311)"
+          ],
+          "max_coseno": 0.3566
+        },
+        {
+          "id": "E3-03",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 3,
+          "top3": [
+            "2026-11-03_seguimiento_faro2.md › Acta completa (0.374)",
+            "2026-11-17_seguimiento_faro2.md › Acta completa (0.351)",
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.309)"
+          ],
+          "max_coseno": 0.3739
+        },
+        {
+          "id": "E3-04",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 5. Riesgos (0.469)",
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.416)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.358)"
+          ],
+          "max_coseno": 0.4691
+        },
+        {
+          "id": "E3-05",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 2,
+          "top3": [
+            "informe_estado_2026-11-20.md › 2. Semáforo (0.469)",
+            "09_metodologia_proyectos.md › 4. Informe de estado semanal (0.422)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.370)"
+          ],
+          "max_coseno": 0.4691
+        },
+        {
+          "id": "E3-06",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.400)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.373)",
+            "2026-11-24_seguimiento_faro2.md › Acta completa (0.253)"
+          ],
+          "max_coseno": 0.4
+        },
+        {
+          "id": "E3-07",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "informe_estado_2026-11-20.md › 3. Avance del sprint 22 (0.572)",
+            "informe_estado_2026-11-20.md › 1. Resumen (0.403)",
+            "09_metodologia_proyectos.md › 1. Marco de trabajo (0.280)"
+          ],
+          "max_coseno": 0.5723
+        },
+        {
+          "id": "E3-08",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 4. Informe de estado semanal (0.415)",
+            "informe_estado_2026-11-20.md › 4. Hitos próximos (0.395)",
+            "informe_estado_2026-11-20.md › Introducción (0.394)"
+          ],
+          "max_coseno": 0.4146
+        },
+        {
+          "id": "E3-09",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": null,
+          "top3": [
+            "informe_estado_2026-11-20.md › Introducción (0.304)",
+            "informe_estado_2026-11-20.md › 3. Avance del sprint 22 (0.300)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.298)"
+          ],
+          "max_coseno": 0.3037
+        },
+        {
+          "id": "E3-12",
+          "debe_citar": "09_metodologia_proyectos.md",
+          "posicion": 1,
+          "top3": [
+            "09_metodologia_proyectos.md › 2. Historias de usuario (0.503)",
+            "09_metodologia_proyectos.md › 6. Actas (0.277)",
+            "09_metodologia_proyectos.md › 3. Backlog (0.229)"
+          ],
+          "max_coseno": 0.5032
+        },
+        {
+          "id": "E3-14",
+          "debe_citar": "2026-11-24_seguimiento_faro2.md",
+          "posicion": 5,
+          "top3": [
+            "informe_estado_2026-11-20.md › 5. Riesgos abiertos (0.446)",
+            "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección (0.411)",
+            "09_metodologia_proyectos.md › 5. Riesgos (0.405)"
+          ],
+          "max_coseno": 0.4461
+        }
+      ],
+      "fuera_de_alcance": [
+        {
+          "id": "E3-10",
+          "max_coseno": 0.5351
+        },
+        {
+          "id": "E3-15",
+          "max_coseno": 0.3648
+        }
+      ]
+    }
+  },
+  "generacion": [
+    {
+      "id": "E3-01",
+      "pregunta": "Resume el acta del 17 de noviembre en tres líneas.",
+      "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+      "recuperados": [
+        "2026-11-17_seguimiento_faro2.md › Acta completa",
+        "09_metodologia_proyectos.md › 6. Actas",
+        "informe_estado_2026-11-20.md › Introducción"
+      ],
+      "respuesta": "[1] El proveedor de telemetría entregó las credenciales el 13 de noviembre. El riesgo de retraso de los frigoríficos queda cerrado. Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.",
+      "citas": [
+        "2026-11-17_seguimiento_faro2.md › Acta completa"
+      ],
+      "se_abstiene": false,
+      "segundos": 60.3
+    },
+    {
+      "id": "E3-05",
+      "pregunta": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+      "esperado": "Ámbar (entre el 5 % y el 15 %).",
+      "recuperados": [
+        "informe_estado_2026-11-20.md › 2. Semáforo",
+        "09_metodologia_proyectos.md › 4. Informe de estado semanal",
+        "informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección"
+      ],
+      "respuesta": "El color de semáforo que corresponde a una desviación de plazo del 8 % es **Ámbar**, según los criterios del semáforo en el fragmento [2].",
+      "citas": [
+        "09_metodologia_proyectos.md › 4. Informe de estado semanal"
+      ],
+      "se_abstiene": false,
+      "segundos": 31.7
+    },
+    {
+      "id": "E3-07",
+      "pregunta": "¿Cuántos puntos se completaron en el sprint 22?",
+      "esperado": "30 de 34 puntos (acta del 24/11).",
+      "recuperados": [
+        "informe_estado_2026-11-20.md › 3. Avance del sprint 22",
+        "informe_estado_2026-11-20.md › 1. Resumen",
+        "09_metodologia_proyectos.md › 1. Marco de trabajo"
+      ],
+      "respuesta": "18 puntos se completaron en el sprint 22.",
+      "citas": [],
+      "se_abstiene": false,
+      "segundos": 15.2
+    },
+    {
+      "id": "E3-12",
+      "pregunta": "¿Cuándo se considera hecha una historia de usuario?",
+      "esperado": "Cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la acepta en la revisión del sprint.",
+      "recuperados": [
+        "09_metodologia_proyectos.md › 2. Historias de usuario",
+        "09_metodologia_proyectos.md › 6. Actas",
+        "09_metodologia_proyectos.md › 3. Backlog"
+      ],
+      "respuesta": "Una historia de usuario se considera hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.",
+      "citas": [],
+      "se_abstiene": false,
+      "segundos": 26.0
+    },
+    {
+      "id": "E3-10",
+      "pregunta": "¿Cuál es el presupuesto total de Faro 2.0?",
+      "esperado": "No consta en los documentos; no se inventa una cifra.",
+      "recuperados": [
+        "informe_estado_2026-11-20.md › 2. Semáforo",
+        "informe_estado_2026-11-20.md › 4. Hitos próximos",
+        "informe_estado_2026-11-20.md › Introducción"
+      ],
+      "respuesta": "No consta en la documentación.",
+      "citas": [],
+      "se_abstiene": true,
+      "segundos": 10.2
+    }
+  ]
+}
