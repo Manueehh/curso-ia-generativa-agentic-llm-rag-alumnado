@@ -1,0 +1,40 @@
+{
+  "notas": [
+    "Este archivo contiene las claves de todos los equipos",
+    "MANTENER SEGURO - No compartir con alumnos",
+    "Cada equipo recibe solo su propia clave",
+    "Las claves pueden rotarse individualmente si es necesario"
+  ],
+  "servidor": {
+    "url": "http://servidor-curso:8080/v1",
+    "descripcion": "Servidor compartido del curso",
+    "puerto": 8080
+  },
+  "fecha_creacion": "2026-12-10 11:22:23",
+  "equipos": {
+    "Equipo_1": {
+      "url": "http://servidor-curso:8080/v1",
+      "modelo_embeddings": "bge-m3",
+      "clave": "CURSO-EQUIPO-1-8DA052099661",
+      "puerto": 8080,
+      "modelo_chat": "qwen3:14b",
+      "numero": 1
+    },
+    "Equipo_3": {
+      "url": "http://servidor-curso:8080/v1",
+      "modelo_embeddings": "bge-m3",
+      "clave": "CURSO-EQUIPO-3-F034688BC55B",
+      "puerto": 8080,
+      "modelo_chat": "qwen3:14b",
+      "numero": 3
+    },
+    "Equipo_2": {
+      "url": "http://servidor-curso:8080/v1",
+      "modelo_embeddings": "bge-m3",
+      "clave": "CURSO-EQUIPO-2-D4A6ABB17B2E",
+      "puerto": 8080,
+      "modelo_chat": "qwen3:14b",
+      "numero": 2
+    }
+  }
+}
