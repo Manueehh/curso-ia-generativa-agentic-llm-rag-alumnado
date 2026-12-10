@@ -77,7 +77,7 @@
     "caracteres_800_100": {
       "tamanos": {
         "n": 16,
-        "media": 670,
+        "media": 668,
         "min": 168,
         "max": 800
       },
@@ -93,18 +93,18 @@
           "top3": [
             "2026-11-10_seguimiento_faro2.md › caracteres 700 (0.321)",
             "09_metodologia_proyectos.md › caracteres 2100 (0.319)",
-            "2026-11-10_seguimiento_faro2.md › caracteres 0 (0.293)"
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.296)"
           ],
           "max_coseno": 0.3213
         },
         {
           "id": "E3-02",
           "debe_citar": "2026-11-24_seguimiento_faro2.md",
-          "posicion": 3,
+          "posicion": 2,
           "top3": [
             "09_metodologia_proyectos.md › caracteres 2100 (0.382)",
-            "2026-11-03_seguimiento_faro2.md › caracteres 700 (0.330)",
-            "2026-11-24_seguimiento_faro2.md › caracteres 0 (0.328)"
+            "2026-11-24_seguimiento_faro2.md › caracteres 0 (0.332)",
+            "2026-11-03_seguimiento_faro2.md › caracteres 700 (0.330)"
           ],
           "max_coseno": 0.3817
         },
@@ -115,7 +115,7 @@
           "top3": [
             "2026-11-03_seguimiento_faro2.md › caracteres 700 (0.503)",
             "2026-11-10_seguimiento_faro2.md › caracteres 700 (0.419)",
-            "2026-11-03_seguimiento_faro2.md › caracteres 0 (0.364)"
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.378)"
           ],
           "max_coseno": 0.503
         },
@@ -147,7 +147,7 @@
           "posicion": 1,
           "top3": [
             "09_metodologia_proyectos.md › caracteres 700 (0.461)",
-            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.374)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.387)",
             "09_metodologia_proyectos.md › caracteres 0 (0.321)"
           ],
           "max_coseno": 0.4609
@@ -158,7 +158,7 @@
           "posicion": 2,
           "top3": [
             "informe_estado_2026-11-20.md › caracteres 0 (0.422)",
-            "2026-11-24_seguimiento_faro2.md › caracteres 0 (0.355)",
+            "2026-11-24_seguimiento_faro2.md › caracteres 0 (0.348)",
             "2026-11-03_seguimiento_faro2.md › caracteres 0 (0.302)"
           ],
           "max_coseno": 0.4225
@@ -192,14 +192,14 @@
           "top3": [
             "09_metodologia_proyectos.md › caracteres 700 (0.373)",
             "09_metodologia_proyectos.md › caracteres 0 (0.350)",
-            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.330)"
+            "2026-11-24_seguimiento_faro2.md › caracteres 700 (0.348)"
           ],
           "max_coseno": 0.3729
         },
         {
           "id": "E3-14",
           "debe_citar": "2026-11-24_seguimiento_faro2.md",
-          "posicion": 5,
+          "posicion": 4,
           "top3": [
             "2026-11-17_seguimiento_faro2.md › caracteres 1400 (0.555)",
             "informe_estado_2026-11-20.md › caracteres 700 (0.511)",
@@ -222,7 +222,7 @@
     "secciones_curso": {
       "tamanos": {
         "n": 25,
-        "media": 430,
+        "media": 429,
         "min": 122,
         "max": 1459
       },
@@ -293,7 +293,7 @@
           "top3": [
             "09_metodologia_proyectos.md › 2. Historias de usuario (0.400)",
             "09_metodologia_proyectos.md › 3. Backlog (0.373)",
-            "2026-11-24_seguimiento_faro2.md › Introducción (0.282)"
+            "2026-11-24_seguimiento_faro2.md › Introducción (0.286)"
           ],
           "max_coseno": 0.4
         },
@@ -367,7 +367,7 @@
     "hibrido_actas_completas": {
       "tamanos": {
         "n": 17,
-        "media": 608,
+        "media": 607,
         "min": 101,
         "max": 1678
       },
@@ -438,7 +438,7 @@
           "top3": [
             "09_metodologia_proyectos.md › 2. Historias de usuario (0.400)",
             "09_metodologia_proyectos.md › 3. Backlog (0.373)",
-            "2026-11-24_seguimiento_faro2.md › Acta completa (0.252)"
+            "2026-11-24_seguimiento_faro2.md › Acta completa (0.253)"
           ],
           "max_coseno": 0.4
         },
@@ -512,7 +512,7 @@
     "hibrido_mas_filtro_fecha": {
       "tamanos": {
         "n": 17,
-        "media": 608,
+        "media": 607,
         "min": 101,
         "max": 1678
       },
@@ -541,7 +541,7 @@
             "09_metodologia_proyectos.md › 6. Actas (0.455)",
             "2026-11-03_seguimiento_faro2.md › Acta completa (0.311)"
           ],
-          "max_coseno": 0.3575
+          "max_coseno": 0.3566
         },
         {
           "id": "E3-03",
@@ -583,7 +583,7 @@
           "top3": [
             "09_metodologia_proyectos.md › 2. Historias de usuario (0.400)",
             "09_metodologia_proyectos.md › 3. Backlog (0.373)",
-            "2026-11-24_seguimiento_faro2.md › Acta completa (0.252)"
+            "2026-11-24_seguimiento_faro2.md › Acta completa (0.253)"
           ],
           "max_coseno": 0.4
         },
@@ -670,7 +670,7 @@
         "2026-11-17_seguimiento_faro2.md › Acta completa"
       ],
       "se_abstiene": false,
-      "segundos": 65.6
+      "segundos": 60.3
     },
     {
       "id": "E3-05",
@@ -686,7 +686,7 @@
         "09_metodologia_proyectos.md › 4. Informe de estado semanal"
       ],
       "se_abstiene": false,
-      "segundos": 33.4
+      "segundos": 31.7
     },
     {
       "id": "E3-07",
@@ -700,7 +700,7 @@
       "respuesta": "18 puntos se completaron en el sprint 22.",
       "citas": [],
       "se_abstiene": false,
-      "segundos": 16.3
+      "segundos": 15.2
     },
     {
       "id": "E3-12",
@@ -714,7 +714,7 @@
       "respuesta": "Una historia de usuario se considera hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.",
       "citas": [],
       "se_abstiene": false,
-      "segundos": 29.6
+      "segundos": 26.0
     },
     {
       "id": "E3-10",
@@ -728,7 +728,7 @@
       "respuesta": "No consta en la documentación.",
       "citas": [],
       "se_abstiene": true,
-      "segundos": 11.3
+      "segundos": 10.2
     }
   ]
 }

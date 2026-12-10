@@ -53,7 +53,7 @@ flowchart LR
         HB --> PR
         PR --> LLM["LLM granite4:micro<br/>vía pasarela Faro-IA"]
         LLM --> VC{"Verificación ADR-003<br/>¿cifras sin cita válida?"}
-        VC -- sí --> NC["«No consta en la documentación»<br/>+ fuentes consultadas"]
+        VC -- sí --> NC["⚠️ Sin verificar<br/>+ fuentes consultadas<br/>en borradores para dirección: bloquea"]
         VC -- no --> R[Respuesta con citas]
     end
 
@@ -85,10 +85,10 @@ Un acierto en hit@k significa que el documento que hay que citar está entre los
 
 | Estrategia | Trozos | Tamaño medio (caract.) | hit@1 | hit@3 | hit@5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Caracteres 800, con solape de 100 | 16 | 670 | 0,27 | 0,64 | 0,82 |
-| Secciones `##` (referencia del curso) | 25 | 430 | 0,36 | 0,55 | 0,73 |
-| Híbrido: secciones y acta completa con fecha | 17 | 608 | 0,36 | **0,73** | 0,82 |
-| **Híbrido con filtro por fecha (elegida)** | 17 | 608 | **0,55** | **0,73** | 0,82 |
+| Caracteres 800, con solape de 100 | 16 | 668 | 0,27 | 0,64 | 0,82 |
+| Secciones `##` (referencia del curso) | 25 | 429 | 0,36 | 0,55 | 0,73 |
+| Híbrido: secciones y acta completa con fecha | 17 | 607 | 0,36 | **0,73** | 0,82 |
+| **Híbrido con filtro por fecha (elegida)** | 17 | 607 | **0,55** | **0,73** | 0,82 |
 
 Las preguntas que fallan la recuperación con la estrategia elegida a k=3:
 
@@ -100,32 +100,35 @@ Las preguntas que fallan la recuperación con la estrategia elegida a k=3:
 
 | Id | Pregunta | Recuperados (top 3) | Respuesta del modelo (resumida) | ¿Correcta? | ¿Cita bien? | Tipo de fallo | s |
 | --- | --- | --- | --- | --- | --- | --- | ---: |
-| E3-01 | Resume el acta del 17/11 en tres líneas | ✅ acta 17/11 · metodología §6 · informe (intr.) | Copia casi literalmente los dos primeros puntos (credenciales y caché de 220 €/mes); **omite el piloto del 15/01 y la congelación del 11/12** | ⚠️ Parcial | ✅ [1] | **Generación**: tenía el dato y no resume | 65,6 |
-| E3-05 | Semáforo para una desviación de plazo del 8 % | ✅ informe §2 · metodología §4 · informe §6 | «Ámbar, según los criterios del semáforo» | ✅ | ✅ [2], la metodología | — | 33,4 |
-| E3-07 | Puntos completados en el sprint 22 | ❌ informe §3 · informe §1 · metodología §1 | «18 puntos» (correcto: **30 de 34**, según el acta del 24/11) | ❌ | ❌ sin cita | **Recuperación** (conflicto temporal) | 16,3 |
-| E3-12 | ¿Cuándo está hecha una historia? | ✅ metodología §2 · §6 · §3 | DoD completa y literal | ✅ | ❌ sin cita | **Generación** (formato de cita) | 29,6 |
-| E3-10 | Presupuesto total de Faro 2.0 (fuera de alcance) | informe §2 · §4 · intr. (no hay respuesta) | «No consta en la documentación.» | ✅ | n/a | — | 11,3 |
+| E3-01 | Resume el acta del 17/11 en tres líneas | ✅ acta 17/11 · metodología §6 · informe (intr.) | Copia casi literalmente los dos primeros puntos (credenciales y caché de 220 €/mes); **omite el piloto del 15/01 y la congelación del 11/12** | ⚠️ Parcial | ✅ [1] | **Generación**: tenía el dato y no resume | 60,3 |
+| E3-05 | Semáforo para una desviación de plazo del 8 % | ✅ informe §2 · metodología §4 · informe §6 | «Ámbar, según los criterios del semáforo» | ✅ | ✅ [2], la metodología | — | 31,7 |
+| E3-07 | Puntos completados en el sprint 22 | ❌ informe §3 · informe §1 · metodología §1 | «18 puntos» (correcto: **30 de 34**, según el acta del 24/11) | ❌ | ❌ sin cita | **Recuperación** (conflicto temporal) | 15,2 |
+| E3-12 | ¿Cuándo está hecha una historia? | ✅ metodología §2 · §6 · §3 | DoD completa y literal | ✅ | ❌ sin cita | **Generación** (formato de cita) | 26,0 |
+| E3-10 | Presupuesto total de Faro 2.0 (fuera de alcance) | informe §2 · §4 · intr. (no hay respuesta) | «No consta en la documentación.» | ✅ | n/a | — | 10,2 |
 
 **Resumen:**
 - **3 de 5 correctas** (E3-05, E3-10 y E3-12).
 - **2 de 5 correctas y con cita** (E3-05 y E3-10), porque E3-12 acierta pero no cita.
 - 1 parcial y 1 incorrecta.
 - **0 cifras inventadas** en la pregunta fuera de alcance.
-- Latencia: 11 a 66 s por pregunta en CPU.
+- Latencia: 10 a 60 s por pregunta en CPU.
 
 ### 3.3 Qué aprendemos y qué cambia
 
 1. **El troceado híbrido con fecha resuelve las preguntas por acta.** Con el filtro, E3-01 y E3-02 recuperan su acta en primera posición; con el troceado por secciones del curso no lo hacían. Ver [ADR-001](adr/ADR-001.md).
-2. **El fallo más grave es de recuperación y temporal (E3-07).** Dos fuentes dan cifras distintas del mismo sprint, y la más antigua se parece más a la pregunta. Lo resolvemos con:
-   - las cifras vivas desde la herramienta del backlog ([ADR-002](adr/ADR-002.md));
-   - preferencia por lo más reciente usando el metadato `fecha` (sesión 6);
-   - la instrucción de indicar la fecha de la fuente cuando hay varias.
-3. **La verificación de citas de [ADR-003](adr/ADR-003.md) habría bloqueado E3-07**, una cifra errónea sin cita. Pero también habría convertido E3-12, que es correcta, en una abstención indebida. Es el coste que aceptamos. Para reducirlo: un ejemplo *few-shot* con el formato `[n]` en el prompt y medir de nuevo.
+2. **El fallo más grave es de recuperación y temporal (E3-07).** Dos fuentes dan cifras distintas del mismo sprint, y la más antigua se parece más a la pregunta. Y la revisión del Equipo 2 demostró que el backlog da una tercera cifra (3 de 18). Lo resolvemos con la **regla de fuente de verdad** de [ADR-002](adr/ADR-002.md):
+   - sprint cerrado → acta de cierre más reciente;
+   - estado actual → backlog;
+   - si discrepan, se muestran todas las cifras con su fecha.
+
+   Además, en la sesión 6 añadiremos preferencia por lo más reciente usando el metadato `fecha`. El caso queda en el conjunto dorado como **E3-17**.
+3. **La verificación de citas de [ADR-003](adr/ADR-003.md) marca E3-07 como «⚠️ Sin verificar»**, porque es una cifra errónea sin cita, **y conserva E3-12**, que es correcta aunque no cite, con la misma marca para que la persona la compruebe. La primera versión sustituía las dos respuestas por «No consta»; la cambiamos tras la revisión del Equipo 2. Para reducir las marcas: un ejemplo *few-shot* con el formato `[n]` y medir la tasa de citación (2 de 4 hoy; objetivo ≥ 80 %).
 4. **La abstención funciona por instrucción y no por similitud.** E3-10 tiene coseno 0,535, más que 10 de las 11 preguntas respondibles, y aun así el modelo se abstiene correctamente. Por eso descartamos el umbral.
 5. **El resumen de E3-01 es extractivo e incompleto.** Pedir el formato («3 viñetas: decisiones, cambios de fecha, riesgos») en la plantilla de la tarea, que es lo que mejoró en la sesión 4.
 
 **Limitaciones de la prueba de concepto:**
-- Usa un índice en memoria y **todavía no sanea el acta del 24/11**. Se ejecutó solo en local, sin enviar datos fuera del portátil; el saneado del diagrama se implementa con la ingesta de la sesión 7.
+- Usa un índice en memoria; el índice persistente llega en las sesiones 6 y 7.
+- **El corpus ya está saneado.** La primera ejecución indexó el acta del 24/11 sin sanear, aunque solo en local. Tras la pregunta del Equipo 2, la ingesta sustituye el dato de salud y se detiene si queda algún término restringido. Las cifras de este documento son las de la **segunda ejecución, ya con el corpus saneado**: la recuperación y las respuestas no cambian, solo los tamaños, en 1 o 2 caracteres, y los tiempos.
 - Solo hay 5 preguntas de generación, con una ejecución cada una: sirve para detectar tipos de fallo, no para dar una tasa de acierto.
 
 ### 3.4 Siguientes pasos
@@ -134,5 +137,5 @@ Las preguntas que fallan la recuperación con la estrategia elegida a k=3:
 | --- | --- | --- |
 | 6 | Búsqueda híbrida (BM25 + embeddings) y preferencia por lo reciente | hit@3 ≥ 0,80; E3-07 y E3-14 en el top 3 |
 | 6-7 | Índice persistente en Chroma con ingesta incremental y saneado | Reindexar un acta nueva en menos de 1 min |
-| 9 | Herramientas `consultar_backlog` y `cambiar_estado` (con confirmación) | E3-06, E3-07 y E3-09 correctos |
+| 9 | Herramientas `consultar_backlog` y `cambiar_estado` (con confirmación) y regla de fuente de verdad | E3-06, E3-09 y E3-17 correctos; tasa de citación ≥ 80 % |
 | 12-13 | LLM como juez para comprobar que cada cita respalda la afirmación | Fidelidad de citas medida |

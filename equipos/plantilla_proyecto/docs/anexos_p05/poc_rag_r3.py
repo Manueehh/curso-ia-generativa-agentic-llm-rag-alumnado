@@ -79,11 +79,31 @@ def _fecha_acta(nombre: str) -> str:
     return f"{int(d)} de {MESES[int(m) - 1]} de {a}"
 
 
+# Saneado en la ingesta (ATL-SEG-002 §2: los datos de salud son Restringidos y no se indexan).
+# Respuesta a la revisión cruzada del Equipo 2: se aplica desde la prueba de concepto, no en la sesión 7.
+SANEADO = [
+    (re.compile(r"estará de baja del (\d+) al (\d+) de (\w+) por una intervención programada"),
+     r"no estará disponible del \1 al \2 de \3"),
+]
+TERMINOS_RESTRINGIDOS = ["intervención", "baja médica", "diagnóstico", "enfermedad"]
+
+
+def sanear(texto: str) -> str:
+    for patron, sustituto in SANEADO:
+        texto = patron.sub(sustituto, texto)
+    return texto
+
+
 def corpus_rag() -> list[Documento]:
-    """Metodología + actas + informe de estado (las fuentes que van por RAG)."""
+    """Metodología + actas + informe de estado (las fuentes que van por RAG), ya saneados."""
     docs = [d for d in cargar_documentos(DATOS / "documentos") if d.nombre.startswith("09_")]
     docs += cargar_documentos(DATOS / "proyectos" / "actas")
     docs += cargar_documentos(DATOS / "proyectos", "informe_estado_*.md")
+    docs = [Documento(d.nombre, d.titulo, sanear(d.texto), d.metadatos) for d in docs]
+    for d in docs:  # la ingesta se detiene si queda un término restringido
+        encontrados = [t for t in TERMINOS_RESTRINGIDOS if t in d.texto.lower()]
+        if encontrados:
+            raise ValueError(f"{d.nombre} contiene datos restringidos sin sanear: {encontrados}")
     return docs
 
 
