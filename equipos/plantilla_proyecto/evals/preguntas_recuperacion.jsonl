@@ -1,2 +1,20 @@
-{"id": "R-01", "pregunta": "¿Cuántos días de vacaciones tiene cada persona al año?", "fuente": "11_politica_vacaciones_teletrabajo.md", "respuesta": "25 días laborables"}
-{"id": "R-02", "pregunta": "<Pregunta de vuestro reto>", "fuente": "<documento que debe recuperarse>", "respuesta": "<respuesta breve>"}
+{"id": "R-01", "tipo": "literal", "pregunta": "¿Cuántas semanas dura cada sprint?", "fuente": "09_metodologia_proyectos.md", "respuesta": "2 semanas"}
+{"id": "R-02", "tipo": "literal", "pregunta": "¿Con qué serie de puntos se estiman las historias de usuario?", "fuente": "09_metodologia_proyectos.md", "respuesta": "1, 2, 3, 5, 8 y 13"}
+{"id": "R-03", "tipo": "literal", "pregunta": "¿Cuántos puntos se comprometen para el sprint 23?", "fuente": "2026-11-24_seguimiento_faro2.md", "respuesta": "32 puntos"}
+{"id": "R-04", "tipo": "literal", "pregunta": "¿Cuándo envía el jefe de proyecto el informe de estado a dirección?", "fuente": "09_metodologia_proyectos.md", "respuesta": "Cada viernes antes de las 13:00"}
+{"id": "R-05", "tipo": "literal", "pregunta": "¿Cuánto cuesta al mes el servicio de mapas con la caché de posiciones?", "fuente": "2026-11-17_seguimiento_faro2.md", "respuesta": "220 € al mes"}
+{"id": "R-06", "tipo": "literal", "pregunta": "¿Cuántos puntos se cerraron en el sprint 21?", "fuente": "2026-11-03_seguimiento_faro2.md", "respuesta": "26 de 31"}
+{"id": "R-07", "tipo": "parafrasis", "pregunta": "¿Cuánto tiempo hay para pasar a limpio lo que se habló en una reunión?", "fuente": "09_metodologia_proyectos.md", "respuesta": "El acta se genera en 24 horas"}
+{"id": "R-08", "tipo": "parafrasis", "pregunta": "¿Cuándo se da por terminado un trabajo del sprint?", "fuente": "09_metodologia_proyectos.md", "respuesta": "Definición de hecho: código revisado e integrado, pruebas automáticas en verde, documentación actualizada y aceptación del responsable de producto"}
+{"id": "R-09", "tipo": "parafrasis", "pregunta": "¿Por qué se retrasa el aviso a las tiendas antes de que llegue el camión?", "fuente": "2026-11-24_seguimiento_faro2.md", "respuesta": "El correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir"}
+{"id": "R-10", "tipo": "parafrasis", "pregunta": "¿Qué pidió el responsable de seguridad para que las tiendas entren en el portal?", "fuente": "2026-11-10_seguimiento_faro2.md", "respuesta": "Autenticación multifactor y no mostrar la matrícula ni el nombre del conductor"}
+{"id": "R-11", "tipo": "parafrasis", "pregunta": "¿Qué peligros del proyecto hay que subir a los jefes?", "fuente": "09_metodologia_proyectos.md", "respuesta": "Los riesgos con exposición igual o superior a 15 se escalan al comité de dirección"}
+{"id": "R-12", "tipo": "parafrasis", "pregunta": "¿Cómo se iba a mandar el aviso de llegada en la primera versión del portal?", "fuente": "2026-11-03_seguimiento_faro2.md", "respuesta": "Por correo electrónico; las notificaciones push quedan para la segunda versión"}
+{"id": "R-13", "tipo": "parafrasis", "pregunta": "¿Cuántos puntos se terminaron al cerrar el sprint 22?", "fuente": "2026-11-24_seguimiento_faro2.md", "respuesta": "30 de 34 (el informe del 20/11 da 18, pero a mitad de sprint)"}
+{"id": "R-14", "tipo": "codigo", "pregunta": "¿Qué pasa con FARO-142?", "fuente": "2026-11-24_seguimiento_faro2.md", "respuesta": "Pasa al sprint 23 porque falta el certificado del correo corporativo"}
+{"id": "R-15", "tipo": "codigo", "pregunta": "¿Qué regula ATL-PMO-009?", "fuente": "09_metodologia_proyectos.md", "respuesta": "La metodología de gestión de proyectos de Tecnología"}
+{"id": "R-16", "tipo": "codigo", "pregunta": "¿Para qué información se exige AES-256?", "fuente": "02_politica_seguridad_informacion.md", "respuesta": "Para cifrar en reposo la información Confidencial o Restringida"}
+{"id": "R-17", "tipo": "sin_fuente", "pregunta": "¿Cuál es el presupuesto total de Faro 2.0?", "fuente": null, "respuesta": null}
+{"id": "R-18", "tipo": "sin_fuente", "pregunta": "¿Cuántas horas ha dedicado Iván al proyecto en noviembre?", "fuente": null, "respuesta": null}
+{"id": "R-19", "tipo": "fecha", "pregunta": "¿Qué riesgos se detectaron en la reunión del 3 de noviembre?", "fuente": "2026-11-03_seguimiento_faro2.md", "respuesta": "Retraso de la estimación de llegada de los frigoríficos si no llegan las credenciales antes del 14/11 (P3, I4)"}
+{"id": "R-20", "tipo": "fecha", "pregunta": "¿Quién asistió a la reunión del 10/11?", "fuente": "2026-11-10_seguimiento_faro2.md", "respuesta": "Lucía Prieto, Andrés Couto, Iván Seoane y Marcos Rial"}
