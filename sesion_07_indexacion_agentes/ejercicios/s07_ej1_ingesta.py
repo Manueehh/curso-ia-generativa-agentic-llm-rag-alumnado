@@ -23,7 +23,7 @@ from comun.documentos import CARPETA_DOCUMENTOS, Documento, cargar_documentos, t
 
 def huella(texto: str) -> str:
     """Primeros 16 caracteres del SHA-256 del texto (UTF-8)."""
-    raise NotImplementedError("Completa este bloque")
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()[:16]
 
 
 def clasificar_cambios(documentos: list[Documento], manifiesto: dict[str, str]) -> dict[str, list[str]]:
@@ -32,7 +32,17 @@ def clasificar_cambios(documentos: list[Documento], manifiesto: dict[str, str]) 
     Devuelve ``{"nuevos": [...], "modificados": [...], "eliminados": [...], "sin_cambios": [...]}``
     con nombres de documento ordenados alfabéticamente en cada lista.
     """
-    raise NotImplementedError("Completa este bloque")
+    actuales = {d.nombre: huella(d.texto) for d in documentos}
+    cambios: dict[str, list[str]] = {"nuevos": [], "modificados": [], "eliminados": [], "sin_cambios": []}
+    for nombre, h in actuales.items():
+        if nombre not in manifiesto:
+            cambios["nuevos"].append(nombre)
+        elif manifiesto[nombre] != h:
+            cambios["modificados"].append(nombre)
+        else:
+            cambios["sin_cambios"].append(nombre)
+    cambios["eliminados"] = [n for n in manifiesto if n not in actuales]
+    return {clave: sorted(nombres) for clave, nombres in cambios.items()}
 
 
 class PipelineIngesta:
@@ -51,12 +61,22 @@ class PipelineIngesta:
 
     def borrar_documento(self, nombre: str) -> None:
         """Borra de la colección todos los trozos cuyo metadato ``documento`` es ``nombre``."""
-        raise NotImplementedError("Completa este bloque")
+        self.coleccion.delete(where={"documento": nombre})
 
     def indexar_documento(self, documento: Documento) -> int:
         """Trocea por secciones, calcula los embeddings en una llamada y hace ``upsert`` con metadatos
         ``{"documento", "seccion", "huella"}`` más los metadatos del trozo. Devuelve el número de trozos."""
-        raise NotImplementedError("Completa este bloque")
+        trozos = trocear_por_secciones(documento)
+        if not trozos:
+            return 0
+        h = huella(documento.texto)
+        self.coleccion.upsert(
+            ids=[t.id for t in trozos],
+            documents=[t.texto for t in trozos],
+            embeddings=llm.embeddings([t.texto for t in trozos]),  # UNA llamada por documento
+            metadatas=[{"documento": t.documento, "seccion": t.seccion, "huella": h, **t.metadatos} for t in trozos],
+        )
+        return len(trozos)
 
     def procesar(self, carpeta: Path | str = CARPETA_DOCUMENTOS) -> dict:
         """Ejecuta una ingesta incremental y guarda el manifiesto actualizado.
@@ -67,7 +87,23 @@ class PipelineIngesta:
         Devuelve ``{"nuevos": n, "modificados": n, "eliminados": n, "sin_cambios": n,
         "trozos_indexados": n, "total": elementos de la colección}``.
         """
-        raise NotImplementedError("Completa este bloque")
+        documentos = cargar_documentos(carpeta)
+        cambios = clasificar_cambios(documentos, self.leer_manifiesto())
+
+        # 1) Borrar primero: los modificados (sus trozos viejos) y los eliminados
+        for nombre in cambios["modificados"] + cambios["eliminados"]:
+            self.borrar_documento(nombre)
+
+        # 2) Indexar los nuevos y los modificados
+        por_nombre = {d.nombre: d for d in documentos}
+        trozos_indexados = sum(self.indexar_documento(por_nombre[n]) for n in cambios["nuevos"] + cambios["modificados"])
+
+        # 3) Guardar el manifiesto al final (si algo falla antes, la próxima vez se reintenta)
+        manifiesto = {d.nombre: huella(d.texto) for d in documentos}
+        self.ruta_manifiesto.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        return {**{clave: len(nombres) for clave, nombres in cambios.items()},
+                "trozos_indexados": trozos_indexados, "total": self.coleccion.count()}
 
     def buscar(self, pregunta: str, k: int = 4) -> list[tuple[str, str, float]]:
         """``(documento, seccion, similitud)`` de los ``k`` trozos más parecidos."""
