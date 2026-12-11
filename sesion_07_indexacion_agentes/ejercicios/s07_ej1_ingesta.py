@@ -23,7 +23,7 @@ from comun.documentos import CARPETA_DOCUMENTOS, Documento, cargar_documentos, t
 
 def huella(texto: str) -> str:
     """Primeros 16 caracteres del SHA-256 del texto (UTF-8)."""
-    raise NotImplementedError("Completa este bloque")
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()[:16]
 
 
 def clasificar_cambios(documentos: list[Documento], manifiesto: dict[str, str]) -> dict[str, list[str]]:
@@ -32,7 +32,21 @@ def clasificar_cambios(documentos: list[Documento], manifiesto: dict[str, str]) 
     Devuelve ``{"nuevos": [...], "modificados": [...], "eliminados": [...], "sin_cambios": [...]}``
     con nombres de documento ordenados alfabéticamente en cada lista.
     """
-    raise NotImplementedError("Completa este bloque")
+    actuales = {documento.nombre: huella(documento.texto) for documento in documentos}
+    nombres_actuales = set(actuales)
+    nombres_anteriores = set(manifiesto)
+    return {
+        "nuevos": sorted(nombres_actuales - nombres_anteriores),
+        "modificados": sorted(
+            nombre for nombre in nombres_actuales & nombres_anteriores
+            if actuales[nombre] != manifiesto[nombre]
+        ),
+        "eliminados": sorted(nombres_anteriores - nombres_actuales),
+        "sin_cambios": sorted(
+            nombre for nombre in nombres_actuales & nombres_anteriores
+            if actuales[nombre] == manifiesto[nombre]
+        ),
+    }
 
 
 class PipelineIngesta:
@@ -51,12 +65,32 @@ class PipelineIngesta:
 
     def borrar_documento(self, nombre: str) -> None:
         """Borra de la colección todos los trozos cuyo metadato ``documento`` es ``nombre``."""
-        raise NotImplementedError("Completa este bloque")
+        self.coleccion.delete(where={"documento": nombre})
 
     def indexar_documento(self, documento: Documento) -> int:
         """Trocea por secciones, calcula los embeddings en una llamada y hace ``upsert`` con metadatos
         ``{"documento", "seccion", "huella"}`` más los metadatos del trozo. Devuelve el número de trozos."""
-        raise NotImplementedError("Completa este bloque")
+        trozos = trocear_por_secciones(documento)
+        if not trozos:
+            return 0
+
+        huella_documento = huella(documento.texto)
+        embeddings = llm.embeddings([trozo.texto for trozo in trozos])
+        self.coleccion.upsert(
+            ids=[trozo.id for trozo in trozos],
+            documents=[trozo.texto for trozo in trozos],
+            embeddings=embeddings,
+            metadatas=[
+                {
+                    **trozo.metadatos,
+                    "documento": documento.nombre,
+                    "seccion": trozo.seccion,
+                    "huella": huella_documento,
+                }
+                for trozo in trozos
+            ],
+        )
+        return len(trozos)
 
     def procesar(self, carpeta: Path | str = CARPETA_DOCUMENTOS) -> dict:
         """Ejecuta una ingesta incremental y guarda el manifiesto actualizado.
@@ -67,7 +101,35 @@ class PipelineIngesta:
         Devuelve ``{"nuevos": n, "modificados": n, "eliminados": n, "sin_cambios": n,
         "trozos_indexados": n, "total": elementos de la colección}``.
         """
-        raise NotImplementedError("Completa este bloque")
+        documentos = cargar_documentos(Path(carpeta))
+        manifiesto = self.leer_manifiesto()
+        cambios = clasificar_cambios(documentos, manifiesto)
+
+        for nombre in cambios["modificados"] + cambios["eliminados"]:
+            self.borrar_documento(nombre)
+
+        por_nombre = {documento.nombre: documento for documento in documentos}
+        trozos_indexados = sum(
+            self.indexar_documento(por_nombre[nombre])
+            for nombre in cambios["nuevos"] + cambios["modificados"]
+        )
+        nuevo_manifiesto = {
+            documento.nombre: huella(documento.texto)
+            for documento in documentos
+        }
+        self.ruta_manifiesto.write_text(
+            json.dumps(nuevo_manifiesto, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+        return {
+            "nuevos": len(cambios["nuevos"]),
+            "modificados": len(cambios["modificados"]),
+            "eliminados": len(cambios["eliminados"]),
+            "sin_cambios": len(cambios["sin_cambios"]),
+            "trozos_indexados": trozos_indexados,
+            "total": self.coleccion.count(),
+        }
 
     def buscar(self, pregunta: str, k: int = 4) -> list[tuple[str, str, float]]:
         """``(documento, seccion, similitud)`` de los ``k`` trozos más parecidos."""

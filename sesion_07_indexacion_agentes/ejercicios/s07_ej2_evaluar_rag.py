@@ -40,18 +40,41 @@ def _normal(texto: str) -> str:
 
 def se_abstiene(texto: str) -> bool:
     """True si la respuesta contiene «no consta» (sin distinguir mayúsculas ni tildes)."""
-    raise NotImplementedError("Completa este bloque")
+    return "no consta" in _normal(texto)
 
 
 def documentos_citados(texto: str, documentos: list[str]) -> set[str]:
     """Documentos de los fragmentos citados con [n] (n desde 1). Se ignoran números fuera de rango."""
-    raise NotImplementedError("Completa este bloque")
+    citados = set()
+    for numero in re.findall(r"\[(\d+)\]", texto):
+        indice = int(numero) - 1
+        if 0 <= indice < len(documentos):
+            citados.add(documentos[indice])
+    return citados
 
 
 def cobertura(respuesta: str, esperado: str) -> float:
     """Proporción de términos de más de 3 caracteres del texto esperado (normalizados, sin
     puntuación en los extremos) que aparecen en la respuesta normalizada. 1.0 si no hay términos."""
-    raise NotImplementedError("Completa este bloque")
+    def terminos(texto: str) -> list[str]:
+        normalizado = _normal(texto)
+        resultado = []
+        for termino in normalizado.split():
+            inicio, fin = 0, len(termino)
+            while inicio < fin and unicodedata.category(termino[inicio]).startswith("P"):
+                inicio += 1
+            while fin > inicio and unicodedata.category(termino[fin - 1]).startswith("P"):
+                fin -= 1
+            termino = termino[inicio:fin]
+            if len(termino) > 3:
+                resultado.append(termino)
+        return resultado
+
+    esperados = terminos(esperado)
+    if not esperados:
+        return 1.0
+    presentes = set(terminos(respuesta))
+    return sum(termino in presentes for termino in esperados) / len(esperados)
 
 
 def evaluar_pregunta(pregunta: dict, resultado: Resultado) -> dict:
@@ -62,17 +85,43 @@ def evaluar_pregunta(pregunta: dict, resultado: Resultado) -> dict:
     Sin fuente (``fuente`` null): ``abstencion_correcta`` (se abstiene).
     Siempre incluye ``"id"``.
     """
-    raise NotImplementedError("Completa este bloque")
+    metricas = {"id": pregunta["id"]}
+    fuente = pregunta["fuente"]
+    if fuente is None:
+        metricas["abstencion_correcta"] = se_abstiene(resultado.texto)
+    else:
+        metricas.update({
+            "recuperacion_hit": fuente in resultado.documentos,
+            "cita_correcta": fuente in documentos_citados(resultado.texto, resultado.documentos),
+            "cobertura_respuesta": cobertura(resultado.texto, pregunta["respuesta"]),
+        })
+    return metricas
 
 
 def agregar(por_pregunta: list[dict]) -> dict[str, float]:
     """Media (3 decimales) de cada métrica sobre las preguntas en las que aparece. True cuenta 1."""
-    raise NotImplementedError("Completa este bloque")
+    valores: dict[str, list[float]] = {}
+    for fila in por_pregunta:
+        for metrica, valor in fila.items():
+            if metrica != "id":
+                valores.setdefault(metrica, []).append(float(valor))
+    return {
+        metrica: round(sum(muestras) / len(muestras), 3)
+        for metrica, muestras in valores.items()
+    }
 
 
 def checklist(metricas: dict[str, float], umbrales: dict[str, float] = UMBRALES) -> list[dict]:
     """Una fila por umbral: ``{"criterio", "valor", "umbral", "cumple"}``. Si falta la métrica, valor None y no cumple."""
-    raise NotImplementedError("Completa este bloque")
+    return [
+        {
+            "criterio": criterio,
+            "valor": metricas.get(criterio),
+            "umbral": umbral,
+            "cumple": criterio in metricas and metricas[criterio] >= umbral,
+        }
+        for criterio, umbral in umbrales.items()
+    ]
 
 
 def evaluar(responder: Callable[[str], Resultado], preguntas: list[dict]) -> tuple[list[dict], dict[str, float]]:
