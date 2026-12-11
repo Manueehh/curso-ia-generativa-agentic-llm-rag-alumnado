@@ -101,9 +101,10 @@ def trocear(docs: list[Documento], max_caracteres: int = 1500, acta_completa: bo
     return trozos
 
 
-def trozos_ganadores() -> list[Trozo]:
+def trozos_ganadores(documentos: list[Documento] | None = None) -> list[Trozo]:
     """Configuración ganadora de la comparativa (variante C)."""
-    return trocear(corpus(), max_caracteres=500, acta_completa=False, codigo_en_titulo=True)
+    return trocear(documentos if documentos is not None else corpus(), max_caracteres=500,
+                   acta_completa=False, codigo_en_titulo=True)
 
 
 # ------------------------------------------------------------------ BM25 y RRF (ejercicio 2)
@@ -170,8 +171,19 @@ class Indice:
         self.coleccion = self.cliente.get_or_create_collection(
             name=nombre, metadata={"hnsw:space": "cosine"}, embedding_function=None)
         self.candidatos, self.k_rrf = candidatos, k_rrf
-        if self.coleccion.count() == 0:
-            self.indexar(trozos if trozos is not None else trozos_ganadores())
+        from rag.ingesta import PipelineIngesta
+
+        if trozos is None:
+            self.informe_ingesta = PipelineIngesta(
+                ruta=ruta,
+                nombre=nombre,
+                coleccion=self.coleccion,
+            ).procesar()
+        else:
+            self.informe_ingesta = {
+                "trozos_indexados": self.indexar(trozos),
+                "total": self.coleccion.count(),
+            }
         self.trozos = self._leer_trozos()
         self.por_id = {t.id: t for t in self.trozos}
 

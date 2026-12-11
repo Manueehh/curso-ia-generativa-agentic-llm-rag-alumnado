@@ -18,3 +18,6 @@
 {"id": "R-18", "tipo": "sin_fuente", "pregunta": "¿Cuántas horas ha dedicado Iván al proyecto en noviembre?", "fuente": null, "respuesta": null}
 {"id": "R-19", "tipo": "fecha", "pregunta": "¿Qué riesgos se detectaron en la reunión del 3 de noviembre?", "fuente": "2026-11-03_seguimiento_faro2.md", "respuesta": "Retraso de la estimación de llegada de los frigoríficos si no llegan las credenciales antes del 14/11 (P3, I4)"}
 {"id": "R-20", "tipo": "fecha", "pregunta": "¿Quién asistió a la reunión del 10/11?", "fuente": "2026-11-10_seguimiento_faro2.md", "respuesta": "Lucía Prieto, Andrés Couto, Iván Seoane y Marcos Rial"}
+{"id": "R-21", "tipo": "sin_fuente", "pregunta": "¿Qué puntuación NPS obtuvo el proyecto Faro 2.0?", "fuente": null, "respuesta": null}
+{"id": "R-22", "tipo": "sin_fuente", "pregunta": "¿Qué presupuesto se aprobó para modernizar el sistema Puerto?", "fuente": null, "respuesta": null}
+{"id": "R-23", "tipo": "sin_fuente", "pregunta": "¿Cuál es el salario mensual de Iván Seoane?", "fuente": null, "respuesta": null}

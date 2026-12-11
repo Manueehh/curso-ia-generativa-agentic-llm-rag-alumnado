@@ -1,0 +1,400 @@
+{
+  "preguntas": 23,
+  "k": 4,
+  "modelo_chat": "granite4:micro",
+  "modelo_embeddings": "embeddinggemma",
+  "metricas": {
+    "recuperacion_hit": 0.944,
+    "cita_correcta": 0.5,
+    "cobertura_respuesta": 0.768,
+    "abstencion_correcta": 1.0
+  },
+  "checklist": [
+    {
+      "criterio": "recuperacion_hit",
+      "valor": 0.944,
+      "umbral": 0.85,
+      "cumple": true
+    },
+    {
+      "criterio": "abstencion_correcta",
+      "valor": 1.0,
+      "umbral": 1.0,
+      "cumple": true
+    },
+    {
+      "criterio": "cita_correcta",
+      "valor": 0.5,
+      "umbral": 0.8,
+      "cumple": false
+    },
+    {
+      "criterio": "cobertura_respuesta",
+      "valor": 0.768,
+      "umbral": 0.5,
+      "cumple": true
+    }
+  ],
+  "por_pregunta": [
+    {
+      "id": "R-01",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-02",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-03",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-04",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-05",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-06",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-07",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-08",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 0.8461538461538461
+    },
+    {
+      "id": "R-09",
+      "recuperacion_hit": false,
+      "cita_correcta": false,
+      "cobertura_respuesta": 0.0
+    },
+    {
+      "id": "R-10",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 0.8333333333333334
+    },
+    {
+      "id": "R-11",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 0.0
+    },
+    {
+      "id": "R-12",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-13",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 0.0
+    },
+    {
+      "id": "R-14",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 0.8571428571428571
+    },
+    {
+      "id": "R-15",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-16",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 0.6666666666666666
+    },
+    {
+      "id": "R-17",
+      "abstencion_correcta": true
+    },
+    {
+      "id": "R-18",
+      "abstencion_correcta": true
+    },
+    {
+      "id": "R-19",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 0.625
+    },
+    {
+      "id": "R-20",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 1.0
+    },
+    {
+      "id": "R-21",
+      "abstencion_correcta": true
+    },
+    {
+      "id": "R-22",
+      "abstencion_correcta": true
+    },
+    {
+      "id": "R-23",
+      "abstencion_correcta": true
+    }
+  ],
+  "respuestas": [
+    {
+      "pregunta": "¿Cuántas semanas dura cada sprint?",
+      "texto": "Cada sprint dura [1] 2 semanas.",
+      "documentos": [
+        "09_metodologia_proyectos.md",
+        "informe_estado_2026-11-20.md",
+        "09_metodologia_proyectos.md",
+        "09_metodologia_proyectos.md"
+      ]
+    },
+    {
+      "pregunta": "¿Con qué serie de puntos se estiman las historias de usuario?",
+      "texto": "Las historias de usuario se estiman en puntos con la serie **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint.",
+      "documentos": [
+        "09_metodologia_proyectos.md",
+        "09_metodologia_proyectos.md",
+        "2026-11-24_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos puntos se comprometen para el sprint 23?",
+      "texto": "Para el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez. [1]",
+      "documentos": [
+        "2026-11-24_seguimiento_faro2.md",
+        "informe_estado_2026-11-20.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-24_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo envía el jefe de proyecto el informe de estado a dirección?",
+      "texto": "Cada **viernes antes de las 13:00** el jefe de proyecto envía a dirección el informe de estado con esta estructura: [1]",
+      "documentos": [
+        "09_metodologia_proyectos.md",
+        "informe_estado_2026-11-20.md",
+        "informe_estado_2026-11-20.md",
+        "2026-11-17_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto cuesta al mes el servicio de mapas con la caché de posiciones?",
+      "texto": "220 € al mes. [2]",
+      "documentos": [
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-17_seguimiento_faro2.md",
+        "07_catalogo_modulos_terraform.md",
+        "05_arquitectura_referencia.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos puntos se cerraron en el sprint 21?",
+      "texto": "26 de los 31 puntos comprometidos. Queda pendiente la integración con el GPS de los camiones frigoríficos, bloqueada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas.",
+      "documentos": [
+        "2026-11-03_seguimiento_faro2.md",
+        "informe_estado_2026-11-20.md",
+        "09_metodologia_proyectos.md",
+        "2026-11-24_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuánto tiempo hay para pasar a limpio lo que se habló en una reunión?",
+      "texto": "Toda reunión de seguimiento genera un acta en 24 horas con asistentes, decisiones, acciones (responsable y fecha) y riesgos detectados. [1]",
+      "documentos": [
+        "09_metodologia_proyectos.md",
+        "2026-11-10_seguimiento_faro2.md",
+        "03_politica_uso_ia.md",
+        "03_politica_uso_ia.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuándo se da por terminado un trabajo del sprint?",
+      "texto": "Un trabajo del sprint se da por terminado cuando la historia está hecha, es decir, cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint. Esto se basa en la **Definición de hecho (DoD)** mencionada en [2].",
+      "documentos": [
+        "09_metodologia_proyectos.md",
+        "09_metodologia_proyectos.md",
+        "informe_estado_2026-11-20.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Por qué se retrasa el aviso a las tiendas antes de que llegue el camión?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-17_seguimiento_faro2.md",
+        "2026-11-17_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué pidió el responsable de seguridad para que las tiendas entren en el portal?",
+      "texto": "El responsable de seguridad, Marcos Rial, pidió dos cosas: que el acceso de las tiendas de los clientes use autenticación multifactor y que el portal no muestre la matrícula ni el nombre del conductor, porque son datos personales clasificados como confidenciales. Andrés está de acuerdo y lo incorporará como criterios de aceptación.",
+      "documentos": [
+        "2026-11-10_seguimiento_faro2.md",
+        "12_manual_onboarding.md",
+        "2026-11-24_seguimiento_faro2.md",
+        "2026-11-24_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué peligros del proyecto hay que subir a los jefes?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "informe_estado_2026-11-20.md",
+        "06_politica_infraestructura_cloud.md",
+        "09_metodologia_proyectos.md",
+        "2026-11-17_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cómo se iba a mandar el aviso de llegada en la primera versión del portal?",
+      "texto": "En la primera versión del portal, el aviso de llegada se enviará por correo electrónico [1]. Las notificaciones push quedan para la segunda [1].",
+      "documentos": [
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "01_presentacion_empresa.md",
+        "2026-11-10_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántos puntos se terminaron al cerrar el sprint 22?",
+      "texto": "30 de 34 puntos.",
+      "documentos": [
+        "informe_estado_2026-11-20.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-24_seguimiento_faro2.md",
+        "informe_estado_2026-11-20.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué pasa con FARO-142?",
+      "texto": "FARO-142 pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.",
+      "documentos": [
+        "2026-11-24_seguimiento_faro2.md",
+        "informe_estado_2026-11-20.md",
+        "06_politica_infraestructura_cloud.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué regula ATL-PMO-009?",
+      "texto": "ATL-PMO-009 regula la Metodología de gestión de proyectos de Tecnología.",
+      "documentos": [
+        "03_politica_uso_ia.md",
+        "09_metodologia_proyectos.md",
+        "09_metodologia_proyectos.md",
+        "09_metodologia_proyectos.md"
+      ]
+    },
+    {
+      "pregunta": "¿Para qué información se exige AES-256?",
+      "texto": "Para la información **Confidencial o Restringida** se exige AES-256. Esto está detallado en [1].",
+      "documentos": [
+        "02_politica_seguridad_informacion.md",
+        "02_politica_seguridad_informacion.md",
+        "02_politica_seguridad_informacion.md",
+        "02_politica_seguridad_informacion.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el presupuesto total de Faro 2.0?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "informe_estado_2026-11-20.md",
+        "informe_estado_2026-11-20.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuántas horas ha dedicado Iván al proyecto en noviembre?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-17_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué riesgos se detectaron en la reunión del 3 de noviembre?",
+      "texto": "En la reunión del 3 de noviembre se detectaron los siguientes riesgos:\n\n- Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4. [1]",
+      "documentos": [
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Quién asistió a la reunión del 10/11?",
+      "texto": "La reunión del 10/11 fue asistida por Lucía Prieto, Andrés Couto, Iván Seoane y Marcos Rial.",
+      "documentos": [
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-10_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué puntuación NPS obtuvo el proyecto Faro 2.0?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "informe_estado_2026-11-20.md",
+        "informe_estado_2026-11-20.md",
+        "2026-11-17_seguimiento_faro2.md",
+        "2026-11-03_seguimiento_faro2.md"
+      ]
+    },
+    {
+      "pregunta": "¿Qué presupuesto se aprobó para modernizar el sistema Puerto?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "01_presentacion_empresa.md",
+        "01_presentacion_empresa.md",
+        "06_politica_infraestructura_cloud.md",
+        "02_politica_seguridad_informacion.md"
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el salario mensual de Iván Seoane?",
+      "texto": "No consta en la documentación.",
+      "documentos": [
+        "06_politica_infraestructura_cloud.md",
+        "2026-11-03_seguimiento_faro2.md",
+        "2026-11-10_seguimiento_faro2.md",
+        "2026-11-17_seguimiento_faro2.md"
+      ]
+    }
+  ]
+}

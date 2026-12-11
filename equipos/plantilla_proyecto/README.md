@@ -19,9 +19,30 @@ ollama pull embeddinggemma
 python -m agente.asistente "¿Cuántos días de vacaciones hay?"   # consola
 streamlit run app.py                                            # interfaz
 pytest                                                          # pruebas
+python -m rag.ingesta                                            # actualiza el índice incremental
+python -m rag.ingesta --reindexar                                # reconstruye el índice
+python -m evals.evaluar_rag                                      # evalúa recuperación y generación
 python -m evals.evaluar                                         # evaluación de extremo a extremo
 python -m evals.evaluar --linea-base                            # guarda la línea base (sesión 13)
 ```
+
+## RAG de PMO Copilot (sesión 7)
+
+El índice utiliza la configuración ganadora de la sesión 6: búsqueda híbrida BM25 + `embeddinggemma`,
+fusión RRF con `k=10`, trozos de hasta 500 caracteres y el código del documento en cada título. La fecha
+detectada en la consulta filtra las actas cuando existe una reunión de ese día. La ingesta combina la
+documentación general de Atlántica, las actas y los informes del proyecto; sanea los textos antes de
+indexarlos y detiene el proceso si detecta datos restringidos sin sanear.
+
+`python -m rag.ingesta` detecta altas, cambios y eliminaciones a partir de un manifiesto que guarda las
+huellas de contenido, la versión de la estrategia y el modelo de embeddings. Solo los documentos nuevos
+o modificados se vuelven a vectorizar. El índice Chroma y el manifiesto se guardan bajo `indices/chroma/`,
+excluido de Git; se reconstruyen con `python -m rag.ingesta --reindexar`.
+
+La búsqueda del agente y la evaluación usan ese mismo índice. `python -m evals.evaluar_rag` evalúa el
+conjunto de `evals/preguntas_recuperacion.jsonl` con la implementación de métricas del ejercicio 2 y
+escribe `evals/resultados_rag.json`. Hace falta que el servicio de embeddings y chat configurado en
+`.env` esté disponible. La evaluación incluye cinco preguntas sin fuente, incluidas las tres añadidas para la práctica 7.
 
 ## Punto de partida
 
@@ -33,7 +54,7 @@ Resultado de referencia de la plantilla sin tocar (granite4:micro, portátil de 
 | --- | --- | --- |
 | `entorno.py` | Conexión con el repositorio del curso (`CURSO_RAIZ`) | — |
 | `agente/` | Prompt de sistema, agente y guardarraíles | 4, 8 |
-| `rag/` | Índice y búsqueda | 5, 6, 7 |
+| `rag/` | Búsqueda híbrida e ingesta incremental | 5, 6, 7 |
 | `herramientas/` | Registro con contratos y herramientas del reto | 9 |
 | `mcp/` | Servidor MCP (opcional) | 10 |
 | `app.py` | Interfaz | 11 |
@@ -44,8 +65,14 @@ Resultado de referencia de la plantilla sin tocar (granite4:micro, portátil de 
 
 ## Arquitectura
 
-<Diagrama y explicación breve: interfaz → agente → (RAG | herramientas) → LLM local. Decisiones en `docs/adr/`.>
+La interfaz y la consola envían la petición al agente ReAct. Este consulta el RAG híbrido para responder
+con citas; las futuras herramientas de escritura del backlog se ejecutarán únicamente tras aprobación
+humana. El índice de búsqueda se alimenta de la documentación saneada y se actualiza incrementalmente.
+Las decisiones de arquitectura están en `docs/adr/`.
 
 ## Limitaciones conocidas
 
-<Qué no hace, en qué falla y qué supervisión humana necesita.>
+La versión actual es de solo lectura y no actualiza el backlog ni envía informes. La calidad depende de
+los documentos recuperados y de que el modelo cite correctamente; las cinco preguntas sin fuente prueban
+la abstención. La evaluación mide recuperación, citas, cobertura y abstención; cualquier acción de
+escritura se mantiene detrás de confirmación humana.
