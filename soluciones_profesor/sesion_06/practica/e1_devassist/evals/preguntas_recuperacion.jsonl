@@ -1,0 +1,16 @@
+{"id": "E1-R01", "tipo": "literal", "pregunta": "¿Qué longitud de línea se usa con black?", "fuente": "04_guia_estilo_python.md", "respuesta": "100 caracteres"}
+{"id": "E1-R02", "tipo": "literal", "pregunta": "¿Qué cobertura mínima de pruebas se exige en los módulos nuevos o modificados?", "fuente": "04_guia_estilo_python.md", "respuesta": "80 %"}
+{"id": "E1-R03", "tipo": "literal", "pregunta": "¿Qué framework de API forma parte de la pila tecnológica estándar?", "fuente": "05_arquitectura_referencia.md", "respuesta": "FastAPI"}
+{"id": "E1-R04", "tipo": "literal", "pregunta": "¿Cuántas aprobaciones necesita una merge request?", "fuente": "04_guia_estilo_python.md", "respuesta": "Una aprobación de otra persona del equipo y el pipeline en verde"}
+{"id": "E1-R05", "tipo": "literal", "pregunta": "¿Dónde se guardan las credenciales y claves de API?", "fuente": "02_politica_seguridad_informacion.md", "respuesta": "En el gestor de secretos corporativo"}
+{"id": "E1-R06", "tipo": "parafrasis", "pregunta": "¿Puedo guardar un precio en un número con decimales normal de Python?", "fuente": "04_guia_estilo_python.md", "respuesta": "No: los importes nunca se representan con float, se usa decimal.Decimal"}
+{"id": "E1-R07", "tipo": "parafrasis", "pregunta": "¿Cómo dejo trazas en lugar de sacar mensajes por pantalla en producción?", "fuente": "04_guia_estilo_python.md", "respuesta": "Con logging y logger = logging.getLogger(__name__); print está prohibido"}
+{"id": "E1-R08", "tipo": "parafrasis", "pregunta": "¿Mi servicio puede conectarse directamente a la API de un proveedor de modelos de lenguaje?", "fuente": "05_arquitectura_referencia.md", "respuesta": "No: solo a través de la pasarela de Faro-IA"}
+{"id": "E1-R09", "tipo": "parafrasis", "pregunta": "¿Cómo organizo las carpetas de un microservicio nuevo?", "fuente": "05_arquitectura_referencia.md", "respuesta": "dominio/, aplicacion/, adaptadores/ y tests/"}
+{"id": "E1-R10", "tipo": "parafrasis", "pregunta": "Se me ha colado un token en un commit, ¿qué hago?", "fuente": "02_politica_seguridad_informacion.md", "respuesta": "Revocarlo de inmediato; los secretos van en el gestor de secretos"}
+{"id": "E1-R11", "tipo": "codigo", "pregunta": "¿Qué reglas de ruff exige ATL-DES-004?", "fuente": "04_guia_estilo_python.md", "respuesta": "E, F, I, B y UP"}
+{"id": "E1-R12", "tipo": "codigo", "pregunta": "Según ATL-ARQ-005, ¿qué hace falta para usar una tecnología que no está en la pila estándar?", "fuente": "05_arquitectura_referencia.md", "respuesta": "Un ADR aprobado por la Oficina de Arquitectura"}
+{"id": "E1-R13", "tipo": "codigo", "pregunta": "¿Se redondea con ROUND_HALF_UP o con ROUND_HALF_EVEN?", "fuente": "04_guia_estilo_python.md", "respuesta": "ROUND_HALF_UP, a 2 decimales y solo al final del cálculo"}
+{"id": "E1-R14", "tipo": "codigo", "pregunta": "¿Qué prefijos de commit se usan: feat:, fix:…?", "fuente": "04_guia_estilo_python.md", "respuesta": "Conventional Commits: feat, fix, refactor, test, docs, chore"}
+{"id": "E1-R15", "tipo": "sin_fuente", "pregunta": "¿Qué versión de Java usan los servicios de backend?", "fuente": null, "respuesta": null}
+{"id": "E1-R16", "tipo": "sin_fuente", "pregunta": "¿Cuál es el ORM estándar, SQLAlchemy o el de Django?", "fuente": null, "respuesta": null}

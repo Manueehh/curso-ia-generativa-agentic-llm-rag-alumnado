@@ -1,0 +1,3758 @@
+{
+ "modelo_chat": "granite4:micro",
+ "resultados": {
+  "BM25": {
+   "hit@1": 0.786,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.845,
+   "fallos_hit1": [
+    "E3-R06",
+    "E3-R09",
+    "E3-R10"
+   ],
+   "fallos_hit3": [
+    "E3-R09"
+   ],
+   "latencia_ms": 0.24,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 4.9755,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 7.5878,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 10.3472,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 18.4922,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 12.1039,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 6.0878,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 9.7697,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 9.3674,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "12_manual_onboarding.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 6.9476,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 5.7861,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "06_politica_infraestructura_cloud.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 8.3503,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 11.7426,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 6.9895,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 2.9122,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "04_guia_estilo_python.md",
+      "informe_estado_2026-11-20.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 3.7558
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 6.0946
+    }
+   ]
+  },
+  "Semántica (`embeddinggemma`)": {
+   "hit@1": 0.643,
+   "hit@3": 0.786,
+   "hit@3_trozo": 0.714,
+   "mrr": 0.75,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R10",
+    "E3-R11",
+    "E3-R13",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R10",
+    "E3-R11",
+    "E3-R14"
+   ],
+   "latencia_ms": 54.79,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4663,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4768,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.5681,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.446,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4276,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.4098,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "12_manual_onboarding.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.5709,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3873,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.3481,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.3715,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3677,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5911,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4046,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "03_politica_uso_ia.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.326,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.167
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5187
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3913
+    }
+   ]
+  },
+  "Híbrida RRF (k=60, 20 candidatos)": {
+   "hit@1": 0.643,
+   "hit@3": 1.0,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.809,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R06",
+    "E3-R09",
+    "E3-R10",
+    "E3-R11"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 51.57,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "04_guia_estilo_python.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0318,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0315,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0315
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328
+    }
+   ]
+  },
+  "Semántica con trozos de 500 caracteres (106 trozos frente a 95)": {
+   "hit@1": 0.714,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.802,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R10",
+    "E3-R13",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R05",
+    "E3-R14"
+   ],
+   "latencia_ms": 50.21,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4663,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5582,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.5979,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.446,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4276,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.4098,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.5659,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4537,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.5233,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3715,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.4055,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5911,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4046,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.3379,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.143
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5187
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3918
+    }
+   ]
+  },
+  "Variante: híbrida + reordenación con el LLM (8 candidatos)": {
+   "hit@1": 0.714,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.839,
+   "fallos_hit1": [
+    "E3-R04",
+    "E3-R09",
+    "E3-R10",
+    "E3-R13"
+   ],
+   "fallos_hit3": [
+    "E3-R09"
+   ],
+   "latencia_ms": 24652.62,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "04_guia_estilo_python.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "12_manual_onboarding.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    }
+   ]
+  },
+  "Variante: semántica + reordenación con el LLM (8 candidatos)": {
+   "hit@1": 0.571,
+   "hit@3": 0.786,
+   "hit@3_trozo": 0.786,
+   "mrr": 0.714,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R06",
+    "E3-R09",
+    "E3-R10",
+    "E3-R11",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R05",
+    "E3-R09",
+    "E3-R10"
+   ],
+   "latencia_ms": 20480.7,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    }
+   ]
+  },
+  "Mejora: semántica con código en el prefijo": {
+   "hit@1": 0.643,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.714,
+   "mrr": 0.754,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R10",
+    "E3-R11",
+    "E3-R13",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R10",
+    "E3-R14"
+   ],
+   "latencia_ms": 41.31,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.462,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.465,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.5612,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4408,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3984,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.3903,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5722,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3749,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.3411,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.3467,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3645,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.5569,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4074,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.3206,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.143
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.502
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3912
+    }
+   ]
+  },
+  "Mejora: semántica 500 caracteres con código en el prefijo": {
+   "hit@1": 0.714,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.792,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R10",
+    "E3-R13",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R05",
+    "E3-R14"
+   ],
+   "latencia_ms": 39.8,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.462,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.5307,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.5881,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.4408,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4075,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.3903,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.558,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4277,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.513,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.3467,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.3978,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.5569,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.4074,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.3418,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.5089
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3912
+    }
+   ]
+  },
+  "Mejora: híbrida RRF con código en el prefijo": {
+   "hit@1": 0.714,
+   "hit@3": 1.0,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.845,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R09",
+    "E3-R10",
+    "E3-R14"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 41.26,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "04_guia_estilo_python.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0318,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0308,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0318
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325
+    }
+   ]
+  },
+  "Sesión 7: ganadora deduplicada (1 trozo por documento)": {
+   "hit@1": 0.714,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.845,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R09",
+    "E3-R10",
+    "E3-R14"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 45.78,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "04_guia_estilo_python.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0318,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0308,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0318
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325
+    }
+   ]
+  },
+  "Sesión 7: híbrida con prefijo y actas por párrafos (102 trozos)": {
+   "hit@1": 0.643,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.804,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R06",
+    "E3-R09",
+    "E3-R10",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R05"
+   ],
+   "latencia_ms": 48.21,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0318,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0311
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0323
+    }
+   ]
+  },
+  "Sesión 7: la anterior deduplicada (1 trozo por documento)": {
+   "hit@1": 0.643,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.804,
+   "fallos_hit1": [
+    "E3-R05",
+    "E3-R06",
+    "E3-R09",
+    "E3-R10",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R05"
+   ],
+   "latencia_ms": 39.39,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0318,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0311
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0323
+    }
+   ]
+  },
+  "Sesión 7: la anterior + reordenación con `gemma3:4b`": {
+   "hit@1": 0.643,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.774,
+   "fallos_hit1": [
+    "E3-R01",
+    "E3-R06",
+    "E3-R08",
+    "E3-R13",
+    "E3-R14"
+   ],
+   "fallos_hit3": [
+    "E3-R08",
+    "E3-R14"
+   ],
+   "latencia_ms": 21834.93,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "02_politica_seguridad_informacion.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    }
+   ]
+  },
+  "Sesión 7: reordenación selectiva (solo ambiguas) con `granite4:micro`": {
+   "hit@1": 0.857,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.911,
+   "fallos_hit1": [
+    "E3-R06",
+    "E3-R10"
+   ],
+   "fallos_hit3": [
+    "E3-R06"
+   ],
+   "latencia_ms": 10219.31,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    }
+   ],
+   "consultas_reordenadas": 8
+  },
+  "Sesión 7: reordenación selectiva (solo ambiguas) con `gemma3:4b`": {
+   "hit@1": 0.786,
+   "hit@3": 1.0,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.869,
+   "fallos_hit1": [
+    "E3-R06",
+    "E3-R13",
+    "E3-R14"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 1683.56,
+   "filas": [
+    {
+     "id": "E3-R01",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "tipo": "literal",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "tipo": "literal",
+     "fuente": "informe_estado_2026-11-20.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R05",
+     "tipo": "literal",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-17_seguimiento_faro2.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R07",
+     "tipo": "parafrasis",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R08",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-03_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-10_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "02_politica_seguridad_informacion.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R10",
+     "tipo": "parafrasis",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "informe_estado_2026-11-20.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R11",
+     "tipo": "codigo",
+     "fuente": "2026-11-24_seguimiento_faro2.md",
+     "top3": [
+      "2026-11-24_seguimiento_faro2.md",
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "09_metodologia_proyectos.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E3-R13",
+     "tipo": "codigo",
+     "fuente": "2026-11-17_seguimiento_faro2.md",
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-17_seguimiento_faro2.md",
+      "2026-11-10_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "tipo": "codigo",
+     "fuente": "09_metodologia_proyectos.md",
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 1.0,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E3-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "informe_estado_2026-11-20.md",
+      "2026-11-03_seguimiento_faro2.md",
+      "2026-11-17_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    },
+    {
+     "id": "E3-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "2026-11-10_seguimiento_faro2.md",
+      "2026-11-24_seguimiento_faro2.md",
+      "2026-11-03_seguimiento_faro2.md"
+     ],
+     "puntuacion_top1": 1.0
+    }
+   ],
+   "consultas_reordenadas": 8
+  }
+ }
+}

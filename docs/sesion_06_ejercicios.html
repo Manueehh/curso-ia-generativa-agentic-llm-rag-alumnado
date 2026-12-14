@@ -364,7 +364,15 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </aside>
 <main>
 <h1 id="sesion-6-laboratorio-guiado">Sesión 6. Laboratorio guiado</h1><div class="ficha"><span>Sesión 6</span><span>Viernes 11 de diciembre de 2026</span><span>09:00-15:00</span><span>Remoto</span><span>M4 (6 h)</span></div>
-<p>Completa cada fichero sustituyendo los <code>raise NotImplementedError</code> por tu código. Comprueba tu trabajo con:</p>
+<blockquote>
+<p><strong>Ejercicios resueltos.</strong> Esta sesión ya se ha trabajado: los cuatro ficheros <code>s06_*.py</code> traen la solución del profesor, para que las sesiones siguientes partan de una versión que funciona. Si quieres conservar tu versión, cópiala fuera de esta carpeta <strong>antes de actualizar</strong> y compárala después. Para actualizar:</p>
+<ul>
+<li>si no hiciste commit de tus cambios: <code>git checkout HEAD -- sesion_06_embeddings_busqueda/ejercicios</code> y <code>git pull</code>;</li>
+<li>si hiciste commit, o <code>git pull</code> ya ha dado conflicto: <code>git fetch</code>, <code>git checkout origin/main -- sesion_06_embeddings_busqueda/ejercicios</code>, <code>git commit -m "Sesión 6 resuelta"</code> y <code>git pull --no-rebase</code>.</li>
+</ul>
+<p>El resto de las soluciones de la sesión está en <code>soluciones_profesor/sesion_06/</code>.</p>
+</blockquote>
+<p>Durante la sesión cada fichero se completaba sustituyendo los <code>raise NotImplementedError</code> por código; ahora traen la solución. Comprueba que pasan las pruebas con:</p>
 <div class="codehilite"><pre><span></span><code>pytest<span class="w"> </span>sesion_06_embeddings_busqueda<span class="w"> </span>-v
 </code></pre></div>
 

@@ -119,7 +119,7 @@ curso-ia-generativa-agentic-llm-rag-alumnado/
 ## Cómo se trabaja en cada sesión
 
 1. **Teoría aplicada** con los apuntes (`README.md` de la sesión) y los ejemplos de `ejemplos/`, que se ejecutan en directo.
-2. **Laboratorio guiado** individual: completa los ficheros de `ejercicios/` sustituyendo cada `raise NotImplementedError` por tu código y comprueba con las pruebas:
+2. **Laboratorio guiado** individual: completa los ficheros de `ejercicios/` sustituyendo cada `raise NotImplementedError` por tu código y comprueba con las pruebas (cuando una sesión ya se ha trabajado, sus ejercicios se publican resueltos: lo avisa el README de sus ejercicios):
 
    ```bash
    pytest sesion_01_introduccion_ia -v

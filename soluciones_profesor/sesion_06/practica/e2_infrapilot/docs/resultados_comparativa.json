@@ -1,0 +1,2467 @@
+{
+ "modelo_chat": "granite4:micro",
+ "resultados": {
+  "BM25": {
+   "hit@1": 0.643,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.774,
+   "fallos_hit1": [
+    "E2-R06",
+    "E2-R07",
+    "E2-R10",
+    "E2-R11",
+    "E2-R12"
+   ],
+   "fallos_hit3": [
+    "E2-R06"
+   ],
+   "latencia_ms": 0.17,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 9.9394,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 19.9621,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 9.2363,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 18.651,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 16.9906,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 4.7165,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 4.5536,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 12.7588,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 4.977,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 8.3224,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 3.6475,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 5.4375,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": false,
+     "rr": 0.333
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "10_procedimiento_incidencias.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 6.9342,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 9.4939,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 4.0669
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "08_procedimiento_gestion_cambios.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 5.1428
+    }
+   ]
+  },
+  "Semántica (`embeddinggemma`)": {
+   "hit@1": 0.786,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.893,
+   "fallos_hit1": [
+    "E2-R10",
+    "E2-R11",
+    "E2-R13"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 39.14,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.5654,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5867,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5969,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.6434,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.6441,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.3082,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3952,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.582,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "03_politica_uso_ia.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.4091,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "10_procedimiento_incidencias.md",
+      "08_procedimiento_gestion_cambios.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5408,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.4355,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5107,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.4087,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.563,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.494
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.3733
+    }
+   ]
+  },
+  "Híbrida RRF (k=60, 20 candidatos)": {
+   "hit@1": 0.786,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.863,
+   "fallos_hit1": [
+    "E2-R06",
+    "E2-R10",
+    "E2-R12"
+   ],
+   "fallos_hit3": [
+    "E2-R06"
+   ],
+   "latencia_ms": 38.81,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0318
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0325
+    }
+   ]
+  },
+  "Semántica con trozos de 500 caracteres (81 trozos frente a 76)": {
+   "hit@1": 0.857,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.929,
+   "fallos_hit1": [
+    "E2-R10",
+    "E2-R13"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 37.97,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.5654,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5867,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5969,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.6434,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.6441,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.3082,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3952,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.582,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "03_politica_uso_ia.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.4091,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "10_procedimiento_incidencias.md",
+      "08_procedimiento_gestion_cambios.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5408,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5283,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5107,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.4087,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.563,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.494
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3733
+    }
+   ]
+  },
+  "Variante: híbrida RRF k=10, 10 candidatos": {
+   "hit@1": 0.786,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.863,
+   "fallos_hit1": [
+    "E2-R06",
+    "E2-R10",
+    "E2-R12"
+   ],
+   "fallos_hit3": [
+    "E2-R06"
+   ],
+   "latencia_ms": 40.81,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.1623,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.1742,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.1742,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.1678,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.1603,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.1603,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.1678,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.1818,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.1548
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.1742
+    }
+   ]
+  },
+  "Variante: híbrida RRF k=60, 5 candidatos": {
+   "hit@1": 0.786,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.881,
+   "fallos_hit1": [
+    "E2-R06",
+    "E2-R10",
+    "E2-R12"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 38.48,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0318
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.0325
+    }
+   ]
+  },
+  "Mejora: semántica con código en el prefijo": {
+   "hit@1": 0.857,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.929,
+   "fallos_hit1": [
+    "E2-R10",
+    "E2-R11"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 37.92,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.5504,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5546,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.567,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.608,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.599,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3092,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3829,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.5485,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.3846,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "10_procedimiento_incidencias.md",
+      "08_procedimiento_gestion_cambios.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5161,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.4365,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5077,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5283,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5548,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.4727
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.3583
+    }
+   ]
+  },
+  "Mejora: semántica 500 caracteres con código en el prefijo": {
+   "hit@1": 0.929,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.964,
+   "fallos_hit1": [
+    "E2-R10"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 36.92,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.5504,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5546,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.567,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.608,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.599,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3092,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3829,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5485,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.3846,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "10_procedimiento_incidencias.md",
+      "08_procedimiento_gestion_cambios.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5161,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5252,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5077,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5283,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5548,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4738
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.3583
+    }
+   ]
+  },
+  "Mejora: híbrida RRF con código en el prefijo": {
+   "hit@1": 0.714,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.827,
+   "fallos_hit1": [
+    "E2-R06",
+    "E2-R07",
+    "E2-R10",
+    "E2-R12"
+   ],
+   "fallos_hit3": [
+    "E2-R06"
+   ],
+   "latencia_ms": 40.19,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.032,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "01_presentacion_empresa.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0318
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0323
+    }
+   ]
+  },
+  "Sesión 7: ganadora deduplicada (1 trozo por documento)": {
+   "hit@1": 0.929,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.964,
+   "fallos_hit1": [
+    "E2-R10"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 36.69,
+   "filas": [
+    {
+     "id": "E2-R01",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.5504,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5546,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R03",
+     "tipo": "literal",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.567,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "tipo": "literal",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.608,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "tipo": "literal",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.599,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3092,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R07",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3829,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5485,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "tipo": "parafrasis",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.3846,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "tipo": "parafrasis",
+     "fuente": "08_procedimiento_gestion_cambios.md",
+     "top3": [
+      "10_procedimiento_incidencias.md",
+      "08_procedimiento_gestion_cambios.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5161,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5252,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.5077,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "tipo": "codigo",
+     "fuente": "06_politica_infraestructura_cloud.md",
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5283,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "tipo": "codigo",
+     "fuente": "07_catalogo_modulos_terraform.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.5548,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4738
+    },
+    {
+     "id": "E2-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.3583
+    }
+   ]
+  }
+ }
+}
