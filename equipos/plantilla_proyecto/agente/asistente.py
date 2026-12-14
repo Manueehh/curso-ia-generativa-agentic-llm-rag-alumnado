@@ -3,6 +3,7 @@
 Arranca funcionando con una sola herramienta (buscar en la documentación).
 A lo largo del curso:
 
+- sesión 7: verificación de citas antes de mostrar la respuesta (``agente/verificacion.py``, ADR-003);
 - sesión 8: especificación, guardarraíles y trazas;
 - sesión 9: herramientas del reto con contrato (``herramientas/``) y confirmación humana;
 - sesión 10: servidor MCP o framework si el ADR lo justifica;
@@ -14,10 +15,12 @@ Uso: ``python -m agente.asistente "¿Cuántos días de vacaciones hay?"``
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 
 from pydantic import BaseModel, Field
 
 import entorno  # noqa: F401  (configura sys.path)
+from agente import verificacion
 from agente.guardarrailes import revisar_entrada
 from comun.agente import AgenteReAct, Resultado
 from herramientas.registro import Confirmador, Registro, denegar_siempre
@@ -60,11 +63,21 @@ def crear_agente(confirmador: Confirmador = denegar_siempre) -> AgenteReAct:
     return AgenteReAct(registro.ejecutar, registro.esquemas(), SISTEMA, max_pasos=6, nombre_traza="asistente_equipo")
 
 
+def verificar_resultado(pregunta: str, resultado: Resultado) -> Resultado:
+    """ADR-003: marca «⚠️ Sin verificar» la respuesta cuyas cifras no estén en los fragmentos que cita."""
+    fragmentos, otras = verificacion.fragmentos_de_pasos(resultado.pasos)
+    comprobacion = verificacion.verificar(resultado.respuesta, fragmentos, pregunta, otras)
+    if comprobacion.verificada:
+        return resultado
+    marcada = verificacion.marcar(resultado.respuesta, comprobacion, verificacion.fuentes_de_pasos(resultado.pasos))
+    return replace(resultado, respuesta=marcada, motivo="sin_verificar")
+
+
 def responder(pregunta: str, confirmador: Confirmador = denegar_siempre) -> Resultado:
     bloqueo = revisar_entrada(pregunta)
     if bloqueo:
         return Resultado(respuesta=bloqueo, terminado=True, motivo="guardarrail_entrada")
-    return crear_agente(confirmador).ejecutar(pregunta)
+    return verificar_resultado(pregunta, crear_agente(confirmador).ejecutar(pregunta))
 
 
 if __name__ == "__main__":

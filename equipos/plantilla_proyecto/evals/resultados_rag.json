@@ -174,7 +174,12 @@
         "informe_estado_2026-11-20.md",
         "09_metodologia_proyectos.md",
         "09_metodologia_proyectos.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Con qué serie de puntos se estiman las historias de usuario?",
@@ -184,7 +189,19 @@
         "09_metodologia_proyectos.md",
         "2026-11-24_seguimiento_faro2.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "8",
+          "13"
+        ]
+      }
     },
     {
       "pregunta": "¿Cuántos puntos se comprometen para el sprint 23?",
@@ -194,7 +211,12 @@
         "informe_estado_2026-11-20.md",
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-24_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuándo envía el jefe de proyecto el informe de estado a dirección?",
@@ -204,7 +226,12 @@
         "informe_estado_2026-11-20.md",
         "informe_estado_2026-11-20.md",
         "2026-11-17_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuánto cuesta al mes el servicio de mapas con la caché de posiciones?",
@@ -214,7 +241,12 @@
         "2026-11-17_seguimiento_faro2.md",
         "07_catalogo_modulos_terraform.md",
         "05_arquitectura_referencia.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuántos puntos se cerraron en el sprint 21?",
@@ -224,7 +256,15 @@
         "informe_estado_2026-11-20.md",
         "09_metodologia_proyectos.md",
         "2026-11-24_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "26",
+          "31"
+        ]
+      }
     },
     {
       "pregunta": "¿Cuánto tiempo hay para pasar a limpio lo que se habló en una reunión?",
@@ -234,7 +274,12 @@
         "2026-11-10_seguimiento_faro2.md",
         "03_politica_uso_ia.md",
         "03_politica_uso_ia.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuándo se da por terminado un trabajo del sprint?",
@@ -244,7 +289,12 @@
         "09_metodologia_proyectos.md",
         "informe_estado_2026-11-20.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Por qué se retrasa el aviso a las tiendas antes de que llegue el camión?",
@@ -254,7 +304,12 @@
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-17_seguimiento_faro2.md",
         "2026-11-17_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Qué pidió el responsable de seguridad para que las tiendas entren en el portal?",
@@ -264,7 +319,12 @@
         "12_manual_onboarding.md",
         "2026-11-24_seguimiento_faro2.md",
         "2026-11-24_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Qué peligros del proyecto hay que subir a los jefes?",
@@ -274,7 +334,12 @@
         "06_politica_infraestructura_cloud.md",
         "09_metodologia_proyectos.md",
         "2026-11-17_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cómo se iba a mandar el aviso de llegada en la primera versión del portal?",
@@ -284,7 +349,12 @@
         "2026-11-03_seguimiento_faro2.md",
         "01_presentacion_empresa.md",
         "2026-11-10_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuántos puntos se terminaron al cerrar el sprint 22?",
@@ -294,7 +364,15 @@
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-24_seguimiento_faro2.md",
         "informe_estado_2026-11-20.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "30",
+          "34"
+        ]
+      }
     },
     {
       "pregunta": "¿Qué pasa con FARO-142?",
@@ -304,7 +382,14 @@
         "informe_estado_2026-11-20.md",
         "06_politica_infraestructura_cloud.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "23"
+        ]
+      }
     },
     {
       "pregunta": "¿Qué regula ATL-PMO-009?",
@@ -314,7 +399,12 @@
         "09_metodologia_proyectos.md",
         "09_metodologia_proyectos.md",
         "09_metodologia_proyectos.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Para qué información se exige AES-256?",
@@ -324,7 +414,12 @@
         "02_politica_seguridad_informacion.md",
         "02_politica_seguridad_informacion.md",
         "02_politica_seguridad_informacion.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuál es el presupuesto total de Faro 2.0?",
@@ -334,7 +429,12 @@
         "informe_estado_2026-11-20.md",
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuántas horas ha dedicado Iván al proyecto en noviembre?",
@@ -344,7 +444,12 @@
         "2026-11-10_seguimiento_faro2.md",
         "2026-11-17_seguimiento_faro2.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Qué riesgos se detectaron en la reunión del 3 de noviembre?",
@@ -354,7 +459,12 @@
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Quién asistió a la reunión del 10/11?",
@@ -364,7 +474,12 @@
         "2026-11-10_seguimiento_faro2.md",
         "2026-11-10_seguimiento_faro2.md",
         "2026-11-10_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Qué puntuación NPS obtuvo el proyecto Faro 2.0?",
@@ -374,7 +489,12 @@
         "informe_estado_2026-11-20.md",
         "2026-11-17_seguimiento_faro2.md",
         "2026-11-03_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Qué presupuesto se aprobó para modernizar el sistema Puerto?",
@@ -384,7 +504,12 @@
         "01_presentacion_empresa.md",
         "06_politica_infraestructura_cloud.md",
         "02_politica_seguridad_informacion.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     },
     {
       "pregunta": "¿Cuál es el salario mensual de Iván Seoane?",
@@ -394,7 +519,58 @@
         "2026-11-03_seguimiento_faro2.md",
         "2026-11-10_seguimiento_faro2.md",
         "2026-11-17_seguimiento_faro2.md"
-      ]
+      ],
+      "verificacion": {
+        "verificada": true,
+        "motivo": "",
+        "cifras_sin_respaldo": []
+      }
     }
-  ]
+  ],
+  "verificacion": {
+    "marcadas_sin_verificar": 4,
+    "marcadas_en_preguntas_sin_fuente": 0,
+    "marcadas_en_preguntas_con_fuente": 4,
+    "detalle": [
+      {
+        "pregunta": "¿Con qué serie de puntos se estiman las historias de usuario?",
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "8",
+          "13"
+        ]
+      },
+      {
+        "pregunta": "¿Cuántos puntos se cerraron en el sprint 21?",
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "26",
+          "31"
+        ]
+      },
+      {
+        "pregunta": "¿Cuántos puntos se terminaron al cerrar el sprint 22?",
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "30",
+          "34"
+        ]
+      },
+      {
+        "pregunta": "¿Qué pasa con FARO-142?",
+        "verificada": false,
+        "motivo": "la respuesta da cifras y no cita ninguna fuente",
+        "cifras_sin_respaldo": [
+          "23"
+        ]
+      }
+    ]
+  }
 }
