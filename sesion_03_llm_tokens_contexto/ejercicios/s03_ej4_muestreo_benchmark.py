@@ -1,6 +1,29 @@
 """Sesión 3 - Ejercicio 4: muestreo y benchmark local frente a servidor.
 
     python sesion_03_llm_tokens_contexto/ejercicios/s03_ej4_muestreo_benchmark.py
+
+Las funciones parten de la solución publicada por el docente. Resultados de la ejecución del 15/12/2026:
+
+Diversidad (5 respuestas por temperatura, «Propón un nombre para un asistente logístico»), granite4:micro en CPU:
+
+    temperatura 0.0 → 0.4    0.7 → 0.6    1.5 → 0.8
+
+- Más temperatura, más respuestas distintas, como se esperaba.
+- Con temperatura 0 no sale 0.2 (una respuesta repetida 5 veces), sino 0.4: dos nombres distintos. Ollama
+  en CPU no es del todo determinista ni con temperatura 0, porque el orden de los cálculos en paralelo
+  cambia un poco los números. Lo mismo se vio en la práctica 7, donde la misma pregunta unas veces se
+  abstenía y otras se inventaba una cifra. Para medir calidad hay que repetir, no fiarse de una ejecución.
+
+Velocidad de generación (tokens/s, 3 repeticiones tras una de calentamiento, 200 tokens máximo):
+
+    Local    granite4:micro (CPU del portátil)          media 4.1   (3.8 – 4.4)
+    Servidor qwen3:8b (servidor del curso, Tailscale)   media 62.0  (61.7 – 62.2)
+
+- El servidor genera unas 15 veces más rápido con un modelo casi 3 veces mayor (8B frente a ~3B):
+  la diferencia es la GPU, no el modelo.
+- La variación entre repeticiones es pequeña en los dos casos, así que la media es representativa.
+- Este benchmark mide solo la generación. En un agente cuentan también las varias llamadas por pregunta
+  y la carga del servidor compartido: con el asistente del equipo, qwen3:8b tardó 100–130 s por respuesta.
 """
 
 from __future__ import annotations
