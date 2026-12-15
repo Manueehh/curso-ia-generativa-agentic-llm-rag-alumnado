@@ -15,9 +15,7 @@ from comun import llm
 from agente.verificacion import verificar
 from rag.busqueda import buscar
 
-CARPETA_EJERCICIOS = entorno.CURSO_RAIZ / "sesion_07_indexacion_agentes" / "ejercicios"
-sys.path.insert(0, str(CARPETA_EJERCICIOS))
-from s07_ej2_evaluar_rag import Resultado, UMBRALES, checklist, evaluar  # noqa: E402
+from evals.metricas_rag import UMBRALES, Resultado, checklist, evaluar
 
 RUTA_PREGUNTAS = Path(__file__).with_name("preguntas_recuperacion.jsonl")
 RUTA_RESULTADOS = Path(__file__).with_name("resultados_rag.json")

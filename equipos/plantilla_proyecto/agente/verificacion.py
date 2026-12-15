@@ -31,7 +31,8 @@ NO_CONSTA = "no consta"
 HERRAMIENTAS_DE_BUSQUEDA = {"buscar_documentacion"}
 MARCA = "⚠️ Sin verificar"
 
-_CITA = re.compile(r"\[(\d+)\]")
+# Una cita puede agrupar varios fragmentos: «[2]», «[2, 3, 4]» o «[2][3]».
+_CITA = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 _CABECERA_FRAGMENTO = re.compile(r"^\[(\d+)\] ", re.MULTILINE)
 _MARCA_DE_LISTA = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
 # Separadores de miles: espacio, espacio duro, espacio fino y punto (seguidos de grupos de 3 cifras).
@@ -103,7 +104,7 @@ def verificar(respuesta: str, fragmentos: dict[int, list[str]], pregunta: str = 
     """Comprueba que las cifras de ``respuesta`` están respaldadas por los fragmentos que cita."""
     if se_abstiene(respuesta):
         return Verificacion(True)
-    citas = sorted({int(n) for n in _CITA.findall(respuesta)})
+    citas = sorted({int(n) for grupo in _CITA.findall(respuesta) for n in grupo.split(",")})
     fuera = [n for n in citas if n not in fragmentos]
     if fuera:
         return Verificacion(False, f"cita fragmentos que no se recuperaron: {', '.join(f'[{n}]' for n in fuera)}",

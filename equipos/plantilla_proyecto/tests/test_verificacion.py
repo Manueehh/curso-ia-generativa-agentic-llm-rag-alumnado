@@ -80,6 +80,14 @@ def test_las_cifras_de_la_pregunta_no_necesitan_cita():
     assert not v.verificar("FARO-142 pasa al sprint 23.", {}, "¿Qué pasa con FARO-142?").verificada
 
 
+def test_citas_agrupadas_en_unos_corchetes():
+    # Formato real de gemma4:12b: «[2, 3, 4]». Los números de la cita no son cifras de la respuesta.
+    respuesta = "ATL-PMO-009 es la Metodología de gestión de proyectos de Tecnología [1, 2, 3]."
+    resultado = v.verificar(respuesta, _fragmentos(), "¿Qué regula ATL-PMO-009?")
+    assert resultado.verificada and resultado.citas == [1, 2, 3]
+    assert v.verificar("Son 18 de 34 puntos [1, 3].", _fragmentos()).verificada
+
+
 def test_respuesta_sin_cifras_no_se_marca():
     # ADR-003 solo exige respaldo para las cifras; el texto lo juzgará el LLM juez de la sesión 12.
     assert v.verificar("La jefa de proyecto es Lucía Prieto [1].", _fragmentos()).verificada
