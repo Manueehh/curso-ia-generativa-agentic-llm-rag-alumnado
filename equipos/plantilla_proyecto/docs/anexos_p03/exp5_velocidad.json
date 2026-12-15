@@ -1,0 +1,126 @@
+[
+ {
+  "donde": "Portátil de Manuel (CPU)",
+  "modelo": "granite4:micro",
+  "filas": [
+   {
+    "llamada": "calentamiento",
+    "tokens": 172,
+    "segundos": 36.6,
+    "tokens_s": 4.7
+   },
+   {
+    "llamada": 1,
+    "tokens": 178,
+    "segundos": 32.99,
+    "tokens_s": 5.4
+   },
+   {
+    "llamada": 2,
+    "tokens": 178,
+    "segundos": 31.37,
+    "tokens_s": 5.7
+   },
+   {
+    "llamada": 3,
+    "tokens": 178,
+    "segundos": 34.48,
+    "tokens_s": 5.2
+   }
+  ],
+  "media": 5.4
+ },
+ {
+  "donde": "Servidor del curso",
+  "modelo": "granite4:micro",
+  "filas": [
+   {
+    "llamada": "calentamiento",
+    "tokens": 188,
+    "segundos": 9.55,
+    "tokens_s": 19.7
+   },
+   {
+    "llamada": 1,
+    "tokens": 194,
+    "segundos": 1.71,
+    "tokens_s": 113.3
+   },
+   {
+    "llamada": 2,
+    "tokens": 194,
+    "segundos": 1.71,
+    "tokens_s": 113.7
+   },
+   {
+    "llamada": 3,
+    "tokens": 194,
+    "segundos": 1.69,
+    "tokens_s": 114.5
+   }
+  ],
+  "media": 113.8
+ },
+ {
+  "donde": "Servidor del curso",
+  "modelo": "qwen3:8b",
+  "filas": [
+   {
+    "llamada": "calentamiento",
+    "tokens": 200,
+    "segundos": 3.26,
+    "tokens_s": 61.3
+   },
+   {
+    "llamada": 1,
+    "tokens": 200,
+    "segundos": 3.23,
+    "tokens_s": 62.0
+   },
+   {
+    "llamada": 2,
+    "tokens": 200,
+    "segundos": 3.26,
+    "tokens_s": 61.3
+   },
+   {
+    "llamada": 3,
+    "tokens": 200,
+    "segundos": 3.22,
+    "tokens_s": 62.1
+   }
+  ],
+  "media": 61.8
+ },
+ {
+  "donde": "Servidor del curso",
+  "modelo": "gemma4:12b",
+  "filas": [
+   {
+    "llamada": "calentamiento",
+    "tokens": 200,
+    "segundos": 14.45,
+    "tokens_s": 13.8
+   },
+   {
+    "llamada": 1,
+    "tokens": 200,
+    "segundos": 2.64,
+    "tokens_s": 75.7
+   },
+   {
+    "llamada": 2,
+    "tokens": 200,
+    "segundos": 2.66,
+    "tokens_s": 75.2
+   },
+   {
+    "llamada": 3,
+    "tokens": 200,
+    "segundos": 2.63,
+    "tokens_s": 76.0
+   }
+  ],
+  "media": 75.6
+ }
+]

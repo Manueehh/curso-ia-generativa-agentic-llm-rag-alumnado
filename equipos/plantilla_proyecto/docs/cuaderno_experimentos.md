@@ -1,6 +1,6 @@
 # Cuaderno de experimentos · R3 · PMO Copilot
 
-Ejecución inicial: 4 de diciembre de 2026, Windows y Ollama 0.40.19. Adenda de memoria: 9 de diciembre de 2026, Ollama 0.40.21.
+Ejecución inicial: 4 de diciembre de 2026, Windows y Ollama 0.40.19. Adenda de memoria: 9 de diciembre de 2026, Ollama 0.40.21. Adenda del servidor compartido (experimento 5): 15 de diciembre de 2026.
 
 ## Experimento 1. Tokens en documentos de PMO
 
@@ -121,13 +121,29 @@ El corpus sanitizado ocupa 2.638 tokens tiktoken. La columna «tokens procesados
 | 3 | 199 | 3,84 | 51,8 |
 | **Media medida** | — | — | **51,6** |
 
-- **Servidor compartido:** no medido. En el entorno no están configuradas `SERVIDOR_CURSO_URL`, `SERVIDOR_CURSO_CLAVE` ni `SERVIDOR_CURSO_MODELO`; no se inventan cifras ni se envían datos a un servicio no configurado.
-- **Conclusión provisional:** el modelo local produjo una media de 51,6 tokens/s en estas tres repeticiones. La comparación local-servidor queda pendiente de la configuración que facilite el docente.
+### Adenda del 15/12/2026: servidor compartido
+
+El 4/12 el servidor no estaba configurado y no se midió. El 15/12, con acceso al servidor del curso (Ollama en la red privada de Tailscale), se repitió el **mismo método** con [`anexos_p03/exp5_velocidad.py`](anexos_p03/exp5_velocidad.py): cuatro llamadas de hasta 200 tokens, temperatura 0, la primera descartada. El prompt es genérico, sin datos de las actas ni del backlog. Para separar el efecto del hardware del efecto del modelo, se midió **el mismo `granite4:micro`** en un segundo portátil del equipo y en el servidor, y dos modelos mayores en el servidor. Datos por llamada en [`anexos_p03/exp5_velocidad.json`](anexos_p03/exp5_velocidad.json).
+
+| Dónde | Modelo | Calentamiento (tokens/s) | Llamada 1 | Llamada 2 | Llamada 3 | **Media** |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Portátil A (medición del 4/12, tabla anterior) | `granite4:micro` | 31,5 | 51,8 | 51,2 | 51,8 | **51,6** |
+| Portátil B, solo CPU | `granite4:micro` | 4,7 | 5,4 | 5,7 | 5,2 | **5,4** |
+| Servidor del curso | `granite4:micro` | 19,7 | 113,3 | 113,7 | 114,5 | **113,8** |
+| Servidor del curso | `qwen3:8b` | 61,3 | 62,0 | 61,3 | 62,1 | **61,8** |
+| Servidor del curso | `gemma4:12b` | 13,8 | 75,7 | 75,2 | 76,0 | **75,6** |
+
+- **Hipótesis confirmada.** Con el mismo modelo, el servidor genera **2,2 veces más rápido** que el portátil más rápido del equipo y **21 veces más** que un portátil sin GPU. Como el modelo es el mismo, la diferencia es el hardware: la GPU del servidor frente a la CPU o la gráfica de cada portátil.
+- **«Local» no es una cifra única.** Con el mismo modelo, los dos portátiles del equipo van de 5,4 a 51,6 tokens/s. Una respuesta de 200 tokens tarda unos 4 s en uno y más de 35 s en el otro.
+- **En el servidor, un modelo de 8B (61,8 tokens/s) va más rápido que `granite4:micro` en cualquier portátil del equipo.** Los apuntes de la sesión 3 dicen que más parámetros significa «menos velocidad», y es cierto con el mismo hardware (en el servidor, `qwen3:8b` va a la mitad que `granite4:micro`). Pero cambiar de hardware pesa más que cambiar de modelo: usar uno mayor ya no obliga a esperar más, siempre que haya conexión.
+- **El calentamiento del servidor es la carga del modelo en memoria** (9,6 s para `granite4:micro` y 14,5 s para `gemma4:12b` en la primera llamada). Si el servidor descarga el modelo entre usos, la primera pregunta de una sesión, o de una demo, es lenta.
+- **Límites de la medición.** Es una sola tanda a las 12:06, con el servidor poco cargado. Es compartido por los tres equipos, así que con carga irá más lento: eso se mide en la prueba de carga de la sesión 13. `qwen3:8b` dedica parte de los 200 tokens a razonar antes de responder, así que la respuesta útil es más corta de lo que indica la cifra.
+- **Conclusión:** el trabajo pesado (evaluaciones completas, comparaciones de modelos, modelos de 8B o más) se hace en el servidor. El desarrollo diario y las pruebas, que usan el LLM falso, se pueden hacer en local. Ver «Decisiones para el asistente».
 
 ## Decisiones para el asistente
 
-- Modelo local por defecto: `granite4:micro`; `num_ctx=8192` para el corpus actual de actas y backlog.
+- Modelo local por defecto: `granite4:micro`; `num_ctx=8192` para el corpus actual de actas y backlog. *Actualización del 15/12:* con conexión al servidor del curso, `qwen3:8b` es el modelo preferente (experimento 5: 61,8 tokens/s; en la evaluación de la práctica 7 es el único de los tres modelos probados que cumple los cuatro umbrales del checklist, con citas 0,889 frente a 0,500 de `granite4:micro`; ver [`resultados_rag_qwen3_8b.json`](../evals/resultados_rag_qwen3_8b.json)). `granite4:micro` en local queda como alternativa sin conexión. El modelo se elige en el `.env`, sin cambiar el código.
 - Temperatura 0 para extraer acciones, clasificar riesgos y generar cifras; 0,7 para proponer nombres o redacción creativa.
-- Mantener actas y backlog en local: contienen información personal y la política del equipo prohíbe enviar estos datos a servicios no aprobados.
+- Mantener actas y backlog en local: contienen información personal y la política del equipo prohíbe enviar estos datos a servicios no aprobados. *Actualización del 15/12:* el servidor del curso no es un servicio externo. Está en una red privada (Tailscale) con acceso solo para el curso, y hace el papel de la pasarela interna Faro-IA que exige ATL-ARQ-005, así que lo tratamos como servicio aprobado. Aun así, los datos Restringidos (ATL-SEG-002) se sanean antes de indexar, como en la práctica 5, de modo que tampoco al servidor le llegan datos de salud.
 - El corpus actual cabe en 8K, pero el asistente debe usar RAG al crecer los documentos y citar las fuentes de sus informes.
-- Medir el servidor compartido antes de decidir qué cargas mover allí; falta su configuración de acceso.
+- ~~Medir el servidor compartido antes de decidir qué cargas mover allí.~~ Medido el 15/12 (experimento 5). En el servidor: evaluaciones completas, comparaciones de modelos y modelos de 8B o más. En local: desarrollo, pruebas con el LLM falso y trabajo sin conexión. Pendiente: medir el servidor con carga en la sesión 13.
