@@ -70,3 +70,21 @@ def test_agente_busca_y_responde_con_cita():
     assert resultado.terminado and [p["herramienta"] for p in resultado.pasos] == ["buscar_documentacion"]
     assert "[1]" in falso.recibidos[1][-1]["content"]  # el contexto numerado llegó al modelo
     assert "11_politica" in resultado.respuesta
+
+
+def test_riesgos_actas_todas():
+    r = json.loads(crear_registro().ejecutar("riesgos_actas", "{}"))
+    assert [(x["probabilidad"], x["impacto"], x["exposicion"]) for x in r] == [(3, 4, 12), (4, 3, 12), (4, 4, 16), (2, 3, 6), (5, 3, 15)]
+    assert [x["escalar"] for x in r] == [False, False, True, False, True]
+
+
+def test_riesgos_actas_por_fecha_y_error():
+    r = json.loads(crear_registro().ejecutar("riesgos_actas", '{"fecha": "2026-11-24"}'))
+    assert len(r) == 1 and r[0]["exposicion"] == 15
+    assert crear_registro().ejecutar("riesgos_actas", '{"fecha": "2024-11-24"}').startswith("ERROR")
+
+
+def test_agente_marca_exposicion_inventada():
+    llm.usar_llm_falso([{"herramienta": "riesgos_actas", "argumentos": {"fecha": "2026-11-24"}},
+                        "RIESGOS\n- Ausencia diseñadora | P=5 | I=5 | exposición=25 | escalar: sí"])
+    assert responder("Riesgos del acta del 24 de noviembre", nombre_traza="test_riesgos").motivo == "salida_no_verificada"

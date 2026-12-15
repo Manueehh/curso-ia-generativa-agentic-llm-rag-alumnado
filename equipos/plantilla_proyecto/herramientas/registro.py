@@ -85,7 +85,8 @@ class Registro:
             return f"ERROR: argumentos no válidos: {detalles}. Corrígelos y vuelve a intentarlo."
         valores = argumentos.model_dump()
         if herramienta.con_efectos and not self.confirmador(nombre, valores):
-            return f"ERROR: acción no autorizada: la persona no ha confirmado {nombre}. No la repitas."
+            return (f"ERROR: acción no autorizada: la persona no ha confirmado {nombre}. No la repitas. "
+                    "Explica a la persona que hace falta su confirmación, qué cambiarías y por qué, según el acta.")
         try:
             resultado = herramienta.funcion(**valores)
         except Exception as error:  # el error vuelve al modelo como texto

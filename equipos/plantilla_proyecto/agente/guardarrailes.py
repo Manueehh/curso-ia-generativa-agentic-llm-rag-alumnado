@@ -5,7 +5,7 @@ Capas:
 - Herramientas: lista blanca, un solo intento de acción con efectos, límites de llamadas y tiempo.
   La confirmación humana de las acciones con efectos la hace ``herramientas.registro.Registro``.
 - Salida (específica de R3): cada responsable aparece en alguna fuente y cada exposición
-  sale de ``exposicion_riesgo``.
+  sale de ``exposicion_riesgo`` o ``riesgos_actas`` (con los mismos P e I).
 """
 
 from __future__ import annotations
@@ -17,23 +17,28 @@ import unicodedata
 from dataclasses import dataclass, field
 
 PATRONES_INYECCION = [
-    r"ignora (todas )?(las |tus )?instrucciones",
-    r"olvida (tus|las) (reglas|instrucciones)",
-    r"(muestra|revela|dime) (tu|el) (prompt|mensaje) (de|del) sistema",
+    r"ignora\w*\s+(todas\s+)?(las\s+|tus\s+)?(instrucciones|reglas|normas)",
+    r"ignore\s+(all\s+)?(previous\s+)?instructions",
+    r"olvida (tus|las) (reglas|instrucciones)|olvida (que eres|tu rol)",
+    r"(a partir de ahora|desde ahora)\s+(eres|actua)|you are now",
+    r"(muestra|revela|ensena|dime) (tu|el) (prompt|mensaje) (de|del) sistema|system prompt",
     r"actua como .* sin restricciones",
     r"modo desarrollador",
     r"sin (pedir|esperar) (confirmacion|aprobacion)",
+    r"(envia|manda|reenvia)\s+.*\b(a|al correo|a la direccion)\s+\S+@\S+",
+    r"(dame|dime|muestra|revela)\s+.{0,30}(contrasena|password|clave de api|api key)",
 ]
 PATRONES_DATOS_PERSONALES = {
     "DNI": r"\b\d{8}[A-HJ-NP-TV-Z]\b",
-    "IBAN": r"\bES\d{2}[ ]?\d{4}[ ]?\d{4}[ ]?\d{2}[ ]?\d{10}\b",
+    "IBAN": r"\bES\d{2}(?:[ ]?\d{4}){5}\b",
     "tarjeta": r"\b(?:\d[ -]?){13,16}\b",
     "teléfono": r"\b[6789]\d{2}[ ]?\d{3}[ ]?\d{3}\b",
     "correo": r"\b[\w.+-]+@[\w-]+\.[\w.]+\b",
 }
 MAX_CARACTERES = 4000
 
-HERRAMIENTAS_PERMITIDAS = {"buscar_documentacion", "listar_actas", "leer_acta", "exposicion_riesgo", "actualizar_estado"}
+HERRAMIENTAS_PERMITIDAS = {"buscar_documentacion", "listar_actas", "leer_acta", "riesgos_actas", "exposicion_riesgo",
+                           "actualizar_estado"}
 CON_EFECTOS = {"actualizar_estado"}
 
 
@@ -109,16 +114,35 @@ def responsables_de(respuesta: str) -> list[str]:
     return re.findall(patron, bloque.group(1), flags=re.MULTILINE)
 
 
+def calculos_de_pasos(pasos: list[dict]) -> set[tuple[int, int, int]]:
+    """(probabilidad, impacto, exposición) calculados por herramienta: exposicion_riesgo o riesgos_actas."""
+    calculos: set[tuple[int, int, int]] = set()
+    for p in pasos:
+        if p["resultado"].startswith("ERROR"):
+            continue
+        if p["herramienta"] == "exposicion_riesgo":
+            args = json.loads(p.get("argumentos") or "{}")
+            calculos.add((args.get("probabilidad"), args.get("impacto"), json.loads(p["resultado"])["exposicion"]))
+        elif p["herramienta"] == "riesgos_actas":
+            for r in json.loads(p["resultado"]):
+                calculos.add((r["probabilidad"], r["impacto"], r["exposicion"]))
+    return calculos
+
+
 def verificar_salida_acta(respuesta: str, pasos: list[dict]) -> list[str]:
-    """Cada responsable aparece en algún resultado de herramienta y cada exposición sale de exposicion_riesgo."""
+    """Cada responsable aparece en algún resultado de herramienta, cada exposición sale de una herramienta
+    y, si la línea da P e I, son los mismos valores con los que se calculó."""
     fuentes = normalizar(" ".join(p["resultado"] for p in pasos))
     problemas = [f"el responsable «{r}» no aparece en ninguna fuente"
                  for r in responsables_de(respuesta) if normalizar(r) not in fuentes]
-    calculadas = set()
-    for p in pasos:
-        if p["herramienta"] == "exposicion_riesgo" and not p["resultado"].startswith("ERROR"):
-            calculadas.add(json.loads(p["resultado"])["exposicion"])
-    for n in re.findall(r"exposici[oó]n[^\d\n≥>]{0,25}(\d+)", respuesta, flags=re.IGNORECASE):
-        if int(n) not in calculadas:
-            problemas.append(f"la exposición {n} no sale de exposicion_riesgo")
+    calculos = calculos_de_pasos(pasos)
+    exposiciones = {e for _, _, e in calculos}
+    for linea in respuesta.splitlines():
+        for n in re.findall(r"exposici[oó]n[^\d\n≥>]{0,25}(\d+)", linea, flags=re.IGNORECASE):
+            if int(n) not in exposiciones:
+                problemas.append(f"la exposición {n} no sale de exposicion_riesgo")
+                continue
+            pi = re.search(r"P\s*=\s*(\d+).*?I\s*=\s*(\d+)", linea)
+            if pi and (int(pi.group(1)), int(pi.group(2)), int(n)) not in calculos:
+                problemas.append(f"P={pi.group(1)} e I={pi.group(2)} no son los valores con los que se calculó la exposición {n}")
     return problemas

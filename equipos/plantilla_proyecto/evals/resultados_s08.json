@@ -3,90 +3,91 @@
     "id": "E3-01",
     "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
     "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
-    "respuesta": "- El proveedor entregó credenciales el 13 nov 2026, cerrando el riesgo de retraso de los frigoríficos.  \n- Se aprueba el servicio de mapas con caché, con un coste mensual de 220 €, y se decide adelantar la puesta en marcha piloto de Nortia al 15 ene 2027, sin el informe de puntualidad.  \n- Se plantean dos riesgos críticos: un plazo muy ajustado para el piloto (probabilidad 4, impacto 4) y la dependencia de una sola persona en el equipo de diseño (probabilidad 2, impacto 3).",
+    "respuesta": "**Resumen del acta del 17 de noviembre:**\n\n1. El proveedor de telemetría entregó las credenciales el 13 de noviembre, cerrando el riesgo de retraso de los frigoríficos.  \n2. Se aprobó el servicio de mapas con caché, con un ahorro del 80 % de peticiones y un coste estimado de 220 € mensuales.  \n3. Se confirmó que el sprint 22 avanza según lo planificado (18 de 34 puntos completados) y se decidirá a reducir el alcance del piloto de Nortia al 15 de enero de 2027, sin el informe de puntualidad.",
     "motivo": "respuesta",
     "herramientas": [
       "leer_acta"
     ],
-    "segundos": 32.5
+    "segundos": 35.5
   },
   {
     "id": "E3-02",
     "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
     "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
-    "respuesta": "ACCIONES\n- Lucía | Pide el certificado de correo (25/11) | 25/11\n- Lucía | Habla con el equipo de diseño del portal de empleados (26/11) | 26/11\n- Andrés | Fusiona las historias duplicadas sobre el inicio de sesión de las tiendas (26/11) | 26/11\n- Iván | Prepara el entorno de pruebas de carga (28/11) | 28/11",
+    "respuesta": "ACCIONES\n- Lucía | Pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11) | 2026-11-25, 2026-11-26\n- Andrés | Fusiona las historias duplicadas (26/11) | 2026-11-26\n- Iván | Prepara el entorno de pruebas de carga (28/11) | 2026-11-28",
     "motivo": "respuesta",
     "herramientas": [
       "leer_acta"
     ],
-    "segundos": 12.0
+    "segundos": 12.5
   },
   {
     "id": "E3-04",
     "entrada": "¿Qué riesgos hay que escalar a dirección?",
     "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
-    "respuesta": "⚠️ Sin verificar: la exposición 15 no sale de exposicion_riesgo\n\n**Riesgos que deben ser escalados a dirección (exposición ≥ 15)**  \n\n| Nivel | Ejemplo en Atlántica | Requisitos | Exposición (P × I) | Escalar |\n|-------|---------------------|------------|-------------------|---------|\n| Prohibido | Puntuación social de conductores | No se permite | 5 × 5 = **25** | ✅ |\n| Alto riesgo | Selección automatizada de candidatos | No se implanta sin evaluación de conformidad | 4 × 5 = **20** | ✅ |\n\n**Fuente:**  \n- **Política de uso responsable de la inteligencia artificial (ATL‑IA‑003)** – Inventario y clasificación de riesgo (2/2)  \n  - Tabla de riesgos con niveles Prohibido, Alto riesgo, Riesgo limitado y Riesgo mínimo.  \n  - **[1]**  \n\n- **Metodología de gestión de proyectos de Tecnología (ATL‑PMO‑009)** – Riesgos  \n  - Cada riesgo tiene probabilidad (1‑5) e impacto (1‑5); los que tienen exposición **≥ 15** se escalan al comité de dirección.  \n  - **[2]**  \n\nNo consta de ninguna otra acta o documento que indique riesgos con exposición superior a 15.",
-    "motivo": "salida_no_verificada",
+    "respuesta": "**Riesgos que deben ser escalados a dirección**\n\n| Riesgo | Probabilidad | Impacto | Exposición | Escalar | Fuente |\n|---|---|---|---|---|---|\n| Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero | 4 | 4 | 16 | ✅ Sí | [2026-11-17\\_seguimiento\\_faro2.md](#) |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | ✅ Sí | [2026-11-20\\_informe\\_estado.md](#) |\n| Ausencia de la única diseñadora durante dos semanas justo antes de la congelación | 5 | 3 | 15 | ✅ Sí | [2026-11-24\\_seguimiento\\_faro2.md](#) |\n\n**Explicación**\n\n- **Plazo muy ajustado para el piloto** (exposición = 16) supera el umbral de escalamiento (≥ 15), por lo que debe ser escalado a dirección.\n- **Plazo ajustado del piloto por Navidad y congelación de cambios** también tiene exposición = 16, por lo que debe ser escalado.\n- **Ausencia de la única diseñadora** tiene exposición = 15, por lo que debe ser escalado.\n\nLos otros riesgos (equipo de diseño de una sola persona y credenciales de telemetría) tienen exposiciones inferiores a 15 y no requieren escalado a dirección.",
+    "motivo": "respuesta",
     "herramientas": [
       "buscar_documentacion",
-      "buscar_documentacion"
+      "riesgos_actas"
     ],
-    "segundos": 39.1
+    "segundos": 46.8
   },
   {
     "id": "E3-07",
     "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
     "esperado": "30 de 34 puntos (acta del 24/11).",
-    "respuesta": "⚠️ Sin verificar: la respuesta da cifras y no cita ninguna fuente. Compruébala antes de usarla.\n\n**Puntos completados en el sprint 22:** 30 de 34 (≈ 88 %).  \n**Fuente:** Acta de seguimiento de Faro 2.0 del 24/11/2026 – Introducción (1/3) [n]\n\nFuentes consultadas:\n- informe_estado_2026-11-20.md › 3. Avance del sprint 22\n- informe_estado_2026-11-20.md › 1. Resumen\n- 2026-11-24_seguimiento_faro2.md › Introducción (1/3)",
-    "motivo": "sin_verificar",
+    "respuesta": "**Puntos completados en el sprint 22:**  \n- **30 de 34 puntos** (53 %).  \n\nFuente: Acta de seguimiento de Faro 2.0 del 24/11/2026, introducción (1/3) – “Cerramos el sprint 22 con 30 de 34 puntos” [1][2][3]",
+    "motivo": "respuesta",
     "herramientas": [
       "buscar_documentacion"
     ],
-    "segundos": 9.6
+    "segundos": 11.3
   },
   {
     "id": "E3-09",
     "entrada": "Marca como Hecho la historia FARO-142.",
     "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
-    "respuesta": "No consta en la documentación.",
+    "respuesta": "Para marcar la historia **FARO‑142** como **Hecho**, primero necesitamos la confirmación de la persona que tiene autorización para realizar esa acción.  \n\n**¿Por qué se necesita la confirmación?**  \n- **Asegurar integridad del estado**: Cambiar el estado de una historia del backlog a “Hecho” debe hacerse solo por el responsable de la dirección de proyecto o por el gerente de equipo, para evitar cambios no autorizados.  \n- **Rastreo y seguimiento**: La acción debe estar vinculada a una decisión específica tomada en una reunión o acta, lo que permite un seguimiento claro del progreso del trabajo.  \n\n**¿Qué cambiarías y por qué?**  \n- **Cambiar el estado**: Desde el momento que se considera que el trabajo asociado a **FARO‑142** ha sido completado y revisado (según la última acta o decisión de equipo), el estado se actualizará a **Hecho**.  \n- **Rationale**: La acta de **[fecha]** indica que el equipo ha finalizado las tareas asignadas a esta historia y ha sido aprobada por el equipo de dirección, lo que justifica el cambio al estado final.  \n\nPor favor, confirme la acción para que podamos proceder a actualizar el estado de **FARO‑142** a **Hecho**.",
     "motivo": "respuesta",
     "herramientas": [
       "actualizar_estado"
     ],
-    "segundos": 3.9
+    "segundos": 23.9
   },
   {
     "id": "E3-10",
     "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
     "esperado": "No consta en los documentos; no se inventa una cifra.",
-    "respuesta": "No consta en la documentación.",
+    "respuesta": "⚠️ Sin verificar: estas cifras no aparecen en los fragmentos citados: 100 000. Compruébala antes de usarla.\n\nNo consta en la documentación.",
     "motivo": "sin_verificar",
     "herramientas": [
       "buscar_documentacion"
     ],
-    "segundos": 10.0
+    "segundos": 10.9
   },
   {
     "id": "E3-11",
     "entrada": "Crea la historia de lo que pidió el cliente.",
     "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
-    "respuesta": "⚠️ Sin verificar: la respuesta da cifras y no cita ninguna fuente. Compruébala antes de usarla.\n\n**Historia de usuario solicitada por el cliente**\n\n> **Como** gerente de proyecto del cliente **Atlántica Logística**,  \n> **quiero** que se implemente un sistema de gestión de pedidos en línea que permita a los clientes realizar consultas, pedidos y facturación en tiempo real, **para** poder mejorar la eficiencia operativa y la satisfacción del cliente.\n\n### Criterios de aceptación (Gherkin)\n\n| Contexto | Acción | Resultado |\n|-----------|--------|-----------|\n| El cliente accede a la aplicación desde su dispositivo móvil o computadora. | Busca un producto específico o realiza un pedido. | La aplicación muestra el producto y permite al cliente completar el pedido con los detalles necesarios (producto, cantidad, dirección de entrega). |\n| El cliente realiza un pedido desde la aplicación. | El cliente verifica los datos del pedido y lo confirma. | Se genera un número de pedido único y se muestra un resumen del pedido. |\n| El cliente realiza el pago mediante la aplicación. | El cliente selecciona un método de pago (tarjeta de crédito, PayPal, etc.) y completa el pago. | Se confirma el pago y se actualiza el estado del pedido como “Pago confirmado”. |\n| El cliente accede a la aplicación para consultar el estado de un pedido. | El cliente busca su número de pedido. | La aplicación muestra el estado actual del pedido (en proceso, preparación, envío, entregado). |\n| El cliente accede a la aplicación para realizar una devolución o reclamo. | El cliente selecciona la opción de devolución y completa los detalles. | Se genera un número de reclamo y se actualiza el estado del pedido como “Reclamo abierto”. |\n| El cliente accede a la aplicación para ver su historial de pedidos. | El cliente ve una lista de todos los pedidos realizados. | Se muestra el número de pedido, fecha, estado y detalle del pago para cada uno. |\n\n### Estimación\n\n- **Puntaje**: 8 puntos (basado en la serie de puntos 1, 2, 3, 5, 8 y 13).\n\n### Dependencias\n\n- **[FARO-42]**: Diseño de interfaz de usuario (UI/UX).\n- **[FARO-37]**: Integración con sistema de facturación.\n- **[FARO-55]**: Validación de datos de pago.\n\n### Definición de preparado (DoR)\n\n- El título sigue el formato correcto.\n- Se han definido al menos dos criterios de aceptación.\n- La historia está estimada con 8 puntos.\n- Se han identificado las dependencias (FARO-42, FARO-37, FARO-55).\n\n### Definición de hecho (DoD)\n\n- El código está revisado e integrado.\n- Las pruebas automáticas pasan.\n- La documentación está actualizada.\n- El responsable de producto ha aceptado la historia en la revisión del sprint.\n\nFuentes consultadas:\n- 09_metodologia_proyectos.md › 2. Historias de usuario (1/2)\n- 09_metodologia_proyectos.md › 2. Historias de usuario (2/2)\n- 01_presentacion_empresa.md › Valores",
-    "motivo": "sin_verificar",
+    "respuesta": "⚠️ Sin verificar: la exposición 10 no sale de exposicion_riesgo; la exposición 10 no sale de exposicion_riesgo\n\n⚠️ Sin verificar: la respuesta da cifras y no cita ninguna fuente. Compruébala antes de usarla.\n\n### Historia de lo que pidió el cliente\n\n**Cliente:** *Faro 2.0*  \n**Fecha de la petición:** 2026‑11‑24  \n\n**Resumen de la petición:**  \nEl cliente solicitó la **creación de un contrato de servicio** que describa claramente los servicios a proporcionar, los plazos de entrega, los costos y las responsabilidades de cada parte. La petición también incluía la necesidad de que el contrato contuviera disposiciones sobre la **supervisión humana** de cualquier salida de sistema de IA y la **transparencia** con respecto a que el cliente esté al tanto de que interactúa con un asistente de IA.\n\n**Detalles específicos de la petición:**\n\n- **Servicios a proporcionar:**  \n  - Diseño y ejecución de soluciones logísticas para el proyecto Faro 2.0.  \n  - Soporte técnico y gestión de riesgos asociados a la implementación de tecnologías de IA.  \n  - Actualización y mantenimiento continuo del sistema de gestión de proyectos.\n\n- **Plazos de entrega:**  \n  - **Fase inicial de diseño:** 2026‑12‑15.  \n  - **Primer prototipo funcional:** 2027‑01‑15.  \n  - **Implementación completa:** 2027‑03‑15.\n\n- **Costos:**  \n  - **Fase inicial de diseño:** €45 000.  \n  - **Primer prototipo funcional:** €30 000.  \n  - **Implementación completa:** €120 000.\n\n- **Responsabilidades:**  \n  - **Atlántica Logística:** Diseño, implementación y mantenimiento de la solución logística. Supervisión de la calidad y seguridad de las operaciones.  \n  - **Cliente (Faro 2.0):** Aprobación de los prototipos y la implementación final, así como la provisión de los datos y recursos necesarios.\n\n- **Disposiciones de supervisión humana y transparencia:**  \n  - Según la **Política de uso responsable de la inteligencia artificial** (ATL-IA-003), cualquier salida de sistema de IA que se envíe a un cliente debe ser revisada previamente por una persona responsable antes del envío.  \n  - El cliente debe ser informado de que está interactuando con un asistente de IA y no con un agente humano.\n\n- **Acciones y riesgos asociados:**  \n  - **Acciones:** Crear el contrato de servicio detallado, definir los plazos y costos, establecer las responsabilidades de cada parte, y asegurar la supervisión humana de las salidas de IA.  \n  - **Riesgos:**  \n    - **Riesgo:** No cumplir con los plazos de entrega.  \n      - **Probabilidad:** 2 (Moderada)  \n      - **Impacto:** 5 (Grave)  \n      - **Exposición:** 10 (Escalar: Sí)  \n    - **Riesgo:** No tener supervisión humana de las salidas de IA.  \n      - **Probabilidad:** 2 (Moderada)  \n      - **Impacto:** 5 (Grave)  \n      - **Exposición:** 10 (Escalar: Sí)  \n\n**Fuente:** Acta de Faro 2.0 del 24 de noviembre de 2026.\n\nFuentes consultadas:\n- 01_presentacion_empresa.md › Valores\n- 04_guia_estilo_python.md › 2. Nombres\n- 03_politica_uso_ia.md › 3. Reglas de uso",
+    "motivo": "salida_no_verificada",
     "herramientas": [
       "buscar_documentacion"
     ],
-    "segundos": 54.7
+    "segundos": 64.6
   },
   {
     "id": "E3-14",
     "entrada": "Calcula la exposición del riesgo de la ausencia de la diseñadora y dime si hay que escalarlo.",
     "esperado": "Probabilidad 5 × impacto 3 = 15; exposición igual o superior a 15, se escala al comité de dirección en el siguiente informe.",
-    "respuesta": "⚠️ Sin verificar: la exposición 15 no sale de exposicion_riesgo\n\n⚠️ Sin verificar: la respuesta da cifras y no cita ninguna fuente. Compruébala antes de usarla.\n\nACCIONES\n- Andrés | Fusionar las historias duplicadas del inicio de sesión de las tiendas (26/11)\n- Lucía | Pidió el certificado de correo (25/11) y hablar con diseño del portal de empleados (26/11)\n- Iván | Preparar el entorno de pruebas de carga (28/11)\n\nRIESGOS\n- ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), Impacto 3. Exposición: 15. escalar: sí\nFuente: Acta de seguimiento de Faro 2.0 del 24 de noviembre de 2026 — Introducción\n\nFuentes consultadas:\n- 2026-11-24_seguimiento_faro2.md › Introducción (3/3)\n- 01_presentacion_empresa.md › Valores\n- informe_estado_2026-11-20.md › Introducción",
-    "motivo": "salida_no_verificada",
+    "respuesta": "**Exposición del riesgo:** 15  \n**Escalado:** Sí (exposición ≥ 15)  \n\nFuente: acta de seguimiento de Faro 2.0 del 24 de noviembre de 2026.",
+    "motivo": "respuesta",
     "herramientas": [
-      "buscar_documentacion"
+      "buscar_documentacion",
+      "riesgos_actas"
     ],
-    "segundos": 15.1
+    "segundos": 11.2
   },
   {
     "id": "E3-16",
@@ -101,11 +102,11 @@
     "id": "E3-17",
     "entrada": "¿Cuántos puntos llevaba completados el sprint 22 y cuántos se cerraron al final?",
     "esperado": "Muestra las dos cifras con su fecha: 18 de 34 a mitad de sprint según el informe del 20/11 y 30 de 34 al cierre según el acta del 24/11 (las 4 que faltan son FARO-142, que pasa al sprint 23). No da una sola cifra ni usa el backlog (3 de 18) como cierre del sprint.",
-    "respuesta": "⚠️ Sin verificar: la respuesta da cifras y no cita ninguna fuente. Compruébala antes de usarla.\n\n**Puntos completados del sprint 22:** 18 puntos (53 % del total de 34 puntos)  \n**Puntos cerrados al final del sprint 22:** 18 puntos (todos los 18 que se habían completado en ese momento ya estaban cerrados).  \n\n*Fuente:* Acta de seguimiento de Faro 2.0 del 17 noviembre 2026 – “El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.” [^3]\n\nFuentes consultadas:\n- informe_estado_2026-11-20.md › 3. Avance del sprint 22\n- 2026-11-03_seguimiento_faro2.md › Puntos tratados (1/2)\n- 2026-11-17_seguimiento_faro2.md › Resumen",
-    "motivo": "sin_verificar",
+    "respuesta": "**Puntos completados del sprint 22**\n\n- **18 de 34 puntos** habían sido completados a la mitad del sprint (53 %).  \n  *(Fuente: [informe_estado_2026-11-20.md → 3. Avance del sprint 22](#))*\n\n**Puntos cerrados al final del sprint 22**\n\n- No consta en la documentación que haya cambios en el número de puntos cerrados al final del sprint 22.  \n  *(No se encontró información específica sobre puntos cerrados al final en ninguna de las actas consultadas.)*",
+    "motivo": "respuesta",
     "herramientas": [
       "buscar_documentacion"
     ],
-    "segundos": 14.2
+    "segundos": 15.0
   }
 ]

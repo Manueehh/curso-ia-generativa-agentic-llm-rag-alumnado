@@ -9,6 +9,9 @@ __pycache__/
 
 # Generado al trabajar (se regenera con la ingesta)
 indices/
+!trazas/
+trazas/pmo_actas.jsonl
+trazas/test_*.jsonl
 # trazas/ y salidas/ NO se ignoran: son entregables (prácticas 8, 12 y 13).
 # Subid solo las trazas y salidas que citéis en la documentación; borrad las de prueba.
 *.log
