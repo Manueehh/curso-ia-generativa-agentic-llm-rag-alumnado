@@ -33,31 +33,67 @@ class Estado(TypedDict, total=False):
 def nodo_investigador(estado: Estado, buscar: Callable[[str], str]) -> dict:
     """Busca con ``buscar(pregunta)`` y pide al LLM unas notas con los datos relevantes y su fuente.
     Devuelve ``{"notas": ..., "iteraciones": 0}``."""
-    raise NotImplementedError("Completa este bloque")
+    pregunta = estado["pregunta"]
+    fragmentos = buscar(pregunta)
+    notas = llm.chat(
+        f"Pregunta: {pregunta}\n\nFragmentos encontrados:\n{fragmentos}",
+        sistema="Extrae unas notas breves con los datos relevantes y la fuente de cada dato.",
+        temperatura=0,
+    )
+    return {"notas": notas, "iteraciones": 0}
 
 
 def nodo_redactor(estado: Estado) -> dict:
     """Redacta la respuesta a partir de las notas. Si hay una revisión anterior no aprobada, la incluye
     en el prompt como «Correcciones del revisor: …». Devuelve ``{"borrador": ...}``."""
-    raise NotImplementedError("Completa este bloque")
+    partes = [f"Pregunta: {estado['pregunta']}", f"Notas:\n{estado['notas']}"]
+    if estado.get("revision") and not estado.get("aprobado", False):
+        partes.append(f"Borrador anterior:\n{estado.get('borrador', '')}")
+        partes.append(f"Correcciones del revisor: {estado['revision']}")
+    borrador = llm.chat(
+        "\n\n".join(partes),
+        sistema="Redacta una respuesta clara y fiel a las notas, citando las fuentes.",
+        temperatura=0,
+    )
+    return {"borrador": borrador}
 
 
 def nodo_revisor(estado: Estado) -> dict:
     """Compara el borrador con las notas. El LLM debe responder «APROBADO» o una lista de correcciones.
     Devuelve ``{"revision": texto, "aprobado": texto empieza por APROBADO (sin distinguir mayúsculas),
     "iteraciones": iteraciones + 1}``."""
-    raise NotImplementedError("Completa este bloque")
+    texto = llm.chat(
+        f"Pregunta: {estado['pregunta']}\n\nNotas:\n{estado['notas']}\n\nBorrador:\n{estado['borrador']}",
+        sistema="Compara el borrador con las notas. Si es fiel y cita la fuente, responde exactamente APROBADO; si no, indica las correcciones.",
+        temperatura=0,
+    )
+    aprobado = texto.strip().upper().startswith("APROBADO")
+    return {
+        "revision": texto,
+        "aprobado": aprobado,
+        "iteraciones": estado.get("iteraciones", 0) + 1,
+    }
 
 
 def siguiente(estado: Estado) -> str:
     """Arista condicional tras el revisor: ``END`` si está aprobado o si ``iteraciones >= MAX_REVISIONES``;
     si no, ``"redactor"``."""
-    raise NotImplementedError("Completa este bloque")
+    if estado.get("aprobado") or estado.get("iteraciones", 0) >= MAX_REVISIONES:
+        return END
+    return "redactor"
 
 
 def construir_grafo(buscar: Callable[[str], str]):
     """Grafo: START → investigador → redactor → revisor → (siguiente). Devuelve el grafo compilado."""
-    raise NotImplementedError("Completa este bloque")
+    grafo = StateGraph(Estado)
+    grafo.add_node("investigador", lambda estado: nodo_investigador(estado, buscar))
+    grafo.add_node("redactor", nodo_redactor)
+    grafo.add_node("revisor", nodo_revisor)
+    grafo.add_edge(START, "investigador")
+    grafo.add_edge("investigador", "redactor")
+    grafo.add_edge("redactor", "revisor")
+    grafo.add_conditional_edges("revisor", siguiente, {"redactor": "redactor", END: END})
+    return grafo.compile()
 
 
 def ejecutar(pregunta: str, buscar: Callable[[str], str]) -> Estado:
