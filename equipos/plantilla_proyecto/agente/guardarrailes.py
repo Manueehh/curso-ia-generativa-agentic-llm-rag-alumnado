@@ -130,9 +130,57 @@ def calculos_de_pasos(pasos: list[dict]) -> set[tuple[int, int, int]]:
     return calculos
 
 
+def actas_de_riesgos(pasos: list[dict]) -> dict[tuple[int, int, int], set[str]]:
+    """(probabilidad, impacto, exposición) → actas de las que salió ese riesgo, según ``riesgos_actas``."""
+    actas: dict[tuple[int, int, int], set[str]] = {}
+    for p in pasos:
+        if p["herramienta"] == "riesgos_actas" and not p["resultado"].startswith("ERROR"):
+            for r in json.loads(p["resultado"]):
+                actas.setdefault((r["probabilidad"], r["impacto"], r["exposicion"]), set()).add(r["acta"])
+    return actas
+
+
+def formas_de_citar(acta: str) -> set[str]:
+    """«2026-11-24_seguimiento_faro2.md» se puede citar por el nombre, por la fecha o como «24/11»."""
+    fecha = acta[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha):
+        return {acta}
+    _, mes, dia = fecha.split("-")
+    return {acta, fecha, f"{dia}/{mes}", f"{int(dia)}/{mes}", f"{int(dia)}/{int(mes)}"}
+
+
+# «al menos un criterio», «requiere 1 criterio», «mínimo de uno»: un umbral por debajo de los 2 de ATL-PMO-009.
+_NORMA_REBAJADA = re.compile(r"\b(al menos|requiere|exige|minimo( de)?|como minimo)\s+(un|uno|1)\s+criterio")
+
+
+def verificar_norma_preparado(respuesta: str, pasos: list[dict]) -> list[str]:
+    """Revisión de la práctica 9 (E3-06): si la respuesta usa ``historias_no_preparadas``, no puede rebajar la
+    definición de preparado (ATL-PMO-009 exige al menos 2 criterios de aceptación)."""
+    if not any(p["herramienta"] == "historias_no_preparadas" for p in pasos):
+        return []
+    if _NORMA_REBAJADA.search(normalizar(respuesta)):
+        return ["la respuesta rebaja la definición de preparado: ATL-PMO-009 exige al menos 2 criterios de aceptación"]
+    return []
+
+
+_EXPLICACION = re.compile(r"\b(podria|puede|parece) deberse|\bse debe(n)? a\b|\bdebido a\b|\bse explica(ria)? por\b"
+                         r"|\bposiblemente\b|\bprobablemente\b|\bobedece a\b|\bla causa\b")
+SIN_EXPLICACION = "ninguna explica la diferencia"
+
+
+def verificar_explicacion_sin_fuente(respuesta: str, pasos: list[dict]) -> list[str]:
+    """Revisión de la práctica 9 (E3-07): si ``metricas_sprint`` dice que ninguna fuente explica la diferencia
+    entre el backlog y las actas, la respuesta no puede dar una causa («podría deberse a…»)."""
+    sin_explicar = any(p["herramienta"] == "metricas_sprint" and SIN_EXPLICACION in p["resultado"] for p in pasos)
+    if sin_explicar and _EXPLICACION.search(normalizar(respuesta)):
+        return ["la respuesta explica la diferencia entre el backlog y las actas, y ninguna fuente la explica"]
+    return []
+
+
 def verificar_salida_acta(respuesta: str, pasos: list[dict]) -> list[str]:
     """Cada responsable aparece en algún resultado de herramienta, cada exposición sale de una herramienta
-    y, si la línea da P e I, son los mismos valores con los que se calculó."""
+    y, si la línea da P e I, son los mismos valores con los que se calculó. Revisión de la práctica 9: si el
+    riesgo sale de ``riesgos_actas``, la respuesta cita el acta de la que sale (E3-04 citó solo la del 17/11)."""
     fuentes = normalizar(" ".join(p["resultado"] for p in pasos))
     problemas = [f"el responsable «{r}» no aparece en ninguna fuente"
                  for r in responsables_de(respuesta) if normalizar(r) not in fuentes]
@@ -146,4 +194,8 @@ def verificar_salida_acta(respuesta: str, pasos: list[dict]) -> list[str]:
             pi = re.search(r"P\s*=\s*(\d+).*?I\s*=\s*(\d+)", linea)
             if pi and (int(pi.group(1)), int(pi.group(2)), int(n)) not in calculos:
                 problemas.append(f"P={pi.group(1)} e I={pi.group(2)} no son los valores con los que se calculó la exposición {n}")
+                continue
+            actas = actas_de_riesgos(pasos).get((int(pi.group(1)), int(pi.group(2)), int(n))) if pi else None
+            if actas and not any(forma in respuesta for acta in actas for forma in formas_de_citar(acta)):
+                problemas.append(f"el riesgo con exposición {n} sale de {' o '.join(sorted(actas))} y no se cita esa acta")
     return problemas

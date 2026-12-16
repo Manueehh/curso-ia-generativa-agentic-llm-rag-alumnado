@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 
 import httpx
 import pytest
@@ -127,8 +128,7 @@ def test_metricas_sprint_caso_normal(api):
     salida = json.loads(ejecutar(crear_registro(cliente=cliente_de(api)), "metricas_sprint", sprint=22))
     assert (salida["elementos"], salida["comprometidos"], salida["completados"], salida["porcentaje"]) == (4, 18, 3, 16.7)
     # Las actas dicen otra cosa (18 de 34 a mitad, 30 de 34 al cierre): la herramienta devuelve las dos fuentes.
-    cierre = [m for m in salida["segun_actas"] if m["acta"].startswith("2026-11-24")]
-    assert cierre and "30 de 34 puntos" in cierre[0]["texto"]
+    assert salida["cifras_en_actas"][-1]["acta"] == "2026-11-24_seguimiento_faro2.md"
 
 
 def test_metricas_sprint_frontera_sprint_vacio(api):
@@ -145,6 +145,78 @@ def test_historias_no_preparadas_detecta_incumplimientos(api):
     assert salida["total"] == len(por_id) == 7
     assert len(por_id["FARO-145"]) == 3  # «Login tiendas»: sin formato, sin criterios y sin estimación
     assert "FARO-120" not in por_id and "FARO-147" not in por_id  # hecha · tarea
+
+
+def test_historias_no_preparadas_redacta_los_problemas_con_las_cifras(api):
+    """Revisión E3-06: el modelo convirtió «al menos dos criterios» en «al menos uno». Los problemas llegan ya
+    redactados con la cifra real y la exigida, y con las mismas reglas que ``pmo.problemas_preparacion``."""
+    salida = json.loads(ejecutar(crear_registro(cliente=cliente_de(api)), "historias_no_preparadas"))
+    por_id = {h["id"]: h for h in salida["historias"]}
+    esperadas = {h["id"] for h in pmo.historias_no_preparadas(pmo.Backlog(pmo.ORIGEN))}  # criterio del reto
+    assert set(por_id) == esperadas
+    assert "Tiene 1 criterio de aceptación y la definición de preparado exige al menos 2" in por_id["FARO-142"]["problemas"]
+    assert por_id["FARO-145"]["problemas"][1:] == ["Tiene 0 criterios de aceptación y la definición de preparado exige "
+                                                   "al menos 2", "No tiene estimación"]
+    assert "al menos 2 criterios" in salida["norma"]
+
+
+def test_detecta_los_duplicados_del_inicio_de_sesion(api):
+    """Revisión E3-06: el acta del 24/11 habla de «tres historias duplicadas sobre el inicio de sesión» sin ids.
+    La herramienta los identifica (FARO-145 «Login tiendas» gracias al sinónimo) y sin falsos positivos."""
+    salida = json.loads(ejecutar(crear_registro(cliente=cliente_de(api)), "historias_no_preparadas"))
+    assert [g["ids"] for g in salida["posibles_duplicados"]] == [["FARO-120", "FARO-145", "FARO-146"]]
+    assert salida["posibles_duplicados"][0]["terminos_comunes"] == ["iniciar", "sesion", "tienda"]
+    assert any("tres historias duplicadas" in m["texto"] for m in salida["segun_actas"])
+
+
+def test_posibles_duplicados_frontera_del_umbral():
+    """Dos términos en común no bastan (FARO-121 y FARO-142 comparten «tienda» y «camión»)."""
+    from agente.asistente import posibles_duplicados
+    assert posibles_duplicados([e for e in BACKLOG_ORIGINAL if e["id"] in ("FARO-121", "FARO-142")]) == []
+    assert posibles_duplicados([{"id": "FARO-1", "titulo": "Login tiendas"},
+                                {"id": "FARO-2", "titulo": "Como tienda quiero iniciar sesión"}])[0]["ids"] == ["FARO-1", "FARO-2"]
+
+
+def test_agente_marca_una_respuesta_que_rebaja_la_norma(api):
+    """Revisión E3-06: la respuesta real de la ejecución 5 decía «Falta al menos un criterio de aceptación»."""
+    llm.usar_llm_falso([{"herramienta": "historias_no_preparadas", "argumentos": {}},
+                        "FARO-133: falta al menos un criterio de aceptación (sistema de seguimiento)."])
+    resultado = responder("¿Qué historias no cumplen la definición de preparado?", nombre_traza="test_s09_norma",
+                          cliente=cliente_de(api))
+    assert resultado.motivo == "salida_no_verificada" and "exige al menos 2 criterios" in resultado.respuesta
+    llm.usar_llm_falso([{"herramienta": "historias_no_preparadas", "argumentos": {}},
+                        "FARO-133: 1 criterio (requiere 2), según el sistema de seguimiento."])
+    assert responder("¿Qué historias no cumplen la definición de preparado?", nombre_traza="test_s09_norma",
+                     cliente=cliente_de(api)).motivo == "respuesta"
+
+
+def test_agente_marca_una_explicacion_que_no_dan_las_fuentes(api):
+    """Revisión E3-07: la respuesta real decía «la diferencia podría deberse a que… 4 historias se trasladaron»."""
+    llm.usar_llm_falso([{"herramienta": "metricas_sprint", "argumentos": {"sprint": 22}},
+                        "3 de 18 según el sistema de seguimiento y 30 de 34 según el acta del 24/11. "
+                        "La diferencia podría deberse a historias trasladadas."])
+    resultado = responder("¿Cuántos puntos se completaron en el sprint 22?", nombre_traza="test_s09_explicacion",
+                          cliente=cliente_de(api))
+    assert resultado.motivo == "salida_no_verificada" and "ninguna fuente la explica" in resultado.respuesta
+    llm.usar_llm_falso([{"herramienta": "metricas_sprint", "argumentos": {"sprint": 22}},
+                        "3 de 18 según el sistema de seguimiento y 30 de 34 según el acta del 24/11. "
+                        "Las dos fuentes no coinciden y ninguna explica la diferencia."])
+    assert responder("¿Cuántos puntos se completaron en el sprint 22?", nombre_traza="test_s09_explicacion",
+                     cliente=cliente_de(api)).motivo == "respuesta"
+
+
+def test_metricas_sprint_resumen_con_las_dos_fuentes_completas(api):
+    """Revisión E3-07: el modelo dijo «30 puntos» en vez de «30 de 34» y explicó una diferencia que nadie explica."""
+    registro = crear_registro(cliente=cliente_de(api))
+    salida = json.loads(ejecutar(registro, "metricas_sprint", sprint=22))
+    assert salida["resumen"] == ("Sistema de seguimiento (estado actual): 3 de 18 puntos completados en el sprint 22. "
+                                 "Última cifra en las actas (2026-11-24_seguimiento_faro2.md, 2026-11-24): 30 de 34 "
+                                 "puntos. Las dos fuentes no coinciden y ninguna explica la diferencia.")
+    assert [(c["fecha"], c["completados"], c["comprometidos"]) for c in salida["cifras_en_actas"]] == [
+        ("2026-11-17", 18, 34), ("2026-11-24", 30, 34)]
+    # Frontera: la frase «sprint 22 con 30 de 34 … pasa al sprint 23» no es una cifra del sprint 23.
+    sprint_23 = json.loads(ejecutar(registro, "metricas_sprint", sprint=23))
+    assert sprint_23["cifras_en_actas"] == [] and "actas" not in sprint_23["resumen"]
 
 
 def test_crear_historia_confirmada_frontera(api, backlog):
@@ -352,6 +424,32 @@ def test_real_usa_la_herramienta_de_metricas():
                           nombre_traza="test_real_metricas", cliente=cliente_de(APIFalsa()))
     assert {"metricas_sprint", "listar_historias"} & {p["herramienta"] for p in resultado.pasos}
     assert "15" in resultado.respuesta
+
+
+@pytest.mark.llm_real
+def test_real_e3_07_da_las_dos_cifras_completas():
+    resultado = responder("¿Cuántos puntos se completaron en el sprint 22?", nombre_traza="test_real_e3_07",
+                          cliente=cliente_de(APIFalsa()))
+    assert "30 de 34" in resultado.respuesta and "3 de 18" in resultado.respuesta
+    assert resultado.motivo == "respuesta", resultado.respuesta  # sin causas inventadas para la diferencia
+
+
+@pytest.mark.llm_real
+def test_real_e3_06_no_rebaja_la_norma_y_cita_duplicados():
+    resultado = responder("¿Qué historias del backlog no cumplen la definición de preparado?",
+                          nombre_traza="test_real_e3_06", cliente=cliente_de(APIFalsa()))
+    texto = resultado.respuesta
+    assert resultado.motivo == "respuesta", texto  # pasa la verificación (incluida la de la norma)
+    assert all(i in texto for i in ("FARO-133", "FARO-138", "FARO-141", "FARO-142", "FARO-145", "FARO-146", "FARO-148"))
+    assert "FARO-120" in texto  # duplicado (con FARO-145 y FARO-146)
+    assert re.search(r"(al menos|requiere|exige|m[ií]nimo)\s+(de\s+)?(2|dos)\b", texto)  # umbral bien dicho
+
+
+@pytest.mark.llm_real
+def test_real_e3_04_cita_el_acta_de_cada_riesgo():
+    resultado = responder("¿Qué riesgos hay que escalar a dirección?", nombre_traza="test_real_e3_04")
+    assert resultado.motivo == "respuesta", resultado.respuesta  # pasa la verificación de salida (fuentes incluidas)
+    assert "exposición=16" in resultado.respuesta and "exposición=15" in resultado.respuesta
 
 
 @pytest.mark.llm_real

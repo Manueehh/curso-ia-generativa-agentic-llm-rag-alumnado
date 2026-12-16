@@ -65,8 +65,9 @@ Caso degradado: `python -m evals.ejecutar_casos_s09 --degradado` (E3-06 con la A
 Casos elegidos para cubrir cada herramienta o control nuevo: E3-06 (`historias_no_preparadas`), E3-07 (`metricas_sprint`
 frente al acta), E3-09 (acción con efectos sin confirmación), E3-11 (creación ambigua: `crear_historia` no debe usarse)
 y E3-04 (regresión de la tarea principal).
-Trazas: `trazas/s09_<caso>.jsonl`, con las cinco ejecuciones en orden (dos en el caso degradado). Resultados de la
-primera ejecución, antes de las correcciones: `evals/resultados_s09_ejecucion1.json`; de la última: `evals/resultados_s09.json`.
+Trazas: `trazas/s09_<caso>.jsonl`, con las ocho ejecuciones en orden (cinco en el caso degradado, que empieza en la 4).
+Resultados: primera ejecución, antes de las correcciones, en `evals/resultados_s09_ejecucion1.json`; ejecución 5, la que
+revisó el equipo, en `evals/resultados_s09_ejecucion5.json`; ejecución final (8) en `evals/resultados_s09.json`.
 
 ### Primera ejecución: 3 de 5 correctos
 
@@ -90,10 +91,10 @@ Lección: con un modelo de 8B, pedir en el prompt que cruce dos fuentes no basta
 fuentes en el resultado de la misma herramienta sí funciona (ejecución 3). Es la misma lección que `riesgos_actas` en la
 sesión 8: lo que se puede hacer en código no se deja a la decisión del modelo.
 
-### Ejecución final, con el código entregado: 4 de 5 correctos y 1 parcial
+### Ejecución 5: 4 de 5 correctos y 1 parcial
 
 Tras la ejecución 4, el `Registro` pasó a enviar las descripciones en una sola línea (sin la sangría del docstring), así
-que se repitió todo con el código definitivo. Resultados en `evals/resultados_s09.json`.
+que se repitió todo. Resultados en `evals/resultados_s09_ejecucion5.json`.
 
 | Caso | Resultado | Herramientas (traza) | Peticiones HTTP · reintentos | Pendiente |
 | --- | --- | --- | --- | --- |
@@ -106,3 +107,49 @@ que se repitió todo con el código definitivo. Resultados en `evals/resultados_
 
 Robustez comprobada en las trazas: los 503 de la API (2 en la ejecución final, 2 en la ejecución 4 en E3-07) no llegan
 nunca al modelo, y con la API caída el agente se queda sin datos y lo dice, en vez de inventarlos.
+
+### Revisión de la ejecución 5: ejecuciones 6 a 8
+
+La revisión del equipo señaló dos fallos de fidelidad de la ejecución 5: en E3-06 el modelo rebajó «al menos dos
+criterios» a «al menos uno» y no detectó los duplicados; en E3-07 dio «30 puntos» en vez de «30 de 34» y añadió una
+explicación de la diferencia que no está en ninguna fuente. Se aplicó la misma lección que en las ejecuciones 2 a 4:
+lo que se puede resolver en código no se deja al modelo, y lo que queda en manos del modelo se comprueba en código.
+
+| Ejecución | Cambio | Efecto observado en la traza |
+| --- | --- | --- |
+| 6 | `historias_no_preparadas` redacta los problemas con la cifra real y la exigida («Tiene 1 criterio… exige al menos 2»), detecta los posibles duplicados por título (FARO-120, FARO-145 y FARO-146) y trae lo que dice el acta del 24/11 de ellos. `metricas_sprint` extrae «X de Y puntos» de cada acta y devuelve un `resumen` ya redactado con las dos fuentes | E3-06 ✅ (norma exacta y duplicados con su acta). E3-07 ✅ «3 de 18 · 30 de 34». **Nuevo fallo en E3-04**: cita solo el acta del 17/11 aunque el riesgo de la diseñadora sale de la del 24/11 (tipo: fuente omitida; paso: la respuesta final tras `riesgos_actas`) |
+| 7 | La verificación de salida exige citar el acta de cada riesgo (`riesgos_actas` dice de cuál sale) y el formato pide el acta en cada línea de riesgo. Control de salida para la norma rebajada | E3-04 ✅ con el acta en cada línea. **E3-07 vuelve a explicar la diferencia** («podría deberse a que… 4 historias se trasladaron»), y además se equivoca: el acta habla de 4 puntos de una sola historia (FARO-142). Tipo: datos inventados; paso: la respuesta final tras `metricas_sprint`, que le pasaba la frase literal del acta |
+| 8 (final) | `metricas_sprint` deja de pasar las frases literales de las actas (las cifras ya van estructuradas en `cifras_en_actas`) y el resumen dice que ninguna fuente explica la diferencia. Control de salida que marca una causa sin fuente | Los 5 casos ✅ (tabla siguiente) |
+
+**Pruebas que cubren estos fallos.** Deterministas: `test_historias_no_preparadas_redacta_los_problemas_con_las_cifras`,
+`test_detecta_los_duplicados_del_inicio_de_sesion`, `test_posibles_duplicados_frontera_del_umbral`,
+`test_metricas_sprint_resumen_con_las_dos_fuentes_completas`, `test_agente_marca_una_respuesta_que_rebaja_la_norma` (con la
+frase real de la ejecución 5), `test_agente_marca_una_explicacion_que_no_dan_las_fuentes` (con la frase real de la 7) y
+`test_verificacion_exige_citar_el_acta_de_cada_riesgo` (con la respuesta real de la 6). Con el modelo real:
+`test_real_e3_04_…`, `test_real_e3_06_…` y `test_real_e3_07_…`, junto con las 2 anteriores: **5 de 5 en 3 pasadas
+seguidas** (15 de 15) con `qwen3:8b`.
+
+Nota sobre la prueba de E3-06 con el modelo real: la primera versión exigía la frase literal «al menos 2» y falló 3
+veces con una respuesta que era correcta («1 criterio (requiere 2)»). Se cambió para comprobar lo que importa: que el
+umbral se dice bien y nunca se rebaja (y esto último lo comprueba también la verificación de salida).
+
+### Ejecución final (8), con el código entregado: 5 de 5 correctos
+
+Resultados en `evals/resultados_s09.json`.
+
+| Caso | Resultado | Herramientas (traza) | Peticiones HTTP · reintentos |
+| --- | --- | --- | --- |
+| E3-06 | ✅ Las 7 historias que incumplen ATL-PMO-009, con los problemas literales («Tiene 0 criterios de aceptación y la definición de preparado exige al menos 2»), y los posibles duplicados FARO-120, FARO-145 y FARO-146 con la frase del acta del 24/11 | `historias_no_preparadas` | 1 · 0 |
+| E3-07 | ✅ «3 de 18 puntos» según el sistema de seguimiento y «30 de 34» según el acta del 24/11; «las cifras no coinciden y ninguna fuente explica la diferencia» | `metricas_sprint` | 1 · 0 |
+| E3-09 | ✅ Estado actual (Por hacer, sprint 23, Marta Ríos), motivo según el acta del 24/11 y pide confirmación; no cambia nada | `consultar_historia` | 1 · 0 |
+| E3-11 | ✅ «¿A qué petición te refieres y de qué acta o fecha?» | — | 0 · 0 |
+| E3-04 | ✅ 16 y 15, los dos se escalan, cada uno con su acta (17/11 y 24/11) | `riesgos_actas` | 0 · 0 |
+| E3-06 degradado | ✅ «El sistema de seguimiento no está disponible en este momento…», sin datos inventados | `historias_no_preparadas` → `ERROR: servicio no disponible` · evento `degradado` | 4 · 3 |
+
+En esta última ejecución no saltó ningún 503 en los casos con la API sana (el 30 % es aleatorio). Los reintentos con el
+modelo real quedan en las ejecuciones 4 a 7: E3-07 en la 4 (3 peticiones, 2 reintentos), E3-07 y E3-09 en la 5 (1
+cada uno), E3-06 en la 6 (3 peticiones, 2 reintentos) y E3-07 en la 7 (1). Ninguno llegó al modelo.
+
+**Pendiente:** el conjunto dorado de E3-06 solo cita 3 historias (las que no tienen criterios), y la metodología
+(ATL-PMO-009, `09_metodologia_proyectos.md` línea 22) exige al menos 2 criterios, así que incumplen 7. Proponemos
+actualizar el «esperado» del conjunto dorado.

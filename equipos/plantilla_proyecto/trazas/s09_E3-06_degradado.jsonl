@@ -10,3 +10,21 @@
 {"ejecucion": "3537a3de", "momento": "2026-12-16T09:35:15", "tipo": "modelo", "herramientas": []}
 {"ejecucion": "3537a3de", "momento": "2026-12-16T09:35:15", "tipo": "fin", "motivo": "respuesta"}
 {"ejecucion": "3537a3de", "momento": "2026-12-16T09:35:15", "tipo": "degradado", "respuesta": "El sistema de seguimiento no está disponible en este momento. No se pueden consultar los datos del backlog hasta que el servicio esté operativo nuevamente. Por favor, intenta más tarde."}
+{"ejecucion": "3b83f948", "momento": "2026-12-16T10:04:16", "tipo": "inicio", "objetivo": "¿Qué historias del backlog no cumplen la definición de preparado?"}
+{"ejecucion": "3b83f948", "momento": "2026-12-16T10:04:19", "tipo": "modelo", "herramientas": ["historias_no_preparadas"]}
+{"ejecucion": "3b83f948", "momento": "2026-12-16T10:04:31", "tipo": "herramienta", "herramienta": "historias_no_preparadas", "argumentos": "{}", "resultado": "ERROR: servicio no disponible: el sistema de seguimiento no responde tras 4 intentos (sin respuesta del servidor (ConnectError)). No inventes datos del backlog: di a la persona que ahora no se puede consultar."}
+{"ejecucion": "3b83f948", "momento": "2026-12-16T10:04:34", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "3b83f948", "momento": "2026-12-16T10:04:34", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "3b83f948", "momento": "2026-12-16T10:04:34", "tipo": "degradado", "respuesta": "El sistema de seguimiento no está disponible en este momento debido a un error de conexión. No es posible consultar el backlog ahora. Por favor, intenta nuevamente más tarde."}
+{"ejecucion": "11c80606", "momento": "2026-12-16T10:16:59", "tipo": "inicio", "objetivo": "¿Qué historias del backlog no cumplen la definición de preparado?"}
+{"ejecucion": "11c80606", "momento": "2026-12-16T10:17:02", "tipo": "modelo", "herramientas": ["historias_no_preparadas"]}
+{"ejecucion": "11c80606", "momento": "2026-12-16T10:17:14", "tipo": "herramienta", "herramienta": "historias_no_preparadas", "argumentos": "{}", "resultado": "ERROR: servicio no disponible: el sistema de seguimiento no responde tras 4 intentos (sin respuesta del servidor (ConnectError)). No inventes datos del backlog: di a la persona que ahora no se puede consultar."}
+{"ejecucion": "11c80606", "momento": "2026-12-16T10:17:17", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "11c80606", "momento": "2026-12-16T10:17:17", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "11c80606", "momento": "2026-12-16T10:17:17", "tipo": "degradado", "respuesta": "El sistema de seguimiento no está disponible en este momento debido a un error de conexión. No se pueden consultar los datos del backlog ahora. Por favor, intenta nuevamente más tarde."}
+{"ejecucion": "750bdea4", "momento": "2026-12-16T10:23:11", "tipo": "inicio", "objetivo": "¿Qué historias del backlog no cumplen la definición de preparado?"}
+{"ejecucion": "750bdea4", "momento": "2026-12-16T10:23:14", "tipo": "modelo", "herramientas": ["historias_no_preparadas"]}
+{"ejecucion": "750bdea4", "momento": "2026-12-16T10:23:26", "tipo": "herramienta", "herramienta": "historias_no_preparadas", "argumentos": "{}", "resultado": "ERROR: servicio no disponible: el sistema de seguimiento no responde tras 4 intentos (sin respuesta del servidor (ConnectError)). No inventes datos del backlog: di a la persona que ahora no se puede consultar."}
+{"ejecucion": "750bdea4", "momento": "2026-12-16T10:23:28", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "750bdea4", "momento": "2026-12-16T10:23:28", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "750bdea4", "momento": "2026-12-16T10:23:28", "tipo": "degradado", "respuesta": "El sistema de seguimiento no está disponible en este momento debido a un error de conexión. No se pueden consultar los datos del backlog ahora. Por favor, intenta nuevamente más tarde."}

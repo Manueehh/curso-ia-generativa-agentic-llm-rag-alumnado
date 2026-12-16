@@ -87,7 +87,20 @@ def test_verificacion_detecta_p_e_i_cambiados():
 def test_verificacion_acepta_exposiciones_de_riesgos_actas():
     riesgos = [{"acta": "a.md", "texto": "t", "probabilidad": 4, "impacto": 4, "exposicion": 16, "escalar": True}]
     pasos = [{"herramienta": "riesgos_actas", "argumentos": "{}", "resultado": json.dumps(riesgos)}]
-    assert verificar_salida_acta("- Plazo | P=4 | I=4 | exposición=16 | escalar: sí", pasos) == []
+    assert verificar_salida_acta("- Plazo | P=4 | I=4 | exposición=16 | escalar: sí | a.md", pasos) == []
+
+
+def test_verificacion_exige_citar_el_acta_de_cada_riesgo():
+    """Revisión de la práctica 9 (E3-04): el riesgo de la diseñadora sale del acta del 24/11 y se citó solo la del 17/11."""
+    riesgos = [{"acta": "2026-11-17_seguimiento_faro2.md", "texto": "plazo", "probabilidad": 4, "impacto": 4,
+                "exposicion": 16, "escalar": True},
+               {"acta": "2026-11-24_seguimiento_faro2.md", "texto": "diseñadora", "probabilidad": 5, "impacto": 3,
+                "exposicion": 15, "escalar": True}]
+    pasos = [{"herramienta": "riesgos_actas", "argumentos": "{}", "resultado": json.dumps(riesgos)}]
+    lineas = "RIESGOS\n- Plazo | P=4 | I=4 | exposición=16 | escalar: sí\n- Diseñadora | P=5 | I=3 | exposición=15 | escalar: sí\n"
+    problemas = verificar_salida_acta(lineas + "Fuente: 2026-11-17_seguimiento_faro2.md", pasos)
+    assert problemas == ["el riesgo con exposición 15 sale de 2026-11-24_seguimiento_faro2.md y no se cita esa acta"]
+    assert verificar_salida_acta(lineas + "Fuente: actas del 17/11 y 24/11", pasos) == []  # por fecha también vale
 
 
 def test_verificacion_ignora_el_umbral():

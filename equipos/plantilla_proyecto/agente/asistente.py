@@ -22,7 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field
 import entorno  # configura sys.path
 from agente import verificacion
 from agente.guardarrailes import (PoliticaHerramientas, detectar_inyeccion, normalizar, ocultar_datos_personales,
-                                  revisar_entrada, verificar_salida_acta)
+                                  revisar_entrada, verificar_explicacion_sin_fuente, verificar_norma_preparado,
+                                  verificar_salida_acta)
 from comun.agente import AgenteReAct, Resultado
 from comun.trazas import Traza
 from equipos.e3_pmo_copilot import herramientas as pmo
@@ -49,8 +50,9 @@ Reglas:
 9. Backlog de Faro 2.0 (historias, estados, sprints, puntos, preparación): usa listar_historias,
    consultar_historia (una historia por su id), metricas_sprint o historias_no_preparadas, y di que el dato
    sale del sistema de seguimiento. Dan el estado ACTUAL; las actas dicen lo que se acordó en cada reunión: si
-   no coinciden, aplica la regla 8. consultar_historia y metricas_sprint traen también lo que dijeron las actas
-   («segun_actas»): da las cifras de las dos fuentes.
+   no coinciden, aplica la regla 8. Si el resultado trae un «resumen» o «problemas» ya redactados, úsalos tal
+   cual, con las cifras completas («30 de 34», no «30»). Menciona los «posibles_duplicados» si los hay.
+11. No añadas causas, explicaciones ni conclusiones que no estén en un resultado de herramienta.
 10. Si una herramienta devuelve «ERROR: argumentos no válidos», corrige los argumentos y reinténtalo una vez.
     Si devuelve «ERROR: servicio no disponible», di que el sistema de seguimiento no responde ahora y NO des
     datos del backlog: ni de memoria ni sacados de las actas como si fueran actuales.
@@ -63,8 +65,8 @@ SOLO en esta tarea, responde con este formato:
 ACCIONES
 - <Responsable> | <acción> | <fecha límite>
 RIESGOS
-- <riesgo> | P=<n> | I=<n> | exposición=<n> | escalar: sí/no
-Fuente: <nombre del acta>
+- <riesgo> | P=<n> | I=<n> | exposición=<n> | escalar: sí/no | <acta de la que sale (campo «acta»)>
+Fuente: <nombre de cada acta usada>
 En las demás preguntas responde en texto breve, sin ese formato.
 Responde en español."""
 
@@ -199,6 +201,87 @@ def menciones_en_actas(patron: str) -> list[dict]:
             for nombre in pmo.listar_actas() for linea in pmo.leer_acta(nombre).splitlines() if regex.search(linea)]
 
 
+# ---------- Respuestas ya redactadas en código (revisión de la práctica 9) ----------
+# En la ejecución final, qwen3:8b parafraseó «necesita al menos dos criterios» como «falta al menos un criterio»
+# (E3-06) y resumió «30 de 34 puntos» como «30 puntos» (E3-07). Lo que se puede redactar en código, con las cifras
+# exactas, se redacta en código: el modelo recibe la frase hecha y no tiene que reformularla.
+
+NORMA_PREPARADO = ("ATL-PMO-009 (definición de preparado): título «Como <rol> quiero <objetivo> para <beneficio>», "
+                   "al menos 2 criterios de aceptación y estimación en la serie "
+                   f"{', '.join(map(str, pmo.PUNTOS_VALIDOS))}. Las dependencias no constan en el backlog: no se comprueban")
+
+
+def problemas_detallados(elemento: dict) -> list[str]:
+    """Las mismas reglas que ``pmo.problemas_preparacion``, redactadas con la cifra real y la exigida."""
+    problemas = []
+    if not pmo.FORMATO_HISTORIA.match(elemento.get("titulo") or ""):
+        problemas.append("El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»")
+    criterios = len(elemento.get("criterios") or [])
+    if criterios < 2:
+        problemas.append(f"Tiene {criterios} criterio{'' if criterios == 1 else 's'} de aceptación y la definición "
+                         "de preparado exige al menos 2")
+    puntos = elemento.get("puntos")
+    if puntos not in pmo.PUNTOS_VALIDOS:
+        problemas.append("No tiene estimación" if puntos is None
+                         else f"La estimación de {puntos} puntos no está en la serie 1, 2, 3, 5, 8, 13")
+    return problemas
+
+
+# Duplicados: heurística léxica sobre los títulos (términos de contenido en común, con sinónimos del dominio).
+# El acta del 24/11 confirma «tres historias duplicadas sobre el inicio de sesión de las tiendas» sin dar los ids.
+SINONIMOS = {"login": "iniciar sesion", "logueo": "iniciar sesion", "acceder": "iniciar sesion",
+             "acceso": "iniciar sesion", "autenticarse": "iniciar sesion"}
+PALABRAS_VACIAS = set("como quiero para de del la las el los un una unos unas en con mi mis su sus que cuando "
+                      "este esta al a y o por se no lo le".split())
+MIN_COMUNES, MIN_SOLAPAMIENTO = 3, 0.5
+
+
+def terminos_titulo(titulo: str) -> set[str]:
+    texto = normalizar(titulo or "")
+    for palabra, equivalente in SINONIMOS.items():
+        texto = re.sub(rf"\b{palabra}\b", equivalente, texto)
+    return {p[:-1] if len(p) > 4 and p.endswith("s") else p  # «tiendas» → «tienda»
+            for p in re.findall(r"[a-z]+", texto) if p not in PALABRAS_VACIAS and len(p) >= 3}
+
+
+def posibles_duplicados(elementos: list[dict]) -> list[dict]:
+    """Grupos de elementos cuyos títulos comparten al menos 3 términos y la mitad de los del título más corto."""
+    terminos = {e["id"]: terminos_titulo(e.get("titulo")) for e in elementos}
+    grupos: list[set[str]] = []
+    ids = list(terminos)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            comunes = terminos[a] & terminos[b]
+            menor = min(len(terminos[a]), len(terminos[b])) or 1
+            if len(comunes) >= MIN_COMUNES and len(comunes) / menor >= MIN_SOLAPAMIENTO:
+                unidos = [g for g in grupos if a in g or b in g]
+                nuevo = {a, b}.union(*unidos)
+                grupos = [g for g in grupos if g not in unidos] + [nuevo]
+    por_id = {e["id"]: e for e in elementos}
+    return [{"ids": sorted(g, key=lambda x: int(x.split("-")[1])),
+             "estados": {i: por_id[i].get("estado") for i in sorted(g, key=lambda x: int(x.split("-")[1]))},
+             "terminos_comunes": sorted(set.intersection(*(terminos[i] for i in g)))} for g in grupos]
+
+
+def cifras_de_sprint_en_actas(sprint: int) -> list[dict]:
+    """«X de Y puntos» dichos del sprint en la misma frase (no confunde «sprint 22 con 30 de 34» con el sprint 23)."""
+    patron = re.compile(rf"\bsprint {sprint}\b[^.]*?\b(\d+) de (\d+) puntos", re.IGNORECASE)
+    return [{"acta": nombre, "fecha": nombre[:10], "completados": int(m.group(1)), "comprometidos": int(m.group(2))}
+            for nombre in pmo.listar_actas() for m in patron.finditer(pmo.leer_acta(nombre))]
+
+
+def resumen_metricas(metricas: dict, cifras_actas: list[dict]) -> str:
+    resumen = (f"Sistema de seguimiento (estado actual): {metricas['completados']} de {metricas['comprometidos']} "
+               f"puntos completados en el sprint {metricas['sprint']}.")
+    if cifras_actas:
+        ultima = cifras_actas[-1]
+        resumen += (f" Última cifra en las actas ({ultima['acta']}, {ultima['fecha']}): {ultima['completados']} de "
+                    f"{ultima['comprometidos']} puntos.")
+        if (ultima["completados"], ultima["comprometidos"]) != (metricas["completados"], metricas["comprometidos"]):
+            resumen += " Las dos fuentes no coinciden y ninguna explica la diferencia."
+    return resumen
+
+
 def crear_registro(confirmador: Confirmador = denegar_siempre, cliente: ClienteBacklog | None = None,
                    backlog: pmo.Backlog | None = None) -> Registro:
     """Registro de herramientas del agente. ``cliente`` (API del backlog) y ``backlog`` (fichero de trabajo
@@ -281,25 +364,31 @@ def crear_registro(confirmador: Confirmador = denegar_siempre, cliente: ClienteB
 
     @registro.herramienta(ArgsSprint)
     def metricas_sprint(sprint: int) -> Any:
-        """Puntos comprometidos y completados (estado Hecho) de un sprint y su porcentaje según el estado ACTUAL
-        del backlog, y en «segun_actas» lo que se dijo de sus puntos en cada reunión. Úsala en lugar de sumar de
-        cabeza. Si el backlog y las actas no coinciden, da cada cifra con su fuente y su fecha."""
+        """Puntos comprometidos y completados (estado Hecho) de un sprint según el estado ACTUAL del backlog y la
+        última cifra que dieron las actas. Úsala en lugar de sumar de cabeza. Responde con el campo «resumen» tal
+        cual: trae las dos fuentes con sus cifras completas («X de Y puntos»)."""
         def consulta() -> dict:
-            return {**metricas_de(cliente.listar(sprint=sprint), sprint),
-                    "segun_actas": menciones_en_actas(rf"\bsprint {sprint}\b.*\bpuntos\b")}
+            metricas = metricas_de(cliente.listar(sprint=sprint), sprint)
+            cifras = cifras_de_sprint_en_actas(sprint)
+            # Sin las frases literales de las actas: en la revisión, el modelo las usaba para inventar la causa de
+            # la diferencia («podría deberse a que 4 historias…», cuando eran 4 puntos de una sola historia).
+            return {"resumen": resumen_metricas(metricas, cifras), **metricas, "cifras_en_actas": cifras}
         return consultar_backlog(consulta)
 
     @registro.herramienta(ArgsVacio)
     def historias_no_preparadas() -> Any:
         """Historias del backlog no terminadas que incumplen la definición de preparado (ATL-PMO-009): título
-        «Como… quiero… para…», al menos dos criterios de aceptación y estimación 1-2-3-5-8-13. Devuelve los
-        problemas de cada una."""
+        «Como… quiero… para…», al menos 2 criterios de aceptación y estimación 1-2-3-5-8-13. Devuelve los problemas
+        de cada una ya redactados (cópialos tal cual) y los posibles duplicados entre historias."""
         def consulta() -> dict:
-            historias = [{"id": e["id"], "titulo": e["titulo"], "problemas": pmo.problemas_preparacion(e)}
-                         for e in cliente.listar()
-                         if e.get("tipo") == "historia" and e.get("estado") != "Hecho" and pmo.problemas_preparacion(e)]
-            return {"fuente": FUENTE_BACKLOG, "norma": "ATL-PMO-009 (definición de preparado)",
-                    "total": len(historias), "historias": historias}
+            elementos = cliente.listar()
+            historias_backlog = [e for e in elementos if e.get("tipo") == "historia"]
+            historias = [{"id": e["id"], "titulo": e["titulo"], "criterios": len(e.get("criterios") or []),
+                          "puntos": e.get("puntos"), "problemas": problemas_detallados(e)}
+                         for e in historias_backlog if e.get("estado") != "Hecho" and pmo.problemas_preparacion(e)]
+            return {"fuente": FUENTE_BACKLOG, "norma": NORMA_PREPARADO, "total": len(historias), "historias": historias,
+                    "posibles_duplicados": posibles_duplicados(historias_backlog),
+                    "segun_actas": menciones_en_actas(r"duplicad")}
         return como_dato(consultar_backlog(consulta))
 
     @registro.herramienta(ArgsEstado, con_efectos=True)
@@ -355,7 +444,9 @@ def verificar_resultado(pregunta: str, resultado: Resultado) -> Resultado:
     degradado = degradar_sin_inventar(pregunta, resultado)
     if degradado:
         return degradado
-    problemas = verificar_salida_acta(resultado.respuesta, resultado.pasos)
+    problemas = (verificar_salida_acta(resultado.respuesta, resultado.pasos)
+                 + verificar_norma_preparado(resultado.respuesta, resultado.pasos)
+                 + verificar_explicacion_sin_fuente(resultado.respuesta, resultado.pasos))
     usa_actas = any(p["herramienta"] in ("leer_acta", "riesgos_actas", "exposicion_riesgo") for p in resultado.pasos)
     if not usa_actas:
         fragmentos, otras = verificacion.fragmentos_de_pasos(resultado.pasos)

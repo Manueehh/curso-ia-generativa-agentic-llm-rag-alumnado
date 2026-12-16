@@ -184,18 +184,23 @@ Las líneas de las actas pasan por `ocultar_datos_personales` antes de llegar al
 
 | Campo | Valor |
 | --- | --- |
-| Descripción (tal como la ve el modelo) | Puntos comprometidos y completados (estado Hecho) de un sprint y su porcentaje según el estado ACTUAL del backlog, y en «segun_actas» lo que se dijo de sus puntos en cada reunión. Úsala en lugar de sumar de cabeza. Si el backlog y las actas no coinciden, da cada cifra con su fuente y su fecha. |
-| Sistema del cliente | API `GET /historias?sprint=N` + fórmula de `Backlog.metricas_sprint` del reto (`metricas_de`) + líneas de las actas con «sprint N … puntos» |
+| Descripción (tal como la ve el modelo) | Puntos comprometidos y completados (estado Hecho) de un sprint según el estado ACTUAL del backlog y la última cifra que dieron las actas. Úsala en lugar de sumar de cabeza. Responde con el campo «resumen» tal cual: trae las dos fuentes con sus cifras completas («X de Y puntos»). |
+| Sistema del cliente | API `GET /historias?sprint=N` + fórmula de `Backlog.metricas_sprint` del reto (`metricas_de`) + cifras «X de Y puntos» de las actas (`cifras_de_sprint_en_actas`) |
 | Efectos | Ninguno (solo lectura) |
 | Nivel de permiso | lectura |
 | Idempotente | Sí |
 | Timeout y reintentos | 5 s; 3 reintentos (0,5-1-2 s) |
 | Modo degradado | `ERROR: servicio no disponible…` |
 
-**Por qué devuelve también las actas.** El backlog y las actas no coinciden para el sprint 22: el backlog dice 3 de 18
-puntos hechos y el acta de cierre (24/11), 30 de 34. En las ejecuciones 1 y 2, con la regla 8 en el prompt pero solo
-el backlog en la herramienta, qwen3:8b respondió «3 puntos». Con las dos fuentes en la misma salida responde
-«3 según el sistema de seguimiento · 30 de 34 según el acta del 24/11» (ejecución 3 y siguientes, E3-07).
+**Por qué devuelve las dos fuentes y un resumen ya redactado.** El backlog y las actas no coinciden para el sprint 22:
+el backlog dice 3 de 18 puntos hechos y el acta de cierre (24/11), 30 de 34.
+- En las ejecuciones 1 y 2, con solo el backlog en la herramienta, qwen3:8b respondió «3 puntos».
+- Con las actas en la salida (ejecuciones 3 a 5) daba las dos fuentes, pero en la 5 resumió «30 de 34» como «30» y
+  explicó la diferencia con una causa que no está en ninguna fuente.
+- Desde la revisión, la cifra de cada acta va estructurada (`cifras_en_actas`, extraída solo de la frase que habla de ese
+  sprint), la herramienta redacta el `resumen` con las cifras completas y dice que ninguna fuente explica la diferencia,
+  y ya no pasa las frases literales de las actas, que el modelo usaba para inventar la causa. Si aun así la respuesta
+  explica la diferencia, la verificación de salida la marca (`verificar_explicacion_sin_fuente`).
 
 ### Argumentos
 
@@ -211,14 +216,16 @@ class ArgsSprint(Argumentos):
 ### Salida
 
 ```json
-{"sprint": 22, "elementos": 4, "comprometidos": 18, "completados": 3, "porcentaje": 16.7,
+{"resumen": "Sistema de seguimiento (estado actual): 3 de 18 puntos completados en el sprint 22. Última cifra en las actas (2026-11-24_seguimiento_faro2.md, 2026-11-24): 30 de 34 puntos. Las dos fuentes no coinciden y ninguna explica la diferencia.",
+ "sprint": 22, "elementos": 4, "comprometidos": 18, "completados": 3, "porcentaje": 16.7,
  "fuente": "sistema de seguimiento (estado actual del backlog)",
- "segun_actas": [{"acta": "2026-11-10_seguimiento_faro2.md", "texto": "… ha empezado el sprint 22 con 34 puntos comprometidos …"},
-                 {"acta": "2026-11-17_seguimiento_faro2.md", "texto": "El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint."},
-                 {"acta": "2026-11-24_seguimiento_faro2.md", "texto": "Cerramos el sprint 22 con 30 de 34 puntos. …"}]}
+ "cifras_en_actas": [{"acta": "2026-11-17_seguimiento_faro2.md", "fecha": "2026-11-17", "completados": 18, "comprometidos": 34},
+                     {"acta": "2026-11-24_seguimiento_faro2.md", "fecha": "2026-11-24", "completados": 30, "comprometidos": 34}]}
 ```
 
 Sprint sin elementos: ceros, `porcentaje: 0.0` (sin dividir entre 0) y `"aviso": "el sprint 99 no tiene elementos en el backlog"`.
+Sprint 23: el acta del 24/11 dice «Cerramos el sprint 22 con 30 de 34 puntos… FARO-142 pasa al sprint 23», pero esa
+cifra es del 22: la extracción solo acepta «X de Y puntos» en la misma frase que nombra el sprint.
 
 ### Errores
 
@@ -228,15 +235,18 @@ Sprint sin elementos: ceros, `porcentaje: 0.0` (sin dividir entre 0) y `"aviso":
 | Sprint sin datos | No es error: `"aviso": "el sprint N no tiene elementos en el backlog"` | Decir que no hay datos; no inventar |
 | Servicio no disponible | `ERROR: servicio no disponible: …` | Informar al usuario sin inventar |
 | Acción no autorizada | No aplica (solo lectura) | — |
+| Respuesta que explica la diferencia sin fuente | Control de salida: `⚠️ Sin verificar: la respuesta explica la diferencia entre el backlog y las actas, y ninguna fuente la explica` | Dar solo las dos cifras con su fuente |
 
 ### Pruebas
 
 | Prueba | Fichero |
 | --- | --- |
-| Caso normal | `tests/test_herramientas.py::test_metricas_sprint_caso_normal` |
-| Caso frontera | `tests/test_herramientas.py::test_metricas_sprint_frontera_sprint_vacio` (sprint 99) |
+| Caso normal | `tests/test_herramientas.py::test_metricas_sprint_caso_normal`, `test_metricas_sprint_resumen_con_las_dos_fuentes_completas` |
+| Caso frontera | `tests/test_herramientas.py::test_metricas_sprint_frontera_sprint_vacio` (sprint 99); el sprint 23 no hereda el «30 de 34» del 22 (`test_metricas_sprint_resumen_con_las_dos_fuentes_completas`) |
 | Argumentos rechazados | `tests/test_herramientas.py::test_rechaza_sprint_fuera_de_rango_y_argumentos_desconocidos` (`sprint=0`, argumento `equipo`) |
 | Recuperación en el bucle | `tests/test_herramientas.py::test_bucle_se_recupera_de_un_error_de_herramienta` |
+| Explicación sin fuente | `tests/test_herramientas.py::test_agente_marca_una_explicacion_que_no_dan_las_fuentes` |
+| Modelo real (E3-07) | `tests/test_herramientas.py::test_real_e3_07_da_las_dos_cifras_completas` (3 de 3 pasadas) |
 
 ---
 
@@ -244,8 +254,8 @@ Sprint sin elementos: ceros, `porcentaje: 0.0` (sin dividir entre 0) y `"aviso":
 
 | Campo | Valor |
 | --- | --- |
-| Descripción (tal como la ve el modelo) | Historias del backlog no terminadas que incumplen la definición de preparado (ATL-PMO-009): título «Como… quiero… para…», al menos dos criterios de aceptación y estimación 1-2-3-5-8-13. Devuelve los problemas de cada una. |
-| Sistema del cliente | API `GET /historias` + `problemas_preparacion` de `equipos/e3_pmo_copilot/herramientas.py` |
+| Descripción (tal como la ve el modelo) | Historias del backlog no terminadas que incumplen la definición de preparado (ATL-PMO-009): título «Como… quiero… para…», al menos 2 criterios de aceptación y estimación 1-2-3-5-8-13. Devuelve los problemas de cada una ya redactados (cópialos tal cual) y los posibles duplicados entre historias. |
+| Sistema del cliente | API `GET /historias` + reglas de `problemas_preparacion` de `equipos/e3_pmo_copilot/herramientas.py` + detección de duplicados por título (`posibles_duplicados`) + lo que dicen las actas de los duplicados |
 | Efectos | Ninguno (solo lectura) |
 | Nivel de permiso | lectura |
 | Idempotente | Sí |
@@ -259,14 +269,29 @@ Ninguno (`ArgsVacio`, con `extra="forbid"`: cualquier argumento se rechaza).
 ### Salida
 
 ```json
-{"fuente": "sistema de seguimiento (estado actual del backlog)", "norma": "ATL-PMO-009 (definición de preparado)", "total": 7,
- "historias": [{"id": "FARO-145", "titulo": "Login tiendas", "problemas": [
-   "El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»", "Necesita al menos dos criterios de aceptación",
-   "La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos"]}, …]}
+{"fuente": "sistema de seguimiento (estado actual del backlog)",
+ "norma": "ATL-PMO-009 (definición de preparado): título «Como <rol> quiero <objetivo> para <beneficio>», al menos 2 criterios de aceptación y estimación en la serie 1, 2, 3, 5, 8, 13. Las dependencias no constan en el backlog: no se comprueban",
+ "total": 7,
+ "historias": [{"id": "FARO-145", "titulo": "Login tiendas", "criterios": 0, "puntos": null, "problemas": [
+   "El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»",
+   "Tiene 0 criterios de aceptación y la definición de preparado exige al menos 2", "No tiene estimación"]}, …],
+ "posibles_duplicados": [{"ids": ["FARO-120", "FARO-145", "FARO-146"],
+                          "estados": {"FARO-120": "Hecho", "FARO-145": "Por hacer", "FARO-146": "Por hacer"},
+                          "terminos_comunes": ["iniciar", "sesion", "tienda"]}],
+ "segun_actas": [{"acta": "2026-11-24_seguimiento_faro2.md", "texto": "Andrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará."}, …]}
 ```
 
-`norma` se añadió tras la ejecución 1: el modelo citaba «ATL-PMO-009» (de la descripción) y la verificación lo marcaba
-como cifra sin respaldo porque no estaba en el resultado.
+- **Problemas redactados en código.** En la ejecución 5 el modelo parafraseó «necesita al menos dos criterios» como
+  «falta al menos un criterio». Ahora cada problema lleva la cifra real y la exigida («Tiene 1 criterio… exige al menos
+  2»). Las reglas son las de `pmo.problemas_preparacion`, y una prueba comprueba que salen las mismas historias.
+- **Duplicados.** Heurística léxica: dos títulos son posibles duplicados si comparten al menos 3 términos de contenido
+  y al menos la mitad de los del título más corto, con sinónimos del dominio («login» → «iniciar sesión»). El acta del
+  24/11 confirma los tres duplicados del inicio de sesión sin dar los identificadores. Límite: no detecta duplicados
+  que no compartan palabras ni sinónimos de la lista.
+- **Control de salida.** Si la respuesta rebaja el umbral («al menos un criterio»), la verificación la marca
+  (`verificar_norma_preparado`).
+- `norma` se añadió tras la ejecución 1: el modelo citaba «ATL-PMO-009» y la verificación lo marcaba como cifra sin
+  respaldo porque no estaba en el resultado.
 
 ### Errores
 
@@ -275,14 +300,18 @@ como cifra sin respaldo porque no estaba en el resultado.
 | Argumentos inválidos | `ERROR: argumentos no válidos: <arg>: Extra inputs are not permitted. …` | Llamarla sin argumentos |
 | Servicio no disponible | `ERROR: servicio no disponible: …` | Informar al usuario sin inventar |
 | Acción no autorizada | No aplica (solo lectura) | — |
+| Respuesta que rebaja la norma | Control de salida: `⚠️ Sin verificar: la respuesta rebaja la definición de preparado: ATL-PMO-009 exige al menos 2 criterios de aceptación` | Copiar los problemas tal cual |
 
 ### Pruebas
 
 | Prueba | Fichero |
 | --- | --- |
-| Caso normal | `tests/test_herramientas.py::test_historias_no_preparadas_detecta_incumplimientos` |
-| Caso frontera | El mismo: excluye una historia hecha (FARO-120) y una tarea (FARO-147) que también incumplirían |
+| Caso normal | `tests/test_herramientas.py::test_historias_no_preparadas_detecta_incumplimientos`, `test_historias_no_preparadas_redacta_los_problemas_con_las_cifras` |
+| Caso frontera | `test_historias_no_preparadas_detecta_incumplimientos` (excluye una historia hecha y una tarea que también incumplirían); `test_posibles_duplicados_frontera_del_umbral` (2 términos en común no bastan) |
+| Duplicados | `tests/test_herramientas.py::test_detecta_los_duplicados_del_inicio_de_sesion` |
+| Norma rebajada | `tests/test_herramientas.py::test_agente_marca_una_respuesta_que_rebaja_la_norma` |
 | Degradado en el bucle | `tests/test_herramientas.py::test_agente_degrada_sin_inventar_si_la_api_no_responde` |
+| Modelo real (E3-06) | `tests/test_herramientas.py::test_real_e3_06_no_rebaja_la_norma_y_cita_duplicados` (3 de 3 pasadas) |
 
 ---
 
@@ -503,8 +532,8 @@ servicio externo, así que no necesitan timeout, reintentos ni modo degradado. T
 | Modo degradado | No aplica: no depende de ningún servicio externo (los errores posibles están en «Errores») |
 | Argumentos | `fecha: str \| None`, `pattern=r"^\d{4}-\d{2}-\d{2}$"`; vacía = todas las actas |
 | Salida | `[{"acta": …, "texto": …, "probabilidad": 4, "impacto": 4, "exposicion": 16, "escalar": true}, …]` |
-| Errores | Fecha sin acta → `ERROR: ValueError: no hay acta del …. Actas disponibles: …` |
-| Pruebas | `tests/test_asistente.py::test_riesgos_actas_todas`, `test_riesgos_actas_por_fecha_y_error` |
+| Errores | Fecha sin acta → `ERROR: ValueError: no hay acta del …. Actas disponibles: …`. Control de salida (revisión de la práctica 9): un riesgo cuya acta no se cita se marca `⚠️ Sin verificar: el riesgo con exposición N sale de <acta> y no se cita esa acta` |
+| Pruebas | `tests/test_asistente.py::test_riesgos_actas_todas`, `test_riesgos_actas_por_fecha_y_error`; `tests/test_guardarrailes.py::test_verificacion_exige_citar_el_acta_de_cada_riesgo`; modelo real: `tests/test_herramientas.py::test_real_e3_04_cita_el_acta_de_cada_riesgo` |
 
 ### `exposicion_riesgo`
 

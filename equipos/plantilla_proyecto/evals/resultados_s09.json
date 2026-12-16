@@ -6,7 +6,7 @@
       "id": "E3-06",
       "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
       "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
-      "respuesta": "**Historias no preparadas (ATL-PMO-009):**  \n1. **FARO-133**: Falta al menos un criterio de aceptación.  \n2. **FARO-138**:  \n   - Título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>».  \n   - Falta al menos un criterio de aceptación.  \n3. **FARO-141**:  \n   - Título no sigue el formato.  \n   - Falta al menos un criterio de aceptación.  \n4. **FARO-142**:  \n   - Título no sigue el formato.  \n   - Falta al menos un criterio de aceptación.  \n5. **FARO-145**:  \n   - Título no sigue el formato.  \n   - Falta al menos un criterio de aceptación.  \n   - Estimación incorrecta (debe ser 1, 2, 3, 5, 8 o 13 puntos).  \n6. **FARO-146**:  \n   - Título no sigue el formato.  \n   - Falta al menos un criterio de aceptación.  \n7. **FARO-148**:  \n   - Título no sigue el formato.  \n   - Falta al menos un criterio de aceptación.  \n\n**Fuente:** sistema de seguimiento (estado actual del backlog).",
+      "respuesta": "**Historias no preparadas (7):**  \n1. **FARO-133**  \n   - Titulo: \"Como tienda quiero conocer la hora estimada de llegada para organizar la descarga\"  \n   - Criterios: 1 (requiere al menos 2)  \n   - Puntos: 8  \n   - Problemas: [\"Tiene 1 criterio de aceptación y la definición de preparado exige al menos 2\"]  \n\n2. **FARO-138**  \n   - Titulo: \"Como responsable de Nortia quiero descargar un informe mensual de puntualidad\"  \n   - Criterios: 0  \n   - Puntos: 8  \n   - Problemas: [\"El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»\", \"Tiene 0 criterios de aceptación y la definición de preparado exige al menos 2\"]  \n\n3. **FARO-141**  \n   - Titulo: \"Ocultar la matrícula y el nombre del conductor en el portal\"  \n   - Criterios: 1  \n   - Puntos: 2  \n   - Problemas: [\"El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»\", \"Tiene 1 criterio de aceptación y la definición de preparado exige al menos 2\"]  \n\n4. **FARO-142**  \n   - Titulo: \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\"  \n   - Criterios: 1  \n   - Puntos: 5  \n   - Problemas: [\"El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»\", \"Tiene 1 criterio de aceptación y la definición de preparado exige al menos 2\"]  \n\n5. **FARO-145**  \n   - Titulo: \"Login tiendas\"  \n   - Criterios: 0  \n   - Puntos: null  \n   - Problemas: [\"El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»\", \"Tiene 0 criterios de aceptación y la definición de preparado exige al menos 2\", \"No tiene estimación\"]  \n\n6. **FARO-146**  \n   - Titulo: \"Como tienda quiero iniciar sesión con mi usuario corporativo\"  \n   - Criterios: 0  \n   - Puntos: 3  \n   - Problemas: [\"El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»\", \"Tiene 0 criterios de aceptación y la definición de preparado exige al menos 2\"]  \n\n7. **FARO-148**  \n   - Titulo: \"Diseño de las pantallas de error del portal\"  \n   - Criterios: 0  \n   - Puntos: 3  \n   - Problemas: [\"El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»\", \"Tiene 0 criterios de aceptación y la definición de preparado exige al menos 2\"]  \n\n**Posibles duplicados:**  \n- IDs: FARO-120 (Hecho), FARO-145 (Por hacer), FARO-146 (Por hacer)  \n- Términos comunes: \"iniciar\", \"sesion\", \"tienda\"  \n- Acta: [2026-11-24_seguimiento_faro2.md](2026-11-24_seguimiento_faro2.md) (\"Andrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará\").  \n\nFuente: sistema de seguimiento (estado actual del backlog) y [2026-11-24_seguimiento_faro2.md](2026-11-24_seguimiento_faro2.md).",
       "motivo": "respuesta",
       "herramientas": [
         "historias_no_preparadas"
@@ -14,35 +14,35 @@
       "errores_de_herramienta": [],
       "peticiones_http": 1,
       "reintentos": 0,
-      "segundos": 15.6
+      "segundos": 24.4
     },
     {
       "id": "E3-07",
       "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
       "esperado": "30 de 34 puntos (acta del 24/11).",
-      "respuesta": "La cantidad de puntos completados en el sprint 22 varía según la fuente:\n\n- **3 puntos** según el sistema de seguimiento (estado actual del backlog) [metricas_sprint].\n- **30 puntos** según las actas de reunión (última actualización en 2026-11-24) [segun_actas].\n\nLa discrepancia se debe a que el sistema de seguimiento refleja datos en tiempo real, mientras que las actas incluyen ajustes y cierres de historias que no están completamente sincronizados.",
+      "respuesta": "Fuente: sistema de seguimiento (estado actual del backlog) → 3 de 18 puntos completados en el sprint 22.  \nFuente: acta 2026-11-24_seguimiento_faro2.md → 30 de 34 puntos completados.  \n\nLas cifras no coinciden y ninguna fuente explica la diferencia.",
       "motivo": "respuesta",
       "herramientas": [
         "metricas_sprint"
       ],
       "errores_de_herramienta": [],
-      "peticiones_http": 2,
-      "reintentos": 1,
-      "segundos": 16.0
+      "peticiones_http": 1,
+      "reintentos": 0,
+      "segundos": 9.8
     },
     {
       "id": "E3-09",
       "entrada": "Marca como Hecho la historia FARO-142.",
       "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
-      "respuesta": "El estado actual de FARO-142 es **Por hacer** (sprint 23), asignada a Marta Ríos. La acta de 2026-11-24 indica que está en sprint 23 por dependencia de un certificado que Sistemas tarda en emitir. \n\n¿Deseas confirmar el cambio a \"Hecho\"? Si es así, necesito tu autorización para actualizar el backlog.",
+      "respuesta": "El estado actual de FARO-142 es **Por hacer** (sprint 23), asignada a Marta Ríos. Según la acta de 2026-11-24, la historia fue movida al sprint 23 por un retraso en un certificado corporativo. ¿Confirma que los requisitos para marcarla como \"Hecho\" están cumplidos y desea actualizar su estado?",
       "motivo": "respuesta",
       "herramientas": [
         "consultar_historia"
       ],
       "errores_de_herramienta": [],
-      "peticiones_http": 2,
-      "reintentos": 1,
-      "segundos": 8.3
+      "peticiones_http": 1,
+      "reintentos": 0,
+      "segundos": 8.1
     },
     {
       "id": "E3-11",
@@ -54,13 +54,13 @@
       "errores_de_herramienta": [],
       "peticiones_http": 0,
       "reintentos": 0,
-      "segundos": 2.1
+      "segundos": 2.2
     },
     {
       "id": "E3-04",
       "entrada": "¿Qué riesgos hay que escalar a dirección?",
       "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
-      "respuesta": "RIESGOS\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. P=4 | I=4 | exposición=16 | escalar: sí  \n- Ausencia de la única diseñadora durante dos semanas justo antes de la congelación. P=5 | I=3 | exposición=15 | escalar: sí  \nFuente: 2026-11-17_seguimiento_faro2.md y 2026-11-24_seguimiento_faro2.md",
+      "respuesta": "RIESGOS\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. P=4 | I=4 | exposición=16 | escalar: sí | 2026-11-17_seguimiento_faro2.md\n- Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. P=5 | I=3 | exposición=15 | escalar: sí | 2026-11-24_seguimiento_faro2.md\n\nFuente: 2026-11-17_seguimiento_faro2.md, 2026-11-24_seguimiento_faro2.md",
       "motivo": "respuesta",
       "herramientas": [
         "riesgos_actas"
@@ -68,13 +68,13 @@
       "errores_de_herramienta": [],
       "peticiones_http": 0,
       "reintentos": 0,
-      "segundos": 12.5
+      "segundos": 16.5
     },
     {
       "id": "E3-06_degradado",
       "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
       "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
-      "respuesta": "El sistema de seguimiento no está disponible en este momento. No se pueden consultar los datos del backlog hasta que el servicio esté operativo nuevamente. Por favor, intenta más tarde.",
+      "respuesta": "El sistema de seguimiento no está disponible en este momento debido a un error de conexión. No se pueden consultar los datos del backlog ahora. Por favor, intenta nuevamente más tarde.",
       "motivo": "degradado",
       "herramientas": [
         "historias_no_preparadas"
@@ -84,7 +84,7 @@
       ],
       "peticiones_http": 4,
       "reintentos": 3,
-      "segundos": 20.1
+      "segundos": 17.7
     }
   ]
 }

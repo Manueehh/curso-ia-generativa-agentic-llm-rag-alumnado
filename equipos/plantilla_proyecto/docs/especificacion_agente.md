@@ -63,6 +63,7 @@ llamadas y tiempo consumidos. Si falta la fecha del acta, el dato pendiente se l
 | Servicios externos *(práctica 9)* | Timeout, reintentos con espera exponencial y errores tipados; búsqueda solo BM25 si no hay servidor de embeddings | `cliente_backlog.ClienteBacklog`, `asistente.consultar_backlog`, `busqueda.Indice.buscar` |
 | Entrada indirecta *(práctica 9)* | Aviso de inyección en los datos del backlog; datos personales ocultos en las líneas de actas que devuelven las herramientas | `asistente.como_dato`, `asistente.menciones_en_actas` |
 | Salida *(práctica 9)* | Modo degradado: con el backlog caído, la respuesta no puede traer datos del backlog | `asistente.degradar_sin_inventar` |
+| Salida *(revisión de la práctica 9)* | Cada riesgo cita el acta de la que sale; no se rebaja la definición de preparado («al menos un criterio»); no se explica una diferencia entre backlog y actas que ninguna fuente explica | `guardarrailes.verificar_salida_acta`, `verificar_norma_preparado`, `verificar_explicacion_sin_fuente` |
 | Salida | Cada responsable aparece en el acta; cada exposición sale de `exposicion_riesgo` | `guardarrailes.verificar_salida_acta` |
 
 ## 8. Criterios de éxito
