@@ -22,7 +22,12 @@ servidor = MCPServer("atlantica-documentacion", instructions="Documentación int
 
 def listar_documentos() -> list[dict]:
     """Lista los documentos internos de Atlántica con su nombre de fichero, título y código."""
-    raise NotImplementedError("Completa este bloque")
+    documentos = []
+    for ruta in sorted(CARPETA_DOCUMENTOS.glob("*.md")):
+        metadatos, _ = leer_front_matter(ruta.read_text(encoding="utf-8"))
+        documentos.append({"nombre": ruta.name, "titulo": metadatos.get("titulo", ruta.stem),
+                           "codigo": metadatos.get("codigo", "")})
+    return documentos
 
 
 def leer_documento(nombre: str) -> str:
@@ -31,17 +36,29 @@ def leer_documento(nombre: str) -> str:
     Solo permite leer ficheros de la carpeta de documentos: un nombre con rutas («../», «/») lanza ``PermissionError``;
     un documento inexistente, ``FileNotFoundError``.
     """
-    raise NotImplementedError("Completa este bloque")
+    # Solo un nombre de fichero «plano»: nada de rutas relativas, absolutas ni separadores.
+    if not nombre or "/" in nombre or "\\" in nombre or ".." in nombre or Path(nombre).name != nombre:
+        raise PermissionError(f"Solo se pueden leer documentos de la carpeta de documentación: {nombre!r}")
+    carpeta = CARPETA_DOCUMENTOS.resolve()
+    ruta = (carpeta / nombre).resolve()
+    if ruta.parent != carpeta:
+        raise PermissionError(f"Ruta fuera de la carpeta de documentación: {nombre!r}")
+    if not ruta.is_file():
+        raise FileNotFoundError(f"No existe el documento {nombre}")
+    return ruta.read_text(encoding="utf-8")
 
 
 def buscar_documentacion(consulta: str, k: int = 3) -> str:
     """Busca en la documentación interna de Atlántica y devuelve los k fragmentos más relevantes, numerados y con su origen."""
-    raise NotImplementedError("Completa este bloque")
+    from comun import herramientas
+
+    # El modelo elige k: se acota entre 1 y 8 para no devolver nada ni inundar el contexto.
+    return herramientas.buscar_documentacion(consulta, max(1, min(8, int(k))))
 
 
 def indice() -> str:
     """Índice de documentos en Markdown (una línea por documento: «- código · título (nombre)»)."""
-    raise NotImplementedError("Completa este bloque")
+    return "\n".join(f"- {d['codigo']} · {d['titulo']} ({d['nombre']})" for d in listar_documentos())
 
 
 # Registro en el servidor: las funciones siguen siendo funciones normales (los tests las llaman directamente).
