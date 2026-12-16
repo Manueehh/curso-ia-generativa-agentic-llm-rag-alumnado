@@ -25,13 +25,18 @@ class ResultadoHerramienta:
     def como_texto(self) -> str:
         """Texto para el mensaje ``tool``: ``{"ok": true, "datos": ...}`` o ``{"ok": false, "error": "..."}``
         (JSON sin escapar caracteres no ASCII; los datos no serializables se convierten con ``str``)."""
-        raise NotImplementedError("Completa este bloque")
+        resultado = {"ok": True, "datos": self.datos} if self.ok else {"ok": False, "error": self.error}
+        return json.dumps(resultado, ensure_ascii=False, default=str)
 
 
 def describir_errores(error: ValidationError) -> str:
     """Errores de validación en una línea legible para el modelo:
     «Argumentos no válidos: campo1: mensaje; campo2: mensaje». Campos anidados unidos con «.»."""
-    raise NotImplementedError("Completa este bloque")
+    detalles = []
+    for problema in error.errors():
+        campo = ".".join(str(parte) for parte in problema["loc"]) or "argumentos"
+        detalles.append(f"{campo}: {problema['msg']}")
+    return "Argumentos no válidos: " + "; ".join(detalles)
 
 
 class Registro:
@@ -48,13 +53,31 @@ class Registro:
             @registro.herramienta(ArgsBuscar, "Busca historias del backlog")
             def buscar_historias(estado: str | None = None) -> list: ...
         """
-        raise NotImplementedError("Completa este bloque")
+        def decorar(funcion: Callable[..., Any]) -> Callable[..., Any]:
+            self.herramientas[funcion.__name__] = (funcion, argumentos, descripcion, con_efectos)
+            return funcion
+
+        return decorar
 
     def esquemas(self) -> list[dict]:
         """Definiciones para la API (formato OpenAI). ``parameters`` es el ``model_json_schema()`` del modelo
         de argumentos, sin la clave ``title``. Si la herramienta tiene efectos, la descripción termina en
         « Acción con efectos: requiere confirmación humana.»"""
-        raise NotImplementedError("Completa este bloque")
+        definiciones = []
+        for nombre, (_, argumentos, descripcion, efectos) in self.herramientas.items():
+            parametros = argumentos.model_json_schema()
+            parametros.pop("title", None)
+            if efectos:
+                descripcion += " Acción con efectos: requiere confirmación humana."
+            definiciones.append({
+                "type": "function",
+                "function": {
+                    "name": nombre,
+                    "description": descripcion,
+                    "parameters": parametros,
+                },
+            })
+        return definiciones
 
     def con_efectos(self) -> set[str]:
         return {n for n, (_, _, _, efectos) in self.herramientas.items() if efectos}
@@ -68,7 +91,30 @@ class Registro:
         - Excepción de la función → error «<TipoDeExcepción>: <mensaje>».
         La función recibe los argumentos validados (``modelo.model_dump()``). ``segundos`` mide la ejecución.
         """
-        raise NotImplementedError("Completa este bloque")
+        if nombre not in self.herramientas:
+            return ResultadoHerramienta(False, error=f"Herramienta desconocida: {nombre}")
+
+        try:
+            datos = json.loads(argumentos_json)
+        except json.JSONDecodeError:
+            return ResultadoHerramienta(False, error="Los argumentos no son JSON válido")
+
+        funcion, modelo, _, _ = self.herramientas[nombre]
+        try:
+            argumentos = modelo.model_validate(datos).model_dump()
+        except ValidationError as error:
+            return ResultadoHerramienta(False, error=describir_errores(error))
+
+        inicio = time.perf_counter()
+        try:
+            resultado = funcion(**argumentos)
+        except Exception as error:
+            return ResultadoHerramienta(
+                False,
+                error=f"{type(error).__name__}: {error}",
+                segundos=time.perf_counter() - inicio,
+            )
+        return ResultadoHerramienta(True, datos=resultado, segundos=time.perf_counter() - inicio)
 
     def ejecutor(self) -> Callable[[str, str], str]:
         """Adaptador para ``comun.agente.AgenteReAct``: devuelve el texto del resultado."""
