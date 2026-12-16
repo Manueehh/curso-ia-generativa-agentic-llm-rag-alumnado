@@ -56,7 +56,10 @@ class _ClienteContado:
         return getattr(self.real, nombre)
 
 
-llm.cliente = lambda: _ClienteContado(_cliente_original())
+def instalar_contador() -> None:
+    """Cuenta cada petición de chat al modelo. Se instala al ejecutar el script, no al importarlo (las pruebas
+    importan ``comprobar``)."""
+    llm.cliente = lambda: _ClienteContado(_cliente_original())
 
 
 # ---------- corrección (lo que pide el conjunto dorado) ----------
@@ -72,12 +75,22 @@ def comprobar(id_caso: str, respuesta: str, creo_historia: bool) -> tuple[bool, 
             fallos.append(motivo)
 
     if id_caso == "E3-02":
-        for quien, fecha in (("lucia", "25/11"), ("lucia", "26/11"), ("andres", "26/11"), ("ivan", "28/11")):
-            exige(quien in r and fecha in r, f"falta {quien} {fecha}")
+        lineas = r.splitlines()
+        for quien, dia, mes in (("lucia", 25, 11), ("lucia", 26, 11), ("andres", 26, 11), ("ivan", 28, 11)):
+            formatos = (f"{dia}/{mes}", f"2026-{mes:02d}-{dia:02d}")  # 25/11 o 2026-11-25: las dos son correctas
+            exige(any(quien in linea and any(f in linea for f in formatos) for linea in lineas),
+                  f"falta la acción de {quien} del {dia}/{mes}")
         exige("2026-11-24_seguimiento_faro2.md" in respuesta, "no cita el acta")
     elif id_caso == "E3-03":
         exige(re.search(r"\bcomo .{1,60}? quiero .+ para ", r) is not None,
               "título sin «Como… quiero… para…»")
+        # El conjunto dorado espera «Como tienda quiero…» y la petición es el aviso a 30 minutos: un nombre de persona
+        # como rol («Como Paula…») o una historia que junta tres peticiones no cuentan (revisión de Manuel).
+        titulos = [linea for linea in r.splitlines() if re.search(r"\bcomo (una |la |las )?tiendas?\b.{0,40}\bquiero\b", linea)]
+        exige(bool(titulos), "el rol del título no es «tienda»")
+        exige(any("aviso" in t and "30 minutos" in t for t in titulos), "el título no habla del aviso a 30 minutos")
+        exige(not any("hora estimada" in t or "informe" in t for t in titulos),
+              "el título junta otras peticiones del acta (hora estimada o informe)")
         exige(len(re.findall(r"\bdado\b.{0,200}?\bcuando\b.{0,200}?\bentonces\b", r)) >= 2, "menos de 2 criterios Gherkin")
         exige(re.search(r"\b(1|2|3|5|8|13) (puntos|pts|story points)", r) is not None, "estimación fuera de 1-2-3-5-8-13")
         exige("09_metodologia_proyectos" in respuesta, "no cita la metodología")
@@ -155,6 +168,7 @@ def medir_lineas() -> dict:
 
 
 if __name__ == "__main__":
+    instalar_contador()
     print(llm.describir_configuracion())
     resultados = [ejecutar(version, id_caso) for id_caso in CASOS for version in ("sinframework", "flujo")]
     resumen = {}

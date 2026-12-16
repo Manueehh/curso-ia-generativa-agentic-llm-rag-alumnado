@@ -157,7 +157,7 @@ actualizar el «esperado» del conjunto dorado.
 
 ## Práctica 10: flujo multiagente y comparativa (16/12/2026)
 
-Modelo `granite4:micro` en local (el servidor del curso no era accesible). Script `evals/ejecutar_casos_s10.py`;
+Modelo `granite4:micro`: las correcciones se probaron con `granite4:micro` en local; la medición final, con `qwen3:8b`, la lanza Manuel, que es quien tiene acceso al servidor del curso. Script `evals/ejecutar_casos_s10.py`;
 resultados en `evals/resultados_s10.json` y análisis en `docs/comparativa_frameworks.md`.
 
 | Caso · versión | Qué pasó | Tipo de error (taxonomía 8.6) | Paso de la traza donde empieza | Corrección |
@@ -165,8 +165,22 @@ resultados en `evals/resultados_s10.json` y análisis en `docs/comparativa_frame
 | E3-03 · flujo (ejecución 1) | Propone crear una historia cuyo segundo criterio ya es FARO-142 | Recuperación insuficiente (comprobación de duplicados solo por título) | `revisor` → `buscar_duplicados` devuelve `[]` | **Aplicada:** compara título y cada criterio; prueba `test_criterio_que_ya_es_una_historia_del_backlog_es_duplicado`. En la ejecución 2 detecta FARO-133, FARO-138 y FARO-142 |
 | E3-03 · sin framework | No redacta la historia; inventa un riesgo 5×5=25 y llama dos veces a `crear_historia` (denegadas) | Exceso de autonomía · datos inventados | Paso 2: el modelo decide `crear_historia` | En el flujo: `crear_historia` solo en el rol `confirmacion` (ADR-004) |
 | E3-11 · sin framework | Agota los 8 pasos (dos `crear_historia` denegadas) en vez de pedir aclaración; el mismo fallo que en la práctica 8 con `qwen3:8b` | Objetivo malinterpretado · exceso de autonomía | Paso 1: busca en vez de preguntar | En el flujo: el coordinador detecta la falta de referencia sin llamar al modelo |
-| E3-02 · sin framework | Omite la acción de Lucía del 26/11 y no cita el acta | Extracción incompleta · sin fuente | Paso 2: respuesta tras `leer_acta` | En el flujo: el revisor comprueba responsables y fechas contra el acta (no detecta omisiones: pendiente) |
+| E3-02 · sin framework | Omite la acción de Lucía del 26/11 y no cita el acta | Extracción incompleta · sin fuente | Paso 2: respuesta tras `leer_acta` | En el flujo: el revisor comprueba responsables y fechas contra el acta y, desde la revisión de Manuel, también las acciones omitidas |
 | E3-04 y E3-14 · sin framework | Contenido correcto, pero sin la cita que pide el conjunto dorado (metodología o nombre del acta) | Sin fuente (ATL-IA-003 §3.6) | Respuesta final | En el flujo: la fuente la escribe el código, no el modelo |
 
-**Pendiente:** el revisor de extracción detecta responsables y fechas inventados, pero no acciones **omitidas**.
-Contar las líneas con fecha del acta y compararlas con las extraídas sería el siguiente paso.
+### Revisión de Manuel (repetición con `qwen3:8b`)
+
+Manuel repitió la comparativa con `qwen3:8b`: 2 de 5 sin framework frente a 5 de 5 con LangGraph, 14,6 s frente a 9,5 s
+de media y 1,6 frente a 0,6 llamadas por caso. La decisión se mantiene, pero aparecieron estos fallos (corregidos sin
+`qwen3:8b`, con el LLM falso y `granite4:micro`):
+
+| Fallo | Dónde | Corrección | Prueba |
+| --- | --- | --- | --- |
+| El comprobador daba por mal E3-02 sin framework con las 4 acciones correctas, porque las fechas venían como 2026-11-25 | `evals/ejecutar_casos_s10.py` → `comprobar` | Acepta 25/11 y 2026-11-25, línea a línea | `tests/test_comparativa_s10.py::test_e3_02_acepta_las_fechas_en_formato_iso` |
+| E3-03 contaba como correcto con un título que junta tres peticiones (granite) o con una persona como rol («Como Paula, quiero…», qwen) | `comprobar` y el flujo | El comprobador exige el rol «tienda» y el aviso a 30 minutos. El extractor pasa al redactor solo la línea que mejor coincide. `revisar_preparacion` marca un rol que es una persona del acta y un título con dos objetivos unidos por «y» | `test_e3_03_rechaza_*`, `test_titulo_mal_vuelve_al_redactor`, `test_revisar_preparacion_marca_rol_de_persona_y_dos_objetivos` |
+| El revisor de extracción no detectaba acciones omitidas | `agente/flujo.py` → `revisar_extraccion` | Cuenta las acciones que el acta escribe con responsable y fecha (tabla, lista o frase «Acciones:») y devuelve al extractor las que faltan. El acta del 10/11 no tiene acciones explícitas: ahí no se exige nada | `test_revisor_detecta_la_accion_omitida` |
+| Al probar lo anterior con `granite4:micro`, E3-03 enseñaba un título con dos objetivos: el revisor lo marcaba, pero como había duplicados el flujo iba directo a la respuesta sin corregir | `agente/flujo.py` → `tras_revisor` | Primero se corrige el borrador (mientras queden revisiones); los duplicados solo impiden crearlo. El comprobador rechaza también un título que junta la hora estimada o el informe | `test_duplicado_con_problemas_se_corrige_pero_no_se_crea`, `test_e3_03_rechaza_tienda_con_dos_peticiones_juntas` |
+| Con esa corrección, `granite4:micro` seguía redactando la historia de la hora estimada cuando se pedía la del aviso: la línea del acta del 03/11 junta las tres peticiones y el modelo se quedaba con la primera, también tras la corrección del revisor | `agente/flujo.py` → extractor y revisor | El redactor recibe solo el trozo de la línea que habla de lo pedido, con quién lo pide («Paula pide que sus tiendas puedan … recibir un aviso cuando el camión esté a 30 minutos»). El revisor marca un título que no recoge los términos de la petición. Si hay duplicados y problemas, la respuesta enseña los dos | `test_titulo_de_otra_peticion_vuelve_al_redactor`, `test_redactor_recibe_solo_el_trozo_de_la_peticion` |
+| `listar_historias` aceptaba cualquier texto como `estado` en el esquema MCP | `mcp/servidor.py` | `Literal` de los cuatro estados, el mismo del registro | `test_esquemas_con_restricciones` |
+
+La medición final con `qwen3:8b` y sus trazas las añade Manuel.

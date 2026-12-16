@@ -40,6 +40,7 @@ sys.path.insert(0, str(RAIZ_PROYECTO))
 from mcp.server import MCPServer  # noqa: E402  (el paquete instalado, no esta carpeta)
 
 import entorno  # noqa: E402,F401
+from agente.asistente import Estado  # noqa: E402  (los cuatro estados del backlog, el mismo Literal del registro)
 from agente.flujo import crear_registro_flujo  # noqa: E402
 from equipos.e3_pmo_copilot import herramientas as pmo  # noqa: E402
 
@@ -110,7 +111,7 @@ def revisar_preparacion(titulo: Annotated[str, Field(max_length=300)],
     return _ejecutar("revisar_preparacion", titulo=titulo, criterios=criterios, puntos=puntos)
 
 
-def listar_historias(estado: str | None = None, sprint: Annotated[int, Field(ge=1, le=99)] | None = None) -> Any:
+def listar_historias(estado: Estado | None = None, sprint: Annotated[int, Field(ge=1, le=99)] | None = None) -> Any:
     """Backlog ACTUAL de Faro 2.0 (API del sistema de seguimiento), con filtros opcionales por estado y sprint."""
     return _ejecutar("listar_historias", estado=estado, sprint=sprint)
 

@@ -582,9 +582,9 @@ porque MCP por stdio no tiene canal para la confirmación humana (ATL-IA-003 §3
 | Efectos | Ninguno (solo lectura) · Idempotente: sí |
 | Timeout, reintentos y modo degradado | No aplica: cálculo local |
 | Argumentos | `titulo: str` (≤ 300), `criterios: list[str]` (≤ 12), `puntos: int \| None` |
-| Salida | Lista de incumplimientos en texto; `[]` si cumple. El revisor la devuelve al redactor como correcciones |
+| Salida | Lista de incumplimientos en texto; `[]` si cumple. Además de la definición de preparado, marca un rol que es el nombre de una persona del acta («Como Paula…») y un título con dos objetivos unidos por «y». El revisor la devuelve al redactor como correcciones |
 | Errores | Argumento extra (p. ej. `prioridad`) → `ERROR: argumentos no válidos` |
-| Pruebas | `tests/test_flujo.py::test_herramientas_del_flujo_contrato`, `test_historia_corregida_y_pendiente_de_confirmacion`, `test_historia_que_nunca_cumple_se_detiene_en_el_maximo` |
+| Pruebas | `tests/test_flujo.py::test_herramientas_del_flujo_contrato`, `test_historia_corregida_y_pendiente_de_confirmacion`, `test_historia_que_nunca_cumple_se_detiene_en_el_maximo`, `test_revisar_preparacion_marca_rol_de_persona_y_dos_objetivos` |
 
 ### `buscar_duplicados` (rol revisor)
 

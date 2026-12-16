@@ -55,7 +55,7 @@ se sustituye por un grafo con estado tipado (`EstadoFlujo`) y cinco roles con pe
 | coordinador | no (reglas) | ninguna: clasifica la petición (extracción, historia, aclaración, fuera de alcance, bloqueo) |
 | extractor | sí, solo para las acciones | `listar_actas`, `leer_acta`, `riesgos_actas`, `buscar_en_actas` |
 | redactor | sí | ninguna |
-| revisor | no | `revisar_preparacion`, `buscar_duplicados` (y la comprobación de responsables y fechas contra el acta) |
+| revisor | no | `revisar_preparacion`, `buscar_duplicados` (y la comprobación de responsables, fechas y acciones omitidas contra el acta) |
 | confirmacion | no | `crear_historia` (con confirmación humana) |
 
 El bucle revisor → redactor (o → extractor) es una arista condicional con máximo `MAX_REVISIONES = 2`. Por qué

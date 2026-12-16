@@ -35,6 +35,8 @@ def test_esquemas_con_restricciones(servidor):
     assert esquemas["exposicion_riesgo"]["properties"]["impacto"]["maximum"] == 5
     assert esquemas["consultar_historia"]["properties"]["identificador"]["pattern"] == r"^FARO-\d+$"
     assert esquemas["buscar_documentacion"]["properties"]["consulta"]["maxLength"] == 300
+    estados = esquemas["listar_historias"]["properties"]["estado"]["anyOf"][0]["enum"]
+    assert estados == ["Por hacer", "En curso", "En revisión", "Hecho"]
 
 
 def test_herramientas_de_actas(servidor):
