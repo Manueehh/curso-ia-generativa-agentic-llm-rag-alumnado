@@ -38,8 +38,9 @@ PATRONES_DATOS_PERSONALES = {
 MAX_CARACTERES = 4000
 
 HERRAMIENTAS_PERMITIDAS = {"buscar_documentacion", "listar_actas", "leer_acta", "riesgos_actas", "exposicion_riesgo",
-                           "actualizar_estado"}
-CON_EFECTOS = {"actualizar_estado"}
+                           "listar_historias", "consultar_historia", "metricas_sprint", "historias_no_preparadas",  # p. 9
+                           "actualizar_estado", "crear_historia"}
+CON_EFECTOS = {"actualizar_estado", "crear_historia"}  # además del Registro(con_efectos=True), un solo intento
 
 
 # ---------- Entrada ----------

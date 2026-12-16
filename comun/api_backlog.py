@@ -22,13 +22,26 @@ import argparse
 import json
 import os
 import random
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from equipos.e3_pmo_copilot.herramientas import ESTADOS, Backlog
+from dotenv import load_dotenv
 
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))  # permite arrancarla también como fichero (botón ▶ de VS Code)
+from equipos.e3_pmo_copilot.herramientas import ESTADOS, Backlog  # noqa: E402
+
+load_dotenv(RAIZ / ".env")
 CLAVE = os.getenv("API_BACKLOG_CLAVE", "clave-curso")
+
+
+class ServidorAPI(ThreadingHTTPServer):
+    # En Windows, reutilizar la dirección deja que dos servidores abran el mismo puerto a la vez y
+    # las peticiones pueden acabar en el antiguo. Así, el segundo falla al arrancar.
+    allow_reuse_address = os.name != "nt"
 
 
 def crear_manejador(backlog: Backlog, fallos: float, latencia: float):
@@ -58,16 +71,22 @@ def crear_manejador(backlog: Backlog, fallos: float, latencia: float):
                 return self._responder(200, {"estado": "ok"})
             if partes == ["historias"]:
                 q = parse_qs(url.query)
-                sprint = int(q["sprint"][0]) if "sprint" in q else None
+                try:
+                    sprint = int(q["sprint"][0]) if "sprint" in q else None
+                except ValueError:
+                    return self._responder(400, {"error": "El sprint debe ser un número entero"})
                 return self._responder(200, backlog.listar(q.get("estado", [None])[0], sprint))
             if len(partes) == 2 and partes[0] == "historias":
                 try:
                     return self._responder(200, backlog.obtener(partes[1]))
-                except KeyError as error:
-                    return self._responder(404, {"error": str(error)})
+                except KeyError as error:  # str(KeyError) añadiría comillas al mensaje
+                    return self._responder(404, {"error": error.args[0]})
             self._responder(404, {"error": "Ruta no encontrada"})
 
         def do_PATCH(self) -> None:  # noqa: N802
+            # El cuerpo se lee siempre, aunque luego se rechace la petición: si queda sin leer,
+            # Windows corta la conexión y el cliente puede perder la respuesta (401, 503…).
+            crudo = self.rfile.read(int(self.headers.get("Content-Length", 0)))
             if self._simular():
                 return
             if self.headers.get("X-Api-Key") != CLAVE:
@@ -75,17 +94,18 @@ def crear_manejador(backlog: Backlog, fallos: float, latencia: float):
             partes = [p for p in urlparse(self.path).path.split("/") if p]
             if len(partes) != 2 or partes[0] != "historias":
                 return self._responder(404, {"error": "Ruta no encontrada"})
-            longitud = int(self.headers.get("Content-Length", 0))
             try:
-                cuerpo = json.loads(self.rfile.read(longitud) or b"{}")
-            except json.JSONDecodeError:
+                cuerpo = json.loads(crudo or b"{}")
+            except ValueError:  # JSON mal formado o texto que no es UTF-8
                 return self._responder(400, {"error": "JSON no válido"})
+            if not isinstance(cuerpo, dict):
+                return self._responder(400, {"error": "El cuerpo debe ser un objeto JSON"})
             if cuerpo.get("estado") not in ESTADOS:
                 return self._responder(422, {"error": f"Estado no válido. Valores: {', '.join(ESTADOS)}"})
             try:
                 return self._responder(200, backlog.actualizar_estado(partes[1], cuerpo["estado"]))
             except KeyError as error:
-                return self._responder(404, {"error": str(error)})
+                return self._responder(404, {"error": error.args[0]})
 
         def log_message(self, formato, *args) -> None:  # registro breve
             print(f"[api_backlog] {self.command} {self.path} {args[1] if len(args) > 1 else ''}")
@@ -100,7 +120,12 @@ def main() -> None:
     parser.add_argument("--latencia", type=float, default=0.0, help="Segundos de retraso por petición")
     parser.add_argument("--reiniciar", action="store_true", help="Restaura el backlog original")
     args = parser.parse_args()
-    servidor = ThreadingHTTPServer(("127.0.0.1", args.puerto), crear_manejador(Backlog(reiniciar=args.reiniciar), args.fallos, args.latencia))
+    manejador = crear_manejador(Backlog(reiniciar=args.reiniciar), args.fallos, args.latencia)
+    try:
+        servidor = ServidorAPI(("127.0.0.1", args.puerto), manejador)
+    except OSError as error:
+        sys.exit(f"No se puede abrir el puerto {args.puerto}: {error}\n"
+                 "¿Hay otra API arrancada? Párala con Ctrl+C en su terminal o usa --puerto 8800 (y API_BACKLOG_URL en .env).")
     print(f"API del backlog en http://127.0.0.1:{args.puerto} (fallos={args.fallos}, latencia={args.latencia}s). Ctrl+C para parar.")
     try:
         servidor.serve_forever()

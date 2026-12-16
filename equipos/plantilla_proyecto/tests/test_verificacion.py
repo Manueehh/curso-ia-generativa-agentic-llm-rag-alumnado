@@ -118,3 +118,11 @@ def test_el_asistente_marca_la_respuesta_inventada():
     assert marcado.motivo == "sin_verificar" and marcado.respuesta.startswith(v.MARCA)
     correcto = Resultado(respuesta="No consta en la documentación.", terminado=True, motivo="respuesta", pasos=_pasos())
     assert verificar_resultado(PREGUNTA_R17, correcto) is correcto
+
+
+def test_cifras_de_herramientas_no_documentales_no_necesitan_cita():
+    """Práctica 9: los datos del backlog no tienen fragmento [n]; basta con que salgan de la herramienta."""
+    backlog = '{"sprint": 22, "comprometidos": 18, "completados": 3, "porcentaje": 16.7}'
+    assert v.verificar("Sprint 22: 18 puntos comprometidos y 3 completados.", {}, "", [backlog]).verificada
+    inventada = v.verificar("Sprint 22: 30 puntos completados.", {}, "", [backlog])
+    assert not inventada.verificada and inventada.cifras_sin_respaldo == ["30"]

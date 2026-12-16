@@ -8,7 +8,9 @@ que solo dice quién es la jefa de proyecto. La cita era válida (el [1] existí
 Por eso la verificación hace tres comprobaciones, todas en código y sin llamar al modelo:
 
 1. Las citas ``[n]`` apuntan a fragmentos que se recuperaron.
-2. Si la respuesta da cifras, cita al menos un fragmento.
+2. Si la respuesta da cifras, cita al menos un fragmento. Excepción (práctica 9): si todas las cifras salen
+   del resultado de una herramienta que no es de búsqueda (backlog, cálculo de exposición), no hace falta
+   ``[n]``: esos datos no tienen número de fragmento y su origen queda en la traza.
 3. **Cada cifra de la respuesta aparece en los fragmentos citados** (o en la propia pregunta, o en el
    resultado de una herramienta que no sea de búsqueda). Esta es la que caza la cifra inventada.
 
@@ -114,15 +116,20 @@ def verificar(respuesta: str, fragmentos: dict[int, list[str]], pregunta: str = 
     en_respuesta = {c: forma for c, forma in cifras(respuesta).items() if c not in de_la_pregunta}
     if not en_respuesta:
         return Verificacion(True, citas=citas)
+    de_herramientas: set[str] = set()
+    for texto in otras_fuentes or []:
+        de_herramientas |= set(cifras(texto))
     if not citas:
-        return Verificacion(False, "la respuesta da cifras y no cita ninguna fuente", citas,
-                            list(en_respuesta.values()))
+        # Los datos del backlog o de un cálculo no tienen fragmento [n]: basta con que salgan de esa herramienta.
+        sin_respaldo = [forma for canonica, forma in en_respuesta.items() if canonica not in de_herramientas]
+        if not sin_respaldo:
+            return Verificacion(True)
+        return Verificacion(False, "la respuesta da cifras y no cita ninguna fuente", citas, sin_respaldo)
     respaldo: set[str] = set()
     for n in citas:
         for texto in fragmentos[n]:
             respaldo |= set(cifras(texto))
-    for texto in otras_fuentes or []:
-        respaldo |= set(cifras(texto))
+    respaldo |= de_herramientas
     sin_respaldo = [forma for canonica, forma in en_respuesta.items() if canonica not in respaldo]
     if sin_respaldo:
         return Verificacion(False, f"estas cifras no aparecen en los fragmentos citados: {', '.join(sin_respaldo)}",

@@ -56,7 +56,8 @@ class Registro:
     def herramienta(self, argumentos: type[BaseModel], *, con_efectos: bool = False, nombre: str | None = None,
                     descripcion: str | None = None) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         def decorar(funcion: Callable[..., Any]) -> Callable[..., Any]:
-            texto = descripcion or (funcion.__doc__ or "").strip()
+            # Una sola línea: sin los saltos ni la sangría del docstring, que el modelo recibiría tal cual.
+            texto = " ".join((descripcion or funcion.__doc__ or "").split())
             if not texto:
                 raise ValueError(f"La herramienta {funcion.__name__} necesita una descripción para el modelo")
             self.agregar(Herramienta(nombre or funcion.__name__, texto, argumentos, funcion, con_efectos))

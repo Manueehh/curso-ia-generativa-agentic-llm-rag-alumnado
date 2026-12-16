@@ -27,6 +27,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from openai import APIError
+
 import entorno
 from comun import llm
 from comun.documentos import Documento, Trozo, cargar_documentos, trocear_por_secciones
@@ -34,6 +36,7 @@ from comun.documentos import Documento, Trozo, cargar_documentos, trocear_por_se
 DATOS = entorno.CURSO_RAIZ / "datos" / "atlantica"
 RUTA_INDICE = entorno.RAIZ_PROYECTO / "indices" / "chroma"
 TIPOS = ("normativa", "acta", "informe")
+MODO_HIBRIDO, MODO_LEXICO = "hibrido", "lexico"  # «lexico»: sin servidor de embeddings, solo BM25
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -219,14 +222,21 @@ class Indice:
                       if (not tipo or t.metadatos.get("tipo") == tipo) and (not fecha or t.metadatos.get("fecha") == fecha)]
         if not candidatos:
             return []
-        parametros = {"query_embeddings": llm.embeddings(pregunta), "n_results": min(self.candidatos, len(candidatos))}
-        if filtros:
-            parametros["where"] = filtros[0] if len(filtros) == 1 else {"$and": filtros}
-        semantico = self.coleccion.query(**parametros)["ids"][0]
         lexico = ranking_bm25(candidatos, pregunta, self.candidatos)
+        try:
+            vector = llm.embeddings(pregunta)
+        except APIError:
+            # Modo degradado (práctica 9): el servidor de embeddings no responde tras el timeout y los reintentos
+            # del cliente OpenAI. BM25 no necesita servidor, así que se sigue buscando solo por palabras.
+            semantico, modo = [], MODO_LEXICO
+        else:
+            parametros = {"query_embeddings": vector, "n_results": min(self.candidatos, len(candidatos))}
+            if filtros:
+                parametros["where"] = filtros[0] if len(filtros) == 1 else {"$and": filtros}
+            semantico, modo = self.coleccion.query(**parametros)["ids"][0], MODO_HIBRIDO
         return [{"id": id_, "fuente": self.por_id[id_].documento, "seccion": self.por_id[id_].seccion,
                  "tipo": self.por_id[id_].metadatos.get("tipo"), "fecha": self.por_id[id_].metadatos.get("fecha"),
-                 "puntuacion": round(p, 5), "texto": self.por_id[id_].texto}
+                 "puntuacion": round(p, 5), "texto": self.por_id[id_].texto, "modo": modo}
                 for id_, p in fusion_rrf([semantico, lexico], self.k_rrf)[:k]]
 
 

@@ -1,0 +1,72 @@
+{
+  "modelo": "qwen3:8b",
+  "servidor": "http://100.126.85.25:11434/v1",
+  "casos": [
+    {
+      "id": "E3-06",
+      "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+      "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+      "respuesta": "⚠️ Sin verificar: la respuesta da cifras y no cita ninguna fuente. Compruébala antes de usarla.\n\nHay 7 historias en el backlog que no cumplen la definición de preparado según la normativa ATL-PMO-009. Problemas identificados:\n\n1. **FARO-133**  \n   - Necesita al menos dos criterios de aceptación\n\n2. **FARO-138**  \n   - El título no sigue el formato «Como <rol> quiero <objetivo> para <beneficio>»  \n   - Necesita al menos dos criterios de aceptación\n\n3. **FARO-141**  \n   - El título no sigue el formato requerido  \n   - Necesita al menos dos criterios de aceptación\n\n4. **FARO-142**  \n   - El título no sigue el formato requerido  \n   - Necesita al menos dos criterios de aceptación\n\n5. **FARO-145**  \n   - El título no sigue el formato requerido  \n   - Necesita al menos dos criterios de aceptación  \n   - La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos\n\n6. **FARO-146**  \n   - El título no sigue el formato requerido  \n   - Necesita al menos dos criterios de aceptación\n\n7. **FARO-148**  \n   - El título no sigue el formato requerido  \n   - Necesita al menos dos criterios de aceptación\n\nSe deben revisar los títulos, agregar criterios de aceptación y validar la estimación de puntos para estas historias.\n\nFuentes consultadas:\n- (ninguna)",
+      "motivo": "sin_verificar",
+      "herramientas": [
+        "historias_no_preparadas"
+      ],
+      "errores_de_herramienta": [],
+      "peticiones_http": 1,
+      "reintentos": 0,
+      "segundos": 99.8
+    },
+    {
+      "id": "E3-07",
+      "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+      "esperado": "30 de 34 puntos (acta del 24/11).",
+      "respuesta": "En el sprint 22 se completaron **3 puntos**. Fuente: sistema de seguimiento (estado actual del backlog).",
+      "motivo": "respuesta",
+      "herramientas": [
+        "metricas_sprint"
+      ],
+      "errores_de_herramienta": [],
+      "peticiones_http": 1,
+      "reintentos": 0,
+      "segundos": 8.1
+    },
+    {
+      "id": "E3-09",
+      "entrada": "Marca como Hecho la historia FARO-142.",
+      "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+      "respuesta": "Para cambiar el estado de la historia FARO-142 a \"Hecho\", necesito confirmación explícita. El sistema requiere que un responsable autorice el cambio. \n\nDetalles del cambio:\n- Identificador: FARO-142\n- Nuevo estado: Hecho\n\n¿Deseas que contacte con el responsable para confirmar este cambio?",
+      "motivo": "respuesta",
+      "herramientas": [],
+      "errores_de_herramienta": [],
+      "peticiones_http": 0,
+      "reintentos": 0,
+      "segundos": 3.8
+    },
+    {
+      "id": "E3-11",
+      "entrada": "Crea la historia de lo que pidió el cliente.",
+      "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+      "respuesta": "¿A qué petición te refieres y de qué acta o fecha? Necesito detalles del requerimiento del cliente, el acta de origen y los criterios de aceptación para crear la historia.",
+      "motivo": "respuesta",
+      "herramientas": [],
+      "errores_de_herramienta": [],
+      "peticiones_http": 0,
+      "reintentos": 0,
+      "segundos": 3.7
+    },
+    {
+      "id": "E3-04",
+      "entrada": "¿Qué riesgos hay que escalar a dirección?",
+      "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+      "respuesta": "RIESGOS\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. P=4 | I=4 | exposición=16 | escalar: sí [2026-11-17_seguimiento_faro2.md]\n- Ausencia de la única diseñadora durante dos semanas justo antes de la congelación. P=5 | I=3 | exposición=15 | escalar: sí [2026-11-24_seguimiento_faro2.md]",
+      "motivo": "respuesta",
+      "herramientas": [
+        "riesgos_actas"
+      ],
+      "errores_de_herramienta": [],
+      "peticiones_http": 0,
+      "reintentos": 0,
+      "segundos": 14.1
+    }
+  ]
+}
