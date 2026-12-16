@@ -47,7 +47,7 @@ flowchart LR
 
 ## 6. Framework
 
-<Enlace al ADR de la sesión 10 (`docs/adr/0001-...md`).>
+LangGraph solo como orquestador del flujo de actas e historias (`agente/flujo.py`), sobre un núcleo propio sin framework (herramientas, guardarraíles, RAG y acceso al modelo por la API compatible con OpenAI de Faro-IA). Decisión y alternativas: [ADR-004](adr/ADR-004.md), [matriz de decisión](matriz_decision.md) y [comparativa](comparativa_frameworks.md).
 
 ## 7. Requisitos de hardware y despliegue
 

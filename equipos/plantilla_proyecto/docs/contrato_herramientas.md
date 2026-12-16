@@ -18,6 +18,8 @@
 | `crear_historia` | Fichero `salidas/backlog_trabajo.json` (`Backlog.crear_historia`) | **Añade una historia** | **confirmación humana** | **No** | Sin red; sin reintentos | No aplica (fichero local) |
 | `buscar_documentacion` | Índice Chroma + servidor de embeddings (Ollama) | Ninguno | lectura | Sí | 120 s (`LLM_TIMEOUT`) · 2 reintentos del cliente OpenAI | Búsqueda solo BM25 con aviso |
 | `listar_actas`, `leer_acta`, `riesgos_actas`, `exposicion_riesgo` | Ficheros de actas / cálculo (`equipos/e3_pmo_copilot`) | Ninguno | lectura | Sí | No aplica (local) | No aplica (local) |
+| `buscar_en_actas`, `revisar_preparacion` *(práctica 10, solo flujo y MCP)* | Ficheros de actas / regla de preparado (`agente/flujo.py`) | Ninguno | lectura | Sí | No aplica (local) | No aplica (local) |
+| `buscar_duplicados` *(práctica 10, solo flujo)* | API del backlog `GET /historias` | Ninguno | lectura | Sí | 5 s · 3 reintentos | ERROR «servicio no disponible» → el revisor no deja proponer la creación |
 
 **Por qué la API y no el fichero.** En la sesión 8 `actualizar_estado` escribía directamente en el JSON del backlog.
 En Atlántica el backlog vive en la herramienta de seguimiento de proyectos, que es un servicio que puede caerse, tardar o
@@ -550,3 +552,51 @@ servicio externo, así que no necesitan timeout, reintentos ni modo degradado. T
 | Salida | `{"exposicion": 15, "escalar": true}` |
 | Errores | Fuera de 1-5 → `ERROR: argumentos no válidos: probabilidad: Input should be less than or equal to 5. …` |
 | Pruebas | `tests/test_herramientas.py::test_exposicion_riesgo_frontera_del_escalado` (15 se escala, 12 no, 6 se rechaza); E3-14 |
+
+## Herramientas del flujo multiagente (práctica 10)
+
+Las registra `crear_registro_flujo` en `agente/flujo.py`, encima de las de las sesiones 8 y 9, con el mismo `Registro`
+(Pydantic `extra="forbid"`, errores como «ERROR: …»). Cada rol del flujo recibe solo las suyas (`HERRAMIENTAS_POR_ROL`).
+El servidor MCP (`mcp/servidor.py`) expone las de lectura; `crear_historia` y `actualizar_estado` no se exponen
+porque MCP por stdio no tiene canal para la confirmación humana (ATL-IA-003 §3.5).
+
+### `buscar_en_actas` (rol extractor)
+
+| Campo | Valor |
+| --- | --- |
+| Descripción (tal como la ve el modelo) | Líneas de las actas de Faro 2.0 que hablan de la petición o del tema, con el acta de cada una. |
+| Sistema del cliente | Ficheros de actas (`equipos/e3_pmo_copilot/herramientas.py`) |
+| Efectos | Ninguno (solo lectura) · Idempotente: sí |
+| Timeout, reintentos y modo degradado | No aplica: fichero local, sin red |
+| Argumentos | `texto: str`, obligatorio, `min_length=3, max_length=200` |
+| Salida | Hasta 6 `{"acta", "texto", "comunes"}` con al menos 2 términos de contenido en común con la petición, de más a menos parecidas |
+| Errores | Texto corto o argumento extra → `ERROR: argumentos no válidos` |
+| Pruebas | `tests/test_flujo.py::test_herramientas_del_flujo_contrato`; E3-03 en `evals/resultados_s10.json` |
+
+### `revisar_preparacion` (rol revisor)
+
+| Campo | Valor |
+| --- | --- |
+| Descripción (tal como la ve el modelo) | Incumplimientos de la definición de preparado (ATL-PMO-009) y de los criterios Gherkin de la metodología. |
+| Sistema del cliente | Regla de preparado del equipo (`asistente.problemas_detallados`) + comprobación «Dado…, cuando…, entonces…» |
+| Efectos | Ninguno (solo lectura) · Idempotente: sí |
+| Timeout, reintentos y modo degradado | No aplica: cálculo local |
+| Argumentos | `titulo: str` (≤ 300), `criterios: list[str]` (≤ 12), `puntos: int \| None` |
+| Salida | Lista de incumplimientos en texto; `[]` si cumple. El revisor la devuelve al redactor como correcciones |
+| Errores | Argumento extra (p. ej. `prioridad`) → `ERROR: argumentos no válidos` |
+| Pruebas | `tests/test_flujo.py::test_herramientas_del_flujo_contrato`, `test_historia_corregida_y_pendiente_de_confirmacion`, `test_historia_que_nunca_cumple_se_detiene_en_el_maximo` |
+
+### `buscar_duplicados` (rol revisor)
+
+| Campo | Valor |
+| --- | --- |
+| Descripción (tal como la ve el modelo) | Historias del backlog actual que se parecen al borrador: a su título o a alguno de sus criterios (un criterio puede ser por sí solo una historia que ya existe). Solo lectura. |
+| Sistema del cliente | API del backlog `GET /historias` (`ClienteBacklog.listar`) |
+| Efectos | Ninguno (solo lectura) · Idempotente: sí |
+| Timeout y reintentos | Los del cliente: 5 s, 3 reintentos con espera exponencial |
+| Modo degradado | `ERROR: servicio no disponible…`; el revisor lo convierte en el problema «No se pudo comprobar si la historia ya existe en el backlog» y el flujo **no** propone crear la historia |
+| Argumentos | `titulo: str` (5-300), `criterios: list[str]` (≤ 12, opcional) |
+| Salida | `[{"id", "titulo", "estado", "sprint", "coincide_con": "título" \| "criterio n", "terminos_comunes"}]`: al menos 3 términos en común y al menos la mitad de los del texto más corto |
+| Errores | Argumento extra → `ERROR: argumentos no válidos` |
+| Pruebas | `tests/test_flujo.py::test_historia_duplicada_no_se_propone_crear`, `test_criterio_que_ya_es_una_historia_del_backlog_es_duplicado` (fallo de E3-03 con el modelo real, ver `docs/comparativa_frameworks.md` §4), `test_backlog_caido_no_se_propone_crear` |
+

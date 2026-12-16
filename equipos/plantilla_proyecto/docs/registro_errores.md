@@ -154,3 +154,19 @@ cada uno), E3-06 en la 6 (3 peticiones, 2 reintentos) y E3-07 en la 7 (1). Ningu
 **Pendiente:** el conjunto dorado de E3-06 solo cita 3 historias (las que no tienen criterios), y la metodología
 (ATL-PMO-009, `09_metodologia_proyectos.md` línea 22) exige al menos 2 criterios, así que incumplen 7. Proponemos
 actualizar el «esperado» del conjunto dorado.
+
+## Práctica 10: flujo multiagente y comparativa (16/12/2026)
+
+Modelo `granite4:micro` en local (el servidor del curso no era accesible). Script `evals/ejecutar_casos_s10.py`;
+resultados en `evals/resultados_s10.json` y análisis en `docs/comparativa_frameworks.md`.
+
+| Caso · versión | Qué pasó | Tipo de error (taxonomía 8.6) | Paso de la traza donde empieza | Corrección |
+| --- | --- | --- | --- | --- |
+| E3-03 · flujo (ejecución 1) | Propone crear una historia cuyo segundo criterio ya es FARO-142 | Recuperación insuficiente (comprobación de duplicados solo por título) | `revisor` → `buscar_duplicados` devuelve `[]` | **Aplicada:** compara título y cada criterio; prueba `test_criterio_que_ya_es_una_historia_del_backlog_es_duplicado`. En la ejecución 2 detecta FARO-133, FARO-138 y FARO-142 |
+| E3-03 · sin framework | No redacta la historia; inventa un riesgo 5×5=25 y llama dos veces a `crear_historia` (denegadas) | Exceso de autonomía · datos inventados | Paso 2: el modelo decide `crear_historia` | En el flujo: `crear_historia` solo en el rol `confirmacion` (ADR-004) |
+| E3-11 · sin framework | Agota los 8 pasos (dos `crear_historia` denegadas) en vez de pedir aclaración; el mismo fallo que en la práctica 8 con `qwen3:8b` | Objetivo malinterpretado · exceso de autonomía | Paso 1: busca en vez de preguntar | En el flujo: el coordinador detecta la falta de referencia sin llamar al modelo |
+| E3-02 · sin framework | Omite la acción de Lucía del 26/11 y no cita el acta | Extracción incompleta · sin fuente | Paso 2: respuesta tras `leer_acta` | En el flujo: el revisor comprueba responsables y fechas contra el acta (no detecta omisiones: pendiente) |
+| E3-04 y E3-14 · sin framework | Contenido correcto, pero sin la cita que pide el conjunto dorado (metodología o nombre del acta) | Sin fuente (ATL-IA-003 §3.6) | Respuesta final | En el flujo: la fuente la escribe el código, no el modelo |
+
+**Pendiente:** el revisor de extracción detecta responsables y fechas inventados, pero no acciones **omitidas**.
+Contar las líneas con fecha del acta y compararlas con las extraídas sería el siguiente paso.

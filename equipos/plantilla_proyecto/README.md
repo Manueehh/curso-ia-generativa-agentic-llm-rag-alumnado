@@ -24,6 +24,9 @@ python -m rag.ingesta --reindexar                                # reconstruye e
 python -m evals.evaluar_rag                                      # evalúa recuperación y generación
 python -m evals.evaluar                                         # evaluación de extremo a extremo
 python -m evals.evaluar --linea-base                            # guarda la línea base (sesión 13)
+python -m agente.flujo "Extrae las acciones del acta del 24 de noviembre"   # flujo multiagente (sesión 10)
+python -m evals.ejecutar_casos_s10                              # comparativa sin framework / LangGraph (sesión 10)
+python mcp/servidor.py                                          # servidor MCP por stdio (lo lanza un cliente MCP)
 ```
 
 ## RAG de PMO Copilot (sesión 7)
@@ -53,10 +56,10 @@ Resultado de referencia de la plantilla sin tocar (granite4:micro, portátil de 
 | Carpeta | Qué contiene | Sesión en la que la completáis |
 | --- | --- | --- |
 | `entorno.py` | Conexión con el repositorio del curso (`CURSO_RAIZ`) | — |
-| `agente/` | Prompt de sistema, agente y guardarraíles | 4, 8 |
+| `agente/` | Prompt de sistema, agente, guardarraíles y flujo multiagente (`flujo.py`, LangGraph: ADR-004) | 4, 8, 10 |
 | `rag/` | Búsqueda híbrida e ingesta incremental | 5, 6, 7 |
 | `herramientas/` | Registro con contratos y herramientas del reto | 9 |
-| `mcp/` | Servidor MCP (opcional) | 10 |
+| `mcp/` | Servidor MCP con las herramientas de lectura del reto (`servidor.py`) | 10 |
 | `app.py` | Interfaz | 11 |
 | `documental/` | Pipeline documental | 12 |
 | `evals/` | Conjunto dorado y evaluación | 4, 6, 13 |

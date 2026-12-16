@@ -27,6 +27,9 @@ Contrato completo de cada una (descripción, argumentos, errores, idempotencia, 
 | historias_no_preparadas *(práctica 9)* | — | lectura · API del backlog | no |
 | actualizar_estado | identificador `FARO-n`, estado (Literal) | escritura · API del backlog (`PATCH`) | **sí**: modifica el backlog (ATL-IA-003 §3.5) |
 | crear_historia *(práctica 9)* | título «Como… quiero… para…», 2-8 criterios, puntos (1-2-3-5-8-13), prioridad (Literal), sprint | escritura · fichero del backlog | **sí**: añade una historia; no es idempotente |
+| buscar_en_actas *(práctica 10, rol extractor)* | texto (3-200 car.) | lectura | no |
+| revisar_preparacion *(práctica 10, rol revisor)* | titulo, criterios (≤ 12), puntos | lectura (cálculo) | no |
+| buscar_duplicados *(práctica 10, rol revisor)* | titulo, criterios | lectura · API del backlog | no |
 
 Todas tienen modelo de argumentos Pydantic con `extra="forbid"`: un argumento que no está en el contrato se rechaza.
 Las de la API del backlog usan `herramientas/cliente_backlog.py`: timeout de 5 s, 3 reintentos con espera exponencial
@@ -43,6 +46,22 @@ llamadas y tiempo consumidos. Si falta la fecha del acta, el dato pendiente se l
   el acta. Un plan previo tendría pasos con probabilidad e impacto aún desconocidos (el fallo de 8.2).
   Con ReAct, cada llamada se decide después de observar el acta.
 
+**Práctica 10: workflow multiagente con LangGraph (`agente/flujo.py`).** Para las dos tareas acotadas del reto
+(extraer acciones y riesgos de un acta; convertir una petición de un acta en historia de usuario) el agente ReAct
+se sustituye por un grafo con estado tipado (`EstadoFlujo`) y cinco roles con permisos separados:
+
+| Rol | ¿LLM? | Herramientas |
+| --- | --- | --- |
+| coordinador | no (reglas) | ninguna: clasifica la petición (extracción, historia, aclaración, fuera de alcance, bloqueo) |
+| extractor | sí, solo para las acciones | `listar_actas`, `leer_acta`, `riesgos_actas`, `buscar_en_actas` |
+| redactor | sí | ninguna |
+| revisor | no | `revisar_preparacion`, `buscar_duplicados` (y la comprobación de responsables y fechas contra el acta) |
+| confirmacion | no | `crear_historia` (con confirmación humana) |
+
+El bucle revisor → redactor (o → extractor) es una arista condicional con máximo `MAX_REVISIONES = 2`. Por qué
+este cambio: la comparativa de `docs/comparativa_frameworks.md` y la decisión de `docs/adr/ADR-004.md`. Las demás
+preguntas (backlog, métricas, documentación) siguen en el agente ReAct de las sesiones 8-9.
+
 ## 6. Límites
 | Límite | Valor |
 | --- | --- |
@@ -52,6 +71,7 @@ llamadas y tiempo consumidos. Si falta la fecha del acta, el dato pendiente se l
 | Tiempo máximo por tarea | 120 s (`PoliticaHerramientas.max_segundos`) |
 | Tokens de contexto (`num_ctx`) | 8192 (decisión del cuaderno de experimentos, experimento 3; el servidor del curso carga `qwen3:8b` con `context_length` 8192, comprobado con `/api/ps` el 16/12/2026) |
 | Tiempo por llamada al backlog | 5 s por petición; peor caso 23,5 s (4 intentos + esperas de 0,5, 1 y 2 s) |
+| Revisiones del flujo (práctica 10) | 2 (`MAX_REVISIONES`): tras la segunda, el flujo responde con los problemas y no crea nada |
 | Temas fuera de alcance | presupuestos, horas por persona, envío de informes, cambios en el backlog sin confirmación |
 
 ## 7. Guardarraíles
