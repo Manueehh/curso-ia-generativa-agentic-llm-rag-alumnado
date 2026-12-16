@@ -28,7 +28,7 @@ class ErrorAPI(Exception):
 
 def espera_exponencial(intento: int, base: float = 0.5, maximo: float = 8.0) -> float:
     """Segundos de espera antes del reintento ``intento`` (1, 2, 3…): base × 2^(intento−1), sin superar ``maximo``."""
-    raise NotImplementedError("Completa este bloque")
+    return min(base * 2 ** (intento - 1), maximo)
 
 
 class ClienteBacklog:
@@ -49,18 +49,39 @@ class ClienteBacklog:
         - Otro código 4xx/5xx → ``ErrorAPI`` inmediato con el campo «error» del JSON (o el texto).
         ``self.intentos_realizados`` cuenta todas las peticiones enviadas.
         """
-        raise NotImplementedError("Completa este bloque")
+        ultimo_codigo: int | None = None
+        ultimo_detalle = ""
+        for intento in range(self.reintentos + 1):
+            if intento:
+                self.dormir(espera_exponencial(intento))
+            self.intentos_realizados += 1
+            try:
+                respuesta = self.http.request(metodo, ruta, **opciones)
+            except httpx.TransportError as error:
+                ultimo_codigo, ultimo_detalle = None, f"{type(error).__name__}: {error}"
+                continue
+            if respuesta.is_success:
+                return respuesta.json()
+            try:
+                detalle = respuesta.json().get("error") or respuesta.text
+            except (ValueError, AttributeError):
+                detalle = respuesta.text
+            if respuesta.status_code not in CODIGOS_TRANSITORIOS:
+                raise ErrorAPI(respuesta.status_code, detalle)
+            ultimo_codigo, ultimo_detalle = respuesta.status_code, detalle
+        raise ErrorAPI(ultimo_codigo, f"Sin respuesta válida tras {self.reintentos + 1} intentos: {ultimo_detalle}")
 
     def listar(self, estado: str | None = None, sprint: int | None = None) -> list[dict]:
         """``GET /historias`` con los filtros que no sean None como parámetros de consulta."""
-        raise NotImplementedError("Completa este bloque")
+        parametros = {k: v for k, v in {"estado": estado, "sprint": sprint}.items() if v is not None}
+        return self._peticion("GET", "/historias", params=parametros)
 
     def obtener(self, identificador: str) -> dict:
-        raise NotImplementedError("Completa este bloque")
+        return self._peticion("GET", f"/historias/{identificador}")
 
     def actualizar_estado(self, identificador: str, estado: str) -> dict:
         """``PATCH /historias/<id>`` con el cuerpo JSON ``{"estado": estado}``."""
-        raise NotImplementedError("Completa este bloque")
+        return self._peticion("PATCH", f"/historias/{identificador}", json={"estado": estado})
 
 
 if __name__ == "__main__":
