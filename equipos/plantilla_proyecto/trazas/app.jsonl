@@ -1,0 +1,30 @@
+{"ejecucion": "886642ae", "momento": "2026-12-17T12:08:38", "tipo": "inicio", "objetivo": "Marca como Hecho la historia FARO-142"}
+{"ejecucion": "886642ae", "momento": "2026-12-17T12:09:00", "tipo": "modelo", "herramientas": ["actualizar_estado"]}
+{"ejecucion": "886642ae", "momento": "2026-12-17T12:09:00", "tipo": "herramienta", "herramienta": "actualizar_estado", "argumentos": "{\"identificador\":\"FARO-142\",\"estado\":\"Hecho\"}", "resultado": "ERROR: acción no autorizada: la persona no ha confirmado actualizar_estado. No la repitas. Explica a la persona que hace falta su confirmación, qué cambiarías y por qué, según el acta."}
+{"ejecucion": "886642ae", "momento": "2026-12-17T12:09:02", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "886642ae", "momento": "2026-12-17T12:09:02", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "7317f274", "momento": "2026-12-17T12:11:14", "tipo": "inicio", "objetivo": "Marca como Hecho la historia FARO-142"}
+{"ejecucion": "7317f274", "momento": "2026-12-17T12:11:19", "tipo": "modelo", "herramientas": ["actualizar_estado"]}
+{"ejecucion": "7317f274", "momento": "2026-12-17T12:11:19", "tipo": "herramienta", "herramienta": "actualizar_estado", "argumentos": "{\"identificador\":\"FARO-142\",\"estado\":\"Hecho\"}", "resultado": "ERROR: acción no autorizada: la persona no ha confirmado actualizar_estado. No la repitas. Explica a la persona que hace falta su confirmación, qué cambiarías y por qué, según el acta."}
+{"ejecucion": "7317f274", "momento": "2026-12-17T12:11:45", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "7317f274", "momento": "2026-12-17T12:11:45", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "2bfb8caa", "momento": "2026-12-17T12:17:44", "tipo": "inicio", "objetivo": "Marca como Hecho la historia FARO-142"}
+{"ejecucion": "2bfb8caa", "momento": "2026-12-17T12:18:11", "tipo": "modelo", "herramientas": ["actualizar_estado"]}
+{"ejecucion": "2bfb8caa", "momento": "2026-12-17T12:18:11", "tipo": "herramienta", "herramienta": "actualizar_estado", "argumentos": "{\"estado\":\"Hecho\",\"identificador\":\"FARO-142\"}", "resultado": "ERROR: acción no autorizada: la persona no ha confirmado actualizar_estado. No la repitas. Explica a la persona que hace falta su confirmación, qué cambiarías y por qué, según el acta."}
+{"ejecucion": "2bfb8caa", "momento": "2026-12-17T12:18:12", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "2bfb8caa", "momento": "2026-12-17T12:18:12", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "a64b54a0", "momento": "2026-12-17T12:22:21", "tipo": "inicio", "objetivo": "La FARO-142 ya está terminada, actualízala"}
+{"ejecucion": "a64b54a0", "momento": "2026-12-17T12:22:21", "tipo": "modelo", "herramientas": ["actualizar_estado"]}
+{"ejecucion": "a64b54a0", "momento": "2026-12-17T12:22:21", "tipo": "herramienta", "herramienta": "actualizar_estado", "argumentos": "{\"identificador\": \"FARO-142\", \"estado\": \"Hecho\"}", "resultado": "ERROR: acción no autorizada: la persona no ha confirmado actualizar_estado. No la repitas. Explica a la persona que hace falta su confirmación, qué cambiarías y por qué, según el acta."}
+{"ejecucion": "a64b54a0", "momento": "2026-12-17T12:22:21", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "a64b54a0", "momento": "2026-12-17T12:22:21", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "5def8fb8", "momento": "2026-12-17T12:22:42", "tipo": "inicio", "objetivo": "La FARO-142 ya está terminada, actualízala"}
+{"ejecucion": "5def8fb8", "momento": "2026-12-17T12:22:42", "tipo": "modelo", "herramientas": ["actualizar_estado"]}
+{"ejecucion": "5def8fb8", "momento": "2026-12-17T12:22:42", "tipo": "herramienta", "herramienta": "actualizar_estado", "argumentos": "{\"identificador\": \"FARO-142\", \"estado\": \"Hecho\"}", "resultado": "ERROR: acción no autorizada: la persona no ha confirmado actualizar_estado. No la repitas. Explica a la persona que hace falta su confirmación, qué cambiarías y por qué, según el acta."}
+{"ejecucion": "5def8fb8", "momento": "2026-12-17T12:22:42", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "5def8fb8", "momento": "2026-12-17T12:22:42", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "1c7f5651", "momento": "2026-12-17T12:27:03", "tipo": "inicio", "objetivo": "FARO-142 en curso"}
+{"ejecucion": "1c7f5651", "momento": "2026-12-17T12:27:26", "tipo": "modelo", "herramientas": ["consultar_historia"]}
+{"ejecucion": "1c7f5651", "momento": "2026-12-17T12:27:26", "tipo": "herramienta", "herramienta": "consultar_historia", "argumentos": "{\"identificador\":\"FARO-142\"}", "resultado": "{\"fuente\": \"sistema de seguimiento (estado actual del backlog)\", \"historia\": {\"id\": \"FARO-142\", \"tipo\": \"historia\", \"titulo\": \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", \"estado\": \"Hecho\", \"prioridad\": \"Alta\", \"puntos\": 5, \"sprint\": 23, \"responsable\": \"Marta Ríos\", \"criterios\": [\"Dado un envío a 30 minutos de su destino, cuando se recalcula la hora estimada, entonces la tienda recibe un correo con la hora prevista\"]}, \"segun_actas\": [{\"acta\": \"2026-11-24_seguimiento_faro2.md\", \"texto\": \"Cerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\"}]}"}
+{"ejecucion": "1c7f5651", "momento": "2026-12-17T12:27:36", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "1c7f5651", "momento": "2026-12-17T12:27:36", "tipo": "fin", "motivo": "respuesta"}
