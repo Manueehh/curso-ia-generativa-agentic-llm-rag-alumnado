@@ -19,12 +19,12 @@ class Historia:
 
 def puntuacion(h: Historia) -> float:
     """Valor / esfuerzo con 2 decimales."""
-    raise NotImplementedError("Completa este bloque")
+    return round(h.valor / h.esfuerzo, 2)
 
 
 def priorizar(historias: list[Historia]) -> list[Historia]:
     """Orden: MoSCoW (M, S, C, W), después mayor puntuación y, a igualdad, id ascendente."""
-    raise NotImplementedError("Completa este bloque")
+    return sorted(historias, key=lambda h: (ORDEN_MOSCOW[h.moscow], -puntuacion(h), h.id))
 
 
 def planificar_sprints(historias: list[Historia], capacidad: int, max_sprints: int = 3) -> list[list[str]]:
@@ -34,9 +34,24 @@ def planificar_sprints(historias: list[Historia], capacidad: int, max_sprints: i
     (creando uno nuevo si hace falta, hasta ``max_sprints``). Una historia más grande que la
     capacidad o que no cabe en ningún sprint se queda fuera. Devuelve listas de ids.
     """
-    raise NotImplementedError("Completa este bloque")
+    sprints: list[list[Historia]] = []
+    for h in priorizar([h for h in historias if h.moscow != "W"]):
+        if h.esfuerzo > capacidad:
+            continue
+        for sprint in sprints:
+            if sum(x.esfuerzo for x in sprint) + h.esfuerzo <= capacidad:
+                sprint.append(h)
+                break
+        else:
+            if len(sprints) < max_sprints:
+                sprints.append([h])
+    return [[h.id for h in sprint] for sprint in sprints]
 
 
 def a_markdown(historias: list[Historia]) -> str:
     """Tabla priorizada: | Prioridad | Id | Historia | MoSCoW | Valor | Esfuerzo | Valor/esfuerzo |"""
-    raise NotImplementedError("Completa este bloque")
+    filas = ["| Prioridad | Id | Historia | MoSCoW | Valor | Esfuerzo | Valor/esfuerzo |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
+    for i, h in enumerate(priorizar(historias), 1):
+        filas.append(f"| {i} | {h.id} | {h.titulo} | {h.moscow} | {h.valor} | {h.esfuerzo} | {puntuacion(h):.2f} |")
+    return "\n".join(filas)
