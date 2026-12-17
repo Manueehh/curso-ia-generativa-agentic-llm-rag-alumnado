@@ -30,7 +30,8 @@ def _normal(texto: str) -> str:
 
 def necesita_humano(mensaje: str) -> bool:
     """True si el mensaje contiene alguna de ``FRASES_ESCALADO`` (sin distinguir mayúsculas ni tildes)."""
-    raise NotImplementedError("Completa este bloque")
+    normal = _normal(mensaje)
+    return any(_normal(frase) in normal for frase in FRASES_ESCALADO)
 
 
 @dataclass
@@ -49,12 +50,18 @@ class Asistente:
     def bienvenida(self) -> str:
         """Mensaje de bienvenida que deja claro que es un asistente de IA (obligación de transparencia):
         «Hola, soy <nombre>, un asistente de inteligencia artificial de Atlántica Logística. …»."""
-        raise NotImplementedError("Completa este bloque")
+        return (f"Hola, soy {self.nombre}, un asistente de inteligencia artificial de Atlántica Logística. "
+                "Respondo con la documentación interna y te indico las fuentes; puedo equivocarme, así que "
+                "comprueba los datos importantes. Si prefieres hablar con una persona, dímelo.")
 
     def _contexto(self, pregunta: str) -> tuple[str, list[str]]:
         """Fragmentos numerados y sus referencias. ``buscar`` devuelve ``[(trozo, puntuación)]`` y cada trozo
         tiene ``referencia`` y ``texto``. Sin buscador, ``("", [])``."""
-        raise NotImplementedError("Completa este bloque")
+        if self.buscar is None:
+            return "", []
+        resultados = self.buscar(pregunta, self.k)
+        bloques = [f"[{i}] {t.referencia}\n{t.texto}" for i, (t, _) in enumerate(resultados, 1)]
+        return "\n\n".join(bloques), [t.referencia for t, _ in resultados]
 
     def responder(self, mensaje: str) -> Respuesta:
         """Un turno de conversación.
@@ -66,7 +73,21 @@ class Asistente:
            guarda en el historial el mensaje ORIGINAL del usuario y la respuesta, y devuelve la respuesta con las
            referencias de los fragmentos citados con [n].
         """
-        raise NotImplementedError("Completa este bloque")
+        if necesita_humano(mensaje):
+            self.historial += [{"role": "user", "content": mensaje}, {"role": "assistant", "content": MENSAJE_ESCALADO}]
+            return Respuesta(MENSAJE_ESCALADO, escalado=True)
+        contexto, referencias = self._contexto(mensaje)
+        contenido = f"{contexto}\n\nPregunta: {mensaje}" if contexto else mensaje
+        ventana = self.historial[-self.max_mensajes:] if self.max_mensajes > 0 else []
+        mensajes = [{"role": "system", "content": self.sistema}, *ventana, {"role": "user", "content": contenido}]
+        texto = llm.chat(mensajes)
+        self.historial += [{"role": "user", "content": mensaje}, {"role": "assistant", "content": texto}]
+        fuentes: list[str] = []
+        for numero in re.findall(r"\[(\d+)\]", texto):
+            n = int(numero)
+            if 1 <= n <= len(referencias) and referencias[n - 1] not in fuentes:
+                fuentes.append(referencias[n - 1])
+        return Respuesta(texto, fuentes)
 
     def reiniciar(self) -> None:
         self.historial.clear()
