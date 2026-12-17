@@ -19,12 +19,19 @@ def obtener_asistente() -> Asistente:
     """Un asistente por sesión del navegador, guardado en ``st.session_state["asistente"]``.
     Los mensajes que se muestran se guardan en ``st.session_state["mensajes"]`` como
     ``{"rol", "texto", "fuentes"}``; al crearlo, el primero es la bienvenida."""
-    raise NotImplementedError("Completa este bloque")
+    if "asistente" not in st.session_state:
+        asistente = asistente_atlantica()
+        st.session_state["asistente"] = asistente
+        st.session_state["mensajes"] = [{"rol": "assistant", "texto": asistente.bienvenida(), "fuentes": []}]
+    return st.session_state["asistente"]
 
 
 def dibujar_mensaje(mensaje: dict) -> None:
     """Dibuja un mensaje con ``st.chat_message`` y, si tiene fuentes, un ``st.caption`` «Fuentes: a · b»."""
-    raise NotImplementedError("Completa este bloque")
+    with st.chat_message(mensaje["rol"]):
+        st.markdown(mensaje["texto"])
+        if mensaje.get("fuentes"):
+            st.caption("Fuentes: " + " · ".join(mensaje["fuentes"]))
 
 
 st.set_page_config(page_title="Faro-IA · Atlántica", page_icon="🧭")

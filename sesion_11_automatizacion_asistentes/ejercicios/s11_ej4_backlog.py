@@ -19,12 +19,12 @@ class Historia:
 
 def puntuacion(h: Historia) -> float:
     """Valor / esfuerzo con 2 decimales."""
-    raise NotImplementedError("Completa este bloque")
+    return round(h.valor / h.esfuerzo, 2)
 
 
 def priorizar(historias: list[Historia]) -> list[Historia]:
     """Orden: MoSCoW (M, S, C, W), después mayor puntuación y, a igualdad, id ascendente."""
-    raise NotImplementedError("Completa este bloque")
+    return sorted(historias, key=lambda h: (ORDEN_MOSCOW[h.moscow], -puntuacion(h), h.id))
 
 
 def planificar_sprints(historias: list[Historia], capacidad: int, max_sprints: int = 3) -> list[list[str]]:
@@ -34,9 +34,27 @@ def planificar_sprints(historias: list[Historia], capacidad: int, max_sprints: i
     (creando uno nuevo si hace falta, hasta ``max_sprints``). Una historia más grande que la
     capacidad o que no cabe en ningún sprint se queda fuera. Devuelve listas de ids.
     """
-    raise NotImplementedError("Completa este bloque")
+    sprints: list[list[str]] = []
+    ocupado: list[int] = []  # puntos usados en cada sprint
+    for h in priorizar(historias):
+        if h.moscow == "W" or h.esfuerzo > capacidad:
+            continue
+        for i in range(len(sprints)):
+            if ocupado[i] + h.esfuerzo <= capacidad:
+                sprints[i].append(h.id)
+                ocupado[i] += h.esfuerzo
+                break
+        else:  # no cabe en ninguno: sprint nuevo si se puede
+            if len(sprints) < max_sprints:
+                sprints.append([h.id])
+                ocupado.append(h.esfuerzo)
+    return sprints
 
 
 def a_markdown(historias: list[Historia]) -> str:
     """Tabla priorizada: | Prioridad | Id | Historia | MoSCoW | Valor | Esfuerzo | Valor/esfuerzo |"""
-    raise NotImplementedError("Completa este bloque")
+    lineas = ["| Prioridad | Id | Historia | MoSCoW | Valor | Esfuerzo | Valor/esfuerzo |",
+              "|---|---|---|---|---|---|---|"]
+    for i, h in enumerate(priorizar(historias), start=1):
+        lineas.append(f"| {i} | {h.id} | {h.titulo} | {h.moscow} | {h.valor} | {h.esfuerzo} | {puntuacion(h):.2f} |")
+    return "\n".join(lineas)
