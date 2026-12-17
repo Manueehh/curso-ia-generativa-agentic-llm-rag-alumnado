@@ -28,12 +28,16 @@ class Proceso:
 
 def tiempo_total(proceso: Proceso) -> float:
     """Suma de los minutos de todos los pasos."""
-    raise NotImplementedError("Completa este bloque")
+    return sum(paso.minutos for paso in proceso.pasos)
 
 
 def porcentaje_automatizado(proceso: Proceso) -> float:
     """Porcentaje del tiempo en pasos «automatico» o «ia» (1 decimal). 0.0 si el proceso no tiene tiempo."""
-    raise NotImplementedError("Completa este bloque")
+    total = tiempo_total(proceso)
+    if not total:
+        return 0.0
+    automatizado = sum(paso.minutos for paso in proceso.pasos if paso.tipo in ("automatico", "ia"))
+    return round(100 * automatizado / total, 1)
 
 
 def avisos(proceso: Proceso) -> list[str]:
@@ -43,13 +47,29 @@ def avisos(proceso: Proceso) -> list[str]:
       ningún paso con ``control_humano``.
     - «<paso>: control humano sin actor humano» si un paso con control humano tiene tipo distinto de «manual».
     """
-    raise NotImplementedError("Completa este bloque")
+    resultado: list[str] = []
+    for i, paso in enumerate(proceso.pasos):
+        if paso.control_humano and paso.tipo != "manual":
+            resultado.append(f"{paso.nombre}: control humano sin actor humano")
+        if paso.tipo == "ia" and not any(p.control_humano for p in proceso.pasos[i:]):
+            resultado.append(f"{paso.nombre}: paso de IA sin control humano posterior")
+    return resultado
 
 
 def comparar(as_is: Proceso, to_be: Proceso) -> dict:
     """``{"antes": min, "despues": min, "ahorro_minutos", "ahorro_porcentaje" (1 decimal),
     "pasos_ia": n en el TO-BE, "controles_humanos": n en el TO-BE}``."""
-    raise NotImplementedError("Completa este bloque")
+    antes = tiempo_total(as_is)
+    despues = tiempo_total(to_be)
+    ahorro = antes - despues
+    return {
+        "antes": antes,
+        "despues": despues,
+        "ahorro_minutos": ahorro,
+        "ahorro_porcentaje": round(100 * ahorro / antes, 1) if antes else 0.0,
+        "pasos_ia": sum(1 for paso in to_be.pasos if paso.tipo == "ia"),
+        "controles_humanos": sum(1 for paso in to_be.pasos if paso.control_humano),
+    }
 
 
 def a_mermaid(proceso: Proceso) -> str:
@@ -58,7 +78,20 @@ def a_mermaid(proceso: Proceso) -> str:
     Forma según el tipo: manual ``P1["texto"]``, automatico ``P1[["texto"]]``, ia ``P1(["texto"])``.
     El texto es «nombre · actor · N min» y, si hay control humano, se añade « ✋».
     """
-    raise NotImplementedError("Completa este bloque")
+    plantillas = {
+        "manual": '    {id}["{texto}"]',
+        "automatico": '    {id}[["{texto}"]]',
+        "ia": '    {id}(["{texto}"])',
+    }
+    lineas = ["flowchart LR"]
+    for i, paso in enumerate(proceso.pasos, start=1):
+        minutos = int(paso.minutos) if isinstance(paso.minutos, float) and paso.minutos.is_integer() else paso.minutos
+        marca = " ✋" if paso.control_humano else ""
+        texto = f"{paso.nombre} · {paso.actor} · {minutos} min{marca}"
+        lineas.append(plantillas[paso.tipo].format(id=f"P{i}", texto=texto))
+    for i in range(1, len(proceso.pasos)):
+        lineas.append(f"    P{i} --> P{i + 1}")
+    return "\n".join(lineas)
 
 
 AS_IS = Proceso("Informe de estado semanal (AS-IS)", [
