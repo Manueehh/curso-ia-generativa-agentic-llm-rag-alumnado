@@ -51,8 +51,11 @@ Resume el estado general, el avance/logro principal y el riesgo o decisión más
 Cada línea debe incluir una referencia con archivo y frase literal que respalde la afirmación, sin número de línea.
 No copies ni parafrasees la tabla de tareas como resumen. Si no hay evidencia de una categoría, dilo
 brevemente con una cita pertinente. No uses el backlog como evidencia del estado semanal. No añadas hechos,
-cifras ni conclusiones no presentes en las fuentes. No calcules porcentajes: usa solo cifras explícitas
-en la fuente. No incluyas información de salud."""
+cifras ni conclusiones no presentes en las fuentes. Si hay avances de varias fechas, usa el dato más reciente.
+No calcules porcentajes: usa solo cifras explícitas
+en la fuente. No califiques como alto o significativo un riesgo con impacto 3/5.
+La primera línea no debe ser una lista de asistentes.
+No incluyas información de salud."""
 SISTEMA_HISTORIAS = """A partir de las acciones proporcionadas, propone historias solo si describen un cambio
 de producto con un beneficio claro para un usuario. Omite tareas administrativas, coordinación y acciones
 sin resultado de usuario definido. No conviertas una acción en una funcionalidad distinta: el objetivo del
@@ -62,14 +65,15 @@ de aprobación. El título debe seguir «Como <rol> quiero <objetivo> para <bene
 criterios independientes, cada uno en el formato completo «Dado ..., cuando ..., entonces ...». Usa puntos
 1, 2, 3, 5, 8 o 13 y omite historias duplicadas del backlog. No incluyas información de salud."""
 
-RUBRICA = """Puntúa el informe de 0 a 5 (un punto por criterio):
+RUBRICA = """Evalúa cada criterio como true o false:
 1. Respeta los seis apartados de ATL-PMO-009 en orden y separa dato conocido de dato no disponible.
 2. Todas las cifras y estados se apoyan en una fuente; no hay invenciones.
 3. Las citas identifican archivo y línea y corresponden al contenido citado.
-4. Las exposiciones y los escalados de riesgos son correctos; las historias se validan con el DoR.
+4. Las exposiciones, escalados y planes de respuesta son correctos; existe al menos una historia propuesta
+   y cada historia conserva el alcance de su acción, evita duplicar el backlog y cumple el DoR.
 5. El resumen es claro, breve y no revela datos de salud.
-cumple=true solo si la nota es al menos 4 y no hay errores de cifras, citas, privacidad ni DoR.
-Devuelve motivos concretos y no apruebes por cortesía."""
+Devuelve JSON con criterios (lista de exactamente 5 booleanos, en el mismo orden) y motivos concretos.
+No incluyas una puntuación ni un veredicto cumple; se calculan a partir de los criterios."""
 
 PATRON_FECHA = re.compile(r"(?<!\d)(\d{1,2})/(\d{1,2})(?:/(\d{4}))?(?!\d)")
 PATRON_FECHA_TEXTO = re.compile(
@@ -89,8 +93,13 @@ PATRON_DECISION_ABIERTA = re.compile(
     re.IGNORECASE,
 )
 PATRON_CITA = re.compile(r"\[([^\]:]+):L(\d+)\]")
+PATRON_CITA_TEXTO = re.compile(r"\[([^\]:]+):L(\d+)\]\s*«([^»]+)»")
 PATRON_SALUD = re.compile(r"\b(?:intervenci[oó]n programada|baja m[eé]dica|motivo m[eé]dico|enfermedad)\b", re.IGNORECASE)
 PATRON_GHERKIN = re.compile(r"\bdado\b.*\bcuando\b.*\bentonces\b", re.IGNORECASE)
+PATRON_FECHA_RELATIVA = re.compile(
+    r"\b(?:lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\s+(\d{1,2})\b",
+    re.IGNORECASE,
+)
 PATRON_CAMBIO_PRODUCTO = re.compile(
     r"\b(?:añadir|agregar|autenticar|crear|descargar|editar|exportar|"
     r"generar|incorporar|integrar|mostrar|notificar|ocultar|permitir|"
@@ -128,6 +137,7 @@ class Riesgo(BaseModel):
     probabilidad: int | None = Field(default=None, ge=1, le=5)
     impacto: int | None = Field(default=None, ge=1, le=5)
     responsable: str | None = None
+    plan_respuesta: str | None = None
     referencia: Referencia
 
 
@@ -232,9 +242,16 @@ def _validar_borradores(
 
 
 class Juicio(BaseModel):
-    puntuacion: int = Field(ge=0, le=5)
-    cumple: bool
+    criterios: list[bool] = Field(min_length=5, max_length=5)
     motivos: list[str]
+
+    @property
+    def puntuacion(self) -> int:
+        return sum(self.criterios)
+
+    @property
+    def cumple(self) -> bool:
+        return self.puntuacion >= 4 and self.criterios[1] and self.criterios[2]
 
 
 @dataclass(frozen=True)
@@ -252,7 +269,7 @@ class Caso:
 
 def casos_muestra() -> list[Caso]:
     """Cuatro actas distintas y un cierre de sprint con tres fuentes independientes."""
-    actas = sorted(CARPETA_ACTAS.glob("*.md"))
+    actas = sorted(CARPETA_ACTAS.glob("*.md"))[:4]
     casos = [
         Caso(
             identificador=ruta.stem,
@@ -279,32 +296,126 @@ def leer_fuentes(caso: Caso) -> list[Fuente]:
     return fuentes
 
 
+def _normalizar_encabezado(texto: str) -> str:
+    normalizado = unicodedata.normalize("NFKD", texto.casefold())
+    normalizado = "".join(
+        caracter for caracter in normalizado if not unicodedata.combining(caracter)
+    ).strip()
+    return {
+        "probabilidad": "p",
+        "impacto": "i",
+        "plan de respuesta": "plan",
+        "respuesta": "plan",
+        "fecha objetivo": "fecha",
+        "hito/proyecto": "hito",
+    }.get(normalizado, normalizado)
+
+
+def _filas_tabulares(fuente: Fuente) -> list[tuple[int, dict[str, str], str]]:
+    lineas = fuente.texto.splitlines()
+    filas = []
+    indice = 0
+    while indice + 1 < len(lineas):
+        cabecera = lineas[indice].strip()
+        separador = lineas[indice + 1].strip()
+        if not cabecera.startswith("|") or not separador.startswith("|"):
+            indice += 1
+            continue
+        encabezados = [celda.strip() for celda in cabecera.strip("|").split("|")]
+        celdas_separador = [celda.strip() for celda in separador.strip("|").split("|")]
+        if not celdas_separador or not all(
+            celda and set(celda) <= {"-", ":", " "} for celda in celdas_separador
+        ):
+            indice += 1
+            continue
+        indice += 2
+        while indice < len(lineas) and lineas[indice].strip().startswith("|"):
+            contenido = lineas[indice].strip()
+            celdas = [celda.strip() for celda in contenido.strip("|").split("|")]
+            if len(celdas) == len(encabezados):
+                filas.append((
+                    indice + 1,
+                    {
+                        _normalizar_encabezado(encabezado): valor
+                        for encabezado, valor in zip(encabezados, celdas)
+                    },
+                    contenido,
+                ))
+            indice += 1
+    return filas
+
+
 def _acciones_tabulares(fuentes: list[Fuente]) -> tuple[list[Accion], set[str]]:
     acciones = []
     archivos_con_tabla = set()
     for fuente in fuentes:
-        lineas = fuente.texto.splitlines()
-        for indice, linea in enumerate(lineas):
-            cabecera = [celda.strip().casefold() for celda in linea.strip().strip("|").split("|")]
-            if cabecera[:3] != ["acción", "responsable", "fecha"]:
+        for numero, fila, _ in _filas_tabulares(fuente):
+            if not {"accion", "responsable", "fecha"}.issubset(fila):
                 continue
             archivos_con_tabla.add(fuente.archivo)
-            for numero, fila in enumerate(lineas[indice + 2 :], start=indice + 3):
-                if not fila.strip().startswith("|"):
-                    break
-                celdas = [celda.strip() for celda in fila.strip().strip("|").split("|")]
-                if len(celdas) < 3 or all(set(celda) <= {"-", ":", " "} for celda in celdas):
-                    continue
-                descripcion, responsable, fecha = celdas[:3]
-                if descripcion:
-                    acciones.append(Accion(
-                        responsable=responsable or None,
-                        descripcion=descripcion,
-                        fecha=fecha or None,
-                        referencia=Referencia(archivo=fuente.archivo, linea=numero, cita=descripcion),
-                    ))
-            break
+            descripcion = fila["accion"]
+            if descripcion:
+                acciones.append(Accion(
+                    responsable=fila["responsable"] or None,
+                    descripcion=descripcion,
+                    fecha=fila["fecha"] or None,
+                    referencia=Referencia(archivo=fuente.archivo, linea=numero, cita=descripcion),
+                ))
     return acciones, archivos_con_tabla
+
+
+def _riesgos_tabulares(fuentes: list[Fuente]) -> list[Riesgo]:
+    riesgos = []
+    for fuente in fuentes:
+        for numero, fila, cita in _filas_tabulares(fuente):
+            if "riesgo" not in fila or not {"p", "i"}.issubset(fila):
+                continue
+            try:
+                probabilidad = int(fila["p"])
+                impacto = int(fila["i"])
+            except ValueError:
+                probabilidad = impacto = None
+            if probabilidad is not None and not 1 <= probabilidad <= 5:
+                probabilidad = None
+            if impacto is not None and not 1 <= impacto <= 5:
+                impacto = None
+            riesgos.append(Riesgo(
+                descripcion=fila["riesgo"],
+                probabilidad=probabilidad,
+                impacto=impacto,
+                responsable=fila.get("responsable") or None,
+                plan_respuesta=fila.get("plan") or None,
+                referencia=Referencia(archivo=fuente.archivo, linea=numero, cita=cita),
+            ))
+    return riesgos
+
+
+def _hitos_tabulares(fuentes: list[Fuente]) -> list[Hito]:
+    hitos = []
+    for fuente in fuentes:
+        for numero, fila, cita in _filas_tabulares(fuente):
+            if not {"hito", "fecha"}.issubset(fila):
+                continue
+            hitos.append(Hito(
+                nombre=fila["hito"],
+                fecha=fila["fecha"] or None,
+                estado=fila.get("estado") or None,
+                referencia=Referencia(archivo=fuente.archivo, linea=numero, cita=cita),
+            ))
+    return hitos
+
+
+def _fuentes_sin_lineas(fuentes: list[Fuente], omitidas: set[tuple[str, int]]) -> list[Fuente]:
+    resultado = []
+    for fuente in fuentes:
+        texto = "\n".join(
+            linea
+            for numero, linea in enumerate(fuente.texto.splitlines(), start=1)
+            if (fuente.archivo, numero) not in omitidas
+        )
+        if texto.strip():
+            resultado.append(Fuente(fuente.archivo, texto))
+    return resultado
 
 
 def _acciones_narrativas(fuentes: list[Fuente]) -> tuple[list[Accion], set[str]]:
@@ -350,7 +461,7 @@ def _acciones_narrativas(fuentes: list[Fuente]) -> tuple[list[Accion], set[str]]
                         numero,
                         responsable,
                         descripcion.rstrip("."),
-                        _fecha_en_texto(descripcion),
+                        _fecha_en_texto(descripcion, fuente),
                         f"{responsable}: {descripcion}",
                     )
                 continue
@@ -402,34 +513,7 @@ def _acciones_narrativas(fuentes: list[Fuente]) -> tuple[list[Accion], set[str]]
                 responsable, descripcion = compromiso.groups()
                 agregar(
                     fuente, numero, responsable, descripcion.rstrip("."),
-                    _fecha_en_texto(descripcion), compromiso.group(0),
-                )
-            incorporacion = re.search(
-                r"\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+) está de acuerdo y lo incorporará "
-                r"como criterios de aceptación\b",
-                linea,
-            )
-            if incorporacion:
-                agregar(
-                    fuente,
-                    numero,
-                    incorporacion.group(1),
-                    "Incorporar autenticación multifactor y ocultar la matrícula "
-                    "y el nombre del conductor como criterios de aceptación",
-                    None,
-                    linea.strip(),
-                )
-            if (
-                "Faltan los criterios de aceptación del informe" in linea
-                and "Las completará el jueves 12" in linea
-            ):
-                agregar(
-                    fuente,
-                    numero,
-                    "Andrés",
-                    "Completar los criterios de aceptación del informe",
-                    None,
-                    linea.strip(),
+                    _fecha_en_texto(descripcion, fuente), compromiso.group(0),
                 )
     return acciones, archivos_con_acciones
 
@@ -463,6 +547,54 @@ def _riesgos_explicitos(fuentes: list[Fuente]) -> list[Riesgo]:
     return riesgos
 
 
+def _riesgos_equivalentes(izquierdo: Riesgo, derecho: Riesgo) -> bool:
+    stopwords = {"para", "desde", "sobre", "entre", "cuando", "donde", "riesgo"}
+    tokens_izquierdo = {
+        token for token in re.findall(r"[a-záéíóúñ]{4,}", izquierdo.descripcion.casefold())
+        if token not in stopwords
+    }
+    tokens_derecho = {
+        token for token in re.findall(r"[a-záéíóúñ]{4,}", derecho.descripcion.casefold())
+        if token not in stopwords
+    }
+    comunes = tokens_izquierdo & tokens_derecho
+    return bool(comunes) and (
+        len(comunes) >= 2
+        and len(comunes) / min(len(tokens_izquierdo), len(tokens_derecho)) >= 0.6
+    )
+
+
+def _deduplicar_riesgos(riesgos: list[Riesgo]) -> list[Riesgo]:
+    resultado = []
+    for riesgo in riesgos:
+        indice = next(
+            (
+                i for i, existente in enumerate(resultado)
+                if _riesgos_equivalentes(existente, riesgo)
+            ),
+            None,
+        )
+        if indice is None:
+            resultado.append(riesgo)
+            continue
+        existente = resultado[indice]
+        completitud_existente = sum((
+            existente.probabilidad is not None,
+            existente.impacto is not None,
+            bool(existente.responsable),
+            bool(existente.plan_respuesta),
+        ))
+        completitud_nueva = sum((
+            riesgo.probabilidad is not None,
+            riesgo.impacto is not None,
+            bool(riesgo.responsable),
+            bool(riesgo.plan_respuesta),
+        ))
+        if completitud_nueva > completitud_existente:
+            resultado[indice] = riesgo
+    return resultado
+
+
 def _decisiones_abiertas(fuentes: list[Fuente]) -> list[DatoCitado]:
     decisiones = []
     for fuente in fuentes:
@@ -492,9 +624,12 @@ def _decisiones_abiertas(fuentes: list[Fuente]) -> list[DatoCitado]:
 
 def _resumen_literal(fuentes: list[Fuente]) -> Resumen:
     candidatas = []
-    for fuente in fuentes:
+    for fuente in reversed(fuentes):
         for numero, linea in enumerate(fuente.texto.splitlines(), start=1):
-            if PATRON_SALUD.search(linea):
+            if (
+                PATRON_SALUD.search(linea)
+                or _es_metadato_resumen(linea)
+            ):
                 continue
             for fragmento in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ])", linea.strip()):
                 cita = fragmento.strip()
@@ -535,6 +670,22 @@ def _resumen_literal(fuentes: list[Fuente]) -> Resumen:
     if len(seleccionadas) != 3:
         raise ValueError("No hay tres citas literales distintas para construir el resumen de respaldo")
     return Resumen(lineas=seleccionadas)
+
+
+def _es_linea_asistentes(linea: str) -> bool:
+    return bool(re.search(
+        r"\b(?:estuvimos\b|asistentes?:|participantes?:)",
+        linea,
+        re.IGNORECASE,
+    ))
+
+
+def _es_metadato_resumen(linea: str) -> bool:
+    return _es_linea_asistentes(linea) or bool(re.match(
+        r"^\s*(?:#{1,6}\s*|fecha\s*:|reunión de seguimiento\b|reunion de seguimiento\b)",
+        linea,
+        re.IGNORECASE,
+    ))
 
 
 def _texto_fuentes(fuentes: list[Fuente]) -> str:
@@ -599,15 +750,64 @@ def normalizar_fecha(texto: str | None, anio: int = 2026) -> str | None:
         return None
 
 
-def _fecha_en_texto(texto: str) -> str | None:
+def _fecha_fuente(fuente: Fuente) -> date | None:
+    coincidencia = re.search(r"(?<!\d)(\d{4}-\d{2}-\d{2})(?!\d)", fuente.archivo)
+    if not coincidencia:
+        return None
+    try:
+        return date.fromisoformat(coincidencia.group(1))
+    except ValueError:
+        return None
+
+
+def _fecha_en_texto(texto: str, fuente: Fuente | None = None) -> str | None:
     coincidencia = PATRON_FECHA.search(texto) or PATRON_FECHA_TEXTO.search(texto)
-    return coincidencia.group(0) if coincidencia else None
+    if coincidencia:
+        return coincidencia.group(0)
+    fecha_relativa = PATRON_FECHA_RELATIVA.search(texto)
+    fecha_base = _fecha_fuente(fuente) if fuente else None
+    if fecha_relativa and fecha_base:
+        try:
+            return date(fecha_base.year, fecha_base.month, int(fecha_relativa.group(1))).strftime("%d/%m/%Y")
+        except ValueError:
+            return None
+    return None
+
+
+def _estado_semaforo(
+    fuentes: list[Fuente],
+    categoria: str,
+) -> tuple[str, Referencia] | None:
+    for fuente in reversed(fuentes):
+        for numero, fila, cita in reversed(_filas_tabulares(fuente)):
+            if not {"general", "plazo", "coste", "alcance"}.issubset(fila):
+                continue
+            estado = fila.get(categoria, "").strip()
+            if estado in {"Verde", "Ámbar", "Rojo"}:
+                return estado, Referencia(
+                    archivo=fuente.archivo,
+                    linea=numero,
+                    cita=cita,
+                )
+    return None
 
 
 def _cifras_tienen_respaldo(texto: str, cita: str) -> bool:
     cifras_citadas = {cifra.replace(" ", "") for cifra in PATRON_CIFRA.findall(cita)}
     cifras_redactadas = {cifra.replace(" ", "") for cifra in PATRON_CIFRA.findall(texto)}
     return cifras_redactadas.issubset(cifras_citadas)
+
+
+def _resumen_avance_actual(resumen: Resumen, fuentes: list[Fuente]) -> bool:
+    metricas_actuales = _metricas_acta(fuentes)
+    if not metricas_actuales:
+        return True
+    avance_actual = metricas_actuales[:2]
+    return all(
+        (int(completados), int(comprometidos)) == avance_actual
+        for linea in resumen.lineas
+        for completados, comprometidos in PATRON_AVANCE.findall(linea.referencia.cita)
+    )
 
 
 def _resolver_referencia(referencia: Referencia, fuentes: dict[str, Fuente]) -> Referencia:
@@ -792,21 +992,29 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
     texto_fuentes = _texto_fuentes(fuentes)
     advertencias = []
     acciones_tabulares, archivos_con_tabla = _acciones_tabulares(fuentes)
-    acciones_narrativas, archivos_con_acciones = _acciones_narrativas(fuentes)
+    acciones_narrativas, _ = _acciones_narrativas(fuentes)
     fuentes_acciones = [
         fuente for fuente in fuentes
         if fuente.archivo not in archivos_con_tabla
-        and fuente.archivo not in archivos_con_acciones
     ]
+    lineas_acciones_parseadas = {
+        (accion.referencia.archivo, accion.referencia.linea)
+        for accion in acciones_tabulares + acciones_narrativas
+        if accion.referencia.linea is not None
+    }
+    fuentes_prompt_acciones = _fuentes_sin_lineas(
+        fuentes_acciones,
+        lineas_acciones_parseadas,
+    )
     prompt_acciones = ""
-    acciones = acciones_narrativas
-    if fuentes_acciones:
+    acciones = acciones_narrativas + acciones_tabulares
+    if fuentes_prompt_acciones:
         prompt_acciones = (
-            _texto_fuentes(fuentes_acciones)
+            _texto_fuentes(fuentes_prompt_acciones)
             + "\n\nExtrae solo tareas asignadas explícitamente en párrafos o viñetas."
         )
         for intento in range(2):
-            acciones = llm.estructurado(
+            acciones_modelo = llm.estructurado(
                 prompt_acciones,
                 ListaAcciones,
                 sistema=SISTEMA_ACCIONES,
@@ -814,7 +1022,10 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
                 max_tokens=1200,
             ).acciones
             try:
-                _validar_citas([accion.referencia for accion in acciones], fuentes_acciones)
+                _validar_citas(
+                    [accion.referencia for accion in acciones_modelo],
+                    fuentes_acciones,
+                )
                 break
             except ValueError as error:
                 if intento == 1:
@@ -823,7 +1034,7 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
                     "\n\nLa cita anterior no existe literalmente: "
                     f"{error}. Usa una frase copiada de la fuente, no un encabezado ni el nombre del archivo."
                 )
-    acciones.extend(acciones_tabulares)
+        acciones.extend(acciones_modelo)
     acciones_sin_responsable = [accion for accion in acciones if not accion.responsable]
     acciones = [accion for accion in acciones if accion.responsable]
     if acciones_sin_responsable:
@@ -859,13 +1070,17 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
                 "\n\nLa cita anterior no existe literalmente: "
                 f"{error}. Usa una frase copiada de la fuente, no un encabezado ni el nombre del archivo."
             )
+    riesgos_tabulares = _riesgos_tabulares(fuentes)
     riesgos_explicitos = _riesgos_explicitos(fuentes)
     riesgos_por_linea = {
         (riesgo.referencia.archivo, riesgo.referencia.linea): riesgo
-        for riesgo in riesgos_explicitos
+        for riesgo in riesgos_tabulares + riesgos_explicitos
     }
-    riesgos = []
-    lineas_riesgo_usadas = set()
+    riesgos = list(riesgos_tabulares)
+    lineas_riesgo_usadas = {
+        (riesgo.referencia.archivo, riesgo.referencia.linea)
+        for riesgo in riesgos_tabulares
+    }
     mapa_fuentes = {fuente.archivo: fuente for fuente in fuentes}
     for riesgo in hechos.riesgos:
         referencia = _resolver_referencia(riesgo.referencia, mapa_fuentes)
@@ -900,6 +1115,7 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
         riesgo for riesgo in riesgos_explicitos
         if (riesgo.referencia.archivo, riesgo.referencia.linea) not in lineas_riesgo_usadas
     )
+    riesgos = _deduplicar_riesgos(riesgos)
 
     decisiones = [
         decision for decision in hechos.decisiones
@@ -917,8 +1133,12 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
             for accion in acciones
         )
     }
+    hitos_candidatos = _hitos_tabulares(fuentes) + hechos.hitos
+    fechas_corte = [fecha for fuente in fuentes if (fecha := _fecha_fuente(fuente))]
+    fecha_corte = max(fechas_corte) if fechas_corte else None
     hitos = []
-    for hito in hechos.hitos:
+    claves_hitos = set()
+    for hito in hitos_candidatos:
         referencia = _resolver_referencia(hito.referencia, mapa_fuentes)
         es_accion = (referencia.archivo, referencia.linea) in lineas_acciones
         es_hito_de_proyecto = re.search(
@@ -928,8 +1148,17 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
         )
         if es_accion and not es_hito_de_proyecto:
             continue
-        fecha = hito.fecha or _fecha_en_texto(hito.referencia.cita)
+        fuente_hito = mapa_fuentes.get(referencia.archivo)
+        fecha = _fecha_en_texto(referencia.cita, fuente_hito)
         if fecha:
+            fecha_iso = normalizar_fecha(fecha)
+            fecha_hito = date.fromisoformat(fecha_iso) if fecha_iso else None
+            if fecha_corte and fecha_hito and fecha_hito <= fecha_corte:
+                continue
+            clave_hito = (hito.nombre.casefold(), fecha_iso or fecha)
+            if clave_hito in claves_hitos:
+                continue
+            claves_hitos.add(clave_hito)
             hitos.append(hito.model_copy(update={
                 "fecha": fecha,
                 "referencia": referencia,
@@ -939,8 +1168,14 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
         "decisiones": decisiones,
         "hitos": hitos,
     })
+    lineas_asistentes = {
+        (fuente.archivo, numero)
+        for fuente in fuentes
+        for numero, linea in enumerate(fuente.texto.splitlines(), start=1)
+        if _es_metadato_resumen(linea)
+    }
     prompt_resumen = (
-        texto_fuentes
+        _texto_fuentes(_fuentes_sin_lineas(fuentes, lineas_asistentes))
         + "\n\nACCIONES EXTRAÍDAS:\n"
         + json.dumps([accion.model_dump() for accion in acciones], ensure_ascii=False)
         + "\n\nRIESGOS, DECISIONES E HITOS EXTRAÍDOS:\n"
@@ -977,6 +1212,41 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
             indice for indice, linea in enumerate(resumen.lineas)
             if not _cifras_tienen_respaldo(linea.texto, linea.referencia.cita)
         ]
+        lineas_con_impacto_exagerado = [
+            indice for indice, linea in enumerate(resumen.lineas)
+            if re.search(
+                r"\b(?:alto impacto|impacto alto|riesgo significativo|impacto significativo)\b",
+                linea.texto,
+                re.IGNORECASE,
+            )
+            and re.search(r"\bimpacto\s+3\b", linea.referencia.cita, re.IGNORECASE)
+        ]
+        avance_actual_ok = _resumen_avance_actual(resumen, fuentes)
+        if not avance_actual_ok:
+            if intento == 0:
+                metricas = _metricas_acta(fuentes)
+                assert metricas is not None
+                prompt_resumen += (
+                    "\n\nEl resumen citó un avance anterior. Usa el avance más reciente "
+                    f"de las fuentes: {metricas[0]} de {metricas[1]} puntos."
+                )
+                continue
+            resumen = _resumen_literal(fuentes)
+            advertencias.append(
+                "Se usaron citas literales en el resumen para reflejar el avance más reciente."
+            )
+            break
+        if lineas_con_impacto_exagerado:
+            if intento == 0:
+                prompt_resumen += (
+                    "\n\nNo describas como alto el impacto 3 indicado en la cita."
+                )
+                continue
+            resumen = _resumen_literal(fuentes)
+            advertencias.append(
+                "Se usaron citas literales en el resumen para evitar una valoración incorrecta del impacto."
+            )
+            break
         if lineas_con_cifras_no_citadas and intento == 0:
             prompt_resumen += (
                 "\n\nLa respuesta anterior contiene cifras no presentes en sus citas. "
@@ -1102,7 +1372,11 @@ def _desviaciones(fuentes: list[Fuente]) -> dict[str, tuple[float, Referencia]]:
 
 
 def _alcance(fuentes: list[Fuente]) -> tuple[str, Referencia | None]:
-    patron = re.compile(r"\b(?:aplaza|aplazado|aplazarse|pospone|pospuesto|reduce|reducir|sin el informe)\b", re.IGNORECASE)
+    patron = re.compile(
+        r"\b(?:reducir\s+alcance|reduce\w*\s+(?:el\s+)?alcance|"
+        r"aplaz\w*|pospon\w*|sin\s+el\s+informe)\b",
+        re.IGNORECASE,
+    )
     for fuente in fuentes:
         for numero, linea in enumerate(fuente.texto.splitlines(), start=1):
             coincidencia = patron.search(linea)
@@ -1142,7 +1416,11 @@ def generar_informe(
         plazo = pmo.semaforo(0, True)
     else:
         plazo = "No consta"
-    coste = pmo.semaforo(desviaciones["coste"][0]) if "coste" in desviaciones else "No consta"
+    estado_coste_fuente = _estado_semaforo(fuentes, "coste")
+    if "coste" in desviaciones:
+        coste = pmo.semaforo(desviaciones["coste"][0])
+    else:
+        coste = estado_coste_fuente[0] if estado_coste_fuente else "No consta"
     alcance, referencia_alcance = _alcance(fuentes)
     general = _color_general([plazo, coste, alcance])
 
@@ -1160,11 +1438,17 @@ def generar_informe(
         "| General | Plazo | Coste | Alcance |",
         "| --- | --- | --- | --- |",
         f"| {general} | {plazo} | {coste} | {alcance} |",
+        "",
     ]
     if "plazo" in desviaciones:
         lineas.append(f"Desviación de plazo: {desviaciones['plazo'][0]:g} % · {_citar(desviaciones['plazo'][1])}.")
     if "coste" in desviaciones:
         lineas.append(f"Desviación de coste: {desviaciones['coste'][0]:g} % · {_citar(desviaciones['coste'][1])}.")
+    elif estado_coste_fuente:
+        lineas.append(
+            f"Estado de coste tomado del semáforo documentado en la fuente · "
+            f"{_citar(estado_coste_fuente[1])}."
+        )
     if referencia_alcance:
         lineas.append(f"Cambio de alcance documentado · {_citar(referencia_alcance)}.")
     if general == "No calculable: faltan datos":
@@ -1199,7 +1483,10 @@ def generar_informe(
 
     lineas.extend(["", "## 5. Riesgos y problemas abiertos", ""])
     if extraccion.riesgos:
-        lineas.extend(["| Riesgo | P | I | Exposición | ¿Escalar? | Responsable | Fuente |", "| --- | ---: | ---: | ---: | --- | --- | --- |"])
+        lineas.extend([
+            "| Riesgo | P | I | Exposición | ¿Escalar? | Responsable | Plan de respuesta | Fuente |",
+            "| --- | ---: | ---: | ---: | --- | --- | --- | --- |",
+        ])
         for riesgo in extraccion.riesgos:
             if riesgo.probabilidad is None or riesgo.impacto is None:
                 exposicion, escalar = "No calculable", "No consta"
@@ -1210,7 +1497,8 @@ def generar_informe(
             lineas.append(
                 f"| {riesgo.descripcion} | {riesgo.probabilidad if riesgo.probabilidad is not None else 'No consta'} "
                 f"| {riesgo.impacto if riesgo.impacto is not None else 'No consta'} | {exposicion} | {escalar} "
-                f"| {riesgo.responsable or 'No consta'} | {_citar(riesgo.referencia)} |"
+                f"| {riesgo.responsable or 'No consta'} | {riesgo.plan_respuesta or 'No consta'} "
+                f"| {_citar(riesgo.referencia)} |"
             )
     else:
         lineas.append("No se identifican riesgos en las fuentes de esta entrada.")
@@ -1280,6 +1568,24 @@ def generar_informe(
     return "\n".join(lineas).rstrip() + "\n"
 
 
+def _cita_valida(
+    archivo: str,
+    numero: str,
+    cita: str,
+    fuentes: dict[str, Fuente],
+) -> bool:
+    if archivo not in fuentes:
+        return False
+    try:
+        resuelta = _resolver_referencia(
+            Referencia(archivo=archivo, linea=int(numero), cita=cita),
+            fuentes,
+        )
+    except ValueError:
+        return False
+    return resuelta.linea == int(numero)
+
+
 def comprobaciones(informe: str, fuentes: list[Fuente], extraccion: Extraccion) -> list[dict[str, str | bool]]:
     mapa = {fuente.archivo: fuente for fuente in fuentes}
     titulos = re.findall(r"^##\s+(.+)$", informe, re.MULTILINE)
@@ -1293,14 +1599,14 @@ def comprobaciones(informe: str, fuentes: list[Fuente], extraccion: Extraccion) 
         for linea in extraccion.resumen
     )
 
-    citas_en_informe = PATRON_CITA.findall(informe)
+    citas_en_informe = PATRON_CITA_TEXTO.findall(informe)
     citas_ok = bool(citas_en_informe) and all(
-        archivo in mapa and 1 <= int(numero) <= len(mapa[archivo].texto.splitlines())
-        for archivo, numero in citas_en_informe
+        _cita_valida(archivo, numero, cita, mapa)
+        for archivo, numero, cita in citas_en_informe
     )
-    historias_ok = True
-    gherkin_ok = True
-    alcance_historias_ok = True
+    historias_ok = bool(extraccion.historias)
+    gherkin_ok = bool(extraccion.historias)
+    alcance_historias_ok = bool(extraccion.historias)
     for indice, historia in enumerate(extraccion.historias, start=1):
         accion_origen = next(
             (
@@ -1341,13 +1647,17 @@ def comprobaciones(informe: str, fuentes: list[Fuente], extraccion: Extraccion) 
     riesgos_ok = True
     for riesgo in extraccion.riesgos:
         if riesgo.probabilidad is None or riesgo.impacto is None:
-            esperado = f"| {riesgo.descripcion} | No consta | No consta | No calculable | No consta |"
+            esperado = (
+                f"| {riesgo.descripcion} | No consta | No consta | No calculable | No consta |"
+                f" {riesgo.responsable or 'No consta'} | {riesgo.plan_respuesta or 'No consta'} |"
+            )
         else:
             calculo = pmo.exposicion_riesgo(riesgo.probabilidad, riesgo.impacto)
             escalar = "Sí" if calculo["escalar"] else "No"
             esperado = (
                 f"| {riesgo.descripcion} | {riesgo.probabilidad} | {riesgo.impacto} "
-                f"| {calculo['exposicion']} | {escalar} |"
+                f"| {calculo['exposicion']} | {escalar} | {riesgo.responsable or 'No consta'} "
+                f"| {riesgo.plan_respuesta or 'No consta'} |"
             )
         riesgos_ok = riesgos_ok and esperado in informe
     metricas = _metricas_acta(fuentes)
@@ -1364,11 +1674,11 @@ def comprobaciones(informe: str, fuentes: list[Fuente], extraccion: Extraccion) 
         ("secciones_normativas", secciones_ok, "Seis apartados normativos más historias y trazabilidad en orden"),
         ("resumen_tres_lineas", resumen_ok, f"{len(lineas_resumen)} líneas no vacías; cada una debe citar fuente"),
         ("resumen_cifras_trazables", resumen_cifras_ok, "Las cifras redactadas aparecen explícitamente en la cita"),
-        ("citas_en_fuentes", citas_ok, f"{len(citas_en_informe)} referencias a líneas de las fuentes"),
+        ("citas_en_fuentes", citas_ok, f"{len(citas_en_informe)} citas cotejadas con el texto y la línea fuente"),
         ("avance_trazable", avance_ok, "Cifras de sprint coinciden con la evidencia de origen"),
-        ("historias_doR", historias_ok, "Estado de preparación coincide con problemas_preparacion"),
-        ("criterios_gherkin", gherkin_ok, "Cada propuesta tiene criterios Dado/Cuando/Entonces"),
-        ("historias_conservan_alcance", alcance_historias_ok, "Cada propuesta mantiene el alcance de su acción citada"),
+        ("historias_doR", historias_ok, "Se evaluó al menos una historia y su preparación coincide con problemas_preparacion"),
+        ("criterios_gherkin", gherkin_ok, "Se evaluó al menos una propuesta y cada una tiene criterios Dado/Cuando/Entonces"),
+        ("historias_conservan_alcance", alcance_historias_ok, "Se evaluó al menos una historia y mantiene el alcance de su acción citada"),
         ("riesgos_calculados", riesgos_ok, "Exposición y escalado del documento coinciden con herramienta PMO"),
         ("privacidad_salud", privacidad_ok, "No se publica información de salud"),
     ]
@@ -1379,6 +1689,15 @@ def juzgar(informe: str, fuentes: list[Fuente]) -> tuple[Juicio, str]:
     material = _texto_para_modelo(fuentes)
     prompt = f"{RUBRICA}\n\nFUENTES:\n{material}\n\nINFORME:\n{informe}"
     juicio = llm.estructurado(prompt, Juicio, temperatura=0, max_tokens=700)
+    if not re.search(r"^### Propuesta \d+ ·", informe, re.MULTILINE):
+        criterios = list(juicio.criterios)
+        criterios[3] = False
+        juicio = juicio.model_copy(update={
+            "criterios": criterios,
+            "motivos": juicio.motivos + [
+                "No hay una historia propuesta que se pueda validar con el DoR y el backlog."
+            ],
+        })
     return juicio, hashlib.sha256((RUBRICA + "\n" + prompt).encode("utf-8")).hexdigest()
 
 

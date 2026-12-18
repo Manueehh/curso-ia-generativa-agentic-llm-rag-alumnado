@@ -83,6 +83,95 @@ def test_normalizar_fecha_valida_y_rechaza_fechas_invalidas():
     assert pipeline.normalizar_fecha(None) is None
 
 
+def test_fecha_relativa_usa_fecha_del_nombre_de_fuente():
+    fuente = pipeline.Fuente(
+        "2026-11-10_seguimiento_faro2.md",
+        "Se acuerda presentar el coste estimado el lunes 17.",
+    )
+
+    assert pipeline._fecha_fuente(fuente).isoformat() == "2026-11-10"
+    assert pipeline._fecha_en_texto(fuente.texto, fuente) == "17/11/2026"
+
+
+def test_resumen_literal_omite_fecha_asistentes_y_titulo_de_reunion():
+    fuente = pipeline.Fuente(
+        "2026-11-24_seguimiento_faro2.md",
+        "Reunión de seguimiento Faro 2.0 — 24/11/2026\n"
+        "Fecha: 24/11/2026. Asistentes: Lucía, Andrés e Iván.\n"
+        "Cerramos el sprint 22 con 30 de 34 puntos.\n"
+        "Riesgo nuevo: ausencia de la diseñadora. Probabilidad 5, impacto 3.\n"
+        "Se aprueba dedicar tiempo a las pruebas de carga.",
+    )
+
+    resumen = pipeline._resumen_literal([fuente])
+
+    assert len(resumen.lineas) == 3
+    assert all(
+        "Reunión de seguimiento" not in linea.texto
+        and "Asistentes:" not in linea.texto
+        for linea in resumen.lineas
+    )
+
+
+def test_resumen_rechaza_avance_de_una_fuente_anterior():
+    acta_anterior = pipeline.Fuente(
+        "2026-11-17_seguimiento_faro2.md",
+        "El sprint 22 llevaba 18 de 34 puntos completados a mitad de sprint.",
+    )
+    acta_cierre = pipeline.Fuente(
+        "2026-11-24_seguimiento_faro2.md",
+        "Cerramos el sprint 22 con 30 de 34 puntos.",
+    )
+    resumen_antiguo = pipeline.Resumen(lineas=[
+        pipeline.LineaResumen(
+            texto="18 de 34 puntos",
+            referencia=pipeline.Referencia(
+                archivo=acta_anterior.archivo,
+                linea=1,
+                cita=acta_anterior.texto,
+            ),
+        )
+        for _ in range(3)
+    ])
+    resumen_actual = resumen_antiguo.model_copy(update={
+        "lineas": [
+            linea.model_copy(update={
+                "texto": "30 de 34 puntos",
+                "referencia": pipeline.Referencia(
+                    archivo=acta_cierre.archivo,
+                    linea=1,
+                    cita=acta_cierre.texto,
+                ),
+            })
+            for linea in resumen_antiguo.lineas
+        ]
+    })
+
+    assert not pipeline._resumen_avance_actual(
+        resumen_antiguo,
+        [acta_anterior, acta_cierre],
+    )
+    assert pipeline._resumen_avance_actual(
+        resumen_actual,
+        [acta_anterior, acta_cierre],
+    )
+
+
+def test_estado_de_coste_se_lee_del_semaforo_documentado():
+    fuente = pipeline.Fuente(
+        "informe_estado_2026-11-20.md",
+        "| General | Plazo | Coste | Alcance |\n"
+        "| --- | --- | --- | --- |\n"
+        "| Ámbar | Ámbar | Verde | Ámbar |",
+    )
+
+    estado = pipeline._estado_semaforo([fuente], "coste")
+
+    assert estado is not None
+    assert estado[0] == "Verde"
+    assert estado[1].linea == 3
+
+
 def test_texto_para_modelo_omite_lineas_con_datos_de_salud():
     fuentes = [pipeline.Fuente(
         "acta.md",
@@ -150,13 +239,7 @@ def test_acciones_narrativas_lee_compromisos_y_seccion_de_viñetas():
 
     assert archivos == {"acta.md"}
     assert [(accion.responsable, accion.descripcion) for accion in acciones] == [
-        (
-            "Andrés",
-            "Incorporar autenticación multifactor y ocultar la matrícula "
-            "y el nombre del conductor como criterios de aceptación",
-        ),
         ("Iván", "estudie una caché y presente el coste el lunes 17"),
-        ("Andrés", "Completar los criterios de aceptación del informe"),
         ("Lucía", "actualizar el plan antes del 19/11"),
     ]
     assert acciones[-1].fecha == "19/11"
@@ -181,6 +264,100 @@ def test_riesgos_con_probabilidad_e_impacto_se_extraen_desde_la_fuente():
     assert pipeline._resolver_referencia(
         riesgos[0].referencia, {"acta.md": fuente}
     ).cita == "Riesgo nuevo: ausencia de la única diseñadora. Probabilidad 5 (es segura), impacto 3."
+
+
+def test_tablas_de_riesgos_y_hitos_se_extraen_con_sus_campos():
+    fuente = pipeline.Fuente(
+        "informe_estado_2026-11-20.md",
+        "| Riesgo | Probabilidad | Impacto | Responsable | Plan de respuesta |\n"
+        "| --- | ---: | ---: | --- | --- |\n"
+        "| Plazo del piloto | 4 | 4 | Nerea | Reducir alcance si se retrasa |\n\n"
+        "| Hito | Fecha | Estado |\n"
+        "| --- | --- | --- |\n"
+        "| Piloto con proveedor | 25/11/2026 | En riesgo |",
+    )
+
+    riesgos = pipeline._riesgos_tabulares([fuente])
+    hitos = pipeline._hitos_tabulares([fuente])
+
+    assert len(riesgos) == 1
+    assert (riesgos[0].probabilidad, riesgos[0].impacto) == (4, 4)
+    assert riesgos[0].plan_respuesta == "Reducir alcance si se retrasa"
+    assert riesgos[0].responsable == "Nerea"
+    assert len(hitos) == 1
+    assert (hitos[0].fecha, hitos[0].estado) == ("25/11/2026", "En riesgo")
+
+
+def test_cita_validada_falla_si_el_texto_no_coincide_con_la_fuente():
+    fuente = pipeline.Fuente("acta.md", "El sprint completó 30 de 34 puntos.")
+    mapa = {"acta.md": fuente}
+
+    assert pipeline._cita_valida("acta.md", "1", "30 de 34 puntos", mapa)
+    assert not pipeline._cita_valida("acta.md", "1", "31 de 34 puntos", mapa)
+    assert not pipeline._cita_valida("acta.md", "2", "30 de 34 puntos", mapa)
+
+
+def test_juicio_calcula_nota_y_veredicto_desde_criterios():
+    juicio = pipeline.Juicio(
+        criterios=[True, True, True, True, False],
+        motivos=["Cuatro criterios cumplidos"],
+    )
+
+    assert juicio.puntuacion == 4
+    assert juicio.cumple
+    assert not pipeline.Juicio(
+        criterios=[True, True, False, True, True],
+        motivos=["No cumple un criterio obligatorio"],
+    ).cumple
+
+
+def test_juez_no_da_por_validada_una_muestra_sin_historias():
+    llm.usar_llm_falso([json.dumps({
+        "criterios": [True, True, True, True, True],
+        "motivos": ["El informe es claro"],
+    })])
+
+    juicio, _ = pipeline.juzgar(
+        "## 7. Historias propuestas\nNo se proponen historias.",
+        [pipeline.Fuente("acta.md", ACTA)],
+    )
+
+    assert juicio.criterios[3] is False
+    assert juicio.puntuacion == 4
+    assert juicio.motivos[-1].startswith("No hay una historia propuesta")
+
+
+def test_comprobaciones_no_aprueban_historias_si_no_hay_propuestas():
+    fuente = pipeline.Fuente("acta.md", "El sprint 22 cerró con 3 de 5 puntos.")
+    referencia = pipeline.Referencia(
+        archivo=fuente.archivo,
+        linea=1,
+        cita=fuente.texto,
+    )
+    extraccion = pipeline.Extraccion(resumen=[
+        pipeline.LineaResumen(texto=fuente.texto, referencia=referencia)
+        for _ in range(3)
+    ])
+    informe = pipeline.generar_informe(
+        pipeline.Caso("prueba", "semana de prueba", ()),
+        [fuente],
+        extraccion,
+        "0" * 64,
+        "llm-falso-test",
+    )
+
+    filas = pipeline.comprobaciones(informe, [fuente], extraccion)
+
+    checks_historias = [
+        fila for fila in filas
+        if fila["comprobacion"] in {
+            "historias_doR",
+            "criterios_gherkin",
+            "historias_conservan_alcance",
+        }
+    ]
+    assert len(checks_historias) == 3
+    assert all(not fila["ok"] for fila in checks_historias)
 
 
 def test_decisiones_de_direccion_se_extraen_de_su_seccion():
@@ -335,7 +512,10 @@ def test_pipeline_genera_informe_trazable_y_lo_valida():
             "puntos": EXTRACCION["historias"][0]["puntos"],
             "prioridad": EXTRACCION["historias"][0]["prioridad"],
         }]}, ensure_ascii=False),
-        json.dumps({"puntuacion": 5, "cumple": True, "motivos": ["Citas y cálculos correctos"]}),
+        json.dumps({
+            "criterios": [True, True, True, True, True],
+            "motivos": ["Citas y cálculos correctos"],
+        }),
     ])
     caso = pipeline.Caso("prueba", "semana de prueba", ())
     fuentes = [pipeline.Fuente("acta.md", ACTA)]
@@ -347,10 +527,19 @@ def test_pipeline_genera_informe_trazable_y_lo_valida():
 
     assert all(fila["ok"] for fila in filas)
     assert juicio.puntuacion == 5 and juicio.cumple
-    assert "| Latencia en pruebas | 4 | 4 | 16 | Sí |" in informe
+    assert "| Latencia en pruebas | 4 | 4 | 16 | Sí | No consta | No consta |" in informe
     assert "2026-12-05" in informe and "APTO" not in informe
     assert len(pipeline.SECCIONES) == 8
     assert huella and len(huella) == 64
+    informe_cita_alterada = informe.replace(
+        "Sprint 22 cerró con 3 de 5 puntos",
+        "Sprint 22 cerró con 3 de 6 puntos",
+    )
+    fila_citas = next(
+        fila for fila in pipeline.comprobaciones(informe_cita_alterada, fuentes, extraccion)
+        if fila["comprobacion"] == "citas_en_fuentes"
+    )
+    assert not fila_citas["ok"]
 
 
 @pytest.mark.parametrize("historias, esperadas", [
@@ -520,3 +709,16 @@ def test_muestra_contiene_cinco_entradas_distintas():
     assert len(casos) == 5
     assert len({caso.identificador for caso in casos}) == 5
     assert len({tuple(path.name for path in caso.archivos) for caso in casos}) == 5
+
+
+def test_muestra_no_falla_si_se_anaden_mas_de_cuatro_actas(tmp_path, monkeypatch):
+    for indice in range(5):
+        (tmp_path / f"2026-11-{indice + 1:02d}_seguimiento_faro2.md").write_text(
+            "Acta de prueba", encoding="utf-8"
+        )
+    monkeypatch.setattr(pipeline, "CARPETA_ACTAS", tmp_path)
+
+    casos = pipeline.casos_muestra()
+
+    assert len(casos) == 5
+    assert len({caso.identificador for caso in casos}) == 5

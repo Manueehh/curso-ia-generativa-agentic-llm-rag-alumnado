@@ -5,14 +5,15 @@
 ## 1. Resumen
 
 Se cierran 26 de los 31 puntos comprometidos. [2026-11-03_seguimiento_faro2.md:L8] «Se cierran 26 de los 31 puntos comprometidos.»
-Petición de Nortia. Paula pide que sus tiendas puedan ver la hora estimada de llegada de cada camión con un margen de error de ±15 minutos y recibir un aviso cuando el camión esté a 30 minutos. También quiere descargar un informe mensual de puntualidad en Excel. [2026-11-03_seguimiento_faro2.md:L10] «Petición de Nortia. Paula pide que sus tiendas puedan ver la hora estimada de llegada de cada camión con un margen de error de ±15 minutos y recibir un aviso cuando el camión esté a 30 minutos. También quiere descargar un informe mensual de puntualidad en Excel.»
-Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4. [2026-11-03_seguimiento_faro2.md:L29] «Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.»
+Se ha logrado la aceptación del prototipo de la pantalla de seguimiento por parte del equipo, con un ajuste necesario para la visualización en dispositivos móviles. [2026-11-03_seguimiento_faro2.md:L12] «Nerea presenta el prototipo de la pantalla de seguimiento. Se acepta con un cambio: el mapa debe ocupar la mitad superior en móvil.»
+El riesgo más relevante es el retraso en la estimación de llegada de los frigoríficos si el proveedor de telemetría no entrega las credenciales antes del 14 de noviembre, lo que podría afectar el cronograma del proyecto. [2026-11-03_seguimiento_faro2.md:L29] «Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.»
 
 ## 2. Semáforo
 
 | General | Plazo | Coste | Alcance |
 | --- | --- | --- | --- |
 | No calculable: faltan datos | No consta | No consta | No consta |
+
 El semáforo general no se fuerza a verde: las fuentes no cuantifican todos los indicadores.
 
 ## 3. Avance del sprint
@@ -26,9 +27,9 @@ No constan hitos próximos en las fuentes de esta entrada.
 
 ## 5. Riesgos y problemas abiertos
 
-| Riesgo | P | I | Exposición | ¿Escalar? | Responsable | Fuente |
-| --- | ---: | ---: | ---: | --- | --- | --- |
-| Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4. | 3 | 4 | 12 | No | No consta | [2026-11-03_seguimiento_faro2.md:L29] «Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.» |
+| Riesgo | P | I | Exposición | ¿Escalar? | Responsable | Plan de respuesta | Fuente |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- |
+| Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4. | 3 | 4 | 12 | No | No consta | No consta | [2026-11-03_seguimiento_faro2.md:L29] «Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.» |
 
 ## 6. Decisiones que se necesitan de dirección
 
@@ -53,6 +54,6 @@ No se proponen historias: no hay acciones aptas para convertir sin inventar alca
 
 - **Normativa:** `datos/atlantica/documentos/09_metodologia_proyectos.md · ATL-PMO-009 §§2, 4, 5 y 6`.
 - **Modelo de redacción:** `granite4:micro`.
-- **Huella SHA-256 del prompt:** `726aa9c451ba5eebafcd00b21a2de6de3d8279736b1bdbebdd2f4b7fbaf62b6a`.
+- **Huella SHA-256 del prompt:** `807340051126c7f511392e11990abc4c585e618bb60dc3cffc7dd5246f273ad7`.
 - **Backlog:** `datos/atlantica/proyectos/backlog.json` (snapshot de referencia).
 - **Fuentes consultadas:** `2026-11-03_seguimiento_faro2.md`.
