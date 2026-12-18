@@ -1,6 +1,6 @@
 # Informe de validación y trazabilidad · PMO Copilot
 
-> Sesión 12. Calibración humana completada por el equipo con la misma rúbrica del juez.
+> Sesión 12. Calibración humana pendiente: las puntuaciones comunicadas inicialmente no se basaron en la lectura de los documentos y quedan retiradas.
 
 ## 1. Configuración
 
@@ -41,19 +41,31 @@ El juez asigna un punto por criterio (0–5). `cumple` solo debe ser verdadero c
 | Exposición/escalado de riesgos correctos e historias validadas con DoR |
 | Resumen claro, breve y sin datos de salud |
 
+### Guía rápida para puntuar cada informe
+
+Lee el informe completo y marca un punto por cada pregunta:
+
+1. **Estructura:** ¿están los apartados normativos en orden y se indica «No consta» cuando faltan datos?
+2. **Datos:** ¿las cifras, fechas, semáforos y riesgos concuerdan con las actas/backlog citados? En el cierre agregado, comprueba que no se use como avance actual un dato antiguo del 17/11 cuando el acta del 24/11 ya da el cierre del sprint.
+3. **Citas:** abre las fuentes señaladas: ¿la línea citada respalda de verdad la frase del informe, no solo contiene palabras parecidas?
+4. **Riesgos e historias:** ¿P × I, exposición y escalado son coherentes? Si hay una historia propuesta, ¿describe una función de producto respaldada por la acción, cumple el formato/criterios DoR y no duplica el backlog? Si no hay propuestas, ¿la omisión está justificada?
+5. **Claridad y privacidad:** ¿el resumen es breve y entendible y evita divulgar información de salud?
+
+La nota es el número de respuestas «sí» (0–5). Si una cifra/cita o un dato sensible es incorrecto, anótalo como discrepancia aunque la suma dé 4 o 5; el veredicto automático no sustituye esa observación.
+
 ## 4. Calibración: juez frente a personas
 
-El juez asignó 4/5 a cada documento. El equipo puntuó los cinco con 5/5; diferencia definida como nota del equipo menos nota del juez. El equipo no señaló discrepancias en el contenido.
+El juez asignó 4/5 a cada documento. Las cinco notas de 5/5 comunicadas inicialmente por el usuario se retiraron: el usuario aclaró que no había leído los informes. No hay puntuaciones humanas válidas ni diferencias calculables.
 
-| Documento | Juez | Equipo | Diferencia | Observación |
+| Documento | Juez | Equipo | Diferencia | Estado |
 | --- | ---: | ---: | ---: | --- |
-| `informe_2026-11-03_seguimiento_faro2.md` | 4/5 · revisión humana | 5/5 | +1 | Sin discrepancias señaladas |
-| `informe_2026-11-10_seguimiento_faro2.md` | 4/5 · revisión humana | 5/5 | +1 | Sin discrepancias señaladas |
-| `informe_2026-11-17_seguimiento_faro2.md` | 4/5 · revisión humana | 5/5 | +1 | Sin discrepancias señaladas |
-| `informe_2026-11-24_seguimiento_faro2.md` | 4/5 · revisión humana | 5/5 | +1 | Sin discrepancias señaladas |
-| `informe_cierre_sprint_22.md` | 4/5 · apto | 5/5 | +1 | Sin discrepancias señaladas |
+| `informe_2026-11-03_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
+| `informe_2026-11-10_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
+| `informe_2026-11-17_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
+| `informe_2026-11-24_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
+| `informe_cierre_sprint_22.md` | 4/5 · apto | Pendiente | N/A | Sin revisión humana |
 
-**Observación sobre el juez:** cuatro validaciones devuelven `cumple: no` aunque sus motivos afirman que se cumplen los cinco criterios y no hay errores críticos; el quinto devuelve `cumple: sí`. El equipo dio 5/5 a todos y no señaló discrepancias de contenido, por lo que la diferencia parece estar en el veredicto binario del juez, que no es consistente con sus motivos.
+**Observación sobre el juez:** cuatro validaciones devuelven `cumple: no` aunque sus motivos afirman que se cumplen los cinco criterios y no hay errores críticos; el quinto devuelve `cumple: sí`. Esta inconsistencia del veredicto automático está registrada, pero todavía no se ha contrastado mediante una revisión humana.
 
 ## 5. Errores encontrados y capa que los detecta
 
@@ -63,7 +75,7 @@ El juez asignó 4/5 a cada documento. El equipo puntuó los cinco con 5/5; difer
 | Cifras del resumen no presentes en su cita | Comprobación determinista | Se reintenta; si persiste, la línea se sustituye por la cita literal y se deja advertencia. |
 | Acciones administrativas o propuestas que cambian el alcance de la acción | Validación de borradores | Se descartan con advertencia; no se aprueban historias fuera de alcance. |
 | Riesgos con P/I omitidos por el modelo | Extracción determinista | Se leen P/I explícitos desde la fuente y se recalcula exposición y escalado. |
-| Veredictos contradictorios del juez | Comparación con controles deterministas y revisión humana | Se conserva el resultado bruto del juez y se marca para calibración; no se cambia a mano. |
+| Veredictos contradictorios del juez | Comparación entre el veredicto y los motivos del propio juez | Se conserva el resultado bruto del juez y se deja pendiente de calibración humana; no se cambia a mano. |
 
 En esta muestra no quedó ninguna historia propuesta que superara conjuntamente el filtro de cambio de producto, alcance y DoR. El pipeline las dejó fuera y mostró las propuestas descartadas; el equipo debe confirmar si las fuentes justifican una historia nueva o si los elementos ya existen en el backlog.
 
@@ -78,3 +90,7 @@ Cada afirmación extraída lleva una cita literal, nombre de archivo y línea. E
 | Riesgos, decisiones de dirección, citas sensibles y cualquier historia nueva | Siempre, antes de distribuir o aprobar el informe | Jefa de proyecto y responsable del área |
 | Informe completo y resultado del juez | 100 % de los documentos durante el piloto; después, muestra aleatoria mínima del 20 % | Equipo PMO |
 | Cualquier documento con fallo determinista, advertencia de calidad o desacuerdo juez-equipo | Siempre; ampliar a 100 % de la muestra relacionada | Equipo PMO y responsable del área |
+
+### Pendiente para completar la práctica
+
+- Leer los cinco informes, puntuarlos con la rúbrica anterior y registrar las discrepancias observadas.
