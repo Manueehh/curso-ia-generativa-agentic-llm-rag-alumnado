@@ -53,7 +53,21 @@ Lee el informe completo y marca un punto por cada pregunta:
 
 La nota es el número de respuestas «sí» (0–5). Si una cifra/cita o un dato sensible es incorrecto, anótalo como discrepancia aunque la suma dé 4 o 5; el veredicto automático no sustituye esa observación.
 
-## 4. Calibración: juez frente a personas
+## 4. Revisión independiente del asistente (no humana)
+
+Puntuación independiente según la rúbrica anterior, con un punto por criterio en este orden: estructura/normativa, datos, citas, riesgos e historias, claridad/privacidad. No es una revisión humana del equipo ni sustituye la calibración requerida.
+
+| Documento | Nota AI | Criterios 1–5 | Hallazgo principal |
+| --- | ---: | --- | --- |
+| `informe_2026-11-03_seguimiento_faro2.md` | 4/5 | 0, 1, 1, 1, 1 | La tabla de riesgos no incluye el plan de respuesta exigido por ATL-PMO-009; los demás datos comprobados coinciden con el acta. |
+| `informe_2026-11-10_seguimiento_faro2.md` | 2/5 | 0, 0, 0, 1, 1 | Atribuye al proveedor una escalada que hizo Lucía; además omite el hito de estudio de caché para el día 17 y no incluye plan de respuesta de riesgo. |
+| `informe_2026-11-17_seguimiento_faro2.md` | 4/5 | 0, 1, 1, 1, 1 | El avance, el hito y los cálculos P×I coinciden con el acta; falta el plan de respuesta de los riesgos. |
+| `informe_2026-11-24_seguimiento_faro2.md` | 2/5 | 0, 0, 0, 1, 1 | Llama «alto impacto» a un riesgo cuyo impacto es 3/5 y presenta la reunión del 24/11 como hito próximo; falta el plan de respuesta. |
+| `informe_cierre_sprint_22.md` | 1/5 | 0, 0, 0, 0, 1 | El resumen conserva 18/34 de mitad de sprint aunque el cierre registra 30/34; omite el coste verde conocido y duplica riesgos con P/I disponibles sin reflejarlos en todas las filas. |
+
+Estos resultados explican problemas que los diez checks actuales no detectan: coherencia temporal del resumen, atribución de acciones, integridad semántica de hitos/citas y presencia del plan de respuesta requerido en riesgos.
+
+## 5. Calibración: juez frente a personas
 
 El juez asignó 4/5 a cada documento. Las cinco notas de 5/5 comunicadas inicialmente por el usuario se retiraron: el usuario aclaró que no había leído los informes. No hay puntuaciones humanas válidas ni diferencias calculables.
 
@@ -67,7 +81,7 @@ El juez asignó 4/5 a cada documento. Las cinco notas de 5/5 comunicadas inicial
 
 **Observación sobre el juez:** cuatro validaciones devuelven `cumple: no` aunque sus motivos afirman que se cumplen los cinco criterios y no hay errores críticos; el quinto devuelve `cumple: sí`. Esta inconsistencia del veredicto automático está registrada, pero todavía no se ha contrastado mediante una revisión humana.
 
-## 5. Errores encontrados y capa que los detecta
+## 6. Errores encontrados y capa que los detecta
 
 | Error | Capa | Tratamiento |
 | --- | --- | --- |
@@ -75,15 +89,18 @@ El juez asignó 4/5 a cada documento. Las cinco notas de 5/5 comunicadas inicial
 | Cifras del resumen no presentes en su cita | Comprobación determinista | Se reintenta; si persiste, la línea se sustituye por la cita literal y se deja advertencia. |
 | Acciones administrativas o propuestas que cambian el alcance de la acción | Validación de borradores | Se descartan con advertencia; no se aprueban historias fuera de alcance. |
 | Riesgos con P/I omitidos por el modelo | Extracción determinista | Se leen P/I explícitos desde la fuente y se recalcula exposición y escalado. |
+| Plan de respuesta ausente en las tablas de riesgos | Revisión normativa | El formato debe incorporar el campo, incluso cuando la fuente no lo proporciona («No consta»). |
+| Resumen del cierre con cifra de mitad de sprint | Revisión de coherencia temporal | Comparar el resumen con la fuente más reciente del periodo; el resumen debe reflejar 30/34 del 24/11. |
+| Actor de la escalada mal atribuido y reunión ya celebrada como hito próximo | Revisión semántica de citas | Comprobar sujeto, tiempo y significado de la fuente, no solo que exista una frase coincidente. |
 | Veredictos contradictorios del juez | Comparación entre el veredicto y los motivos del propio juez | Se conserva el resultado bruto del juez y se deja pendiente de calibración humana; no se cambia a mano. |
 
 En esta muestra no quedó ninguna historia propuesta que superara conjuntamente el filtro de cambio de producto, alcance y DoR. El pipeline las dejó fuera y mostró las propuestas descartadas; el equipo debe confirmar si las fuentes justifican una historia nueva o si los elementos ya existen en el backlog.
 
-## 6. Trazabilidad
+## 7. Trazabilidad
 
 Cada afirmación extraída lleva una cita literal, nombre de archivo y línea. El pipeline comprueba que la cita aparece en la fuente; las referencias con archivo abreviado solo se aceptan cuando identifican una única fuente. Las tablas de avance y riesgo, fechas normalizadas, exposición y escalado se construyen en código. La privacidad se comprueba sobre el informe renderizado. Cada documento registra el modelo y la huella SHA-256 del prompt; cada validación registra la huella de la rúbrica y la entrada del juez.
 
-## 7. Política propuesta de revisión humana
+## 8. Política propuesta de revisión humana
 
 | Qué | Cuándo | Quién |
 | --- | --- | --- |
