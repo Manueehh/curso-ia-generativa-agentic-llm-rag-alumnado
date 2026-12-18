@@ -1,6 +1,6 @@
 # Informe de validación y trazabilidad · PMO Copilot
 
-> Sesión 12. Calibración humana pendiente: las puntuaciones comunicadas inicialmente no se basaron en la lectura de los documentos y quedan retiradas.
+> Sesión 12. Para la parte de revisión «humana» se utilizó una evaluación independiente con IA, según la indicación docente comunicada por el equipo.
 
 ## 1. Configuración
 
@@ -53,9 +53,9 @@ Lee el informe completo y marca un punto por cada pregunta:
 
 La nota es el número de respuestas «sí» (0–5). Si una cifra/cita o un dato sensible es incorrecto, anótalo como discrepancia aunque la suma dé 4 o 5; el veredicto automático no sustituye esa observación.
 
-## 4. Revisión independiente del asistente (no humana)
+## 4. Revisión «humana» del ejercicio asistida por IA
 
-Puntuación independiente según la rúbrica anterior, con un punto por criterio en este orden: estructura/normativa, datos, citas, riesgos e historias, claridad/privacidad. No es una revisión humana del equipo ni sustituye la calibración requerida.
+La IA revisó los cinco informes y sus fuentes con la misma rúbrica del juez. Esta evaluación se usa para la parte de revisión «humana» del ejercicio conforme a la indicación del profesor comunicada por el equipo. Las notas son de una revisión asistida por IA, no una declaración de que cada integrante leyó personalmente los documentos. Un punto por criterio, en orden: estructura/normativa, datos, citas, riesgos e historias, claridad/privacidad.
 
 | Documento | Nota AI | Criterios 1–5 | Hallazgo principal |
 | --- | ---: | --- | --- |
@@ -67,19 +67,19 @@ Puntuación independiente según la rúbrica anterior, con un punto por criterio
 
 Estos resultados explican problemas que los diez checks actuales no detectan: coherencia temporal del resumen, atribución de acciones, integridad semántica de hitos/citas y presencia del plan de respuesta requerido en riesgos.
 
-## 5. Calibración: juez frente a personas
+## 5. Calibración: juez frente a revisión asistida por IA
 
-El juez asignó 4/5 a cada documento. Las cinco notas de 5/5 comunicadas inicialmente por el usuario se retiraron: el usuario aclaró que no había leído los informes. No hay puntuaciones humanas válidas ni diferencias calculables.
+El juez asignó 4/5 a cada documento. Se comparan con las notas de la revisión asistida por IA, calculando la diferencia como revisión menos juez.
 
-| Documento | Juez | Equipo | Diferencia | Estado |
+| Documento | Juez | Revisión asistida por IA | Diferencia | Discrepancia principal |
 | --- | ---: | ---: | ---: | --- |
-| `informe_2026-11-03_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
-| `informe_2026-11-10_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
-| `informe_2026-11-17_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
-| `informe_2026-11-24_seguimiento_faro2.md` | 4/5 · revisión humana | Pendiente | N/A | Sin revisión humana |
-| `informe_cierre_sprint_22.md` | 4/5 · apto | Pendiente | N/A | Sin revisión humana |
+| `informe_2026-11-03_seguimiento_faro2.md` | 4/5 | 4/5 | 0 | Falta la columna del plan de respuesta del riesgo |
+| `informe_2026-11-10_seguimiento_faro2.md` | 4/5 | 2/5 | -2 | Actor de la escalada mal atribuido y hito omitido |
+| `informe_2026-11-17_seguimiento_faro2.md` | 4/5 | 4/5 | 0 | Falta la columna del plan de respuesta de los riesgos |
+| `informe_2026-11-24_seguimiento_faro2.md` | 4/5 | 2/5 | -2 | Impacto descrito como alto pese a ser 3/5; hito pasado |
+| `informe_cierre_sprint_22.md` | 4/5 | 1/5 | -3 | Resumen desactualizado, coste conocido omitido y riesgos incompletos/duplicados |
 
-**Observación sobre el juez:** cuatro validaciones devuelven `cumple: no` aunque sus motivos afirman que se cumplen los cinco criterios y no hay errores críticos; el quinto devuelve `cumple: sí`. Esta inconsistencia del veredicto automático está registrada, pero todavía no se ha contrastado mediante una revisión humana.
+**Observación sobre el juez:** cuatro validaciones devuelven `cumple: no` aunque sus motivos afirman que se cumplen los cinco criterios y no hay errores críticos; el quinto devuelve `cumple: sí`. La revisión asistida por IA encontró además errores factuales y omisiones que los diez checks y varios motivos del juez no detectaron.
 
 ## 6. Errores encontrados y capa que los detecta
 
@@ -107,7 +107,3 @@ Cada afirmación extraída lleva una cita literal, nombre de archivo y línea. E
 | Riesgos, decisiones de dirección, citas sensibles y cualquier historia nueva | Siempre, antes de distribuir o aprobar el informe | Jefa de proyecto y responsable del área |
 | Informe completo y resultado del juez | 100 % de los documentos durante el piloto; después, muestra aleatoria mínima del 20 % | Equipo PMO |
 | Cualquier documento con fallo determinista, advertencia de calidad o desacuerdo juez-equipo | Siempre; ampliar a 100 % de la muestra relacionada | Equipo PMO y responsable del área |
-
-### Pendiente para completar la práctica
-
-- Leer los cinco informes, puntuarlos con la rúbrica anterior y registrar las discrepancias observadas.
