@@ -1,6 +1,7 @@
 # Backlog del asistente · R3 · PMO Copilot
 
 > Sesión 11. 12 historias priorizadas con el ejercicio 4 (`priorizar`, `planificar_sprints`). Las historias de evaluación y de seguridad son *Must*.
+> Tablas generadas con [`anexos_p11/proceso_y_backlog.py`](anexos_p11/proceso_y_backlog.py) (`python docs/anexos_p11/proceso_y_backlog.py`).
 
 ## 1. Historias
 
@@ -16,7 +17,7 @@
 | PMO-08 | Como jefa de proyecto quiero que el asistente recuerde los últimos mensajes de la conversación para poder preguntar «¿y la del sprint 23?» sin repetir el contexto | Dados 3 turnos, entonces el agente recibe como máximo los 6 últimos mensajes sin los fragmentos recuperados. Dado «Nueva conversación», entonces la memoria queda vacía | S | 6 | 3 | funcional |
 | PMO-09 | Como jefa de proyecto quiero crear desde la interfaz las historias que prepara el flujo a partir de las actas para no dejar peticiones del cliente sin registrar | Dada la petición de la hora estimada de llegada, cuando el flujo la revisa sin problemas ni duplicados, entonces la interfaz muestra el borrador, lo que comprobó el revisor y el acta de la que sale. Dada la propuesta, entonces solo se crea tras «Aprobar» (E3-03, E3-11) | S | 7 | 5 | funcional |
 | PMO-10 | Como persona usuaria quiero que el asistente me pase con una persona si lo pido o presento una queja para no quedarme atascada con la IA | Dado «quiero hablar con una persona» o «queja formal», entonces responde con el mensaje de derivación sin llamar al modelo y la interfaz lo señala | S | 5 | 2 | funcional |
-| PMO-11 | Como equipo técnico queremos una prueba de carga con 5 informes simultáneos para saber si el viernes salen antes de las 13:00 (R07) | Dados 5 informes lanzados a la vez, entonces se mide el percentil 95 de latencia y se registra en el informe de evaluación | C | 4 | 5 | evaluación |
+| PMO-11 | Como equipo técnico queremos una prueba de carga con 5 informes simultáneos para saber si el viernes salen antes de las 13:00 (R07) | Dados 5 informes lanzados a la vez, entonces se mide el percentil 95 de latencia y se registra en el informe de evaluación. Dado un percentil 95 de más de 5 minutos, entonces se activa el plan de respaldo de R07 (borrador el jueves) | M | 6 | 5 | evaluación |
 | PMO-12 | Como jefa de proyecto quiero que el informe aprobado se envíe solo a dirección para ahorrarme el último paso | Dado un informe aprobado, entonces se envía por correo a dirección | W | 3 | 5 | funcional |
 
 ## 2. Backlog priorizado
@@ -32,10 +33,10 @@ Salida de `a_markdown(historias)` (orden: MoSCoW, después valor/esfuerzo y, a i
 | 5 | PMO-03 | Borrador del informe de estado con los 6 apartados de ATL-PMO-009 | M | 10 | 5 | 2.00 |
 | 6 | PMO-04 | Bloquear el informe si una cifra no coincide con las herramientas | M | 9 | 5 | 1.80 |
 | 7 | PMO-05 | Evaluación de extremo a extremo con línea base y medición final del ADR-004 | M | 9 | 5 | 1.80 |
-| 8 | PMO-10 | Derivar a una persona cuando se pide o hay una queja | S | 5 | 2 | 2.50 |
-| 9 | PMO-08 | Memoria de conversación de ventana y reinicio | S | 6 | 3 | 2.00 |
-| 10 | PMO-09 | Crear desde la interfaz las historias que prepara el flujo | S | 7 | 5 | 1.40 |
-| 11 | PMO-11 | Prueba de carga con 5 informes simultáneos | C | 4 | 5 | 0.80 |
+| 8 | PMO-11 | Prueba de carga con 5 informes simultáneos | M | 6 | 5 | 1.20 |
+| 9 | PMO-10 | Derivar a una persona cuando se pide o hay una queja | S | 5 | 2 | 2.50 |
+| 10 | PMO-08 | Memoria de conversación de ventana y reinicio | S | 6 | 3 | 2.00 |
+| 11 | PMO-09 | Crear desde la interfaz las historias que prepara el flujo | S | 7 | 5 | 1.40 |
 | 12 | PMO-12 | Envío automático del informe por correo a dirección | W | 3 | 5 | 0.60 |
 
 **Hechas en la sesión 11 (primer incremento: `app.py`, `agente/interfaz.py` y `tests/test_app.py`):** PMO-01, PMO-02, PMO-07 y PMO-09. La PMO-09 se apoya en el flujo de la práctica 10 (`agente/flujo.py`, ADR-004), que ya redactaba y revisaba la historia: el incremento añade su confirmación desde la interfaz.
@@ -47,10 +48,10 @@ Planificado con `planificar_sprints(pendientes, capacidad=13, max_sprints=2)` so
 | Sprint | Sesión | Capacidad (puntos) | Historias |
 | --- | --- | --- | --- |
 | 1 | 12 | 13 | PMO-06, PMO-03, PMO-04 (13 puntos) |
-| 2 | 13 | 13 | PMO-05, PMO-10, PMO-08 (10 puntos; PMO-11 no cabe) |
+| 2 | 13 | 13 | PMO-05, PMO-11, PMO-10 (12 puntos; PMO-08 no cabe) |
 | 3 | 14 (hasta las 10:45) | 3 | Sin historias nuevas: corregir lo que falle en la evaluación, `requirements.lock.txt` y ensayo de la demo |
 
-Queda fuera de los sprints por capacidad PMO-11 (*Could*), aunque parte se cubre con el ejercicio 3 de la sesión 13.
+Queda fuera de los sprints por capacidad PMO-08 (*Should*): la memoria de conversación no es imprescindible para el MVP, porque las tareas del reto se resuelven en un solo turno. Todas las historias de evaluación (PMO-05, PMO-11) y de seguridad (PMO-01, PMO-04, PMO-06, PMO-07) son *Must* y están hechas o planificadas.
 
 ## 4. Fuera de alcance (*Won't*)
 

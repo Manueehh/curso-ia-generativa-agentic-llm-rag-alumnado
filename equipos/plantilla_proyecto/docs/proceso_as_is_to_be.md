@@ -1,6 +1,7 @@
 # Proceso AS-IS / TO-BE · R3 · PMO Copilot
 
 > Sesión 11. Proceso modelado con `Proceso` y `Paso` del ejercicio 1. El TO-BE no tiene avisos (`avisos(to_be) == []`).
+> Diagramas y comparación generados con [`anexos_p11/proceso_y_backlog.py`](anexos_p11/proceso_y_backlog.py) (`python docs/anexos_p11/proceso_y_backlog.py`).
 
 ## 1. Proceso
 

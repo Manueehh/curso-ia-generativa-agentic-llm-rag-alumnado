@@ -17,7 +17,8 @@ ollama pull embeddinggemma
 
 ```bash
 python -m agente.asistente "¿Cuántos días de vacaciones hay?"   # consola
-streamlit run app.py                                            # interfaz
+python -m comun.api_backlog --reiniciar                         # API del backlog (raíz del curso; otra terminal)
+streamlit run app.py                                            # interfaz (práctica 11)
 pytest                                                          # pruebas
 python -m rag.ingesta                                            # actualiza el índice incremental
 python -m rag.ingesta --reindexar                                # reconstruye el índice
@@ -68,14 +69,30 @@ Resultado de referencia de la plantilla sin tocar (granite4:micro, portátil de 
 
 ## Arquitectura
 
-La interfaz y la consola envían la petición al agente ReAct. Este consulta el RAG híbrido para responder
-con citas; las futuras herramientas de escritura del backlog se ejecutarán únicamente tras aprobación
-humana. El índice de búsqueda se alimenta de la documentación saneada y se actualiza incrementalmente.
-Las decisiones de arquitectura están en `docs/adr/`.
+La interfaz (`app.py`, lógica en `agente/interfaz.py`) envía cada petición por una de tres rutas:
+
+| Petición | Ruta | Modelo |
+| --- | --- | --- |
+| Cambio de estado explícito («Marca FARO-142 como Hecho») | Código: consulta la historia y las actas y propone el cambio | No |
+| Actas, riesgos, historias de usuario, peticiones ambiguas o bloqueadas | Flujo LangGraph de 5 roles (`agente/flujo.py`, ADR-004) | Solo extractor y redactor |
+| Backlog, métricas y documentación | Agente ReAct con RAG híbrido y herramientas (`agente/asistente.py`) | Sí |
+
+Ninguna acción con efectos se ejecuta durante la consulta: la interfaz la muestra con el estado actual, lo que
+dicen las actas y la definición de preparado o de hecho, y solo la ejecuta si una persona identificada la aprueba.
+Cada decisión queda en `trazas/app_confirmaciones.jsonl` (ATL-IA-003 §3.5). Las decisiones de arquitectura están
+en `docs/adr/`.
+
+**API del backlog.** El agente la busca en `API_BACKLOG_URL` (por defecto `http://127.0.0.1:8765`). Si Windows no
+deja abrir ese puerto (`WinError 10013`), arrancadla con `--puerto 8800` y poned
+`API_BACKLOG_URL=http://127.0.0.1:8800` en el `.env` de la raíz del curso.
 
 ## Limitaciones conocidas
 
-La versión actual es de solo lectura y no actualiza el backlog ni envía informes. La calidad depende de
-los documentos recuperados y de que el modelo cite correctamente; las cinco preguntas sin fuente prueban
-la abstención. La evaluación mide recuperación, citas, cobertura y abstención; cualquier acción de
-escritura se mantiene detrás de confirmación humana.
+- El asistente no envía informes ni correos (historia PMO-12, *Won't*); el borrador del informe semanal está
+  planificado para el sprint 1 (PMO-03).
+- No tiene memoria entre turnos: cada consulta se responde por separado (PMO-08).
+- Los cambios de estado explícitos se reconocen con reglas («marca», «pon», «cambia»… + FARO-xxx + estado);
+  si se piden de otra forma, los propone el agente y pasan igualmente por la confirmación.
+- La calidad depende de los documentos recuperados y del modelo: con `granite4:micro`, el agente puede dar
+  explicaciones sin fuente, que la verificación marca como «⚠️ Sin verificar». La evaluación mide recuperación,
+  citas, cobertura y abstención.
