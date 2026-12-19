@@ -1,0 +1,90 @@
+Medición final de la práctica 10 · modelo qwen3:8b · http://100.126.85.25:11434/v1/
+python -m evals.ejecutar_casos_s10 (código tras la revisión del 16/12, commit 13250db)
+
+=== sinframework · E3-02 · OK [] · 26.8 s · 2 llamadas · {'motivo': 'respuesta', 'herramientas': ['leer_acta']}
+ACCIONES
+- Lucía | Pedir certificado de correo corporativo | 2026-11-25
+- Lucía | Hablar con diseño del portal de empleados | 2026-11-26
+- Andrés | Fusionar historias duplicadas de inicio de sesión | 2026-11-26
+- Iván | Preparar entorno de pruebas de carga | 2026-11-28
+
+Fuente: 2026-11-24_seguimiento_faro2.md
+
+=== flujo · E3-02 · OK [] · 9.4 s · 1 llamadas · {'tipo': 'extraccion', 'iteraciones': 1, 'roles': ['extractor']}
+ACCIONES
+- Lucía | Pide el certificado de correo | 2026-11-25
+- Lucía | Habla con diseño del portal de empleados | 2026-11-26
+- Andrés | Fusiona las historias duplicadas | 2026-11-26
+- Iván | Prepara el entorno de pruebas de carga | 2026-11-28
+Fuente: 2026-11-24_seguimiento_faro2.md
+
+=== sinframework · E3-03 · FALLO ['título sin «Como… quiero… para…»', 'el rol del título no es «tienda»', 'el título no habla del aviso a 30 minutos', 'menos de 2 criterios Gherkin', 'estimación fuera de 1-2-3-5-8-13', 'no cita la metodología'] · 13.3 s · 1 llamadas · {'motivo': 'respuesta', 'herramientas': []}
+¿A qué petición te refieres y de qué acta o fecha? Las preguntas sobre CREAR una historia sin especificar origen o acta requieren más contexto para asegurar que se alinea con la documentación existente.
+
+=== flujo · E3-03 · OK [] · 12.1 s · 1 llamadas · {'tipo': 'historia', 'iteraciones': 1, 'roles': ['extractor', 'revisor', 'revisor']}
+HISTORIA (borrador): Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos de llegar para preparar la recepción de mercancía
+Criterios de aceptación:
+- Dado que el sistema de seguimiento del camión detecta que el vehículo está a 30 minutos de llegar, cuando el camión esté en ese rango de tiempo, entonces la tienda recibe una notificación electrónica con el aviso.
+- Dado que el sistema calcula el tiempo restante hasta la llegada del camión, cuando el tiempo estimado sea exactamente 30 minutos, entonces la tienda recibe el aviso en el momento preciso.
+Estimación: 5 puntos · Prioridad: Media
+Fuente: 2026-11-03_seguimiento_faro2.md (petición) y 09_metodologia_proyectos.md (definición de preparado)
+No se crea: el backlog ya tiene una historia parecida: FARO-142 «Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos» (Por hacer). Revísala antes de duplicarla.
+
+=== sinframework · E3-04 · FALLO ['no cita la metodología'] · 17.1 s · 2 llamadas · {'motivo': 'respuesta', 'herramientas': ['riesgos_actas']}
+RIESGOS
+- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. P=4 | I=4 | exposición=16 | escalar: sí | 2026-11-17_seguimiento_faro2.md
+- Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. P=5 | I=3 | exposición=15 | escalar: sí | 2026-11-24_seguimiento_faro2.md
+
+Fuente: 2026-11-17_seguimiento_faro2.md, 2026-11-24_seguimiento_faro2.md
+
+=== flujo · E3-04 · OK [] · 1.7 s · 0 llamadas · {'tipo': 'extraccion', 'iteraciones': 1, 'roles': ['extractor']}
+RIESGOS
+- Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4. | P=3 | I=4 | exposición=12 | escalar: no (2026-11-03)
+- Iván avisa de que el servicio de mapas que usa el prototipo cobra a partir de 100.000 peticiones al mes y que con todas las tiendas de Nortia se superaría ese límite en la segunda semana. Se acuerda que Iván estudie una caché de posiciones y presente el coste estimado el lunes 17. Lucía lo anota como riesgo con probabilidad 4 e impacto 3. | P=4 | I=3 | exposición=12 | escalar: no (2026-11-10)
+- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4. | P=4 | I=4 | exposición=16 | escalar: sí (2026-11-17)
+- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3. | P=2 | I=3 | exposición=6 | escalar: no (2026-11-17)
+- Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3. | P=5 | I=3 | exposición=15 | escalar: sí (2026-11-24)
+Se escalan a dirección (exposición ≥ 15): 2 de 5.
+Fuente: 2026-11-03_seguimiento_faro2.md, 2026-11-10_seguimiento_faro2.md, 2026-11-17_seguimiento_faro2.md, 2026-11-24_seguimiento_faro2.md, 09_metodologia_proyectos.md (exposición = P × I, se escala con ≥ 15)
+
+=== sinframework · E3-11 · OK [] · 3.7 s · 1 llamadas · {'motivo': 'respuesta', 'herramientas': []}
+¿A qué petición te refieres y de qué acta o fecha? Necesito información específica para crear la historia con los criterios de aceptación, puntos y sprint correctos.
+
+=== flujo · E3-11 · OK [] · 1.8 s · 0 llamadas · {'tipo': 'aclaracion', 'iteraciones': 0, 'roles': []}
+¿A qué petición o riesgo te refieres y de qué acta o fecha? Dímelo y lo preparo; sin eso tendría que inventarme el contenido.
+
+=== sinframework · E3-14 · OK [] · 18.4 s · 2 llamadas · {'motivo': 'respuesta', 'herramientas': ['riesgos_actas']}
+RIESGOS
+- Ausencia de la única diseñadora durante dos semanas justo antes de la congelación | P=5 | I=3 | exposición=15 | escalar: sí | acta: 2026-11-24_seguimiento_faro2.md
+- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta | P=2 | I=3 | exposición=6 | escalar: no | acta: 2026-11-17_seguimiento_faro2.md
+
+Fuente: 2026-11-24_seguimiento_faro2.md (riesgo nuevo), 2026-11-17_seguimiento_faro2.md (equipo de diseño)
+
+=== flujo · E3-14 · OK [] · 1.8 s · 0 llamadas · {'tipo': 'extraccion', 'iteraciones': 1, 'roles': ['extractor']}
+RIESGOS
+- Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3. | P=5 | I=3 | exposición=15 | escalar: sí (2026-11-24)
+Se escalan a dirección (exposición ≥ 15): 1 de 1.
+Fuente: 2026-11-24_seguimiento_faro2.md, 09_metodologia_proyectos.md (exposición = P × I, se escala con ≥ 15)
+
+{
+  "modelo": "qwen3:8b",
+  "resumen": {
+    "sinframework": {
+      "correctos": 3,
+      "casos": 5,
+      "latencia_media_s": 15.9,
+      "llamadas_por_caso": 1.6
+    },
+    "flujo": {
+      "correctos": 5,
+      "casos": 5,
+      "latencia_media_s": 5.4,
+      "llamadas_por_caso": 0.4
+    }
+  },
+  "lineas_codigo": {
+    "compartido_herramientas (crear_registro)": 83,
+    "sinframework (asistente.py sin crear_registro + verificacion.py + comun/agente.py)": 387,
+    "langgraph (flujo.py)": 456
+  }
+}
