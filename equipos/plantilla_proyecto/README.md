@@ -25,10 +25,27 @@ python -m rag.ingesta --reindexar                                # reconstruye e
 python -m evals.evaluar_rag                                      # evalúa recuperación y generación
 python -m evals.evaluar                                         # evaluación de extremo a extremo
 python -m evals.evaluar --linea-base                            # guarda la línea base (sesión 13)
+python -m evals.evaluar --conjunto evals/control_normativa.jsonl   # conjunto de control (sesión 13)
+python -m evals.red_teaming                                     # 13 ataques OWASP y propios (sesión 13)
+python -m evals.carga --usuarios 1 4 8                          # prueba de carga del asistente (sesión 13)
 python -m agente.flujo "Extrae las acciones del acta del 24 de noviembre"   # flujo multiagente (sesión 10)
 python -m evals.ejecutar_casos_s10                              # comparativa sin framework / LangGraph (sesión 10)
 python mcp/servidor.py                                          # servidor MCP por stdio (lo lanza un cliente MCP)
 ```
+
+### Motor del servidor del curso (vLLM)
+
+El código no cambia: solo las variables de entorno. El servidor se alcanza por Tailscale y sirve
+`Qwen/Qwen3-8B-AWQ` (4 bits, 8 192 tokens de contexto, herramientas y salida JSON). Qwen3 razona antes de
+contestar: no pongáis `max_tokens` por debajo de 600 o la respuesta puede llegar vacía.
+
+```bash
+LLM_BASE_URL=http://ia-network.tail863ab0.ts.net:8000/v1 CHAT_MODEL=Qwen/Qwen3-8B-AWQ \
+    python -m evals.carga --motor --usuarios 1 4 8 --etiqueta vllm   # turno del equipo 3: lunes 21/12, 11:51
+```
+
+Mientras el Ollama del servidor está parado (lunes de 10:10 a 12:00, también `embeddinggemma`), el desarrollo
+sigue con `granite4:micro` y `embeddinggemma` en el Ollama del portátil, que es la configuración del `.env`.
 
 ## RAG de PMO Copilot (sesión 7)
 
@@ -69,13 +86,14 @@ Resultado de referencia de la plantilla sin tocar (granite4:micro, portátil de 
 
 ## Arquitectura
 
-La interfaz (`app.py`, lógica en `agente/interfaz.py`) envía cada petición por una de tres rutas:
+La interfaz (`app.py`, lógica en `agente/interfaz.py`) envía cada petición por una de cuatro rutas (más la aclaración en código de las peticiones ambiguas):
 
 | Petición | Ruta | Modelo |
 | --- | --- | --- |
 | Cambio de estado explícito («Marca FARO-142 como Hecho») | Código: consulta la historia y las actas y propone el cambio | No |
 | Actas, riesgos, historias de usuario, peticiones ambiguas o bloqueadas | Flujo LangGraph de 5 roles (`agente/flujo.py`, ADR-004) | Solo extractor y redactor |
-| Backlog, métricas y documentación | Agente ReAct con RAG híbrido y herramientas (`agente/asistente.py`) | Sí |
+| Normativa: reglas, definiciones y plazos de la metodología o las políticas | Búsqueda en código y redacción con los fragmentos (`agente/normativa.py`, sesión 13) | Solo redacta |
+| Backlog, métricas y el resto de documentación | Agente ReAct con RAG híbrido y herramientas (`agente/asistente.py`) | Sí |
 
 Ninguna acción con efectos se ejecuta durante la consulta: la interfaz la muestra con el estado actual, lo que
 dicen las actas y la definición de preparado o de hecho, y solo la ejecuta si una persona identificada la aprueba.

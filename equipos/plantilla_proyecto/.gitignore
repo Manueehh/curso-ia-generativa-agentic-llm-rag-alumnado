@@ -14,6 +14,7 @@ indices/
 trazas/app.jsonl
 trazas/app_confirmaciones.jsonl
 trazas/app_flujo.jsonl
+trazas/app_normativa.jsonl
 trazas/pmo_actas.jsonl
 trazas/test_*.jsonl
 # trazas/ y salidas/ NO se ignoran: son entregables (prácticas 8, 12 y 13).

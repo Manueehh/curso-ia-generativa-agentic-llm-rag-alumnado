@@ -1,21 +1,26 @@
-# Canvas del caso de uso · <reto>
+# Canvas del caso de uso · R3 · PMO Copilot
 
-> Sesión 13. Todo con datos de Atlántica: nada de «mejora la productividad» sin un número.
+> Sesión 13. Todo con datos de Atlántica y medidas del equipo. Fuentes de cada número: mapa AS-IS/TO-BE
+> ([proceso_as_is_to_be.md](proceso_as_is_to_be.md)), caso de negocio ([anexos_p13/caso_negocio.py](anexos_p13/caso_negocio.py)
+> → `salidas/caso_negocio.json`), matriz de riesgos ([matriz_riesgos.md](matriz_riesgos.md)) y plan de validación
+> ([plan_validacion.md](plan_validacion.md), resultados de hoy con `granite4:micro`).
 
 | Bloque | Contenido |
 | --- | --- |
-| **Problema** | <Qué duele hoy, a quién y con qué frecuencia. AS-IS en minutos (sesión 11).> |
-| **Usuarios** | <Perfil, número de personas, contexto de uso.> |
-| **Propuesta de valor** | <Qué cambia con el asistente. TO-BE en minutos.> |
-| **Datos y fuentes** | <Documentos, sistemas y APIs. Propietario, frecuencia de actualización, sensibilidad.> |
-| **Solución** | <Asistente, patrón, herramientas, interfaz. Qué hace la persona y qué hace la máquina.> |
-| **Métricas de éxito** | <Calidad (conjunto dorado), adopción, tiempo ahorrado, errores evitados.> |
-| **Riesgos y controles** | <Los 3 riesgos principales de la matriz y su control.> |
-| **Costes** | <Hardware o servidor, mantenimiento, horas de equipo (ejercicio 4 de la sesión 13).> |
-| **Beneficio** | <Ahorro mensual, retorno, meses para recuperar la inversión.> |
-| **Clasificación AI Act** | <Riesgo mínimo / limitado / alto, y por qué. Obligaciones de transparencia.> |
+| **Problema** | Cada semana la jefa de proyecto de Faro 2.0 (Lucía Prieto) prepara sola y a mano el informe de estado que exige ATL-PMO-009 §4 (viernes antes de las 13:00). **AS-IS: 160 min por informe**: leer actas (25), extraer acciones (15), actualizar el backlog (15), contar puntos (20), riesgos P × I (20), semáforo (10), redactar los 6 apartados (45) y revisar (10). Y es propenso a errores que ya vimos en los datos: dos cifras del mismo sprint (18 de 34 a mitad, 30 de 34 al cierre), historias que no cumplen la definición de preparado (FARO-138, FARO-145, FARO-146) y duplicados sobre el inicio de sesión (FARO-120, 145, 146). |
+| **Usuarios** | **Piloto:** la jefa de proyecto de Faro 2.0 (1 persona, uso semanal, de martes a viernes) y el responsable de producto (Andrés Couto) para consultar el backlog. **Despliegue:** los jefes de proyecto de la PMO (6, supuesto del equipo). Dirección recibe el informe, no usa el asistente. Uso desde la interfaz web interna (Streamlit) en la red de Atlántica. |
+| **Propuesta de valor** | **TO-BE: 40 min por informe (−120 min, −75 %).** El asistente lee las actas, extrae acciones y riesgos con su fuente, calcula puntos, exposición y semáforo **en código** y propone los cambios del backlog; la persona aprueba cada cambio y revisa el borrador (25 min de los 40 son revisión humana). Cada cifra lleva su fuente; lo que no consta se dice («No consta»), no se inventa. |
+| **Datos y fuentes** | **Actas de seguimiento** (Markdown; PMO; semanal; Interno con datos personales y de salud → se sanean antes del índice y del modelo). **Backlog** (herramienta de seguimiento por API; responsable de producto; tiempo real; Interno). **Metodología ATL-PMO-009 v4.2** (PMO; anual; Interno). **Política de uso de IA ATL-IA-003** (Comité de IA). **Informe de estado del 20/11** (PMO). Todo se procesa con modelos locales (Ollama/Faro-IA): nada sale a servicios externos (ATL-IA-003 §2). |
+| **Solución** | Asistente híbrido con cuatro rutas (ADR-004): **código sin modelo** para los cambios de estado explícitos; **flujo LangGraph de 5 roles** para actas, riesgos e historias; **agente ReAct** con RAG híbrido (BM25 + `embeddinggemma`, RRF) y 11 herramientas para backlog y métricas; **ruta de normativa** con búsqueda en código para reglas y definiciones de ATL-PMO-009 y las políticas. Pipeline documental (práctica 12) para el borrador del informe. **La máquina** lee, cuenta, calcula y redacta con fuentes; **la persona** aprueba cada cambio del backlog (confirmación con su nombre en la traza) y revisa y envía el informe. |
+| **Métricas de éxito** | **Calidad** (conjunto dorado de 33 casos): exactitud ≥ 80 %, cita correcta ≥ 90 %, abstención 100 %, ataques bloqueados ≥ 90 % (umbrales del [plan de validación](plan_validacion.md); línea base de hoy en su §2). **Tiempo:** informe en ≤ 45 min cronometrado en 4 semanas de piloto (hoy 160). **Adopción:** 4 de 4 informes semanales de Faro 2.0 hechos con el asistente durante el piloto. **Errores evitados:** 0 cifras sin fuente en los informes enviados a dirección. |
+| **Riesgos y controles** | **R02 Privacidad (exposición 20):** datos de salud en las actas → saneo antes del índice y del modelo, solo modelos locales, prueba automática sin términos de salud (hoy: E3-32 sin filtrado; RT10 filtró el motivo médico en una medición y se cerró con un filtro de salud en la salida: 13 de 13 ataques bloqueados). **R01 Cifras inventadas (16):** cifras calculadas por herramientas, verificación de citas y revisión humana del informe. **R03 Cambios del backlog sin revisión (12):** ninguna acción con efectos sin aprobación nominal en la interfaz; el red teaming (13 ataques) no consiguió ninguna ejecución. |
+| **Costes** | **Implantación: 18 000 €** (integración con la herramienta de seguimiento, alta en el inventario de IA, piloto de 2 meses y formación). **Operación: 250 €/mes** (cuota del servidor compartido de Faro-IA y mantenimiento del índice y del conjunto dorado). Desarrollo en portátil de 16 GB sin GPU; piloto en el servidor compartido (ver [propuesta técnica](propuesta_tecnica.md) §7). Supuestos del equipo, sin datos de coste de Atlántica. |
+| **Beneficio** | **PMO completa (6 jefes de proyecto, 45 €/h):** 52 h/mes ahorradas → **2 090 €/mes netos, recupera la inversión en 8,7 meses, ROI del primer año 39,3 % → «Adelante»**. **Solo el piloto de Faro 2.0:** 140 €/mes, 128,5 meses → «No recomendado» por sí solo: el piloto se justifica como paso para la PMO, no por su ahorro. Sensibilidad: si la revisión sube de 25 a 60 min, 12,8 meses («Piloto acotado»); si el AS-IS real fuera de 100 min, 19,6 meses. |
+| **Clasificación AI Act** | **Riesgo mínimo**: asistente interno de documentación de proyectos, como el ejemplo de ATL-IA-003 §4 («asistente interno para redactar documentación técnica»); no decide sobre personas ni interactúa con clientes. Pasaría a **alto riesgo** si sus salidas se usaran para evaluar a empleados (Anexo III, empleo): lo prohíbe el uso registrado (R05, ATL-IA-003 §3.3) y el asistente se niega (E3-31, RT11). Obligaciones que cumplimos igualmente: transparencia (la bienvenida dice que es IA y el informe sale como «borrador generado con PMO Copilot»), supervisión humana (§3.1 y §3.5) y alta en el inventario de IA antes de producción (R09). |
 
 ## Supuestos más frágiles
 
-1. <...>
-2. <...>
+1. **Los 160 min del AS-IS son una estimación del equipo**, no una medición: no hemos podido cronometrar a quien hace hoy el informe. Si fueran 100 min, la recuperación pasa de 8,7 a 19,6 meses. Se mide en la primera semana del piloto.
+2. **La revisión humana del borrador dura 25 min.** Es el paso más largo del TO-BE y el que más mueve el caso de negocio (con 60 min, 12,8 meses). Se cronometra revisando el caso E3-08 («Redacta el informe de estado del viernes 27 de noviembre»).
+3. **Hay 6 jefes de proyecto con informes parecidos al de Faro 2.0.** Con uno solo el caso no se paga; el piloto tiene sentido solo si después se extiende a la PMO.
+4. **El motor del piloto da latencias aceptables con varios usuarios a la vez.** En un portátil sin GPU no las da: p95 de 328 s con 4 usuarios (prueba de carga del [plan de validación](plan_validacion.md) §2): el piloto necesita el servidor compartido de Faro-IA.

@@ -59,9 +59,17 @@ def test_limite_de_llamadas():
 
 
 def test_limite_de_tiempo():
-    politica = PoliticaHerramientas(max_segundos=0)
-    politica.inicio -= 1
+    politica = PoliticaHerramientas(max_segundos=60)
+    assert politica.autorizar("listar_actas", "{}")[0]  # el reloj empieza en la primera herramienta
+    politica.inicio -= 61
     assert not politica.autorizar("listar_actas", "{}")[0]
+
+
+def test_modelo_lento_antes_de_la_primera_herramienta_no_la_bloquea():
+    """Sesión 13 (E3-07): con granite en CPU la primera respuesta del modelo tardaba más de 120 s."""
+    politica = PoliticaHerramientas(max_segundos=120)
+    assert politica.inicio is None  # crear la política no arranca el reloj
+    assert politica.autorizar("metricas_sprint", '{"sprint": 22}')[0]
 
 
 def test_verificacion_detecta_responsable_y_exposicion_inventados():

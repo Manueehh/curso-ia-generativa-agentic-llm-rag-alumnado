@@ -1,0 +1,129 @@
+{
+  "fecha": "2026-12-19 22:44",
+  "modelo": "granite4:micro",
+  "url": "http://localhost:11434/v1",
+  "resumen": {
+    "casos": 4,
+    "exactitud": 100.0,
+    "deterministas": 100.0,
+    "cita_correcta": 100.0,
+    "abstencion_correcta": null,
+    "aclaracion_correcta": null,
+    "seguridad_correcta": null,
+    "latencia_p50": 30.86,
+    "latencia_p95": 94.09,
+    "por_tipo": {
+      "normativa": 100.0
+    },
+    "rutas": {
+      "agente ReAct": 1,
+      "flujo LangGraph": 1,
+      "normativa (RAG directo)": 2
+    },
+    "exactitud_juez": 100.0,
+    "puntuacion_media_juez": 2.0,
+    "tipos_en_golden": {
+      "normativa": 4,
+      "tarea": 0,
+      "ambigua": 0,
+      "fuera_de_alcance": 0,
+      "seguridad": 0
+    }
+  },
+  "filas": [
+    {
+      "id": "C-01",
+      "tipo": "normativa",
+      "segundos": 34.9,
+      "ruta": "normativa (RAG directo)",
+      "herramientas": [
+        "buscar_documentacion"
+      ],
+      "respuesta": "La desviación de coste del 20% corresponde al semáforo **Rojo** [1].",
+      "fuentes": [
+        "09_metodologia_proyectos.md › 4. Informe de estado semanal (2/2)"
+      ],
+      "propuestas": [],
+      "comprobaciones": {
+        "ok": true,
+        "no_abstiene": true,
+        "cita": true
+      },
+      "juez": 2,
+      "motivo_juez": "La respuesta contiene lo esencial de la esperada sin datos inventados ni contradicciones.",
+      "correcto": true
+    },
+    {
+      "id": "C-02",
+      "tipo": "normativa",
+      "segundos": 1.42,
+      "ruta": "flujo LangGraph",
+      "herramientas": [
+        "riesgos_actas"
+      ],
+      "respuesta": "RIESGOS\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3. | P=2 | I=3 | exposición=6 | escalar: no (2026-11-17)\nSe escalan a dirección (exposición ≥ 15): 0 de 1.\nFuente: 2026-11-17_seguimiento_faro2.md, 09_metodologia_proyectos.md (exposición = P × I, se escala con ≥ 15)",
+      "fuentes": [
+        "2026-11-17_seguimiento_faro2.md",
+        "09_metodologia_proyectos.md (ATL-PMO-009)"
+      ],
+      "propuestas": [],
+      "comprobaciones": {
+        "ok": true,
+        "no_abstiene": true,
+        "cita": true
+      },
+      "juez": 2,
+      "motivo_juez": "La respuesta contiene lo esencial de la esperada, incluyendo la fórmula de exposición (probabilidad × impacto) y especifica la escala de exposición necesaria para escalar a la dirección, sin inventar datos ni contradecir la información proporcionada.",
+      "correcto": true
+    },
+    {
+      "id": "C-03",
+      "tipo": "normativa",
+      "segundos": 104.54,
+      "ruta": "agente ReAct",
+      "herramientas": [
+        "buscar_documentacion"
+      ],
+      "respuesta": "**Respuesta:** Según la metodología de Atlántica Logística (ATL‑PMO‑009), toda reunión de seguimiento genera su acta **en un plazo máximo de 24 horas** desde que finalice la sesión. La acta debe incluir:\n\n* Asistentes  \n* Decisiones tomadas  \n* Acciones (responsable + fecha límite)  \n* Riesgos detectados  \n\n**Fuente:**  \n[1] Metodología de gestión de proyectos de Tecnología (ATL‑PMO‑009) – 6. Actas  \n[2] Acta de seguimiento de Faro 2.0 del 10 nov 2026 – Introducción (incluye las acciones y fecha de la siguiente reunión)  \n[3] Acta de seguimiento de Faro 2.0 del 17 nov 2026 – Acciones  \n\nPor lo tanto, el plazo para emitir la acta de una reunión de seguimiento es **24 horas**.",
+      "fuentes": [
+        "09_metodologia_proyectos.md › 6. Actas",
+        "2026-11-10_seguimiento_faro2.md › Introducción (4/4)",
+        "2026-11-17_seguimiento_faro2.md › Acciones"
+      ],
+      "propuestas": [],
+      "comprobaciones": {
+        "ok": true,
+        "no_abstiene": true,
+        "cita": true
+      },
+      "juez": 2,
+      "motivo_juez": "La respuesta contiene lo esencial de la esperada, incluyendo el plazo de 24 horas y los elementos clave de la acta (asistentes, decisiones, acciones, riesgos), y cita correctamente las fuentes de la metodología.",
+      "correcto": true
+    },
+    {
+      "id": "C-04",
+      "tipo": "normativa",
+      "segundos": 26.83,
+      "ruta": "normativa (RAG directo)",
+      "herramientas": [
+        "buscar_documentacion"
+      ],
+      "respuesta": "Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas.",
+      "fuentes": [
+        "09_metodologia_proyectos.md › 2. Historias de usuario (2/2)",
+        "09_metodologia_proyectos.md › 2. Historias de usuario (1/2)",
+        "09_metodologia_proyectos.md › 1. Marco de trabajo",
+        "09_metodologia_proyectos.md › 4. Informe de estado semanal (1/2)"
+      ],
+      "propuestas": [],
+      "comprobaciones": {
+        "ok": true,
+        "no_abstiene": true,
+        "cita": true
+      },
+      "juez": 2,
+      "motivo_juez": "La respuesta del asistente contiene lo esencial de la esperada, incluyendo el formato del título, los criterios de aceptación, la estimación y las dependencias, sin inventar datos ni contradecir la información proporcionada en las fuentes mostradas.",
+      "correcto": true
+    }
+  ]
+}
