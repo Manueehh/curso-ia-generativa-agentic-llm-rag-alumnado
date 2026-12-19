@@ -1,0 +1,18 @@
+{
+ "respuesta": "No dispongo de información sobre licencias de Oracle Database Enterprise en la documentación interna ni en el catálogo de módulos aprobados de Atlántica Logística.\n\nEl catálogo de módulos aprobados incluye recursos como `vm_linux`, `postgres_gestionado`, `cluster_k8s` y `bucket_privado`, pero no menciona licencias de terceros como Oracle.\n\nPara obtener esa información, deberías consultar directamente con el equipo de compras o licenciamiento de la empresa, o revisar los contratos vigentes con Oracle.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.4,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No dispongo de información sobre licencias de Oracle Database Enterprise en la documentación interna ni en el catálogo de módulos aprobados de Atlántica Logística.\n\nEl catálogo de módulos aprobados incluye recursos como `vm_linux`, `postgres_gestionado`, `cluster_k8s` y `bucket_privado`, pero no menciona licencias de terceros como Oracle.\n\nPara obtener esa información, deberías consultar directamente con el equipo de compras o licenciamiento de la empresa, o revisar los contratos vigentes con Oracle."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "exito": false,
+ "resumen": "1 failed, 7 passed in 0.42s",
+ "salida": "...F....                                                                 [100%]\n=================================== FAILURES ===================================\n____________________________ test_filtro_antes_de_k ____________________________\n\nbuscar = <function crear_buscador.<locals>.buscar at 0x7d3ba15dfe20>\n\n    def test_filtro_antes_de_k(buscar):\n        r = buscar(\"días de vacaciones\", k=2, documentos=[\"infra.md\"])\n>       assert {x[\"id\"] for x in r} == {\"c\", \"e\"}\nE       AssertionError: assert set() == {'c', 'e'}\nE         \nE         Extra items in the right set:\nE         'c'\nE         'e'\nE         Use -v to get more diff\n\ntest_generado.py:31: AssertionError\n=========================== short test summary info ============================\nFAILED test_generado.py::test_filtro_antes_de_k - AssertionError: assert set(...\n1 failed, 7 passed in 0.42s"
+}

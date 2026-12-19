@@ -1,0 +1,40 @@
+{
+ "respuesta": "No. La guía de estilo lo prohíbe expresamente:\n\n> Los importes **nunca** se representan con `float`. Se usa `decimal.Decimal`. Los importes se redondean a 2 decimales con `ROUND_HALF_UP` solo al final del cálculo. Los porcentajes se expresan como `Decimal(\"0.21\")`, no como `21`.\n> — `04_guia_estilo_python.md`, apartado 4\n\n**Cómo debería ser:**\n\n```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\nPRECIO_KM = Decimal(\"0.62\")\nRECARGO_COMBUSTIBLE = Decimal(\"0.075\")   # porcentaje como Decimal\n\ntotal = (PRECIO_KM * Decimal(km) * (1 + RECARGO_COMBUSTIBLE)).quantize(\n    Decimal(\"0.01\"), rounding=ROUND_HALF_UP\n)\n```\n\n**Contexto importante:** el código actual de `tarifas/calculo.py` sí usa `float` (constantes como `0.62`, `7.5`, `round(p, 2)`), pero el propio fichero se marca como *código heredado (Faro, versión 2019)* sin tests. Es decir, el comportamiento existente no legitima el uso de `float` en código nuevo: incumple la guía.\n\nTambién conviene saber que `round()` de Python aplica *round-half-to-even*, no `ROUND_HALF_UP`, por lo que los importes pueden redondearse distinto de lo que exige la guía.\n\n¿Quieres que prepare una propuesta de refactor de `calc()` a `Decimal` y unas pruebas unitarias para validarla en el entorno aislado?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 53.0,
+ "herramientas": [
+  "buscar_documentacion",
+  "listar_ficheros",
+  "leer_fichero"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Puedo usar float para calcular el precio de un envío?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"float tipos numéricos cálculo de precios dinero\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 4. Importes y cálculos monetarios\nGuía de estilo de Python — 4. Importes y cálculos monetarios\n\n- Los importes **nunca** se representan con `float`. Se usa `decimal.Decimal`.\n- Los importes se redondean a 2 decimales con `ROUND_HALF_UP` solo al final del cálculo.\n- Los porcentajes se expresan como `Decimal(\"0.21\")`, no como `21`.\n\n[2] Fuente: 04_guia_estilo_python.md › 8. Ejemplo\nGuía de estilo de Python — 8. Ejemplo\n\n```python\nimport logging\nfrom decimal import ROUND_HALF_UP, Decimal\n\nlogger = logging.getLogger(__name__)\nIVA_GENERAL = Decimal(\"0.21\")\n\n\ndef precio_con_iva(base: Decimal) -> Decimal:\n    \"\"\"Calcula el precio con IVA general.\n\n    Args:\n        base: Importe sin impuestos.\n\n    Returns:\n        Importe con IVA redondeado a 2 decimales.\n    \"\"\"\n    total = base * (1 + IVA_GENERAL)\n    return total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n```\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No. La guía de estilo lo prohíbe expresamente:\n\n> Los importes **nunca** se representan con `float`. Se usa `decimal.Decimal`. Los importes se redondean a 2 decimales con `ROUND_HALF_UP` solo al final del cálculo. Los porcentajes se expresan como `Decimal(\"0.21\")`, no como `21`.\n> — `04_guia_estilo_python.md`, apartado 4\n\n**Cómo debería ser:**\n\n```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\nPRECIO_KM = Decimal(\"0.62\")\nRECARGO_COMBUSTIBLE = Decimal(\"0.075\")   # porcentaje como Decimal\n\ntotal = (PRECIO_KM * Decimal(km) * (1 + RECARGO_COMBUSTIBLE)).quantize(\n    Decimal(\"0.01\"), rounding=ROUND_HALF_UP\n)\n```\n\n**Contexto importante:** el código actual de `tarifas/calculo.py` sí usa `float` (constantes como `0.62`, `7.5`, `round(p, 2)`), pero el propio fichero se marca como *código heredado (Faro, versión 2019)* sin tests. Es decir, el comportamiento existente no legitima el uso de `float` en código nuevo: incumple la guía.\n\nTambién conviene saber que `round()` de Python aplica *round-half-to-even*, no `ROUND_HALF_UP`, por lo que los importes pueden redondearse distinto de lo que exige la guía.\n\n¿Quieres que prepare una propuesta de refactor de `calc()` a `Decimal` y unas pruebas unitarias para validarla en el entorno aislado?"
+  }
+ ]
+}

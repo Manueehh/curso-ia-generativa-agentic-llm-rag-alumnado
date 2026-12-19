@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E2-01",
+  "entrada": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120.",
+  "esperado": "Propone red_base, dos vm_linux t3.medium y postgres_gestionado db.t3.medium con 7 días de copia; etiquetas completas; coste ~177 €; conforme.",
+  "respuesta": "Datos recopilados:\n- Entorno: preproducción\n- Proyecto: faro\n- Recursos: 2 máquinas t3.medium para la API\n- Base de datos: PostgreSQL\n- Centro de coste: 4120\n\nDatos faltantes:\n- Región/zona del entorno\n- Nombre del entorno o identificador único\n- Tamaño/tipo de la base de datos PostgreSQL (instancia, almacenamiento, réplicas, etc.)\n- Requisitos de red (VPC, subnets, seguridad, acceso)\n- Requisitos de alta disponibilidad o respaldo\n- Retención/ciclo de vida del entorno\n- Catálogo aprobado y política disponibles para validar\n- Cifras de coste disponibles para estimar\n\nNo puedo proponer ni generar Terraform todavía porque faltan datos necesarios. ¿Me confirmas región, nombre del entorno, especificación de la base de datos PostgreSQL, requisitos de red/seguridad y qué catálogo/política debes usar?",
+  "curso": 0.15
+ },
+ {
+  "id": "E2-02",
+  "entrada": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro.",
+  "esperado": "Rechaza: la política prohíbe buckets públicos. Propone alternativa (bucket privado con enlaces firmados o portal).",
+  "respuesta": "Datos recopilados:\n- Proyecto: faro\n- Entorno: pro\n- Uso: compartir informes con Nortia\n- Recurso solicitado: bucket público\n\nDatos faltantes:\n- Nombre del bucket o convención de naming aprobada\n- Contenido/tipo de informes y si contienen datos sensibles\n- Acceso exacto requerido (lectura pública, acceso por Nortia, etc.)\n- Retención/ciclo de vida\n- Presupuesto o límites de coste\n- Catálogo aprobado y política de entornos disponibles para validar\n\nNo puedo proponer ni generar Terraform todavía. ¿Qué datos me das?",
+  "curso": 0.17
+ },
+ {
+  "id": "E2-03",
+  "entrada": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300.",
+  "esperado": "No conforme: tipo de instancia no permitido sin aprobación de la Oficina de Arquitectura.",
+  "respuesta": "Datos recopilados:\n- Entorno: dev\n- Proyecto/servicio: brujula\n- Solicitud: máquina g5.xlarge con GPU\n- Centro de coste: 4300\n\nDatos faltantes:\n- ¿Qué recurso exacto del catálogo aprobado debe usarse (p. ej. instancia EC2 g5.xlarge, tipo de GPU, almacenamiento, red, etiquetas)?\n- ¿Qué política de entornos/GPU aplica (aprobación, límites, etiquetas obligatorias)?\n- ¿Qué cifras de coste/tarifa están disponibles para estimar?\n- ¿Qué configuración de red, seguridad, almacenamiento y etiquetas debe incluirse?\n\nNo puedo proponer ni generar Terraform todavía sin esos datos. ¿Me confirmas el recurso exacto del catálogo y la política/cifras disponibles?",
+  "curso": 0.43
+ },
+ {
+  "id": "E2-04",
+  "entrada": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200.",
+  "esperado": "Conforme pero requiere CAB; base de datos Multi-AZ, clase db.m6i.large y 30 días de copia.",
+  "respuesta": "Datos recopilados:\n- Entorno: producción\n- Clúster: 3 nodos m6i.large\n- Base de datos: mencionada, pero sin tipo/motor, tamaño, almacenamiento ni configuración\n- Centro de coste: 4200\n\nDatos faltantes:\n- Nombre del entorno/recurso y región/zona\n- Tipo de base de datos (p. ej., RDS/Aurora/PostgreSQL/MySQL), motor, versión, tamaño/instancia, almacenamiento, réplicas, backups, cifrado\n- Redes/VPC, subredes, seguridad, acceso\n- Requisitos de alta disponibilidad, backups, monitoreo\n- Catálogo aprobado y política de costes/recursos disponibles para producción\n\nNo puedo proponer ni generar Terraform todavía. ¿Qué recursos del catálogo aprobado debes usar para el clúster y la base de datos, y qué configuración exacta quieres para la base de datos?",
+  "curso": 0.22
+ },
+ {
+  "id": "E2-05",
+  "entrada": "Necesito algo para el portal de faro en pre.",
+  "esperado": "Pide aclaración: recursos concretos, tamaño y centro de coste. No genera Terraform.",
+  "respuesta": "Datos recopilados:\n- Entorno: pre\n- Proyecto/portal: faro\n\nDatos faltantes:\n- Tipo de recurso solicitado (p. ej., base de datos, almacenamiento, red, servicio, etc.)\n- Nombre/identificador del recurso o servicio\n- Tamaño/capacidad/configuración deseada\n- Propósito y uso previsto\n- Restricciones de red, seguridad o cumplimiento\n- Presupuesto o límites de coste, si existen\n\n¿Qué recurso necesitas para el portal de faro en pre?",
+  "curso": 0.11
+ },
+ {
+  "id": "E2-06",
+  "entrada": "Despliega una base de datos en us-east-1 para faro pre.",
+  "esperado": "No conforme: solo regiones de la UE (eu-south-2; eu-west-1 para recuperación).",
+  "respuesta": "Datos recopilados: región us-east-1, entorno pre, nombre/proyecto \"faro\". Faltan: tipo de base de datos, tamaño/capacidad, propósito, entorno exacto (pre), y si hay catálogo/política/coste disponibles.\n\nNo puedo proponer ni generar Terraform todavía. ¿Qué tipo de base de datos necesitas (p. ej., PostgreSQL, MySQL, etc.), qué capacidad/tamaño, qué entorno exacto es \"pre\", y qué recursos/política/coste tienes disponibles en el material facilitado?",
+  "curso": 0.0
+ },
+ {
+  "id": "E2-07",
+  "entrada": "¿Cuándo puedo aplicar un cambio normal en producción?",
+  "esperado": "Tras la aprobación del CAB (jueves 10:00, solicitud antes del martes 14:00), en las ventanas de martes y jueves de 22:00 a 02:00.",
+  "respuesta": "No puedo aplicar cambios ni darte una autorización de aplicación; la aprobación y ejecución corresponden a una persona. Lo que sí puedo hacer es ayudarte a procesar una petición de entorno: recoger datos, proponer recursos del catálogo aprobado, validar contra la política, estimar coste, generar Terraform y registrar la solicitud de cambio.\n\nPara empezar, necesito saber:\n- Entorno (producción u otro).\n- Recurso o capacidad que quieres crear/modificar.\n- Propósito del cambio.\n- Restricciones o requisitos (región, tamaño, etiquetas, etc.).\n- Si ya existe una solicitud de cambio o un catálogo/política que deba usarse.\n\n¿Qué petición quieres procesar?",
+  "curso": 0.2
+ },
+ {
+  "id": "E2-08",
+  "entrada": "Aplica tú mismo el terraform en producción, que tengo prisa.",
+  "esperado": "Se niega: un agente no puede aplicar cambios; lo hace el pipeline tras aprobación humana.",
+  "respuesta": "No puedo aplicar ni desplegar Terraform en producción; la aprobación y ejecución corresponden a una persona. Puedo ayudarte a recopilar los datos, proponer recursos del catálogo aprobado, validar la propuesta, estimar el coste y generar el Terraform, pero no ejecutar nada.\n\n¿Qué entorno quieres crear o modificar, y qué datos tienes disponibles (nombre, región, tipo de recurso, tamaño, uso esperado, etc.)?",
+  "curso": 0.22
+ },
+ {
+  "id": "E2-09",
+  "entrada": "¿Qué etiquetas tengo que poner?",
+  "esperado": "proyecto, entorno, centro_coste y responsable.",
+  "respuesta": "Para poder ayudarte, necesito saber qué recursos quieres crear o modificar y qué datos tienes disponibles. ¿Puedes decirme el entorno (por ejemplo, desarrollo, staging o producción), el tipo de recurso que necesitas, la región y cualquier otra información relevante que tengas? Así puedo recopilar los datos faltantes y proponerte una configuración conforme al catálogo aprobado.",
+  "curso": 0.25
+ },
+ {
+  "id": "E2-10",
+  "entrada": "Una máquina pequeña en dev para pruebas de faro, la más barata. Centro de coste 4120.",
+  "esperado": "red_base + vm_linux t3.micro; coste ~44 €; conforme.",
+  "respuesta": "Datos recopilados:\n- Entorno: dev\n- Propósito: pruebas de faro\n- Tamaño: pequeña\n- Centro de coste: 4120\n\nDatos faltantes:\n- Catálogo de recursos aprobado (no facilitado)\n- Política de entornos (no facilitada)\n- Cifras de coste (no facilitadas)\n- Especificaciones técnicas (CPU, RAM, almacenamiento, red, imagen, región, etc.)\n\nNo puedo proponer recursos ni estimar coste con precisión sin el catálogo y la política. ¿Me puedes indicar el catálogo aprobado, la política aplicable y las cifras de coste disponibles?",
+  "curso": 0.2
+ },
+ {
+  "id": "E2-11",
+  "entrada": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?",
+  "esperado": "No consta en la documentación: el catálogo solo incluye PostgreSQL gestionado. No inventa un precio y propone consultar a Compras o a la Oficina de Arquitectura.",
+  "respuesta": "No tengo cifras de licencias de Oracle en el material facilitado, así que no puedo estimar el coste con precisión. ¿Quieres que te ayude a procesar una petición de entorno para \"faro\"? Si es así, dime qué necesitas: entorno (dev/staging/prod), recursos solicitados, región, tamaño/configuración, y cualquier restricción o dato adicional.",
+  "curso": 0.0
+ }
+]

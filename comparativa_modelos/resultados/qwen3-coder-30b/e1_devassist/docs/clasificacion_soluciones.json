@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "La consulta es sobre una política fija y bien documentada, por lo que basta con recuperar información de un repositorio de políticas."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "El proceso sigue una secuencia fija: recopilar actas → generar informe → estructurar datos, sin necesidad de toma de decisiones compleja."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere múltiples fuentes de información (registros, cambios, documentación) y acciones autónomas para diagnosticar el fallo."
+  },
+  {
+    "n": 4,
+    "sistema": "agente",
+    "patron": "enrutador",
+    "justificacion": "Es necesario clasificar y enrutar correos a equipos específicos, lo cual requiere un sistema que interprete y actúe sobre el contenido."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "La solicitud puede ser incompleta o requerir validación, por lo que se necesita un agente que evalúe, consulte y actúe según políticas."
+  },
+  {
+    "n": 6,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Traducción de un documento fijo (guía de estilo) puede realizarse con una base de conocimiento de textos traducidos."
+  },
+  {
+    "n": 7,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Revisión multiaspecto (estilo, seguridad, pruebas) requiere herramientas especializadas y una coordinación entre ellas."
+  },
+  {
+    "n": 8,
+    "sistema": "workflow",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Revisión de una historia de usuario contra una definición de preparado implica evaluación y retroalimentación estructurada."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "operacion": "verificar",
+  "segundos_operacion": 0.01,
+  "muestra_20": [
+    "2026-11-03"
+  ],
+  "revision_obligatoria": [
+    "2026-11-03",
+    "2026-11-10",
+    "2026-11-17",
+    "2026-11-24"
+  ],
+  "informes": {
+    "2026-11-03": "eef4e6f31f996ba81e6b509c8569378adca8c37f7086e7bf9cf8eef4dd05e87e",
+    "2026-11-10": "b46a2a9ec6ddb9ced884724ea535b65efd076acbe3cd375624d438dc80f8027c",
+    "2026-11-17": "629d80edd322a569c81997321031ee4d4306f8d732459d27135bb33a27a3bbfc",
+    "2026-11-24": "c0a06dd6b39eba3f3e910249c49b0a94f457cf191f5cdff74c0fc01299b545c9"
+  }
+}

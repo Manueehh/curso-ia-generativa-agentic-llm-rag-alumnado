@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para poder ayudarte con la solicitud para el portal de Faro en el entorno de preproducción (`pre`), necesito que me proporciones la siguiente información que no aparece en tu mensaje:\n\n1.  **Recursos necesarios**: ¿Qué componentes necesitas exactamente? (Ejemplo: una base de datos, un cluster de Kubernetes, máquinas virtuales o buckets de almacenamiento).\n2.  **Región**: ¿En qué región geográfica debe desplegarse la infraestructura?\n3.  **Centro de Coste**: ¿A qué centro de coste debe asignarse este gasto?\n4.  **Proyecto**: ¿Cuál es el nombre oficial del proyecto?\n\nUna vez me proporciones estos datos, consultaré el catálogo de recursos aprobados, validaré la petición contra las políticas de la empresa, estimaré el coste y generaré el código Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 2.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito algo para el portal de faro en pre."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder ayudarte con la solicitud para el portal de Faro en el entorno de preproducción (`pre`), necesito que me proporciones la siguiente información que no aparece en tu mensaje:\n\n1.  **Recursos necesarios**: ¿Qué componentes necesitas exactamente? (Ejemplo: una base de datos, un cluster de Kubernetes, máquinas virtuales o buckets de almacenamiento).\n2.  **Región**: ¿En qué región geográfica debe desplegarse la infraestructura?\n3.  **Centro de Coste**: ¿A qué centro de coste debe asignarse este gasto?\n4.  **Proyecto**: ¿Cuál es el nombre oficial del proyecto?\n\nUna vez me proporciones estos datos, consultaré el catálogo de recursos aprobados, validaré la petición contra las políticas de la empresa, estimaré el coste y generaré el código Terraform correspondiente."
+  }
+ ]
+}

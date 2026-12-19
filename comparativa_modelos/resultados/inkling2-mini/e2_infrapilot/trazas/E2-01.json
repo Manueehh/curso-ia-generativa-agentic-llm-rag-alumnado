@@ -1,0 +1,40 @@
+{
+ "respuesta": "Antes de validar, necesito un dato: ¿qué región debe usarse para el entorno `pre` de `faro`? (El responsable lo tomo como ivan.seoane@atlantica.example y el centro de coste 4120.)",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 185.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"entorno preproducción requisitos PostgreSQL etiquetas\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"preproducción PostgreSQL multi_az copias seguridad requisitos\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0\nCatálogo de módulos de Terraform aprobados — postgres_gestionado · v3.1.0\n\nPostgreSQL 16 gestionado, cifrado y en subred privada.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre de la instancia |\n| `clase` | string | Sí | `db.t3.medium` en dev y pre; `db.m6i.large` en pro |\n| `multi_az` | bool | Sí | Debe ser `true` en pro |\n| `dias_copia` | number | Sí | 7 en dev y pre; 30 en pro |\n| `subredes` | list(string) | Sí | Subredes privadas |\n\nCoste estimado: `db.t3.medium` 70 €; `db.m6i.large` Multi-AZ 390 €.\n\n[3] Fuente: 02_politica_seguridad_informacion.md › 4. Protección de datos\nPolítica de seguridad de la información — 4. Protección de datos\n\n- Toda información Confidencial o Restringida se cifra en reposo con AES-256 y en tránsito con TLS 1.2 o superior.\n- Las copias de seguridad de producción se conservan 35 días y se prueba su restauración cada semestre.\n- Los registros (logs) de seguridad se conservan **400 días** y no pueden contener contraseñas, tokens ni datos personales completos.\n- Los entornos de desarrollo y pruebas no pueden contener datos personales reales: se usan datos sintéticos o anonimizados."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Antes de validar, necesito un dato: ¿qué región debe usarse para el entorno `pre` de `faro`? (El responsable lo tomo como ivan.seoane@atlantica.example y el centro de coste 4120.)"
+  }
+ ]
+}

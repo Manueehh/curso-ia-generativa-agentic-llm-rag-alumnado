@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Regresión",
+    "justificacion": "Requiere datos históricos etiquetados (duraciones reales) para aprender patrones de estimación. El coste es moderado al necesitar limpieza de datos pasados. El riesgo es medio porque una estimación errónea impacta la planificación, pero es verificable.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Impacto directo en la planificación y plazos si el modelo sesga las estimaciones.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM",
+    "justificacion": "Procesamiento de lenguaje natural no estructurado para síntesis semántica. Bajo coste de desarrollo si se usa API, pero alto coste de tokens. Riesgo bajo si se mantiene el contexto, aunque requiere revisión para evitar alucinaciones.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "El resumen es una ayuda, no una decisión final; el error es detectable por el lector.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering / Similaridad Semántica",
+    "justificacion": "Identificación de patrones de similitud sin etiquetas previas. Coste computacional bajo para volúmenes de backlog típicos. Riesgo bajo ya que la duplicación es un problema de higiene de datos, no operativo crítico.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La eliminación o fusión de historias requiere aprobación explícita del PO.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Solver / Algoritmo Heurístico",
+    "justificacion": "Problema combinatorio con restricciones duras (disponibilidad, skills). No requiere aprendizaje, sino lógica determinista. Coste bajo de mantenimiento. Riesgo alto si el modelo ignora contexto humano o conflictos no codificados.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Asignaciones incorrectas pueden causar sobrecarga, burnout o incumplimiento de SLAs.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificación",
+    "justificacion": "Necesita un dataset etiquetado de correos (positivo/negativo/neutro) para entrenar. Coste medio por etiquetado. Riesgo medio porque la interpretación del tono es subjetiva y cultural.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Malinterpretar el tono puede llevar a respuestas inadecuadas al cliente.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "Agente RAG + LLM",
+    "justificacion": "Combina recuperación de datos (backlog, métricas) con generación de texto. Coste alto por integración de múltiples fuentes. Riesgo alto por la necesidad de precisión factual en informes oficiales.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Un informe con datos incorrectos o alucinados pierde credibilidad ante stakeholders.",
+    "supervision_humana": true
+  }
+]

@@ -1,0 +1,167 @@
+{
+ "modelo": "Gemma 4 12B",
+ "motor": "ollama",
+ "equipo": "RTX 3060 12 GB, 64 GB de RAM",
+ "num_ctx": 16384,
+ "tokens": [
+  {
+   "texto": "Español",
+   "caracteres": 62,
+   "palabras": 10,
+   "tokens": 14
+  },
+  {
+   "texto": "Inglés",
+   "caracteres": 61,
+   "palabras": 9,
+   "tokens": 10
+  },
+  {
+   "texto": "Código",
+   "caracteres": 307,
+   "palabras": 33,
+   "tokens": 121
+  },
+  {
+   "texto": "09_metodologia_proyectos.md",
+   "caracteres": 2566,
+   "palabras": 415,
+   "tokens": 693
+  }
+ ],
+ "aguja": [
+  {
+   "tokens_entrada": 3453,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 2.88
+  },
+  {
+   "tokens_entrada": 3453,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 2.86
+  },
+  {
+   "tokens_entrada": 3453,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 2.96
+  },
+  {
+   "tokens_entrada": 12033,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 9.76
+  },
+  {
+   "tokens_entrada": 12033,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 8.29
+  },
+  {
+   "tokens_entrada": 12033,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 8.17
+  }
+ ],
+ "temperatura": [
+  {
+   "temperatura": 0.0,
+   "respuestas": [
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 0.7,
+   "respuestas": [
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 1.2,
+   "respuestas": [
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot",
+    "PMO Copilot"
+   ],
+   "distintas": 1
+  }
+ ],
+ "velocidad_local": {
+  "tokens_salida": 266,
+  "segundos": 4.2,
+  "tokens_s": 63.7
+ },
+ "servidor_compartido": "sin medir",
+ "memoria": [
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.51,
+   "en_gpu_gb": 2.51
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 8192,
+   "memoria_total_gb": 2.93,
+   "en_gpu_gb": 2.93
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.61,
+   "en_gpu_gb": 3.61
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.88,
+   "en_gpu_gb": 2.88
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.04,
+   "en_gpu_gb": 3.04
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.06,
+   "en_gpu_gb": 3.06
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 3.19,
+   "en_gpu_gb": 3.19
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.89,
+   "en_gpu_gb": 3.89
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 5.11,
+   "en_gpu_gb": 5.11
+  }
+ ]
+}

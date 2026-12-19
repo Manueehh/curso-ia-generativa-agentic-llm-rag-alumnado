@@ -1,4 +1,4 @@
-"""Sesión 7 - Ejercicio 3: tu primer bucle de agente, sin frameworks.
+"""Sesión 7 - Ejercicio 3: tu primer bucle de agente, sin frameworks. Solución del profesor.
 
 Un agente es un bucle: el modelo decide si llama a una herramienta; si lo hace,
 el programa la ejecuta y le devuelve el resultado; el bucle sigue hasta que el
@@ -27,14 +27,30 @@ _OPERADORES = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.
 def calcular(expresion: str) -> float:
     """Evalúa una expresión aritmética de forma SEGURA (sin ``eval``): solo números, + - * / ** %,
     signo negativo y paréntesis. Lanza ``ValueError`` con cualquier otra cosa."""
-    raise NotImplementedError("Completa este bloque")
+    def evaluar(nodo: ast.AST) -> float:
+        if isinstance(nodo, ast.Expression):
+            return evaluar(nodo.body)
+        if isinstance(nodo, ast.Constant) and isinstance(nodo.value, (int, float)) and not isinstance(nodo.value, bool):
+            return nodo.value
+        if isinstance(nodo, ast.BinOp) and type(nodo.op) in _OPERADORES:
+            return _OPERADORES[type(nodo.op)](evaluar(nodo.left), evaluar(nodo.right))
+        if isinstance(nodo, ast.UnaryOp) and type(nodo.op) in _OPERADORES:
+            return _OPERADORES[type(nodo.op)](evaluar(nodo.operand))
+        raise ValueError(f"Expresión no permitida: {ast.dump(nodo)[:60]}")
+
+    try:
+        arbol = ast.parse(expresion.replace(",", "."), mode="eval")
+    except SyntaxError as error:
+        raise ValueError(f"Expresión no válida: {expresion}") from error
+    return evaluar(arbol)
 
 
 def esquema(nombre: str, descripcion: str, propiedades: dict[str, dict], requeridas: list[str]) -> dict:
     """Definición de herramienta en el formato de la API de OpenAI:
     ``{"type": "function", "function": {"name", "description", "parameters": {"type": "object",
     "properties", "required"}}}``."""
-    raise NotImplementedError("Completa este bloque")
+    return {"type": "function", "function": {"name": nombre, "description": descripcion,
+                                             "parameters": {"type": "object", "properties": propiedades, "required": requeridas}}}
 
 
 def ejecutar_herramienta(nombre: str, argumentos_json: str, registro: dict[str, Callable[..., Any]]) -> str:
@@ -43,7 +59,14 @@ def ejecutar_herramienta(nombre: str, argumentos_json: str, registro: dict[str, 
     Nunca lanza excepciones: si la herramienta no existe, los argumentos no son JSON o la función
     falla, devuelve un texto que empieza por ``ERROR:`` para que el modelo pueda reaccionar.
     """
-    raise NotImplementedError("Completa este bloque")
+    if nombre not in registro:
+        return f"ERROR: la herramienta {nombre!r} no existe"
+    try:
+        argumentos = json.loads(argumentos_json or "{}")
+        resultado = registro[nombre](**argumentos)
+    except Exception as error:
+        return f"ERROR: {type(error).__name__}: {error}"
+    return resultado if isinstance(resultado, str) else json.dumps(resultado, ensure_ascii=False)
 
 
 def bucle(objetivo: str, registro: dict[str, Callable[..., Any]], herramientas: list[dict],
@@ -58,7 +81,18 @@ def bucle(objetivo: str, registro: dict[str, Callable[..., Any]], herramientas: 
     Devuelve ``{"respuesta": texto, "pasos": [...], "terminado": bool}``. Si se agotan los pasos,
     ``terminado`` es False y la respuesta es «No he podido completar la tarea en el número máximo de pasos».
     """
-    raise NotImplementedError("Completa este bloque")
+    mensajes: list[dict] = llm.como_mensajes(objetivo, sistema)
+    pasos: list[dict] = []
+    for _ in range(max_pasos):
+        mensaje = llm.chat_completo(mensajes, herramientas=herramientas, temperatura=0).choices[0].message
+        if not mensaje.tool_calls:
+            return {"respuesta": (mensaje.content or "").strip(), "pasos": pasos, "terminado": True}
+        mensajes.append(mensaje.model_dump(exclude_none=True))
+        for llamada in mensaje.tool_calls:
+            resultado = ejecutar_herramienta(llamada.function.name, llamada.function.arguments, registro)
+            mensajes.append({"role": "tool", "tool_call_id": llamada.id, "content": resultado})
+            pasos.append({"herramienta": llamada.function.name, "argumentos": llamada.function.arguments, "resultado": resultado})
+    return {"respuesta": "No he podido completar la tarea en el número máximo de pasos", "pasos": pasos, "terminado": False}
 
 
 # ------------------------------------------------------------------ herramientas de ejemplo

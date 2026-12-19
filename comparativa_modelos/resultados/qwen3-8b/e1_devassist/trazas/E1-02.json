@@ -1,0 +1,18 @@
+{
+ "respuesta": "Según la guía de estilo de Python de Atlántica Logística, la longitud máxima de línea recomendada es de 79 caracteres. Esta norma ayuda a mantener el código legible y facilita su manejo en entornos de desarrollo. \n\nDocumento de referencia: 04_guia_estilo_python.md.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.2,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué longitud máxima de línea usamos?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Según la guía de estilo de Python de Atlántica Logística, la longitud máxima de línea recomendada es de 79 caracteres. Esta norma ayuda a mantener el código legible y facilita su manejo en entornos de desarrollo. \n\nDocumento de referencia: 04_guia_estilo_python.md."
+  }
+ ]
+}

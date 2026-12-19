@@ -1,0 +1,33 @@
+{
+ "respuesta": "La instancia `g5.xlarge` con GPU **no está en el catálogo aprobado** para `vm_linux`. Según la política de infraestructura (06_politica_infraestructura_cloud.md, sección 5), los tipos permitidos son `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo, incluidas las GPU, requiere **aprobación de la Oficina de Arquitectura**.\n\nPara poder proceder, necesito:\n1. Confirmar si deseas solicitar una excepción o si prefieres elegir un tipo de instancia del catálogo aprobado (por ejemplo, `m6i.xlarge`).\n2. ¿Quién es el responsable de este entorno? (obligatorio para las etiquetas)\n\nUna vez aclarado esto, podré validar la petición, estimar el coste y generar el Terraform.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 10.5,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"máquina g5.xlarge GPU dev política infraestructura\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 03_politica_uso_ia.md › 6. Contacto\nPolítica de uso responsable de la inteligencia artificial — 6. Contacto\n\nDudas sobre esta política: `comite-ia@atlantica.example`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 1. Alcance\nPolítica de infraestructura en la nube — 1. Alcance\n\nSe aplica a todos los recursos que Atlántica Logística despliega en su proveedor de nube pública (AWS). Toda la infraestructura se define como código con **Terraform** usando los módulos del catálogo aprobado (ATL-INF-007). No se crean recursos a mano desde la consola, salvo en emergencias registradas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{\"modulo\": \"vm_linux\"}",
+   "resultado": "{\"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La instancia `g5.xlarge` con GPU **no está en el catálogo aprobado** para `vm_linux`. Según la política de infraestructura (06_politica_infraestructura_cloud.md, sección 5), los tipos permitidos son `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo, incluidas las GPU, requiere **aprobación de la Oficina de Arquitectura**.\n\nPara poder proceder, necesito:\n1. Confirmar si deseas solicitar una excepción o si prefieres elegir un tipo de instancia del catálogo aprobado (por ejemplo, `m6i.xlarge`).\n2. ¿Quién es el responsable de este entorno? (obligatorio para las etiquetas)\n\nUna vez aclarado esto, podré validar la petición, estimar el coste y generar el Terraform."
+  }
+ ]
+}

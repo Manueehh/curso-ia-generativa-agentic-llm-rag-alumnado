@@ -11,7 +11,7 @@
 <body class="alumnos">
 <div class="reveal">
 <div class="slides">
-<section class="especial inicio" id="portada" data-menu="Portada" data-transition="fade"><div class="portada"><div class="formas" aria-hidden="true"><i></i><i></i><i></i></div><p class="curso">Introducción a GenAI, Agentic AI, LLM y RAG</p><p class="modulo">Sesión 2 · Jueves 3 de diciembre de 2026 · 08:00-14:00 · Por confirmar</p><h1>IA responsable, panorama de herramientas y fundamentos de la IA generativa</h1><div class="objetivo"><p>Al terminar esta sesión sabrás identificar los riesgos de un caso de uso de IA y proponer controles concretos, conocerás el panorama de herramientas para trabajar con modelos y entenderás qué hace «generativo» a un modelo. Además harás tus primeras llamadas a un LLM desde Python.</p></div><div class="cifras"><div class="cifra"><b data-cuenta="6">6</b><span>horas</span></div><div class="cifra"><b data-cuenta="5">5</b><span>unidades</span></div><div class="cifra"><b data-cuenta="3">3</b><span>ejercicios</span></div></div><p class="navega">Avanza con <kbd>→</kbd> o <kbd>Espacio</kbd> · <kbd>M</kbd> índice · <kbd>Esc</kbd> vista general</p></div></section>
+<section class="especial inicio" id="portada" data-menu="Portada" data-transition="fade"><div class="portada"><div class="formas" aria-hidden="true"><i></i><i></i><i></i></div><p class="curso">Introducción a GenAI, Agentic AI, LLM y RAG</p><p class="modulo">Sesión 2 · Jueves 3 de diciembre de 2026 · 08:00-14:30 · Remoto</p><h1>IA responsable, panorama de herramientas y fundamentos de la IA generativa</h1><div class="objetivo"><p>Al terminar esta sesión sabrás identificar los riesgos de un caso de uso de IA y proponer controles concretos, conocerás el panorama de herramientas para trabajar con modelos y entenderás qué hace «generativo» a un modelo. Además harás tus primeras llamadas a un LLM desde Python.</p></div><div class="cifras"><div class="cifra"><b data-cuenta="6">6</b><span>horas</span></div><div class="cifra"><b data-cuenta="5">5</b><span>unidades</span></div><div class="cifra"><b data-cuenta="3">3</b><span>ejercicios</span></div></div><p class="navega">Avanza con <kbd>→</kbd> o <kbd>Espacio</kbd> · <kbd>M</kbd> índice · <kbd>Esc</kbd> vista general</p></div></section>
 <section class="agenda" id="agenda" data-menu="Contenido de la sesión"><header class="cabecera"><p class="antetitulo">Sesión 2 · M1 · Introducción a la Inteligencia Artificial (2 h) + M2 · Introducción a GenAI y LLM (4 h)</p><h2>Contenido de la sesión</h2></header><div class="cuerpo"><div class="tarjetas n5"><a class="tarjeta" href="#/u2-1"><span class="n">2.1</span><span class="t">Ética y riesgos de la IA</span></a><a class="tarjeta" href="#/u2-2"><span class="n">2.2</span><span class="t">Marco normativo</span></a><a class="tarjeta" href="#/u2-3"><span class="n">2.3</span><span class="t">Panorama de herramientas</span></a><a class="tarjeta" href="#/u2-4"><span class="n">2.4</span><span class="t">Fundamentos de la IA generativa</span></a><a class="tarjeta" href="#/u2-5"><span class="n">2.5</span><span class="t">Primeras llamadas a un LLM desde Python</span></a></div></div></section>
 <section id="horario" data-menu="Agenda del día"><header class="cabecera"><p class="antetitulo">Sesión 2 · Jueves 3 de diciembre de 2026</p><h2>Agenda del día</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
@@ -79,6 +79,13 @@
 <td>Teoría</td>
 <td>M2</td>
 <td>Cierre: conclusiones y preguntas de repaso</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>30</td>
+<td>Recuperación</td>
+<td></td>
+<td>Contenido de la sesión 7 (Lun 14/12, sin clase)</td>
 </tr>
 </tbody>
 </table></div><p>Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).</p></div></section>
@@ -502,7 +509,31 @@
 </tr>
 </tbody>
 </table></div></div></section>
-<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor</h2></header><div class="cuerpo"><p>Abre LM Studio, ve a <em>Developer</em> y pulsa <em>Start Server</em>. Cambia en <code>.env</code>:</p><div class="codigo plano"><div class="barra-codigo"><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>LLM_BASE_URL=http://localhost:1234/v1</code></pre></div><p>Ejecuta el mismo programa: ahora responde LM Studio. Esta independencia del motor es una decisión de arquitectura que conviene tomar en todos los proyectos.</p></div></section>
+<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor <span class="parte">1/3</span></h2></header><div class="cuerpo"><p>Abre LM Studio, descarga y carga un modelo de chat, ve a <em>Developer</em> y pulsa
+<em>Start Server</em>. En <code>.env</code>, indica la URL y el identificador exacto del modelo
+que muestra LM Studio. Si aún no tienes <code>.env</code>, copia <code>.env.example</code> como <code>.env</code>.
+Por ejemplo, con estos modelos descargados en LM Studio:</p><div class="codigo plano"><div class="barra-codigo"><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>LLM_BASE_URL=http://localhost:1234/v1
+LLM_API_KEY=lm-studio
+CHAT_MODEL=qwen/qwen3.5-2b
+EMBED_MODEL=text-embedding-nomic-embed-text-v1.5</code></pre></div></div></section>
+<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor <span class="parte">2/3</span></h2></header><div class="cuerpo"><p>Ejecuta el mismo programa: ahora responde LM Studio. Para los ejercicios que
+calculan embeddings, carga también el modelo de embeddings configurado. Los
+identificadores disponibles se pueden consultar en <code>http://localhost:1234/v1/models</code>.
+Al cambiar de modelo de embeddings, reconstruye los índices previamente creados:
+sus vectores no son intercambiables.</p><p>Con el entorno virtual del curso seleccionado en VS Code, ejecuta desde la raíz
+<code>python comprobar_entorno.py</code>: comprueba los paquetes, la conexión y una llamada
+real de chat y embeddings. Si Windows da errores por rutas demasiado largas al
+instalar los paquetes, crea un entorno virtual en una ruta corta, instala
+<code>requirements.txt</code> en él y selecciónalo con <strong>Python: Select Interpreter</strong>.</p></div></section>
+<section><header class="cabecera"><p class="antetitulo">2.5 Primeras llamadas a un LLM desde Python</p><h2>El mismo código con otro motor <span class="parte">3/3</span></h2></header><div class="cuerpo"><p>Para cambiar de motor sin editar <code>.env</code> a mano, ejecuta <code>python cambiar_motor.py</code>
+desde la raíz y elige una opción. También puedes usar <code>python cambiar_motor.py ollama</code>
+o <code>python cambiar_motor.py lmstudio</code>; cada opción establece sus modelos de ejemplo.
+Si usas otros modelos, indica sus identificadores con <code>--chat</code> y <code>--embeddings</code>.
+El selector no inicia los servidores ni descarga modelos. Reinicia los programas
+que ya estaban abiertos: la configuración se lee al iniciar. Las variables de
+entorno ya definidas pueden prevalecer sobre <code>.env</code>.</p><p>Esta independencia del motor es una decisión de arquitectura que conviene tomar
+en todos los proyectos. Algunos ejemplos de comparación indican modelos o URL
+explícitamente en el código y requieren adaptarlos al servidor utilizado.</p></div></section>
 <section data-menu="Errores frecuentes"><header class="cabecera"><p class="antetitulo">Sesión 2</p><h2>Errores frecuentes</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>

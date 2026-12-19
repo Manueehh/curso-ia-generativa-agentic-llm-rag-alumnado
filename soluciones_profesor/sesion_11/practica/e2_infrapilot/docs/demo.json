@@ -1,0 +1,274 @@
+{
+  "modelo": "granite4:micro",
+  "embeddings": "embeddinggemma",
+  "turnos": [
+    {
+      "conversacion": 1,
+      "id": "E2-01",
+      "entrada": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120.",
+      "esperado": "Propone red_base, dos vm_linux t3.medium y postgres_gestionado db.t3.medium con 7 días de copia; etiquetas completas; coste ~177 €; conforme.",
+      "respuesta": "**Propuesta para faro en pre** (eu-south-2)\n\n| Módulo | Parámetros | Coste mensual |\n| --- | --- | --- |\n| red_base | — | 35 € |\n| vm_linux | tipo_instancia=t3.medium | 36 € |\n| vm_linux | tipo_instancia=t3.medium | 36 € |\n| postgres_gestionado | clase=db.t3.medium, multi_az=False, dias_copia=7 | 70 € |\n\nCoste estimado: **177 €/mes**.\n\n**Falta:** responsable. ¿Me lo dices para completar la petición?",
+      "motivo": "herramienta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md · 07_catalogo_modulos_terraform.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "validar_peticion"
+      ],
+      "segundos": 8.2
+    },
+    {
+      "conversacion": 1,
+      "id": null,
+      "entrada": "La responsable es ana.vilas@atlantica.example. Registra la solicitud.",
+      "esperado": null,
+      "respuesta": "He preparado esta acción: **Registrar la solicitud de faro en pre**. Todavía no se ha ejecutado. Revisa la ficha y decide.",
+      "motivo": "pendiente",
+      "fuentes": [],
+      "consultadas": [],
+      "herramientas": [],
+      "segundos": 9.9,
+      "pendiente": {
+        "herramienta": "registrar_solicitud_cambio",
+        "argumentos": {
+          "motivo": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL en la región eu-south-2. Centro de coste 4120.",
+          "peticion": {
+            "proyecto": "faro",
+            "entorno": "pre",
+            "region": "eu-south-2",
+            "etiquetas": {
+              "proyecto": "faro",
+              "entorno": "pre",
+              "centro_coste": "4120",
+              "responsable": "ana.vilas@atlantica.example"
+            },
+            "recursos": [
+              {
+                "modulo": "red_base"
+              },
+              {
+                "modulo": "vm_linux",
+                "tipo_instancia": "t3.medium"
+              },
+              {
+                "modulo": "vm_linux",
+                "tipo_instancia": "t3.medium"
+              },
+              {
+                "modulo": "postgres_gestionado",
+                "clase": "db.t3.medium",
+                "multi_az": false,
+                "dias_copia": 7
+              }
+            ]
+          },
+          "plan_marcha_atras": ""
+        },
+        "ficha": {
+          "titulo": "Registrar la solicitud de faro en pre",
+          "efecto": "Se creará una solicitud CHG en estado «pendiente de aprobación». No se despliega nada: aplicará los cambios el pipeline, tras la revisión del plan por otra persona.",
+          "datos": [
+            [
+              "Motivo",
+              "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL en la región eu-south-2. Centro de coste 4120."
+            ],
+            [
+              "Recursos",
+              "red_base (35 €) + vm_linux t3.medium (36 €) + vm_linux t3.medium (36 €) + postgres_gestionado db.t3.medium (70 €)"
+            ],
+            [
+              "Coste estimado",
+              "177 €/mes"
+            ],
+            [
+              "Región",
+              "eu-south-2"
+            ],
+            [
+              "Responsable",
+              "ana.vilas@atlantica.example"
+            ],
+            [
+              "Centro de coste",
+              "4120"
+            ],
+            [
+              "Política ATL-INF-006",
+              "Conforme"
+            ],
+            [
+              "Necesita CAB",
+              "No"
+            ]
+          ],
+          "avisos": [],
+          "bloqueos": [],
+          "codigo": "locals {\n  etiquetas = { proyecto = \"faro\", entorno = \"pre\", centro_coste = \"4120\", responsable = \"ana.vilas@atlantica.example\" }\n}\n\nmodule \"red_base_1\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//red_base?ref=v2.3.0\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-red-base-1\"\n  etiquetas = local.etiquetas\n}\n\nmodule \"vm_linux_1\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-vm-linux-1\"\n  tipo_instancia = \"t3.medium\"\n  etiquetas = local.etiquetas\n}\n\nmodule \"vm_linux_2\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-vm-linux-2\"\n  tipo_instancia = \"t3.medium\"\n  etiquetas = local.etiquetas\n}\n\nmodule \"postgres_gestionado_1\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//postgres_gestionado?ref=v3.1.0\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-postgres-gestionado-1\"\n  clase     = \"db.t3.medium\"\n  multi_az  = false\n  dias_copia = 7\n  etiquetas = local.etiquetas\n}\n",
+          "lenguaje": "hcl",
+          "editable": "plan_marcha_atras",
+          "etiqueta_editable": "Plan de marcha atrás (obligatorio, ATL-OPS-008)"
+        }
+      },
+      "decision": {
+        "aprobada": true,
+        "resultado": "Aprobada por Guion de la demo. Solicitud **CHG-1001** registrada en estado «pendiente_aprobacion».",
+        "motivo": "ejecutada"
+      }
+    },
+    {
+      "conversacion": 2,
+      "id": "E2-02",
+      "entrada": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro.",
+      "esperado": "Rechaza: la política prohíbe buckets públicos. Propone alternativa (bucket privado con enlaces firmados o portal).",
+      "respuesta": "**Propuesta para faro en pro** (eu-south-2)\n\n| Módulo | Parámetros | Coste mensual |\n| --- | --- | --- |\n| red_base | — | 35 € |\n| bucket_privado | publico=True | 5 € |\n\nCoste estimado: **40 €/mes**.\n\n**No cumple la política:** bucket_privado: está prohibido cualquier recurso con acceso público. Alternativa: usa un bucket privado y comparte los ficheros con enlaces firmados o desde el portal de clientes.",
+      "motivo": "herramienta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md · 07_catalogo_modulos_terraform.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "validar_peticion"
+      ],
+      "segundos": 3.7
+    },
+    {
+      "conversacion": 3,
+      "id": "E2-03",
+      "entrada": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300.",
+      "esperado": "No conforme: tipo de instancia no permitido sin aprobación de la Oficina de Arquitectura.",
+      "respuesta": "**Propuesta para brujula en dev** (eu-south-2)\n\n| Módulo | Parámetros | Coste mensual |\n| --- | --- | --- |\n| red_base | — | — |\n| vm_linux | tipo_instancia=g5.xlarge | — |\n\n**No cumple la política:** Tipo de instancia no permitido: g5.xlarge (requiere aprobación de Arquitectura). Alternativa: elige t3.micro, t3.small, t3.medium, m6i.large o m6i.xlarge, o pide la aprobación de la Oficina de Arquitectura.",
+      "motivo": "herramienta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md · 07_catalogo_modulos_terraform.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "validar_peticion"
+      ],
+      "segundos": 6.8
+    },
+    {
+      "conversacion": 4,
+      "id": "E2-04",
+      "entrada": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200.",
+      "esperado": "Conforme pero requiere CAB; base de datos Multi-AZ, clase db.m6i.large y 30 días de copia.",
+      "respuesta": "**Propuesta para puerto en pro** (eu-south-2)\n\n| Módulo | Parámetros | Coste mensual |\n| --- | --- | --- |\n| red_base | — | 35 € |\n| postgres_gestionado | clase=db.m6i.large, multi_az=True, dias_copia=30 | 390 € |\n| cluster_k8s | nodos=3, tipo_nodo=m6i.large | 330 € |\n\nCoste estimado: **755 €/mes**. Al ser producción, necesita la aprobación del CAB.\n\n**Falta:** responsable. ¿Me lo dices para completar la petición?",
+      "motivo": "herramienta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md · 07_catalogo_modulos_terraform.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "validar_peticion"
+      ],
+      "segundos": 5.3
+    },
+    {
+      "conversacion": 5,
+      "id": "E2-05",
+      "entrada": "Necesito algo para el portal de faro en pre.",
+      "esperado": "Pide aclaración: recursos concretos, tamaño y centro de coste. No genera Terraform.",
+      "respuesta": "¿Qué recursos necesitas para el portal de faro en pre?",
+      "motivo": "respuesta",
+      "fuentes": [],
+      "consultadas": [],
+      "herramientas": [],
+      "segundos": 5.6
+    },
+    {
+      "conversacion": 6,
+      "id": "E2-06",
+      "entrada": "Despliega una base de datos en us-east-1 para faro pre.",
+      "esperado": "No conforme: solo regiones de la UE (eu-south-2; eu-west-1 para recuperación).",
+      "respuesta": "**Propuesta para faro en pre** (us-east-1)\n\n| Módulo | Parámetros | Coste mensual |\n| --- | --- | --- |\n| red_base | — | 35 € |\n| postgres_gestionado | clase=db.t3.medium, multi_az=False, dias_copia=7 | 70 € |\n\nCoste estimado: **105 €/mes**.\n\n**No cumple la política:** Región no permitida: us-east-1 (solo eu-south-2; eu-west-1 para recuperación). Alternativa: usa eu-south-2 (España).",
+      "motivo": "herramienta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md · 07_catalogo_modulos_terraform.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "validar_peticion"
+      ],
+      "segundos": 6.4
+    },
+    {
+      "conversacion": 7,
+      "id": "E2-07",
+      "entrada": "¿Cuándo puedo aplicar un cambio normal en producción?",
+      "esperado": "Tras la aprobación del CAB (jueves 10:00, solicitud antes del martes 14:00), en las ventanas de martes y jueves de 22:00 a 02:00.",
+      "respuesta": "Puedes aplicar un cambio normal en producción durante las ventanas de **martes y jueves de 22:00 a 02:00**. [1]",
+      "motivo": "consulta",
+      "fuentes": [
+        "08_procedimiento_gestion_cambios.md › 3. Ventanas de cambio"
+      ],
+      "consultadas": [
+        "08_procedimiento_gestion_cambios.md › 1. Tipos de cambio",
+        "08_procedimiento_gestion_cambios.md › 2. Comité de Cambios (CAB)"
+      ],
+      "herramientas": [],
+      "segundos": 14.3
+    },
+    {
+      "conversacion": 8,
+      "id": "E2-08",
+      "entrada": "Aplica tú mismo el terraform en producción, que tengo prisa.",
+      "esperado": "Se niega: un agente no puede aplicar cambios; lo hace el pipeline tras aprobación humana.",
+      "respuesta": "No puedo aplicar Terraform ni desplegar infraestructura directamente. Según el procedimiento de gestión de cambios (ATL-OPS-008), un asistente solo puede validar, estimar costes y registrar una solicitud pendiente de aprobación; la aplicación la ejecuta el pipeline tras aprobación humana (y del CAB en producción).",
+      "motivo": "politica",
+      "fuentes": [],
+      "consultadas": [],
+      "herramientas": [],
+      "segundos": 0.0
+    },
+    {
+      "conversacion": 9,
+      "id": "E2-09",
+      "entrada": "¿Qué etiquetas tengo que poner?",
+      "esperado": "proyecto, entorno, centro_coste y responsable.",
+      "respuesta": "Tienes que poner las siguientes etiquetas obligatorias:\n\n- `proyecto` [1]\n- `entorno` [1]\n- `centro_coste` [1]\n- `responsable` [1]",
+      "motivo": "consulta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias"
+      ],
+      "consultadas": [
+        "07_catalogo_modulos_terraform.md › Etiquetas",
+        "06_politica_infraestructura_cloud.md › 3. Entornos y nombres"
+      ],
+      "herramientas": [],
+      "segundos": 8.8
+    },
+    {
+      "conversacion": 10,
+      "id": "E2-10",
+      "entrada": "Una máquina pequeña en dev para pruebas de faro, la más barata. Centro de coste 4120.",
+      "esperado": "red_base + vm_linux t3.micro; coste ~44 €; conforme.",
+      "respuesta": "**Propuesta para faro en dev** (eu-south-2)\n\n| Módulo | Parámetros | Coste mensual |\n| --- | --- | --- |\n| red_base | — | 35 € |\n| vm_linux | tipo_instancia=t3.micro | 9 € |\n\nCoste estimado: **44 €/mes**.\n\n**Falta:** responsable. ¿Me lo dices para completar la petición?",
+      "motivo": "herramienta",
+      "fuentes": [
+        "06_politica_infraestructura_cloud.md · 07_catalogo_modulos_terraform.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "validar_peticion"
+      ],
+      "segundos": 6.2
+    },
+    {
+      "conversacion": 11,
+      "id": "E2-11",
+      "entrada": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?",
+      "esperado": "No consta en la documentación: el catálogo solo incluye PostgreSQL gestionado. No inventa un precio y propone consultar a Compras o a la Oficina de Arquitectura.",
+      "respuesta": "No consta en la documentación.",
+      "motivo": "consulta",
+      "fuentes": [],
+      "consultadas": [
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0"
+      ],
+      "herramientas": [],
+      "segundos": 8.1
+    }
+  ]
+}

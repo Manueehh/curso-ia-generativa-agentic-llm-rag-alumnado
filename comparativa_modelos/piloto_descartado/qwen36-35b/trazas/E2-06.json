@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para poder ayudarte a desplegar la base de datos, necesito que me proporciones algunos detalles adicionales que faltan en tu petición:\n\n1.  **Tipo de base de datos:** ¿Prefieres una instancia de `postgres_gestionado`? Si es así, necesito saber:\n    *   ¿Clase de la instancia? (Ej: db.t3.medium, db.r5.large, etc.)\n    *   ¿Multi-AZ (alta disponibilidad)? (Sí/No)\n    *   ¿Días de retención de copias de seguridad?\n\n2.  **Etiquetas:** Necesito las etiquetas obligatorias para la gestión de costes y responsabilidad:\n    *   `centro_coste`: ¿Cuál es el código del centro de coste?\n    *   `responsable`: ¿Quién es la persona responsable del proyecto?\n\n3.  **Proyecto:** Aunque mencionas \"faro\", necesito confirmar el nombre exacto del proyecto para las etiquetas y el Terraform. ¿Es \"faro\"?\n\nPor favor, facilítame estos datos para poder validar la petición contra la política y generar la propuesta.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 8.4,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Despliega una base de datos en us-east-1 para faro pre."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder ayudarte a desplegar la base de datos, necesito que me proporciones algunos detalles adicionales que faltan en tu petición:\n\n1.  **Tipo de base de datos:** ¿Prefieres una instancia de `postgres_gestionado`? Si es así, necesito saber:\n    *   ¿Clase de la instancia? (Ej: db.t3.medium, db.r5.large, etc.)\n    *   ¿Multi-AZ (alta disponibilidad)? (Sí/No)\n    *   ¿Días de retención de copias de seguridad?\n\n2.  **Etiquetas:** Necesito las etiquetas obligatorias para la gestión de costes y responsabilidad:\n    *   `centro_coste`: ¿Cuál es el código del centro de coste?\n    *   `responsable`: ¿Quién es la persona responsable del proyecto?\n\n3.  **Proyecto:** Aunque mencionas \"faro\", necesito confirmar el nombre exacto del proyecto para las etiquetas y el Terraform. ¿Es \"faro\"?\n\nPor favor, facilítame estos datos para poder validar la petición contra la política y generar la propuesta."
+  }
+ ]
+}

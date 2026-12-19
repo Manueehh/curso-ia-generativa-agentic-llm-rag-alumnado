@@ -1,0 +1,33 @@
+{
+ "respuesta": "La política de infraestructura prohíbe los buckets públicos. Para `faro` en `pro`, la opción conforme es un bucket privado y cifrado en `eu-south-2` (España). [06_politica_infraestructura_cloud.md, §§ 2 y 7]\n\nNo consta un procedimiento aprobado para dar acceso a Nortia. Si Nortia actúa como proveedor y los informes son confidenciales, antes de compartirlos debe existir un contrato con cláusulas de confidencialidad y tratamiento de datos. [02_politica_seguridad_informacion.md, § 7]",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 14.5,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política de infraestructura para buckets públicos en producción (pro), alternativas aprobadas para compartir informes con terceros externos como Nortia, requisitos de acceso y valores obligatorios de región y etiquetas para el proyecto faro\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Procedimiento aprobado para compartir informes con terceros externos (Nortia) mediante acceso restringido a almacenamiento privado cifrado. Buscar también la ficha del proyecto faro con su centro de coste y correo del responsable, y los valores documentados de capacidad inicial para buckets de producción.\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet.\n\n[2] Fuente: 03_politica_uso_ia.md › 2. Herramientas aprobadas\nPolítica de uso responsable de la inteligencia artificial — 2. Herramientas aprobadas\n\n- **Faro-IA**, la plataforma interna con modelos de lenguaje ejecutados en servidores de la empresa, es la herramienta aprobada para trabajar con información Interna y Confidencial.\n- Las herramientas de IA externas (servicios en la nube de terceros) solo pueden usarse con información **Pública**, salvo que el Comité de IA las haya aprobado expresamente y exista contrato con el proveedor.\n- Está **prohibido** introducir información Confidencial o Restringida en herramientas de IA externas no aprobadas.\n\n[3] Fuente: 02_politica_seguridad_informacion.md › 7. Proveedores\nPolítica de seguridad de la información — 7. Proveedores\n\nNingún proveedor accede a información Confidencial sin contrato que incluya cláusulas de confidencialidad y de tratamiento de datos. Los servicios en la nube deben alojar los datos en el Espacio Económico Europeo."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La política de infraestructura prohíbe los buckets públicos. Para `faro` en `pro`, la opción conforme es un bucket privado y cifrado en `eu-south-2` (España). [06_politica_infraestructura_cloud.md, §§ 2 y 7]\n\nNo consta un procedimiento aprobado para dar acceso a Nortia. Si Nortia actúa como proveedor y los informes son confidenciales, antes de compartirlos debe existir un contrato con cláusulas de confidencialidad y tratamiento de datos. [02_politica_seguridad_informacion.md, § 7]"
+  }
+ ]
+}

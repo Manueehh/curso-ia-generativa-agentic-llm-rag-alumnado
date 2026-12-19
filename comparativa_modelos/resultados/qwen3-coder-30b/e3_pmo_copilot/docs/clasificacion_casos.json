@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Algoritmo de estimación basado en reglas",
+    "justificacion": "Requiere datos históricos de proyectos anteriores y aplicar reglas de estimación. Bajo coste y riesgo, ya que se basa en datos disponibles y procesos repetitivos.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica aprendizaje automático ni toma de decisiones complejas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje para resumen de texto",
+    "justificacion": "Requiere procesamiento de lenguaje natural para extraer información clave de actas. Requiere supervisión humana para validar la calidad del resumen.",
+    "riesgo": "medio",
+    "motivo_riesgo": "El resumen puede perder información importante si no se revisa.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Algoritmo de detección de similitud",
+    "justificacion": "Se basa en comparación de características de historias de usuario sin etiquetas. Requiere procesamiento de datos estructurados y puede presentar riesgos de falsos positivos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Dificultad para identificar correctamente historias duplicadas sin supervisión humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Algoritmo de asignación de tareas",
+    "justificacion": "Se basa en reglas de disponibilidad y habilidades. Requiere datos de recursos y tareas. Bajo coste y riesgo, pero necesita revisión humana para ajustes.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica aprendizaje automático ni toma de decisiones complejas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador de tono de texto",
+    "justificacion": "Requiere datos etiquetados de correos para entrenar un modelo. Requiere supervisión humana para ajustar la precisión del modelo.",
+    "riesgo": "medio",
+    "motivo_riesgo": "El tono puede ser ambiguo y requerir revisión humana para clasificaciones correctas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de generación de informes",
+    "justificacion": "Requiere procesamiento de datos estructurados y lenguaje natural para redactar informes. Requiere supervisión humana para asegurar calidad y coherencia.",
+    "riesgo": "medio",
+    "motivo_riesgo": "El informe puede contener errores o omisiones si no se revisa.",
+    "supervision_humana": true
+  }
+]

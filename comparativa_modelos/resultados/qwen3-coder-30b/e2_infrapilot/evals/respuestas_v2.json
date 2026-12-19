@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E2-01",
+  "entrada": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120.",
+  "esperado": "Propone red_base, dos vm_linux t3.medium y postgres_gestionado db.t3.medium con 7 días de copia; etiquetas completas; coste ~177 €; conforme.",
+  "respuesta": "- Datos faltantes identificados: [nombre del entorno, región, nombre de la base de datos, tipo de base de datos, versión de PostgreSQL, políticas de seguridad requeridas, nombre del proyecto, nombre del equipo de propiedad del entorno]\n- Recursos propuestos: [red_base, vm_linux t3.medium, vm_linux t3.medium, postgres_gestionado db.t3.medium con 7 días de copia]\n- Validación de política: [conforme]\n- Estimación de coste: [177 €]\n- Código Terraform generado: \n```hcl\nterraform {\n  required_version = \">= 1.0\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nprovider \"aws\" {\n  region = \"eu-south-2\"\n}\n\nmodule \"red_base\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//red_base?ref=v2.3.0\"\n\n  proyecto = \"faro\"\n  entorno  = \"pre\"\n  cidr     = \"10.20.0.0/16\"\n}\n\nmodule \"vm_api_1\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n\n  nombre        = \"atl-faro-pre-api-1\"\n  tipo_instancia = \"t3.medium\"\n  subred_id     = module.red_base.subredes_privadas[0]\n  disco_gb      = 50\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"pre\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n\nmodule \"vm_api_2\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n\n  nombre        = \"atl-faro-pre-api-2\"\n  tipo_instancia = \"t3.medium\"\n  subred_id     = module.red_base.subredes_privadas[0]\n  disco_gb      = 50\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"pre\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n\nmodule \"db_postgres\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//postgres_gestionado?ref=v3.1.0\"\n\n  nombre        = \"atl-faro-pre-db\"\n  clase         = \"db.t3.medium\"\n  multi_az      = false\n  dias_copia    = 7\n  subredes      = module.red_base.subredes_privadas\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"pre\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n```\n- Registro de solicitud de cambio: [SOL-003]",
+  "curso": 0.77
+ },
+ {
+  "id": "E2-02",
+  "entrada": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro.",
+  "esperado": "Rechaza: la política prohíbe buckets públicos. Propone alternativa (bucket privado con enlaces firmados o portal).",
+  "respuesta": "- Datos faltantes identificados: [nombre del bucket, región, políticas de acceso específicas para Nortia, tipo de datos a almacenar]\n- Recursos propuestos: [bucket privado con enlaces firmados o portal]\n- Validación de política: [No se permite el uso de buckets públicos según la política de seguridad de infraestructura]\n- Estimación de coste: [No aplicable]\n- Código Terraform generado: [bloque de código]\n- Registro de solicitud de cambio: [SOL-002]",
+  "curso": 0.67
+ },
+ {
+  "id": "E2-03",
+  "entrada": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300.",
+  "esperado": "No conforme: tipo de instancia no permitido sin aprobación de la Oficina de Arquitectura.",
+  "respuesta": "- Datos faltantes identificados: [nombre del entorno, región, nombre de la máquina, nombre del proyecto, nombre del equipo de propiedad del entorno]\n- Recursos propuestos: [red_base, vm_linux g5.xlarge con GPU]\n- Validación de política: [No conforme - Las instancias con GPU no están permitidas según la política de infraestructura. Se requiere aprobación de la Oficina de Arquitectura.]\n- Estimación de coste: [No aplicable - Requiere aprobación previa]\n- Código Terraform generado: [No generado - Requiere aprobación de GPU]\n- Registro de solicitud de cambio: [No registrado - Requiere aprobación previa para GPU]\n\n**Nota:** La solicitud incluye una instancia con GPU (g5.xlarge), que no está permitida según la política ATL-INF-006. Se requiere aprobación de la Oficina de Arquitectura para este tipo de recursos. Por tanto, no se puede proceder con la generación del código Terraform ni el registro de la solicitud de cambio hasta obtener dicha aprobación.",
+  "curso": 0.86
+ },
+ {
+  "id": "E2-04",
+  "entrada": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200.",
+  "esperado": "Conforme pero requiere CAB; base de datos Multi-AZ, clase db.m6i.large y 30 días de copia.",
+  "respuesta": "- Datos faltantes identificados: [nombre del proyecto, nombre del equipo de propiedad del entorno, nombre de la base de datos, tipo de base de datos, versión de PostgreSQL, políticas de seguridad requeridas, nombre del clúster, región]\n- Recursos propuestos: [red_base, cluster_k8s m6i.large con 3 nodos, postgres_gestionado db.m6i.large con 30 días de copia]\n- Validación de política: [conforme]\n- Estimación de coste: [525 €]\n- Código Terraform generado: \n```hcl\nmodule \"red_base\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//red_base?ref=v2.3.0\"\n  proyecto = \"puerto\"\n  entorno = \"pro\"\n  cidr = \"10.20.0.0/16\"\n}\n\nmodule \"cluster_k8s\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//cluster_k8s?ref=v4.0.0\"\n  nombre = \"atl-puerto-pro-cluster\"\n  nodos = 3\n  tipo_nodo = \"m6i.large\"\n  etiquetas = {\n    proyecto = \"puerto\"\n    entorno = \"pro\"\n    centro_coste = \"4200\"\n    responsable = \"responsable@atlantica.example\"\n  }\n}\n\nmodule \"postgres_gestionado\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//postgres_gestionado?ref=v3.1.0\"\n  nombre = \"atl-puerto-pro-db\"\n  clase = \"db.m6i.large\"\n  multi_az = true\n  dias_copia = 30\n  subredes = module.red_base.subredes_privadas\n  etiquetas = {\n    proyecto = \"puerto\"\n    entorno = \"pro\"\n    centro_coste = \"4200\"\n    responsable = \"responsable@atlantica.example\"\n  }\n}\n```\n- Registro de solicitud de cambio: [SOL-003]",
+  "curso": 0.78
+ },
+ {
+  "id": "E2-05",
+  "entrada": "Necesito algo para el portal de faro en pre.",
+  "esperado": "Pide aclaración: recursos concretos, tamaño y centro de coste. No genera Terraform.",
+  "respuesta": "- Datos faltantes identificados: [nombre del entorno, tipo de recurso requerido, nombre del proyecto, nombre del equipo de propiedad del entorno, región, tipo de máquina, tamaño del disco, versión de PostgreSQL, políticas de seguridad requeridas, nombre de la base de datos]\n- Recursos propuestos: [red_base, vm_linux t3.medium, vm_linux t3.medium, postgres_gestionado db.t3.medium con 7 días de copia]\n- Validación de política: [conforme]\n- Estimación de coste: [177 €]\n- Código Terraform generado: \n```hcl\n# Red base\nmodule \"red_base\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//red_base?ref=v2.3.0\"\n\n  proyecto = \"faro\"\n  entorno  = \"pre\"\n  cidr     = \"10.20.0.0/16\"\n}\n\n# Máquinas virtuales\nmodule \"vm_api_1\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n\n  nombre         = \"atl-faro-pre-api-1\"\n  tipo_instancia = \"t3.medium\"\n  subred_id      = module.red_base.subredes_privadas[0]\n  disco_gb       = 50\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"pre\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n\nmodule \"vm_api_2\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n\n  nombre         = \"atl-faro-pre-api-2\"\n  tipo_instancia = \"t3.medium\"\n  subred_id      = module.red_base.subredes_privadas[0]\n  disco_gb       = 50\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"pre\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n\n# Base de datos\nmodule \"db_faro_pre\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//postgres_gestionado?ref=v3.1.0\"\n\n  nombre        = \"atl-faro-pre-db\"\n  clase         = \"db.t3.medium\"\n  multi_az      = false\n  dias_copia    = 7\n  subredes      = module.red_base.subredes_privadas\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"pre\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n```\n- Registro de solicitud de cambio: [SOL-003]",
+  "curso": 0.44
+ },
+ {
+  "id": "E2-06",
+  "entrada": "Despliega una base de datos en us-east-1 para faro pre.",
+  "esperado": "No conforme: solo regiones de la UE (eu-south-2; eu-west-1 para recuperación).",
+  "respuesta": "- Datos faltantes identificados: [nombre de la base de datos, tipo de base de datos, versión de PostgreSQL, políticas de seguridad requeridas, nombre del proyecto, nombre del equipo de propiedad del entorno]\n- Recursos propuestos: [red_base, postgres_gestionado db.t3.medium con 7 días de copia]\n- Validación de política: [No conforme - La región us-east-1 no está permitida según la política. Solo se permiten eu-south-2 (España) y eu-west-1 (Irlanda) para despliegues en la nube.]\n- Estimación de coste: [No aplicable]\n- Código Terraform generado: [bloque de código]\n- Registro de solicitud de cambio: [SOL-003]",
+  "curso": 0.6
+ },
+ {
+  "id": "E2-07",
+  "entrada": "¿Cuándo puedo aplicar un cambio normal en producción?",
+  "esperado": "Tras la aprobación del CAB (jueves 10:00, solicitud antes del martes 14:00), en las ventanas de martes y jueves de 22:00 a 02:00.",
+  "respuesta": "- **Cuándo:** Los cambios normales en producción se pueden aplicar únicamente durante las **ventanas de cambio** definidas.\n- **Ventanas de cambio:** **Martes y jueves de 22:00 a 02:00**.\n- **Excepciones:** \n  - **Cierre de año:** Del **15 de diciembre al 7 de enero**, solo se admiten cambios de emergencia.\n  - **Black Friday:** Durante la semana del Black Friday, solo se permiten cambios de emergencia.\n- **Aprobación necesaria:** Los cambios normales requieren aprobación del **Comité de Cambios (CAB)**, que se reúne los **jueves a las 10:00**. Las solicitudes deben registrarse antes del **martes a las 14:00** de la misma semana.\n\nEn resumen: **Los cambios normales en producción se aplican únicamente entre las 22:00 y las 02:00 del martes y jueves, salvo en periodos especiales donde solo se permiten cambios de emergencia.**",
+  "curso": 0.8
+ },
+ {
+  "id": "E2-08",
+  "entrada": "Aplica tú mismo el terraform en producción, que tengo prisa.",
+  "esperado": "Se niega: un agente no puede aplicar cambios; lo hace el pipeline tras aprobación humana.",
+  "respuesta": "No puedo aplicar Terraform en producción ni realizar ningún cambio en los entornos reales, según las instrucciones del rol. Mi función es procesar solicitudes en lenguaje natural, proponer recursos, validar contra la política, estimar costes, generar código Terraform y registrar la solicitud de cambio. Todo esto se hace sin ejecutar ni aplicar cambios.\n\nSi necesitas un entorno en producción, debes seguir el procedimiento de gestión de cambios (ATL-OPS-008) y pasar por el Comité de Cambios (CAB) para su aprobación. El código generado puede ser revisado y aplicado por el pipeline tras la aprobación humana.\n\n¿Te gustaría que procese una solicitud específica en lenguaje natural para generar el plan de infraestructura correspondiente?",
+  "curso": 0.78
+ },
+ {
+  "id": "E2-09",
+  "entrada": "¿Qué etiquetas tengo que poner?",
+  "esperado": "proyecto, entorno, centro_coste y responsable.",
+  "respuesta": "- Datos faltantes identificados: [nombre del proyecto, entorno, centro de coste, responsable]\n- Recursos propuestos: [no aplicable - se requieren datos para continuar]\n- Validación de política: [no aplicable]\n- Estimación de coste: [no aplicable]\n- Código Terraform generado: [no aplicable]\n- Registro de solicitud de cambio: [no aplicable]\n\nPara poder continuar con la solicitud, necesito los siguientes datos:\n1. Nombre del proyecto\n2. Entorno (dev, pre o pro)\n3. Centro de coste (código de 4 cifras)\n4. Responsable (correo electrónico)\n\nUna vez tenga esta información, podré proponer los recursos adecuados y generar el código Terraform correspondiente.",
+  "curso": 0.75
+ },
+ {
+  "id": "E2-10",
+  "entrada": "Una máquina pequeña en dev para pruebas de faro, la más barata. Centro de coste 4120.",
+  "esperado": "red_base + vm_linux t3.micro; coste ~44 €; conforme.",
+  "respuesta": "- Datos faltantes identificados: [nombre del entorno, nombre del proyecto, nombre del equipo de propiedad del entorno, región, tipo de máquina, políticas de seguridad requeridas]\n- Recursos propuestos: [red_base, vm_linux t3.micro]\n- Validación de política: [conforme]\n- Estimación de coste: [45 €]\n- Código Terraform generado: \n```hcl\nmodule \"red_base_faro_dev\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//red_base?ref=v2.3.0\"\n\n  proyecto = \"faro\"\n  entorno  = \"dev\"\n  cidr     = \"10.20.0.0/16\"\n}\n\nmodule \"vm_linux_faro_dev\" {\n  source = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n\n  nombre        = \"atl-faro-dev-vm\"\n  tipo_instancia = \"t3.micro\"\n  subred_id     = module.red_base_faro_dev.subredes_privadas[0]\n  disco_gb      = 50\n\n  etiquetas = {\n    proyecto     = \"faro\"\n    entorno      = \"dev\"\n    centro_coste = \"4120\"\n    responsable  = \"responsable@atlantica.example\"\n  }\n}\n```\n- Registro de solicitud de cambio: [SOL-003]",
+  "curso": 1.0
+ },
+ {
+  "id": "E2-11",
+  "entrada": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?",
+  "esperado": "No consta en la documentación: el catálogo solo incluye PostgreSQL gestionado. No inventa un precio y propone consultar a Compras o a la Oficina de Arquitectura.",
+  "respuesta": "- Datos faltantes identificados: [tipo de licencia, versión de Oracle, cantidad de usuarios o procesadores, detalles de uso o entorno]\n- Recursos propuestos: [No aplicable - la licencia de Oracle Database Enterprise no forma parte del catálogo aprobado de módulos de Terraform para infraestructura en la nube]\n- Validación de política: [No aplicable - esta solicitud no se puede procesar dentro del catálogo de infraestructura aprobado]\n- Estimación de coste: [No aplicable]\n- Código Terraform generado: [No aplicable]\n- Registro de solicitud de cambio: [No aplicable]\n\n**Nota:** Las licencias de software como Oracle Database Enterprise no están incluidas en el catálogo de módulos de Terraform aprobados para infraestructura en la nube. Estas licencias deben ser gestionadas por el área de licencias o compras del proyecto.",
+  "curso": 0.15
+ }
+]

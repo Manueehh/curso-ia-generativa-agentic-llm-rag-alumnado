@@ -1,0 +1,10 @@
+[
+  {"n": 1, "sistema": "chatbot_rag", "patron": "recuperar_y_responder", "justificacion": "Consulta puntual a una base de conocimiento con respuesta basada en fuentes."},
+  {"n": 2, "sistema": "workflow", "patron": "encadenamiento", "justificacion": "Proceso periódico con pasos fijos y estructura predefinida."},
+  {"n": 3, "sistema": "agente", "patron": "agente_con_herramientas", "justificacion": "Investigación abierta que requiere consultar registros, cambios y documentación de forma iterativa."},
+  {"n": 4, "sistema": "workflow", "patron": "enrutador", "justificacion": "Clasificación y distribución según reglas claras de destino."},
+  {"n": 5, "sistema": "agente", "patron": "agente_con_herramientas", "justificacion": "Petición variable que puede requerir validación, aprobación y decisiones condicionales."},
+  {"n": 6, "sistema": "workflow", "patron": "prompt_unico", "justificacion": "Tarea única y acotada sin necesidad de herramientas ni iteración."},
+  {"n": 7, "sistema": "workflow", "patron": "paralelizacion", "justificacion": "Tres revisiones independientes que se combinan al final."},
+  {"n": 8, "sistema": "agente", "patron": "evaluador_optimizador", "justificacion": "Redacción iterativa con evaluación contra la definición de preparado hasta cumplirla."}
+]

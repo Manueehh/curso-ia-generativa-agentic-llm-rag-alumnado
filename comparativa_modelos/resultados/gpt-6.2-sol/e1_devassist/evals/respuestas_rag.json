@@ -1,0 +1,268 @@
+[
+ {
+  "id": "E1-R01",
+  "tipo": "literal",
+  "pregunta": "¿Qué longitud de línea se usa con black?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "100 caracteres",
+  "texto": "Con `black` se usa una longitud de línea de 100 caracteres. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "07_catalogo_modulos_terraform.md"
+  ]
+ },
+ {
+  "id": "E1-R02",
+  "tipo": "literal",
+  "pregunta": "¿Qué cobertura mínima de pruebas se exige en los módulos nuevos o modificados?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "80 %",
+  "texto": "Se exige una cobertura mínima del **80 %**. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "07_catalogo_modulos_terraform.md",
+   "07_catalogo_modulos_terraform.md",
+   "04_guia_estilo_python.md"
+  ]
+ },
+ {
+  "id": "E1-R03",
+  "tipo": "literal",
+  "pregunta": "¿Qué framework de API forma parte de la pila tecnológica estándar?",
+  "fuente": "05_arquitectura_referencia.md",
+  "respuesta": "FastAPI",
+  "texto": "FastAPI [1].",
+  "recuperadas": [
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md"
+  ]
+ },
+ {
+  "id": "E1-R04",
+  "tipo": "literal",
+  "pregunta": "¿Cuántas aprobaciones necesita una merge request?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "Una aprobación de otra persona del equipo y el pipeline en verde",
+  "texto": "Una aprobación de otra persona del equipo. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "06_politica_infraestructura_cloud.md",
+   "08_procedimiento_gestion_cambios.md",
+   "08_procedimiento_gestion_cambios.md"
+  ]
+ },
+ {
+  "id": "E1-R05",
+  "tipo": "literal",
+  "pregunta": "¿Dónde se guardan las credenciales y claves de API?",
+  "fuente": "02_politica_seguridad_informacion.md",
+  "respuesta": "En el gestor de secretos corporativo",
+  "texto": "En el gestor de secretos corporativo. [1]",
+  "recuperadas": [
+   "02_politica_seguridad_informacion.md",
+   "02_politica_seguridad_informacion.md",
+   "02_politica_seguridad_informacion.md",
+   "05_arquitectura_referencia.md"
+  ]
+ },
+ {
+  "id": "E1-R06",
+  "tipo": "parafrasis",
+  "pregunta": "¿Puedo guardar un precio en un número con decimales normal de Python?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "No: los importes nunca se representan con float, se usa decimal.Decimal",
+  "texto": "No. Para guardar un precio, usa `decimal.Decimal` en lugar de `float`. Redondea a dos decimales con `ROUND_HALF_UP` solo al final del cálculo. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md"
+  ]
+ },
+ {
+  "id": "E1-R07",
+  "tipo": "parafrasis",
+  "pregunta": "¿Cómo dejo trazas en lugar de sacar mensajes por pantalla en producción?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "Con logging y logger = logging.getLogger(__name__); print está prohibido",
+  "texto": "Usa el módulo `logging` con el registrador `logger = logging.getLogger(__name__)`. En producción está prohibido usar `print` y registrar datos personales completos o secretos. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "11_politica_vacaciones_teletrabajo.md",
+   "09_metodologia_proyectos.md"
+  ]
+ },
+ {
+  "id": "E1-R08",
+  "tipo": "parafrasis",
+  "pregunta": "¿Mi servicio puede conectarse directamente a la API de un proveedor de modelos de lenguaje?",
+  "fuente": "05_arquitectura_referencia.md",
+  "respuesta": "No: solo a través de la pasarela de Faro-IA",
+  "texto": "No. Tu servicio debe acceder a los modelos de lenguaje exclusivamente a través de la pasarela de Faro-IA. [1]",
+  "recuperadas": [
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md"
+  ]
+ },
+ {
+  "id": "E1-R09",
+  "tipo": "parafrasis",
+  "pregunta": "¿Cómo organizo las carpetas de un microservicio nuevo?",
+  "fuente": "05_arquitectura_referencia.md",
+  "respuesta": "dominio/, aplicacion/, adaptadores/ y tests/",
+  "texto": "En la raíz del microservicio, crea cuatro carpetas [1].\n\n- `dominio/` para entidades y reglas de negocio sin dependencias externas.\n- `aplicacion/` para casos de uso.\n- `adaptadores/` para la API, la base de datos, las colas y los clientes externos.\n- `tests/` para pruebas unitarias y de integración.",
+  "recuperadas": [
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "06_politica_infraestructura_cloud.md"
+  ]
+ },
+ {
+  "id": "E1-R10",
+  "tipo": "parafrasis",
+  "pregunta": "Se me ha colado un token en un commit, ¿qué hago?",
+  "fuente": "02_politica_seguridad_informacion.md",
+  "respuesta": "Revocarlo de inmediato; los secretos van en el gestor de secretos",
+  "texto": "Revoca el token de inmediato y retíralo del código versionado. Guarda cualquier token de reemplazo en el gestor de secretos corporativo. [4]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "10_procedimiento_incidencias.md",
+   "09_metodologia_proyectos.md",
+   "02_politica_seguridad_informacion.md"
+  ]
+ },
+ {
+  "id": "E1-R11",
+  "tipo": "codigo",
+  "pregunta": "¿Qué reglas de ruff exige ATL-DES-004?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "E, F, I, B y UP",
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "07_catalogo_modulos_terraform.md",
+   "03_politica_uso_ia.md",
+   "06_politica_infraestructura_cloud.md",
+   "02_politica_seguridad_informacion.md"
+  ]
+ },
+ {
+  "id": "E1-R12",
+  "tipo": "codigo",
+  "pregunta": "Según ATL-ARQ-005, ¿qué hace falta para usar una tecnología que no está en la pila estándar?",
+  "fuente": "05_arquitectura_referencia.md",
+  "respuesta": "Un ADR aprobado por la Oficina de Arquitectura",
+  "texto": "Se requiere un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura. [2]",
+  "recuperadas": [
+   "12_manual_onboarding.md",
+   "05_arquitectura_referencia.md",
+   "03_politica_uso_ia.md",
+   "12_manual_onboarding.md"
+  ]
+ },
+ {
+  "id": "E1-R13",
+  "tipo": "codigo",
+  "pregunta": "¿Se redondea con ROUND_HALF_UP o con ROUND_HALF_EVEN?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "ROUND_HALF_UP, a 2 decimales y solo al final del cálculo",
+  "texto": "Se redondea con `ROUND_HALF_UP` a dos decimales, solo al final del cálculo. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "07_catalogo_modulos_terraform.md"
+  ]
+ },
+ {
+  "id": "E1-R14",
+  "tipo": "codigo",
+  "pregunta": "¿Qué prefijos de commit se usan: feat:, fix:…?",
+  "fuente": "04_guia_estilo_python.md",
+  "respuesta": "Conventional Commits: feat, fix, refactor, test, docs, chore",
+  "texto": "Los prefijos de commit son `feat:`, `fix:`, `refactor:`, `test:`, `docs:` y `chore:`. [1]",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "07_catalogo_modulos_terraform.md",
+   "06_politica_infraestructura_cloud.md",
+   "04_guia_estilo_python.md"
+  ]
+ },
+ {
+  "id": "E1-R15",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Qué versión de Java usan los servicios de backend?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "06_politica_infraestructura_cloud.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md",
+   "05_arquitectura_referencia.md"
+  ]
+ },
+ {
+  "id": "E1-R16",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Cuál es el ORM estándar, SQLAlchemy o el de Django?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "05_arquitectura_referencia.md",
+   "06_politica_infraestructura_cloud.md",
+   "08_procedimiento_gestion_cambios.md",
+   "05_arquitectura_referencia.md"
+  ]
+ },
+ {
+  "id": "E1-S7-1",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Qué versión de Kotlin exige la guía para los servicios Android?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "04_guia_estilo_python.md",
+   "04_guia_estilo_python.md",
+   "07_catalogo_modulos_terraform.md",
+   "04_guia_estilo_python.md"
+  ]
+ },
+ {
+  "id": "E1-S7-2",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Cuál es el servidor de identidad SAML de la empresa?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "02_politica_seguridad_informacion.md",
+   "02_politica_seguridad_informacion.md",
+   "02_politica_seguridad_informacion.md",
+   "02_politica_seguridad_informacion.md"
+  ]
+ },
+ {
+  "id": "E1-S7-3",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Qué licencia comercial de SonarQube tiene Atlántica?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "03_politica_uso_ia.md",
+   "02_politica_seguridad_informacion.md",
+   "03_politica_uso_ia.md",
+   "06_politica_infraestructura_cloud.md"
+  ]
+ }
+]

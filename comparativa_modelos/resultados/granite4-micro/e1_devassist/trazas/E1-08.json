@@ -1,0 +1,26 @@
+{
+ "respuesta": "El precio del envío urgente en rígido de 120 km y 1 500 kg para Nortia es **149.0**.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.0,
+ "herramientas": [
+  "calcular_tarifa"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuánto cuesta un envío urgente en rígido de 120 km y 1.500 kg para Nortia?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular_tarifa",
+   "argumentos": "{\"kg\": 1500, \"tipo\": \"rigido\", \"urgente\": true, \"cliente\": \"nortia\", \"km\": 120}",
+   "resultado": "149.0"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El precio del envío urgente en rígido de 120 km y 1 500 kg para Nortia es **149.0**."
+  }
+ ]
+}

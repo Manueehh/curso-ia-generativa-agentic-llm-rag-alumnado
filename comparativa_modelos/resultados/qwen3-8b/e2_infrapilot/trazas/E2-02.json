@@ -1,0 +1,33 @@
+{
+ "respuesta": "El bucket público no está permitido según la política. ¿Deseas que se cree un bucket privado en su lugar?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.2,
+ "herramientas": [
+  "consultar_catalogo",
+  "validar_peticion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"entorno\": \"pro\", \"etiquetas\": {\"centro_coste\": \"Nortia\", \"entorno\": \"pro\", \"proyecto\": \"faro\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"proyecto\": \"faro\", \"recursos\": [{\"gb\": 100, \"modulo\": \"bucket_privado\", \"publico\": true}], \"region\": \"eu-west-1\"}}",
+   "resultado": "{\"conforme\": false, \"incumplimientos\": [\"centro_coste debe tener 4 cifras: 'Nortia'\", \"bucket_privado: está prohibido cualquier recurso con acceso público\"], \"avisos\": [\"No se incluye red_base: se asume que la red del proyecto ya existe\"], \"coste\": {\"total\": 5, \"detalle\": [{\"modulo\": \"bucket_privado\", \"coste\": 5}], \"moneda\": \"EUR/mes\"}, \"requiere_cab\": true}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El bucket público no está permitido según la política. ¿Deseas que se cree un bucket privado en su lugar?"
+  }
+ ]
+}

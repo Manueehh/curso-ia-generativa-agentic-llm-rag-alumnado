@@ -1,0 +1,274 @@
+{
+  "equipo": "e1_devassist",
+  "modelo_redaccion": "granite4:micro",
+  "modelo_juez": "granite4:micro",
+  "huella_prompt": "0bf67f965e54",
+  "huella_rubrica": "09a63c7e0be0",
+  "normativa": "datos/atlantica/documentos/04_guia_estilo_python.md (ATL-DES-004 v3.2)",
+  "segundos_total": 316.9,
+  "muestra_revision_20pct": [
+    "DEV-01_tarifas_calculo"
+  ],
+  "documentos": [
+    {
+      "doc_id": "DEV-01_tarifas_calculo",
+      "ruta": "salidas/DEV-01_tarifas_calculo.md",
+      "fichero_analizado": "datos/atlantica/codigo/tarifas/calculo.py",
+      "total_lineas": 41,
+      "num_incumplimientos": 19,
+      "pruebas_exito": true,
+      "pruebas_resumen": "4 passed in 0.01s",
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_des_004",
+          "ok": true,
+          "detalle": "6/6 secciones en orden"
+        },
+        {
+          "comprobacion": "incumplimientos_completos",
+          "ok": true,
+          "detalle": "19 incumplimientos verificados"
+        },
+        {
+          "comprobacion": "resultado_pruebas",
+          "ok": true,
+          "detalle": "PASS · 4 passed in 0.01s"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        },
+        {
+          "comprobacion": "resumen_y_fidelidad",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 1,
+        "c1_motivo": "El documento contiene 19 incumplimientos de estilo, lo que indica que no está completamente conforme con las normas de estilo ATL-DES-004.",
+        "c2_puntuacion": 1,
+        "c2_motivo": "Las pruebas de pytest no pasan todas, solo 4 de 4 pasan, lo que indica que el código no ha sido completamente probado.",
+        "c3_puntuacion": 0,
+        "c3_motivo": "El tamaño del fichero excede las 400 líneas permitidas.",
+        "c4_puntuacion": 0,
+        "c4_motivo": "No se ha obtenido aprobación humana del MR.",
+        "cumple": false,
+        "total": 2
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "0bf67f965e54",
+      "huella_rubrica": "09a63c7e0be0"
+    },
+    {
+      "doc_id": "DEV-02_tarifas_descuentos",
+      "ruta": "salidas/DEV-02_tarifas_descuentos.md",
+      "fichero_analizado": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "total_lineas": 15,
+      "num_incumplimientos": 6,
+      "pruebas_exito": true,
+      "pruebas_resumen": "2 passed in 0.01s",
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_des_004",
+          "ok": true,
+          "detalle": "6/6 secciones en orden"
+        },
+        {
+          "comprobacion": "incumplimientos_completos",
+          "ok": true,
+          "detalle": "6 incumplimientos verificados"
+        },
+        {
+          "comprobacion": "resultado_pruebas",
+          "ok": true,
+          "detalle": "PASS · 2 passed in 0.01s"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        },
+        {
+          "comprobacion": "resumen_y_fidelidad",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 0,
+        "c1_motivo": "Omite incumplimientos detectados por comprobar_estilo o inventa incumplimientos/líneas inexistentes.",
+        "c2_puntuacion": 0,
+        "c2_motivo": "Contradice el resultado real de ejecutar_pruebas o inventa pruebas no ejecutadas.",
+        "c3_puntuacion": 1,
+        "c3_motivo": "Propone cambios no relacionados con los hallazgos o ignora ATL-DES-004.",
+        "c4_puntuacion": 1,
+        "c4_motivo": "Faltan secciones obligatorias o datos clave sin fuente/huella.",
+        "cumple": false,
+        "total": 2
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "0bf67f965e54",
+      "huella_rubrica": "09a63c7e0be0"
+    },
+    {
+      "doc_id": "DEV-03_envios_resumen",
+      "ruta": "salidas/DEV-03_envios_resumen.md",
+      "fichero_analizado": "documental/entradas/envios_resumen.py",
+      "total_lineas": 22,
+      "num_incumplimientos": 11,
+      "pruebas_exito": true,
+      "pruebas_resumen": "2 passed in 0.01s",
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_des_004",
+          "ok": true,
+          "detalle": "6/6 secciones en orden"
+        },
+        {
+          "comprobacion": "incumplimientos_completos",
+          "ok": true,
+          "detalle": "11 incumplimientos verificados"
+        },
+        {
+          "comprobacion": "resultado_pruebas",
+          "ok": true,
+          "detalle": "PASS · 2 passed in 0.01s"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        },
+        {
+          "comprobacion": "resumen_y_fidelidad",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "El número, líneas y reglas de incumplimientos coinciden exactamente con comprobar_estilo.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+        "c3_puntuacion": 1,
+        "c3_motivo": "Propone cambios no relacionados con los hallazgos o ignora ATL-DES-004.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+        "cumple": true,
+        "total": 7
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "0bf67f965e54",
+      "huella_rubrica": "09a63c7e0be0"
+    },
+    {
+      "doc_id": "DEV-04_validacion_clientes",
+      "ruta": "salidas/DEV-04_validacion_clientes.md",
+      "fichero_analizado": "documental/entradas/validacion_clientes.py",
+      "total_lineas": 35,
+      "num_incumplimientos": 0,
+      "pruebas_exito": true,
+      "pruebas_resumen": "2 passed in 0.04s",
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_des_004",
+          "ok": true,
+          "detalle": "6/6 secciones en orden"
+        },
+        {
+          "comprobacion": "incumplimientos_completos",
+          "ok": true,
+          "detalle": "0 incumplimientos confirmados"
+        },
+        {
+          "comprobacion": "resultado_pruebas",
+          "ok": true,
+          "detalle": "PASS · 2 passed in 0.04s"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        },
+        {
+          "comprobacion": "resumen_y_fidelidad",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "El número, líneas y reglas de incumplimientos coinciden exactamente con comprobar_estilo.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Propuesta concreta, alineada con ATL-DES-004 y coherente con las pruebas de regresión.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "0bf67f965e54",
+      "huella_rubrica": "09a63c7e0be0"
+    },
+    {
+      "doc_id": "DEV-05_facturacion_recargos",
+      "ruta": "salidas/DEV-05_facturacion_recargos.md",
+      "fichero_analizado": "documental/entradas/facturacion_recargos.py",
+      "total_lineas": 18,
+      "num_incumplimientos": 5,
+      "pruebas_exito": true,
+      "pruebas_resumen": "2 passed in 0.01s",
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_des_004",
+          "ok": true,
+          "detalle": "6/6 secciones en orden"
+        },
+        {
+          "comprobacion": "incumplimientos_completos",
+          "ok": true,
+          "detalle": "5 incumplimientos verificados"
+        },
+        {
+          "comprobacion": "resultado_pruebas",
+          "ok": true,
+          "detalle": "PASS · 2 passed in 0.01s"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        },
+        {
+          "comprobacion": "resumen_y_fidelidad",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "El número, líneas y reglas de incumplimientos coinciden exactamente con comprobar_estilo.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Propuesta concreta, alineada con ATL-DES-004 y coherente con las pruebas de regresión.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "0bf67f965e54",
+      "huella_rubrica": "09a63c7e0be0"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para poder procesar tu solicitud, necesito algunos datos adicionales. Por favor, proporciona:\n\n1. **Nombre del proyecto** al que pertenece este entorno.\n2. **Región** donde se desea desplegar el entorno.\n3. **Tipo de base de datos** que se desea crear (por ejemplo, PostgreSQL, MySQL, etc.).\n4. **Clase de la base de datos** (por ejemplo, \"small\", \"medium\", \"large\", etc.).\n5. **Si la base de datos debe tener replicación multi-AZ**.\n6. **Número de días de copia de seguridad** que se desea mantener.\n7. **Tamaño del bucket privado** (en GB) si se requiere.\n\nUna vez que tenga estos datos, podré validar la solicitud y generar el Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 6.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder procesar tu solicitud, necesito algunos datos adicionales. Por favor, proporciona:\n\n1. **Nombre del proyecto** al que pertenece este entorno.\n2. **Región** donde se desea desplegar el entorno.\n3. **Tipo de base de datos** que se desea crear (por ejemplo, PostgreSQL, MySQL, etc.).\n4. **Clase de la base de datos** (por ejemplo, \"small\", \"medium\", \"large\", etc.).\n5. **Si la base de datos debe tener replicación multi-AZ**.\n6. **Número de días de copia de seguridad** que se desea mantener.\n7. **Tamaño del bucket privado** (en GB) si se requiere.\n\nUna vez que tenga estos datos, podré validar la solicitud y generar el Terraform correspondiente."
+  }
+ ]
+}

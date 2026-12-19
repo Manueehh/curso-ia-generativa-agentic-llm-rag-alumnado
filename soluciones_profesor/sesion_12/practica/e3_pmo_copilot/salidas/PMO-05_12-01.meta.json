@@ -1,0 +1,58 @@
+{
+  "metadatos": {
+    "documento_id": "PMO-05_12-01",
+    "reto": "R3 · PMO Copilot",
+    "normativa": "datos/atlantica/documentos/09_metodologia_proyectos.md (ATL-PMO-009 v4.2)",
+    "modelo_redaccion": "granite4:micro",
+    "huella_prompt": "39b895d53ef2",
+    "fecha_generacion": "2026-12-18T11:07:20",
+    "fuentes_entrada": [
+      "documental/entradas/acta_12_01.md",
+      "datos/atlantica/proyectos/backlog.json"
+    ]
+  },
+  "trazabilidad": [
+    {
+      "dato": "Fecha del acta",
+      "valor": "2026-12-01",
+      "fichero": "documental/entradas/acta_12_01.md",
+      "seccion": "ATL-PMO-009 §6",
+      "herramienta": "extraer_y_verificar_acta"
+    },
+    {
+      "dato": "Semáforo (4 ejes)",
+      "valor": "General=Rojo / Plazo=Rojo / Coste=Verde / Alcance=Verde",
+      "fichero": "documental/entradas/acta_12_01.md",
+      "seccion": "ATL-PMO-009 §4",
+      "herramienta": "semaforo"
+    },
+    {
+      "dato": "Avance sprint 23",
+      "valor": "16 de 32 puntos (50 %)",
+      "fichero": "documental/entradas/acta_12_01.md",
+      "seccion": "ATL-PMO-009 §4",
+      "herramienta": "calcular_avance"
+    },
+    {
+      "dato": "Backlog de referencia",
+      "valor": "13 elementos (7 historias sin DoR)",
+      "fichero": "datos/atlantica/proyectos/backlog.json",
+      "seccion": "ATL-PMO-009 §§2-3",
+      "herramienta": "historias_no_preparadas"
+    },
+    {
+      "dato": "Riesgos consolidados",
+      "valor": "2 (1 a escalar)",
+      "fichero": "documental/entradas/acta_12_01.md",
+      "seccion": "ATL-PMO-009 §5",
+      "herramienta": "exposicion_riesgo"
+    },
+    {
+      "dato": "Historias propuestas",
+      "valor": "3 (3 preparadas)",
+      "fichero": "documental/entradas/acta_12_01.md",
+      "seccion": "ATL-PMO-009 §2",
+      "herramienta": "problemas_preparacion"
+    }
+  ]
+}

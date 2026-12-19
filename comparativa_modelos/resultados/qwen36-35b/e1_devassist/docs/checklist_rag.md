@@ -1,0 +1,8 @@
+# docs/checklist_rag.md
+
+| Criterio | Valor | Umbral | ¿Cumple? | Justificación del umbral | Causa del incumplimiento (si aplica) | Acción prevista |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Recuperación de hit | 92.9 % | ≥ 85 % | Sí | Garantiza que el contexto relevante esté disponible para la generación de la respuesta. | — | — |
+| Cita correcta | 85.7 % | ≥ 80 % | Sí | Asegura la trazabilidad y veracidad de la información proporcionada frente a la guía de estilo. | — | — |
+| Abstención correcta | 100.0 % | 100 % | Sí | Evita alucinaciones; el modelo debe abstenerse cuando no tiene información suficiente. | — | — |
+| Respuesta correcta | 64.3 % | ≥ 80 % | No | La precisión semántica y la completitud de las respuestas están por debajo del nivel aceptable para producción. | Fallos en preguntas específicas: <br>1. **Merge requests**: Se omitió la condición del pipeline en verde.<br>2. **Estructura de carpetas**: Se añadió un prefijo `servicio/` no presente en la guía.<br>3. **Tokens**: Se omitió la mención al gestor de secretos.<br>4. **Reglas Ruff**: No se recuperó la fuente (ATL-DES-004).<br>5. **Redondeo**: Se respondió con un número suelto en lugar de la regla completa. | 1. Revisar y ajustar los prompts para incluir condiciones explícitas (ej. "pipeline en verde").<br>2. Validar la estructura exacta de directorios sin añadir prefijos arbitrarios.<br>3. Reforzar la instrucción sobre el uso del gestor de secretos.<br>4. Mejorar la recuperación de documentos específicos (ATL-DES-004).<br>5. Asegurar respuestas completas que incluyan método, precisión y momento del cálculo. |

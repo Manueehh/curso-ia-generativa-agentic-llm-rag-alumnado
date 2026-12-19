@@ -1,0 +1,50 @@
+[
+    {
+        "n": 1,
+        "sistema": "chatbot_rag",
+        "patron": "recuperar_y_responder",
+        "justificacion": "Convence para responder preguntas recurrentes sobre políticas sin necesidad de interacción compleja."
+    },
+    {
+        "n": 2,
+        "sistema": "workflow",
+        "patron": "encadenamiento",
+        "justificacion": "Permite generar informes automatizados a partir de actas fijas de manera programada."
+    },
+    {
+        "n": 3,
+        "sistema": "agente",
+        "patron": "paralelizacion",
+        "justificacion": "Necesita investigar y correlacionar datos de diferentes fuentes para resolver problemas específicos."
+    },
+    {
+        "n": 4,
+        "sistema": "workflow",
+        "patron": "enrutador",
+        "justificacion": "Clasificar y enrutear correos a equipos específicos requiere un flujo de trabajo definido."
+    },
+    {
+        "n": 5,
+        "sistema": "agente",
+        "patron": "evaluador_optimizador",
+        "justificacion": "Requiere evaluación y aprobación de criterios específicos antes de implementar."
+    },
+    {
+        "n": 6,
+        "sistema": "chatbot_rag",
+        "patron": "recuperar_y_responder",
+        "justificacion": "Puede recuperar y responder preguntas específicas sobre la guía de estilo."
+    },
+    {
+        "n": 7,
+        "sistema": "agente",
+        "patron": "paralelizacion",
+        "justificación": "Necesita revisar diferentes aspectos de una solicitud y combinarlas."
+    },
+    {
+        "n": 8,
+        "sistema": "agente",
+        "patron": "paralelizacion",
+        "justificación": "Requiere revisar y validar una historia de usuario desde múltiples perspectivas."
+    }
+]

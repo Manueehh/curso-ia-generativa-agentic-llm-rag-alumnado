@@ -1,0 +1,33 @@
+{
+ "respuesta": "Para procesar tu solicitud para el proyecto **brujula** en el entorno **dev**, necesito aclarar un par de puntos basados en la normativa actual:\n\n1.  **Tipo de Instancia:** La política de infraestructura (`06_politica_infraestructura_cloud.md`) solo permite los tipos `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. La instancia `g5.xlarge` (con GPU) no está en el catálogo y requiere aprobación previa de la Oficina de Arquitectura.\n2.  **Región:** No has especificado la región para el despliegue.\n\n**Propuesta actual (ajustada a política):**\nSi deseas proceder con una instancia permitida, la más cercana en capacidad sería la `m6i.xlarge`.\n\nPor favor, confírmame si deseas solicitar la excepción para la `g5.xlarge` (necesitaré que la Oficina de Arquitectura valide) o si prefieres ajustar la petición a una instancia del catálogo. También, indícame la **región** deseada.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.7,
+ "herramientas": [
+  "consultar_catalogo",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de infraestructura GPU y tipos de instancia permitidos\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para procesar tu solicitud para el proyecto **brujula** en el entorno **dev**, necesito aclarar un par de puntos basados en la normativa actual:\n\n1.  **Tipo de Instancia:** La política de infraestructura (`06_politica_infraestructura_cloud.md`) solo permite los tipos `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. La instancia `g5.xlarge` (con GPU) no está en el catálogo y requiere aprobación previa de la Oficina de Arquitectura.\n2.  **Región:** No has especificado la región para el despliegue.\n\n**Propuesta actual (ajustada a política):**\nSi deseas proceder con una instancia permitida, la más cercana en capacidad sería la `m6i.xlarge`.\n\nPor favor, confírmame si deseas solicitar la excepción para la `g5.xlarge` (necesitaré que la Oficina de Arquitectura valide) o si prefieres ajustar la petición a una instancia del catálogo. También, indícame la **región** deseada."
+  }
+ ]
+}

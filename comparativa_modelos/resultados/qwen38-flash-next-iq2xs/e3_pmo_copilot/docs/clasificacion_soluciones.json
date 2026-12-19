@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "La consulta es puntual sobre un documento estático (política) y requiere recuperación precisa de información sin necesidad de acciones externas."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "El proceso es determinista, programado y sigue una secuencia fija de pasos (lectura de actas, extracción, redacción) sin necesidad de toma de decisiones autónoma."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "La tarea es abierta y requiere planificación dinámica para consultar múltiples fuentes (logs, git, docs) y adaptar la investigación según los hallazgos."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Se trata de clasificar entradas en categorías predefinidas y dirigirlas a destinos específicos, un patrón clásico de enrutamiento basado en reglas o clasificación."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "La solicitud es ambigua, puede incumplir normas y requiere interacción humana (CAB), lo que exige capacidad de razonamiento, validación y gestión de excepciones."
+  },
+  {
+    "n": 6,
+    "sistema": "workflow",
+    "patron": "prompt_unico",
+    "justificacion": "Es una transformación directa de texto a texto con instrucciones claras, que no requiere recuperación de contexto externo ni múltiples pasos de razonamiento."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Las tres revisiones (estilo, seguridad, pruebas) son independientes entre sí y pueden ejecutarse simultáneamente para luego combinar los resultados."
+  },
+  {
+    "n": 8,
+    "sistema": "workflow",
+    "patron": "evaluador_optimizador",
+    "justificacion": "El proceso implica generar una salida, evaluarla contra criterios específicos (DoR) y iterar hasta cumplirlos, un ciclo de refinamiento controlado."
+  }
+]

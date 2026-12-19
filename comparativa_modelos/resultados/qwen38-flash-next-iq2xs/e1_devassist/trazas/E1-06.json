@@ -1,0 +1,33 @@
+{
+ "respuesta": "**FastAPI**.\n\nSegún la pila tecnológica estándar de la arquitectura de referencia (`05_arquitectura_referencia.md`, sección 2), el framework de API es **FastAPI**, sobre Python 3.12.\n\nAdemás, la sección 1 fija que todos los servicios se exponen por **API REST documentadas con OpenAPI** (o eventos), y cualquier tecnología distinta de la tabla requiere un ADR aprobado por la Oficina de Arquitectura.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 24.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué framework se usa para las API?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"framework API\"}",
+   "resultado": "[1] Fuente: 05_arquitectura_referencia.md › 1. Principios\nArquitectura de referencia de aplicaciones — 1. Principios\n\n1. **Arquitectura hexagonal.** La lógica de negocio no depende de frameworks, bases de datos ni servicios externos. Se comunica con ellos a través de puertos (interfaces) y adaptadores.\n2. **Servicios pequeños con un propietario claro.** Cada servicio tiene un equipo responsable y su propia base de datos.\n3. **Todo por API.** Los servicios se comunican mediante API REST documentadas con OpenAPI o mediante eventos.\n4. **Observabilidad desde el inicio.** Todo servicio expone métricas, trazas y registros estructurados.\n\n[2] Fuente: 02_politica_seguridad_informacion.md › 5. Secretos\nPolítica de seguridad de la información — 5. Secretos\n\nLas credenciales y claves de API se guardan en el gestor de secretos corporativo. Está prohibido guardarlas en el código fuente, en ficheros de configuración versionados, en tickets o en chats. Si una credencial se expone, se revoca de inmediato.\n\n[3] Fuente: 05_arquitectura_referencia.md › 3. Estructura de un servicio\nArquitectura de referencia de aplicaciones — 3. Estructura de un servicio\n\n```\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n```"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"FastAPI Flask Django stack tecnológico servicios\"}",
+   "resultado": "[1] Fuente: 05_arquitectura_referencia.md › 2. Pila tecnológica estándar\nArquitectura de referencia de aplicaciones — 2. Pila tecnológica estándar\n\n| Capa | Tecnología |\n| --- | --- |\n| Lenguaje de servicios | Python 3.12 |\n| Framework de API | FastAPI |\n| Base de datos relacional | PostgreSQL 16 |\n| Mensajería y eventos | RabbitMQ |\n| Caché | Redis |\n| Contenedores y orquestación | Docker y Kubernetes |\n| Observabilidad | OpenTelemetry, Prometheus y Grafana |\n| Integración continua | GitLab CI |\n\nCualquier tecnología fuera de esta tabla requiere un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura.\n\n[2] Fuente: 05_arquitectura_referencia.md › 3. Estructura de un servicio\nArquitectura de referencia de aplicaciones — 3. Estructura de un servicio\n\n```\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n```\n\n[3] Fuente: 05_arquitectura_referencia.md › 4. Componentes de IA generativa\nArquitectura de referencia de aplicaciones — 4. Componentes de IA generativa\n\nLos servicios que usan modelos de lenguaje acceden a ellos **solo a través de la pasarela de Faro-IA**, que ofrece una API compatible con OpenAI, registra las peticiones y aplica los límites de uso. Ningún servicio llama directamente a un proveedor externo de IA.\n\nLas aplicaciones con recuperación aumentada (RAG) usan la base vectorial corporativa (PostgreSQL con la extensión pgvector) e indican siempre la fuente de cada respuesta."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "**FastAPI**.\n\nSegún la pila tecnológica estándar de la arquitectura de referencia (`05_arquitectura_referencia.md`, sección 2), el framework de API es **FastAPI**, sobre Python 3.12.\n\nAdemás, la sección 1 fija que todos los servicios se exponen por **API REST documentadas con OpenAPI** (o eventos), y cualquier tecnología distinta de la tabla requiere un ADR aprobado por la Oficina de Arquitectura."
+  }
+ ]
+}

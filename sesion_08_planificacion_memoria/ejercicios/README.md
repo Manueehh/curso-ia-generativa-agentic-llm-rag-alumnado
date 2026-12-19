@@ -1,6 +1,8 @@
 # Sesión 8. Laboratorio guiado
 
-Completa cada fichero sustituyendo los `raise NotImplementedError` por tu código. Comprueba tu trabajo con:
+Los cuatro ejercicios incluyen la solución del profesor. Guarda una copia de tu trabajo antes de actualizar y compárala con la versión publicada. El [análisis en PDF](../Analisis_sesion_08.pdf), también en [Word](../Analisis_sesion_08.docx), explica qué ocurrió al ejecutarlos. Es del 15 de diciembre: el error de sintaxis del ejercicio 4 que describe ya está corregido.
+
+Ejecuta las pruebas con:
 
 ```bash
 pytest sesion_08_planificacion_memoria -v

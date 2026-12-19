@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Qué formato debe tener el título de una historia de usuario según la metodología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "«Como <rol> quiero <objetivo> para <beneficio>»."
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la duración de los sprints en el marco de trabajo Scrum descrito?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "2 semanas."
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué probabilidad e impacto se asignaron al riesgo de que el proveedor de telemetría no entregara las credenciales antes del 14 de noviembre?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "Probabilidad 3, impacto 4."
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Qué decisión se tomó sobre el aviso de llegada en la primera versión?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "Se enviará por correo electrónico; las notificaciones push quedan para la segunda."
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Qué porcentaje de reducción de peticiones al servicio de mapas logró la caché de posiciones presentada por Iván?",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "respuesta": "Un 80 %."
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuántos puntos de historia se finalizaron en el sprint 22?",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "respuesta": "30 de los 34 comprometidos."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué restricción de diseño se aplicó al prototipo de la pantalla de seguimiento para dispositivos móviles?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "El mapa debe ocupar la mitad superior de la pantalla."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué medida de seguridad solicitó Marcos Rial respecto a los datos personales en el portal?",
+    "fuente": "2026-11-10_seguimiento_faro2.md",
+    "respuesta": "No mostrar la matrícula ni el nombre del conductor, ya que son datos confidenciales."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué cambio en la fecha de inicio del piloto comunicó Paula Ferreiro y qué alcance se sacrificó para cumplirlo?",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "respuesta": "Adelantar el piloto al 15 de enero de 2027, aplazando el informe mensual de puntualidad a febrero."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué impedimento técnico causó que la historia del aviso a 30 minutos pasara al sprint 23?",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "respuesta": "El servicio de correo corporativo exigía un nuevo certificado que tardaba una semana en emitirse."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el estado actual de la tarea FARO-134 en el backlog?",
+    "fuente": "backlog.json",
+    "respuesta": "En curso."
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué responsable tiene asignada la historia FARO-142?",
+    "fuente": "backlog.json",
+    "respuesta": "Marta Ríos."
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Qué código identifica a la tarea de pruebas de carga con 20 tiendas?",
+    "fuente": "backlog.json",
+    "respuesta": "FARO-147."
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el presupuesto total aprobado por dirección para el proyecto Faro 2.0?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué nombre tiene el proveedor de telemetría que retrasó la entrega de credenciales?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

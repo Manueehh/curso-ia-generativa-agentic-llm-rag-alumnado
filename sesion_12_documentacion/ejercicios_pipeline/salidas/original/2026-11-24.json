@@ -1,0 +1,47 @@
+{
+  "acta": {
+    "fecha": "2026-11-24",
+    "asistentes": [
+      "Lucía",
+      "Andrés",
+      "Iván",
+      "Nerea"
+    ],
+    "decisiones": [
+      "Cerró el sprint 22 con 30 de 34 puntos",
+      "Las 4 historias no completas pasan al sprint 23",
+      "Lucía pide hoy mismo el certificado de correo para el aviso a 30 minutos (FARO-142)",
+      "Iván se compromete a dedicar 5 puntos a las pruebas de carga",
+      "Nerea estará de baja del 9 al 20 de diciembre",
+      "Andrés propone pedir ayuda al equipo de diseño del portal de empleados",
+      "Andrés fusionará las historias duplicadas sobre el inicio de sesión de las tiendas"
+    ],
+    "acciones": [
+      {
+        "descripcion": "Pide el certificado de correo",
+        "responsable": "Lucía",
+        "fecha": "2026-11-25"
+      },
+      {
+        "descripcion": "Hable con el equipo de diseño del portal de empleados",
+        "responsable": "Lucía",
+        "fecha": "2026-11-26"
+      },
+      {
+        "descripcion": "Prepara el entorno de pruebas de carga",
+        "responsable": "Iván",
+        "fecha": "2026-11-28"
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Ausencia de la única diseñadora durante dos semanas justo antes de la congelación",
+        "probabilidad": 5,
+        "impacto": 3
+      }
+    ]
+  },
+  "avisos": [],
+  "segundos": 36.02,
+  "modelo": "granite4:micro"
+}

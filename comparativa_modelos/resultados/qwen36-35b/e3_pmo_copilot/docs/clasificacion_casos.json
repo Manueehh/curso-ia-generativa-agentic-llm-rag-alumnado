@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Regresión",
+    "justificacion": "Requiere datos históricos etiquetados (duración real vs. características del proyecto). Coste moderado de entrenamiento. Riesgo medio por la variabilidad inherente a la estimación de proyectos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Las estimaciones basadas en datos históricos pueden no capturar contextos únicos o cambios abruptos en el entorno del proyecto.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de Lenguaje Grande (LLM)",
+    "justificacion": "Procesamiento de lenguaje natural para síntesis. Coste computacional variable según el modelo. Riesgo bajo si se valida la precisión de la síntesis.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Posible alucinación o omisión de detalles críticos en el resumen, requiriendo revisión.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering / Detección de similitud semántica",
+    "justificacion": "Identificación de patrones en datos no etiquetados (historias de usuario). Coste bajo de implementación inicial. Riesgo bajo a medio dependiendo de la calidad de la representación vectorial.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Falsos positivos en la detección de duplicados si la semántica es ambigua.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Programación lineal entera o algoritmos de asignación",
+    "justificacion": "Restricciones claras (disponibilidad) y objetivo definido (asignación óptima). Coste bajo. Riesgo bajo si las restricciones son estáticas y conocidas.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Rigidez ante cambios imprevistos en la disponibilidad o prioridades dinámicas no modeladas.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificación de texto (NLP)",
+    "justificacion": "Clasificación basada en ejemplos etiquetados (tono positivo/negativo/neutro). Coste moderado. Riesgo medio por la subjetividad del tono y el sarcasmo.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Dificultad para interpretar matices culturales o sarcasmo, llevando a clasificaciones erróneas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de Lenguaje Grande (LLM)",
+    "justificacion": "Generación de texto estructurado a partir de fuentes diversas. Coste computacional. Riesgo bajo si se proporcionan datos precisos como contexto.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Posible inclusión de información irrelevante o formato incorrecto si el prompt no es estricto.",
+    "supervision_humana": true
+  }
+]

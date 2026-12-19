@@ -1,0 +1,33 @@
+{
+ "respuesta": "El tipo de instancia \"g5.xlarge\" no está permitido sin aprobación de Arquitectura. Por favor, solicita la aprobación para poder continuar.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.4,
+ "herramientas": [
+  "consultar_catalogo",
+  "validar_peticion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"entorno\": \"dev\", \"etiquetas\": {\"centro_coste\": \"4300\", \"entorno\": \"dev\", \"proyecto\": \"brujula\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"proyecto\": \"brujula\", \"recursos\": [{\"modulo\": \"vm_linux\", \"tipo_instancia\": \"g5.xlarge\"}], \"region\": \"eu-west-1\"}}",
+   "resultado": "{\"conforme\": false, \"incumplimientos\": [\"Tipo de instancia no permitido: g5.xlarge (requiere aprobación de Arquitectura)\"], \"avisos\": [\"No se incluye red_base: se asume que la red del proyecto ya existe\"], \"coste\": {\"total\": null, \"detalle\": [], \"error\": \"'g5.xlarge'\"}, \"requiere_cab\": false}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El tipo de instancia \"g5.xlarge\" no está permitido sin aprobación de Arquitectura. Por favor, solicita la aprobación para poder continuar."
+  }
+ ]
+}

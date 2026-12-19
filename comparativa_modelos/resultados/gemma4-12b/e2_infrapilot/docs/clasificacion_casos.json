@@ -1,0 +1,58 @@
+```json
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Regresión",
+    "justificacion": "Usa datos históricos de facturación para predecir valores numéricos. Coste bajo, riesgo bajo por ser una estimación.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Es una predicción informativa, no ejecuta acciones en la infraestructura.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Detección de anomalías",
+    "justificacion": "Identifica patrones atípicos en métricas de CPU sin etiquetas previas. Coste bajo, riesgo bajo.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Solo emite alertas, no modifica la configuración de los servidores.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM",
+    "justificacion": "Transforma lenguaje natural a código Terraform. Coste medio, riesgo alto por posibles errores de sintaxis o seguridad.",
+    "riesgo": "alto",
+    "motivo_riesgo": "El código generado podría desplegar recursos incorrectos o inseguros si no se valida.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Algoritmo de planificación",
+    "justificacion": "Asignación basada en restricciones y capacidades técnicas. Coste bajo, riesgo medio por impacto en rendimiento.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una mala planificación puede degradar el rendimiento de las aplicaciones.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificación",
+    "justificacion": "Categoriza alertas basadas en datos históricos de servicios. Coste bajo, riesgo bajo.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Es una tarea de clasificación de datos para mejorar la visibilidad.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "Agente de IA",
+    "justificacion": "Orquestación de tareas para preparar solicitudes de cambio. Coste medio, riesgo bajo al no aplicar cambios directamente.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "El agente solo prepara la documentación; la ejecución final requiere aprobación humana.",
+    "supervision_humana": true
+  }
+]
+```

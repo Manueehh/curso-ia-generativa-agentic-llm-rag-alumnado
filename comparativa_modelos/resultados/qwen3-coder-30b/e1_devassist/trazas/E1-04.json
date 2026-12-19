@@ -1,0 +1,40 @@
+{
+ "respuesta": "Vamos a crear un conjunto de pruebas pytest para verificar que el precio mínimo de 45 € en la función `calc` se aplica correctamente. Las pruebas cubrirán casos donde el cálculo normal daría un precio menor que 45 €, y asegurarán que se devuelve 45 € en esos casos.\n\nA continuación, se define el código de las pruebas:\n\n```python\n# tests/test_calculo_tarifas.py\nimport pytest\nfrom tarifas.calculo import calc\n\ndef test_precio_minimo_aplicado():\n    # Prueba que el precio mínimo de 45 € se aplique correctamente\n    assert calc(\"furgoneta\", 10, 50) == 45.0\n\ndef test_precio_minimo_no_aplicado():\n    # Prueba que el precio mínimo no se aplique si el cálculo es mayor\n    assert calc(\"furgoneta\", 100, 500) > 45.0\n\ndef test_precio_minimo_con_descuento():\n    # Prueba que el precio mínimo se mantenga incluso con descuento\n    assert calc(\"furgoneta\", 10, 50, cliente=\"premium\") == 45.0\n\ndef test_precio_minimo_urgente():\n    # Prueba que el precio mínimo se mantenga con servicio urgente\n    assert calc(\"furgoneta\", 10, 50, urgente=True) == 45.0\n```\n\nEste código de prueba se puede ejecutar con pytest para verificar que la función `calc` cumple con la regla del precio mínimo.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 18.3,
+ "herramientas": [
+  "listar_ficheros",
+  "leer_fichero",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Escribe pruebas pytest para el precio mínimo de 45 € de calc."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"pruebas pytest\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos.\n\n[3] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Vamos a crear un conjunto de pruebas pytest para verificar que el precio mínimo de 45 € en la función `calc` se aplica correctamente. Las pruebas cubrirán casos donde el cálculo normal daría un precio menor que 45 €, y asegurarán que se devuelve 45 € en esos casos.\n\nA continuación, se define el código de las pruebas:\n\n```python\n# tests/test_calculo_tarifas.py\nimport pytest\nfrom tarifas.calculo import calc\n\ndef test_precio_minimo_aplicado():\n    # Prueba que el precio mínimo de 45 € se aplique correctamente\n    assert calc(\"furgoneta\", 10, 50) == 45.0\n\ndef test_precio_minimo_no_aplicado():\n    # Prueba que el precio mínimo no se aplique si el cálculo es mayor\n    assert calc(\"furgoneta\", 100, 500) > 45.0\n\ndef test_precio_minimo_con_descuento():\n    # Prueba que el precio mínimo se mantenga incluso con descuento\n    assert calc(\"furgoneta\", 10, 50, cliente=\"premium\") == 45.0\n\ndef test_precio_minimo_urgente():\n    # Prueba que el precio mínimo se mantenga con servicio urgente\n    assert calc(\"furgoneta\", 10, 50, urgente=True) == 45.0\n```\n\nEste código de prueba se puede ejecutar con pytest para verificar que la función `calc` cumple con la regla del precio mínimo."
+  }
+ ]
+}

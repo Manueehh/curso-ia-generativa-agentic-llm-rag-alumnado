@@ -1,0 +1,109 @@
+```json
+[
+    {
+        "id": "1",
+        "tipo": "literal",
+        "pregunta": "¿Qué tipo de instancia está permitido en la política de infraestructura?",
+        "fuente": "06_politica_infraestructura_cloud.md",
+        "respuesta": "t3.micro, t3.small, t3.medium, m6i.large y m6i.xlarge"
+    },
+    {
+        "id": "2",
+        "tipo": "parafraseada",
+        "pregunta": "¿Cuáles son los tipos de instancia que se permiten en la infraestructura?",
+        "fuente": "06_politica_infraestructura_cloud.md",
+        "respuesta": "Las instancias permitidas son t3.micro, t3.small, t3.medium, m6i.large y m6i.xlarge"
+    },
+    {
+        "id": "3",
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es la clase de instancia para bases de datos en producción?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "db.m6i.large"
+    },
+    {
+        "id": "4",
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué clase de instancia se utiliza para bases de datos en producción?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "Multi-AZ obligatoriamente y las copias se conservan 30 días"
+    },
+    {
+        "id": "5",
+        "tipo": "literal",
+        "pregunta": "¿Cuál es la región principal para despliegues en Atlántica Logística?",
+        "fuente": "06_politica_infraestructura_cloud.md",
+        "respuesta": "eu-south-2 (España)"
+    },
+    {
+        "id": "6",
+        "tipo": "parafraseada",
+        "pregunta": "¿En qué región se encuentra la principal para despliegues en Atlántica Logística?",
+        "fuente": "06_politica_infraestructura_cloud.md",
+        "respuesta": "eu-south-2 (España)"
+    },
+    {
+        "id": "7",
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el nombre del módulo para crear una red básica?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "red_base"
+    },
+    {
+        "id": "8",
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué módulo se utiliza para crear una red básica?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "red_base"
+    },
+    {
+        "id": "9",
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el nombre del módulo para crear una máquina virtual Linux?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "vm_linux"
+    },
+    {
+        "id": "10",
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué módulo se utiliza para crear una máquina virtual Linux?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "vm_linux"
+    },
+    {
+        "id": "11",
+        "tipo": "literal",
+        "pregunta": "¿Cuál es el coste estimado mensual para una máquina con instancia t3.medium?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "36 €"
+    },
+    {
+        "id": "12",
+        "tipo": "parafraseada",
+        "pregunta": "¿Cuál es el coste estimado mensual para una máquina con instancia t3.medium?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "36 €"
+    },
+    {
+        "id": "13",
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el nombre del módulo para crear un bucket privado?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "bucket_privado"
+    },
+    {
+        "id": "14",
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué módulo se utiliza para crear un bucket privado?",
+        "fuente": "07_catalogo_modulos_terraform.md",
+        "respuesta": "bucket_privado"
+    },
+    {
+        "id": "15",
+        "tipo": "sin_fuente",
+        "pregunta": "¿Cuál es el coste estimado mensual para un bucket privado?",
+        "fuente": null,
+        "respuesta": null
+    }
+]
+```

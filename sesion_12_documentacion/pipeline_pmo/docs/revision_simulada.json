@@ -1,0 +1,71 @@
+{
+  "tipo": "simulacion_IA_no_ciega",
+  "revision_humana": false,
+  "resultados": [
+    {
+      "fecha": "2026-11-03",
+      "sha256": "fceefcc87a859267ab6d33203805941e58b9e6a92fa6d868e160588852a33803",
+      "criterios_ia": {
+        "cifras": true,
+        "resumen": true,
+        "escalado": true,
+        "propuestas": true
+      },
+      "nota_ia": 5,
+      "nota_juez": 5,
+      "diferencia": 0
+    },
+    {
+      "fecha": "2026-11-10",
+      "sha256": "1ba0ef20b7d5f1b2dfdcb55e5de5c346b0b3e72817b9108e566ca70b78208797",
+      "criterios_ia": {
+        "cifras": true,
+        "resumen": true,
+        "escalado": true,
+        "propuestas": true
+      },
+      "nota_ia": 5,
+      "nota_juez": 5,
+      "diferencia": 0
+    },
+    {
+      "fecha": "2026-11-17",
+      "sha256": "e40a0527d92b42472c58236f265f0e9bcee392f8c64130557f6ab807aa8e5a49",
+      "criterios_ia": {
+        "cifras": true,
+        "resumen": true,
+        "escalado": true,
+        "propuestas": true
+      },
+      "nota_ia": 5,
+      "nota_juez": 5,
+      "diferencia": 0
+    },
+    {
+      "fecha": "2026-11-24",
+      "sha256": "88247d73ce1c45391801c3fc4214958d14dfe29ae791647d98afaf7487aa1e70",
+      "criterios_ia": {
+        "cifras": true,
+        "resumen": true,
+        "escalado": true,
+        "propuestas": true
+      },
+      "nota_ia": 5,
+      "nota_juez": 5,
+      "diferencia": 0
+    },
+    {
+      "fecha": "2026-12-01",
+      "sha256": "14eef599f5ffbcb0defc9ea6bf50d8e83e60ddb619c262e418a20d6b9efebca5",
+      "criterios_ia": {
+        "cifras": true,
+        "resumen": true,
+        "escalado": true,
+        "propuestas": true
+      },
+      "nota_ia": 5,
+      "nota_juez": 5,
+      "diferencia": 0
+    }
+  ]
+}

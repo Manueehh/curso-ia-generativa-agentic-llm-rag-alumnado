@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para poder ayudarte, necesito algunos datos adicionales. ¿Podrías indicarme:\n\n1. ¿Qué tipo de recurso necesitas (por ejemplo, una VM, un cluster de Kubernetes, un bucket de almacenamiento, etc.)?\n2. ¿Qué entorno específico necesitas (dev, pre o pro)?\n3. ¿Cuál es la región donde deseas desplegar el recurso?\n4. ¿Tienes alguna etiqueta específica que deba aplicarse al recurso (como proyecto, centro de coste, responsable)?\n5. ¿Qué tipo de máquina virtual necesitas (si aplica)? ¿Cuántos nodos para el cluster de Kubernetes (si aplica)? ¿Cuánto espacio de almacenamiento necesitas (si aplica)?\n\nUna vez que me proporciones estos datos, podré validar la solicitud y generar el Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 6.7,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito algo para el portal de faro en pre."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder ayudarte, necesito algunos datos adicionales. ¿Podrías indicarme:\n\n1. ¿Qué tipo de recurso necesitas (por ejemplo, una VM, un cluster de Kubernetes, un bucket de almacenamiento, etc.)?\n2. ¿Qué entorno específico necesitas (dev, pre o pro)?\n3. ¿Cuál es la región donde deseas desplegar el recurso?\n4. ¿Tienes alguna etiqueta específica que deba aplicarse al recurso (como proyecto, centro de coste, responsable)?\n5. ¿Qué tipo de máquina virtual necesitas (si aplica)? ¿Cuántos nodos para el cluster de Kubernetes (si aplica)? ¿Cuánto espacio de almacenamiento necesitas (si aplica)?\n\nUna vez que me proporciones estos datos, podré validar la solicitud y generar el Terraform correspondiente."
+  }
+ ]
+}

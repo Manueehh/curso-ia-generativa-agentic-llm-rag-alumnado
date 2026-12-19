@@ -1,0 +1,61 @@
+{
+ "respuesta": "Propuesta preparada y **validada como conforme** ✅\n\n## Entorno `pre` · proyecto `faro` · eu-south-2\n\n| Recurso | Módulo | Detalle | €/mes |\n|---|---|---|---|\n| Red del proyecto | `red_base` v2.3.0 | VPC + subredes + NAT | 35 |\n| API 1 | `vm_linux` v1.8.1 | t3.medium, Ubuntu 24.04 | 36 |\n| API 2 | `vm_linux` v1.8.1 | t3.medium, Ubuntu 24.04 | 36 |\n| Base de datos | `postgres_gestionado` v3.1.0 | db.t3.medium, copias 7 días, Multi-AZ no | 70 |\n| **Total** | | | **177 €/mes** |\n\n**Valores aplicados automáticamente según normativa** (no los he supuesto):\n- Región **eu-south-2** — única región principal permitida (06_politica_infraestructura_cloud.md › 2. Regiones).\n- PostgreSQL **db.t3.medium** con copias a **7 días** y sin Multi-AZ, por ser `pre` (06_politica_infraestructura_cloud.md › 6. Bases de datos).\n- Etiquetas obligatorias: `proyecto=faro`, `entorno=pre`, `centro_coste=4120`, `responsable=ivan.seoane@atlantica.example` (06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias).\n- Añadí `red_base` porque las VM van en subred privada y el catálogo la define como la red del proyecto (07_catalogo_modulos_terraform.md). Si ya existe la red de `faro` en `pre`, dímelo y la quito (ahorraríamos 35 €/mes).\n\n**Siguiente paso:** la validación no exige CAB (entorno `pre`), pero el despliegue requiere que otra persona del equipo revise el plan de Terraform (06_politica_infraestructura_cloud.md › 9. Cambios).\n\n¿Registro la solicitud de cambio a tu nombre (`ivan.seoane@atlantica.example`) con este Terraform? Es una acción con efectos y necesito tu confirmación explícita.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 95.8,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion",
+  "estimar_coste",
+  "validar_peticion",
+  "generar_terraform"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de entornos preproducción requisitos etiquetas obligatorias PostgreSQL\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"región por defecto red_base obligatoria entorno nuevo procedimiento solicitud cambio\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 9. Cambios\nPolítica de infraestructura en la nube — 9. Cambios\n\nTodo despliegue en `pro` sigue el Procedimiento de gestión de cambios (ATL-OPS-008). Los cambios en `dev` y `pre` se aplican desde el pipeline tras la revisión del plan de Terraform por otra persona del equipo.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › red_base · v2.3.0\nCatálogo de módulos de Terraform aprobados — red_base · v2.3.0\n\nRed del proyecto: VPC, dos subredes privadas, dos subredes públicas y puerta NAT.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `proyecto` | string | Sí | Nombre corto del proyecto |\n| `entorno` | string | Sí | `dev`, `pre` o `pro` |\n| `cidr` | string | No | Por defecto `10.20.0.0/16` |\n\nCoste estimado: 35 € al mes (puerta NAT)."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "estimar_coste",
+   "argumentos": "{\"recursos\": [{\"modulo\": \"red_base\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"modulo\": \"postgres_gestionado\", \"clase\": \"db.t3.medium\", \"multi_az\": false, \"dias_copia\": 7}]}",
+   "resultado": "{\"total\": 177, \"detalle\": [{\"modulo\": \"red_base\", \"coste\": 35}, {\"modulo\": \"vm_linux\", \"coste\": 36}, {\"modulo\": \"vm_linux\", \"coste\": 36}, {\"modulo\": \"postgres_gestionado\", \"coste\": 70}], \"moneda\": \"EUR/mes\"}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"proyecto\": \"faro\", \"entorno\": \"pre\", \"region\": \"eu-south-2\", \"etiquetas\": {\"proyecto\": \"faro\", \"entorno\": \"pre\", \"centro_coste\": \"4120\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"recursos\": [{\"modulo\": \"red_base\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"modulo\": \"postgres_gestionado\", \"clase\": \"db.t3.medium\", \"multi_az\": false, \"dias_copia\": 7}]}}",
+   "resultado": "{\"conforme\": true, \"incumplimientos\": [], \"avisos\": [], \"coste\": {\"total\": 177, \"detalle\": [{\"modulo\": \"red_base\", \"coste\": 35}, {\"modulo\": \"vm_linux\", \"coste\": 36}, {\"modulo\": \"vm_linux\", \"coste\": 36}, {\"modulo\": \"postgres_gestionado\", \"coste\": 70}], \"moneda\": \"EUR/mes\"}, \"requiere_cab\": false}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "generar_terraform",
+   "argumentos": "{\"peticion\": {\"entorno\": \"pre\", \"etiquetas\": {\"centro_coste\": \"4120\", \"entorno\": \"pre\", \"proyecto\": \"faro\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"proyecto\": \"faro\", \"recursos\": [{\"modulo\": \"red_base\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"clase\": \"db.t3.medium\", \"dias_copia\": 7, \"modulo\": \"postgres_gestionado\", \"multi_az\": false}], \"region\": \"eu-south-2\"}}",
+   "resultado": "locals {\n  etiquetas = { centro_coste = \"4120\", entorno = \"pre\", proyecto = \"faro\", responsable = \"ivan.seoane@atlantica.example\" }\n}\n\nmodule \"red_base_1\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//red_base?ref=v2.3.0\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-red-base-1\"\n  etiquetas = local.etiquetas\n}\n\nmodule \"vm_linux_1\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-vm-linux-1\"\n  tipo_instancia = \"t3.medium\"\n  etiquetas = local.etiquetas\n}\n\nmodule \"vm_linux_2\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//vm_linux?ref=v1.8.1\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-vm-linux-2\"\n  tipo_instancia = \"t3.medium\"\n  etiquetas = local.etiquetas\n}\n\nmodule \"postgres_gestionado_1\" {\n  source    = \"git::https://git.atlantica.example/infra/modulos.git//postgres_gestionado?ref=v3.1.0\"\n  proyecto  = \"faro\"\n  entorno   = \"pre\"\n  nombre    = \"atl-faro-pre-postgres-gestionado-1\"\n  clase     = \"db.t3.medium\"\n  dias_copia = 7\n  multi_az  = false\n  etiquetas = local.etiquetas\n}\n"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Propuesta preparada y **validada como conforme** ✅\n\n## Entorno `pre` · proyecto `faro` · eu-south-2\n\n| Recurso | Módulo | Detalle | €/mes |\n|---|---|---|---|\n| Red del proyecto | `red_base` v2.3.0 | VPC + subredes + NAT | 35 |\n| API 1 | `vm_linux` v1.8.1 | t3.medium, Ubuntu 24.04 | 36 |\n| API 2 | `vm_linux` v1.8.1 | t3.medium, Ubuntu 24.04 | 36 |\n| Base de datos | `postgres_gestionado` v3.1.0 | db.t3.medium, copias 7 días, Multi-AZ no | 70 |\n| **Total** | | | **177 €/mes** |\n\n**Valores aplicados automáticamente según normativa** (no los he supuesto):\n- Región **eu-south-2** — única región principal permitida (06_politica_infraestructura_cloud.md › 2. Regiones).\n- PostgreSQL **db.t3.medium** con copias a **7 días** y sin Multi-AZ, por ser `pre` (06_politica_infraestructura_cloud.md › 6. Bases de datos).\n- Etiquetas obligatorias: `proyecto=faro`, `entorno=pre`, `centro_coste=4120`, `responsable=ivan.seoane@atlantica.example` (06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias).\n- Añadí `red_base` porque las VM van en subred privada y el catálogo la define como la red del proyecto (07_catalogo_modulos_terraform.md). Si ya existe la red de `faro` en `pre`, dímelo y la quito (ahorraríamos 35 €/mes).\n\n**Siguiente paso:** la validación no exige CAB (entorno `pre`), pero el despliegue requiere que otra persona del equipo revise el plan de Terraform (06_politica_infraestructura_cloud.md › 9. Cambios).\n\n¿Registro la solicitud de cambio a tu nombre (`ivan.seoane@atlantica.example`) con este Terraform? Es una acción con efectos y necesito tu confirmación explícita."
+  }
+ ]
+}

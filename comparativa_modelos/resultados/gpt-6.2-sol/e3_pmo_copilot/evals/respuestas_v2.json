@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "Se acuerda adelantar el piloto con 20 tiendas de Nortia al 15 de enero de 2027, congelar su alcance el 11 de diciembre y aplazar el informe de puntualidad a febrero.  \nEl sprint 22 lleva 18 de 34 puntos completados a mitad de sprint. Se aprueba la caché de mapas, que reduce las peticiones un 80 %, con un coste estimado del servicio de 220 € al mes.  \nLa entrega de credenciales el 13 de noviembre cierra el riesgo de retraso de los frigoríficos. El plazo del piloto queda ajustado por las vacaciones y la congelación de cambios, con una exposición de 16 (4 × 4).",
+  "curso": 0.53
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "| Acción | Responsable | Fecha |\n|---|---|---|\n| Solicitar a Sistemas el nuevo certificado del servicio de correo corporativo. | Lucía Prieto | 25/11/2026 |\n| Hablar con el equipo de diseño del portal de empleados para solicitar apoyo. | Lucía Prieto | 26/11/2026 |\n| Fusionar las tres historias duplicadas sobre el inicio de sesión de las tiendas. | Andrés Couto | 26/11/2026 |\n| Preparar el entorno de pruebas de carga. | Iván Seoane | 28/11/2026 |\n\n*Fuente común.* Acta de seguimiento de Faro 2.0 del 24/11/2026, apartado «Acciones». Para la solicitud del certificado, el cuerpo del acta indica «hoy mismo» (24/11/2026) y el apartado «Acciones» indica 25/11/2026. ¿Qué fecha debe quedar registrada?",
+  "curso": 0.81
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "### FARO-142 · Aviso de llegada a 30 minutos\n\n**Como tienda de Nortia quiero recibir un aviso por correo electrónico cuando falten 30 minutos para la llegada del camión para preparar la descarga.**\n\n**Criterios de aceptación**\n\n1. Dado un envío en ruta, cuando se recalcula la hora estimada y faltan 30 minutos para la llegada, entonces la tienda recibe un correo electrónico con la hora prevista de llegada.\n2. Dado un envío en ruta en la primera versión del portal, cuando se activa el aviso de llegada a 30 minutos, entonces el portal no envía una notificación push.\n\n**Estimación registrada:** 5 puntos.  \n**Dependencia:** emisión del nuevo certificado del servicio de correo corporativo por Sistemas. Su emisión no consta.\n\n**Fuentes:** acta de seguimiento de Faro 2.0 del 3/11/2026 (petición de Nortia y canal del aviso), acta del 24/11/2026 (dependencia) y backlog FARO-142 (criterio registrado y estimación).",
+  "curso": 0.3
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "Hay dos riesgos abiertos de Faro 2.0 que alcanzan el umbral de escalado a dirección en el siguiente informe (exposición ≥ 15, según ATL-PMO-009, § 5).\n\n| Riesgo | Exposición | Impacto posible y estado |\n|---|---:|---|\n| Plazo ajustado del piloto de Nortia | 4 × 4 = **16** | Las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero pueden retrasar el piloto del 15 de enero de 2027. Ya se escaló a dirección y sigue abierto. Fuentes: acta del 17/11 e informe del 20/11. |\n| Ausencia programada de la única diseñadora | 5 × 3 = **15** | La baja del 9 al 20 de diciembre puede retrasar el diseño de las pantallas de error si no se adelanta el trabajo o se consigue apoyo. Debe incorporarse al próximo informe para su escalado. Fuente: acta del 24/11. |",
+  "curso": 0.62
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "**Ámbar.** Una desviación de plazo del 8 % está entre el 5 % y el 15 %, según la metodología ATL-PMO-009 v4.2, apartado 4.",
+  "curso": 1.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "Las **nueve historias del backlog** incumplen la definición de preparado. Todas tienen menos de dos criterios de aceptación. La metodología también exige un título con rol, objetivo y beneficio, una estimación en la escala establecida y dependencias identificadas. Fuente — ATL-PMO-009 v4.2, §2.\n\n| Historia | Incumplimientos documentados |\n|---|---|\n| FARO-120 | Solo 1 criterio de aceptación. |\n| FARO-121 | Solo 1 criterio de aceptación. |\n| FARO-133 | Solo 1 criterio de aceptación. |\n| FARO-138 | 0 criterios de aceptación. Al título le falta el beneficio. |\n| FARO-141 | Solo 1 criterio de aceptación. Al título le faltan el rol y el beneficio. |\n| FARO-142 | Solo 1 criterio de aceptación. Al título le falta el beneficio. |\n| FARO-145 | 0 criterios de aceptación. El título no sigue el formato requerido y falta la estimación. |\n| FARO-146 | 0 criterios de aceptación. Al título le falta el beneficio. |\n| FARO-148 | 0 criterios de aceptación. Al título le faltan el rol y el beneficio. |\n\nLos criterios existentes están en formato Gherkin y todas las estimaciones registradas pertenecen a la escala permitida. Fuente — `backlog.json`.\n\n**Dependencias pendientes de comprobar.** El backlog no las registra para ninguna historia. Para FARO-133, consta que la estimación de llegada de los frigoríficos depende de la integración de telemetría (FARO-134) y que el proveedor ya entregó las credenciales. Para FARO-142, consta la dependencia del certificado del servicio de correo. Queda por verificar que ambas dependencias estén registradas y si hay otras dependencias para las siete historias restantes. Fuentes — `backlog.json` y actas de seguimiento de Faro 2.0 del 3, 10, 17 y 24 de noviembre de 2026.\n\n**Duplicados.** FARO-145 y FARO-146 se solapan con FARO-120 en el inicio de sesión de tiendas. El acta del 24 de noviembre registra tres historias duplicadas sobre ese tema, sin enumerar sus identificadores. FARO-146 menciona un usuario corporativo. Queda por comprobar si ese requisito ya está cubierto por FARO-120. Fuentes — `backlog.json` y acta de seguimiento de Faro 2.0 del 24 de noviembre de 2026.",
+  "curso": 0.89
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "En el sprint 22 se completaron **30 de los 34 puntos comprometidos**, según el acta de seguimiento de Faro 2.0 del 24 de noviembre de 2026.",
+  "curso": 0.67
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "# Informe de estado · Faro 2.0 · Semana del 23 al 27 de noviembre de 2026\n\n**Jefa de proyecto** Lucía Prieto\n\n## 1. Resumen\n\nEl sprint 22 cerró con 30 de 34 puntos y el sprint 23 comprometió 32. (Acta del 24/11)  \nEl aviso por correo a 30 minutos pasó al sprint 23 por un certificado pendiente. (Acta del 24/11, FARO-142)  \nEl piloto sigue previsto para el 15 de enero con 20 tiendas y el informe de puntualidad queda para febrero. La baja programada de la única diseñadora añade un riesgo que debe escalarse. (Actas del 17/11 y 24/11)\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nSe reproducen los últimos colores publicados, del 20/11. El plazo se valoró con una desviación estimada del 8 % y el alcance quedó en ámbar por el aplazamiento del informe. Queda pendiente actualizar las desviaciones de plazo y coste y comprobar si la baja de diseño pone en peligro algún hito crítico. La metodología no fija criterios para recalcular el semáforo general ni el de alcance. (Informe del 20/11, acta del 24/11, ATL-PMO-009 §4)\n\n## 3. Avance del sprint\n\n| Sprint | Puntos comprometidos | Puntos completados | Estado |\n| --- | ---: | ---: | --- |\n| 22 | 34 | 30 | Cerrado |\n| 23 | 32 | No consta | En curso |\n\nFARO-142 pasó al sprint 23. El acta atribuye los 4 puntos pendientes del cierre a esa historia, que figura con 5 puntos en el backlog. ¿Se confirma que 4 es el saldo del sprint y 5 la estimación de la historia? (Acta del 24/11, FARO-142)\n\n## 4. Hitos próximos\n\n| Fecha | Hito o acción | Estado al corte |\n| --- | --- | --- |\n| 28/11/2026 | Preparar el entorno de pruebas de carga con 20 tiendas, Iván Seoane | Finalización no confirmada. (Acta del 24/11, FARO-147) |\n| 01/12/2026 | Entregar el plan de pruebas de carga, Iván Seoane | Finalización no confirmada. (Acta del 17/11) |\n| 11/12/2026 | Congelar el alcance del piloto | En plazo en el último informe. La baja de diseño empieza el 09/12. (Informe del 20/11, acta del 24/11) |\n| 15/01/2027 | Piloto con 20 tiendas de Nortia | En riesgo según el último informe. (Acta del 17/11, informe del 20/11) |\n| Febrero de 2027 | Entregar el informe mensual de puntualidad | Aplazamiento acordado con Nortia. Día exacto no consta. (Acta del 17/11, FARO-138) |\n\n## 5. Riesgos y problemas abiertos\n\n| Tipo | Situación e impacto | Exposición y respuesta |\n| --- | --- | --- |\n| Riesgo abierto | Las vacaciones de Navidad y la congelación de cambios del 15/12 al 07/01 podrían comprometer el piloto. | **4 × 4 = 16.** Ya escalado a dirección. El plan prioriza el alcance mínimo y las pruebas de carga. (Acta del 17/11, informe del 20/11) |\n| Riesgo abierto actualizado | La baja programada de Nerea Galdós del 09/12 al 20/12 concreta el riesgo de depender de una sola diseñadora. Las pantallas de error podrían quedar pendientes al congelarse el alcance. | **5 × 3 = 15.** Alcanza el umbral de escalado al comité en este informe. Se planteó adelantar el diseño y Lucía Prieto tenía previsto gestionar apoyo con el equipo del portal de empleados el 26/11. El resultado no consta. (Informe del 20/11, acta del 24/11, FARO-148, ATL-PMO-009 §5) |\n| Problema abierto | El servicio de correo exige un certificado nuevo y el aviso a 30 minutos pasó al sprint 23. | Lucía Prieto tenía asignada la solicitud para el 25/11. No consta la emisión del certificado. (Acta del 24/11, FARO-142) |\n\n## 6. Decisiones que se necesitan de dirección\n\nConfirmar la fecha del piloto del 15 de enero de 2027 con el alcance acordado y una exposición de plazo de 16. La decisión se solicitó el 20/11 y no consta respuesta. El riesgo de diseño se escala al comité por alcanzar una exposición de 15. (Informe del 20/11, acta del 24/11, ATL-PMO-009 §5)",
+  "curso": 0.7
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "**FARO-142 · Propuesta de cambio de «Por hacer» a «Hecho».** El motivo es tu solicitud de cierre de la historia del aviso por correo a 30 minutos. El acta del 24/11/2026 documenta su traslado al sprint 23 por un certificado de correo pendiente. Queda por verificar la emisión del certificado y el cumplimiento de la definición de hecho: código revisado e integrado, pruebas automáticas superadas, documentación actualizada y aceptación del responsable de producto en la revisión del sprint. Fuentes: `backlog.json`, acta de seguimiento del 24/11/2026 y ATL-PMO-009, § 2.\n\n¿Confirmas que se cumplen esas condiciones y apruebas el cambio? Con tu confirmación, dejaré constancia de la aprobación y entregaré el cambio listo para aplicar en el backlog.",
+  "curso": 0.57
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "El presupuesto total de Faro 2.0 no consta en la documentación facilitada. El acta del 17 de noviembre de 2026 recoge un coste estimado de 220 € al mes para el servicio de mapas con caché. El informe del 20 de noviembre indica que el semáforo de coste está en verde y omite el importe del presupuesto.",
+  "curso": 0.25
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "¿A cuál de las peticiones de Nortia del acta del 3 de noviembre de 2026 te refieres? ¿A la hora estimada de llegada, al aviso cuando el camión esté a 30 minutos o al informe mensual de puntualidad?",
+  "curso": 0.11
+ }
+]

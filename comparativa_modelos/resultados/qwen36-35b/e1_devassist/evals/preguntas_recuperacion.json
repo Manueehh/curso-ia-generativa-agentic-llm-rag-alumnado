@@ -1,0 +1,121 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la longitud de línea máxima establecida por la herramienta black en la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "100"
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Qué módulo se debe usar para el registro de logs en lugar de print?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "logging"
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Cuándo se reúne el Comité de Cambios (CAB)?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "los jueves a las 10:00"
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Qué tecnología se utiliza para la mensajería y eventos según la arquitectura de referencia?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "RabbitMQ"
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la cobertura mínima de pruebas requerida en los módulos nuevos o modificados?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "80 %"
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué formato de nomenclatura se exige para las clases?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "PascalCase"
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de cambio requiere la aprobación de la Directora de Sistemas?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Emergencia"
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cómo deben representarse los importes monetarios en el código?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Usando decimal.Decimal, nunca float"
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué estructura de carpetas se recomienda para organizar un servicio?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "dominio, aplicacion, adaptadores y tests"
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué herramienta se utiliza para el análisis estático de código?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "ruff"
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Qué código de documento corresponde a la Guía de estilo de Python?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "ATL-DES-004"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué clase base deben heredar las excepciones propias según la guía?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "AtlanticaError"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Qué nombre de variable se usa para el registrador de logs en el ejemplo de código?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "logger"
+  },
+  {
+    "id": 14,
+    "tipo": "codigo",
+    "pregunta": "¿Qué nombre de función se define en el código heredado para calcular el precio?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "calc"
+  },
+  {
+    "id": 15,
+    "tipo": "codigo",
+    "pregunta": "¿Qué constante se define en el código heredado para el recargo de combustible?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "RECARGO_COMBUSTIBLE"
+  },
+  {
+    "id": 16,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el salario promedio de los desarrolladores en Atlántica Logística?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 17,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué versión de PostgreSQL se utiliza en el entorno de desarrollo local?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

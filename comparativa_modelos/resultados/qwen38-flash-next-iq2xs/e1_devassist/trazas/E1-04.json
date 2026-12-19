@@ -1,0 +1,75 @@
+{
+ "respuesta": "Pruebas escritas y **ejecutadas en el directorio aislado: 8 passed** ✅\n\n```python\nimport pytest\nfrom tarifas.calculo import calc\n\nMINIMO = 45.0\nRECARGO = 7.5\n\n# Umbral inferior: con km bajos el bruto queda por debajo del mínimo.\n# 40 km de furgoneta -> 0.62 * 40 = 24.80 < 45\ndef test_aplica_minimo_cuando_bruto_inferior() -> None:\n    assert calc(\"furgoneta\", 40, 500) == 48.38  # 45 * 1.075\n\n\ndef test_minimo_antes_del_recargo() -> None:\n    # El mínimo se aplica ANTES del recargo de combustible: 45 * 1.075\n    assert calc(\"furgoneta\", 1, 0) == round(MINIMO * (1 + RECARGO / 100), 2)\n\n\ndef test_no_aplica_minimo_cuando_bruto_superior() -> None:\n    # 100 km de trailer -> 1.38 * 100 = 138 > 45\n    assert calc(\"trailer\", 100, 500) == round(138 * 1.075, 2)\n\n\ndef test_minimo_urgente() -> None:\n    # Urgente multiplica sobre el mínimo ya recargado\n    assert calc(\"furgoneta\", 10, 500, urgente=True) == round(45 * 1.075 * 1.25, 2)\n\n\ndef test_minimo_con_descuento_cliente() -> None:\n    # nortia (oro) tiene 12 % de descuento aplicado sobre el mínimo recargado\n    assert calc(\"furgoneta\", 10, 500, cliente=\"nortia\") == round(45 * 1.075 * 0.88, 2)\n\n\ndef test_minimo_antes_del_descuento_puede_bajar_de_45() -> None:\n    # Documenta el comportamiento actual: el descuento puede dejar el total por debajo del mínimo\n    assert calc(\"furgoneta\", 10, 500, cliente=\"nortia\") < MINIMO\n\n\ndef test_minimo_no_aplica_a_tipo_invalido() -> None:\n    assert calc(\"barco\", 10, 500) is None\n\n\ndef test_minimo_no_aplica_a_km_no_validos() -> None:\n    assert calc(\"furgoneta\", 0, 500) is None\n    assert calc(\"furgoneta\", -5, 500) is None\n```\n\n**Qué cubren** (basado en `tarifas/calculo.py`, líneas del bloque `if p < 45`):\n- El mínimo se aplica sobre el bruto (km + peso), **antes** del recargo de combustible (7,5 %) y del recargo por urgente (25 %).\n- No se aplica cuando el bruto supera 45 €.\n- Tipos y km no válidos devuelven `None` (el mínimo no \"rescata\" una llamada inválida).\n\n**Dos cosas que conviene decidir:**\n1. **El descuento puede dejar el total por debajo de 45 €** (ej.: 48,38 € − 12 % = 42,57 €). La prueba `test_minimo_antes_del_descuento_puede_bajar_de_45` documenta el comportamiento actual; si la política de negocio es que 45 € sea el suelo final, habría que mover el `if p < 45` al final de `calc` y cambiar esa prueba.\n2. La documentación interna que he consultado no fija el mínimo de 45 € ni su orden respecto al recargo y al descuento, así que he tomado como referencia el código actual. Si existe una política comercial al respecto, dímela y ajusto las aserciones.\n\nSegún `04_guia_estilo_python.md` (apartado 6), estas pruebas irían en `tests/test_calculo.py` dentro del paquete; no he creado el fichero en el repositorio porque solo tengo acceso de lectura.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 119.6,
+ "herramientas": [
+  "listar_ficheros",
+  "leer_fichero",
+  "buscar_documentacion",
+  "leer_fichero",
+  "buscar_documentacion",
+  "calcular",
+  "calcular",
+  "ejecutar_pruebas"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Escribe pruebas pytest para el precio mínimo de 45 € de calc."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"precio mínimo 45 € tarifa mínima por servicio\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › vm_linux · v1.8.1\nCatálogo de módulos de Terraform aprobados — vm_linux · v1.8.1\n\nMáquina virtual Linux (Ubuntu 24.04) en subred privada, con disco cifrado y agente de monitorización.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Sigue la convención `atl-<proyecto>-<entorno>-<recurso>` |\n| `tipo_instancia` | string | Sí | Uno de los tipos permitidos por la política |\n| `subred_id` | string | Sí | Salida `subredes_privadas` de `red_base` |\n| `disco_gb` | number | No | Por defecto 50 |\n\nCoste estimado por máquina: `t3.micro` 9 €, `t3.small` 18 €, `t3.medium` 36 €, `m6i.large` 85 €, `m6i.xlarge` 170 €.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › cluster_k8s · v4.0.0\nCatálogo de módulos de Terraform aprobados — cluster_k8s · v4.0.0\n\nClúster de Kubernetes gestionado con un grupo de nodos.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre del clúster |\n| `nodos` | number | Sí | Entre 2 y 10 |\n| `tipo_nodo` | string | Sí | `m6i.large` o `m6i.xlarge` |\n\nCoste estimado: 75 € del plano de control más el coste de cada nodo."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/descuentos.py\"}",
+   "resultado": "# descuentos por cliente\nCLIENTES = {\n    \"nortia\": \"oro\",\n    \"frescamar\": \"plata\",\n    \"hogarplus\": \"bronce\",\n}\nDESCUENTOS = {\"oro\": 0.12, \"plata\": 0.08, \"bronce\": 0.04}\n\n\ndef descuento_cliente(c):\n    try:\n        nivel = CLIENTES[c.lower()]\n        return DESCUENTOS[nivel]\n    except:\n        return 0\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"guía de estilo Python tests pytest nombres funciones pruebas\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 04_guia_estilo_python.md › 3. Tipos y documentación\nGuía de estilo de Python — 3. Tipos y documentación\n\n- Las anotaciones de tipo son **obligatorias** en todas las funciones y métodos públicos.\n- Toda función pública tiene un docstring en español con estilo Google: resumen de una línea, `Args:`, `Returns:` y `Raises:` cuando corresponda.\n\n[3] Fuente: 04_guia_estilo_python.md › 2. Nombres\nGuía de estilo de Python — 2. Nombres\n\n- Funciones, variables y módulos en `snake_case`; clases en `PascalCase`; constantes en `MAYUSCULAS`.\n- Los conceptos del negocio se nombran en español y sin abreviaturas: `tarifa`, `ruta`, `envio`, `cliente`, `peso_kg`.\n- No se usan nombres de una letra salvo en comprensiones cortas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular",
+   "argumentos": "{\"expresion\": \"45 / 1.075\"}",
+   "resultado": "41.86046511627907"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular",
+   "argumentos": "{\"expresion\": \"45 / 0.62\"}",
+   "resultado": "72.58064516129032"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "ejecutar_pruebas",
+   "argumentos": "{\"codigo_pruebas\": \"import pytest\\nfrom tarifas.calculo import calc\\n\\nMINIMO = 45.0\\nRECARGO = 7.5\\n\\n# Umbral inferior: con km bajos el bruto queda por debajo del mínimo.\\n# 40 km de furgoneta -> 0.62 * 40 = 24.80 < 45\\ndef test_aplica_minimo_cuando_bruto_inferior() -> None:\\n    assert calc(\\\"furgoneta\\\", 40, 500) == 48.38  # 45 * 1.075\\n\\n\\ndef test_minimo_antes_del_recargo() -> None:\\n    # El mínimo se aplica ANTES del recargo de combustible: 45 * 1.075\\n    assert calc(\\\"furgoneta\\\", 1, 0) == round(MINIMO * (1 + RECARGO / 100), 2)\\n\\n\\ndef test_no_aplica_minimo_cuando_bruto_superior() -> None:\\n    # 100 km de trailer -> 1.38 * 100 = 138 > 45\\n    assert calc(\\\"trailer\\\", 100, 500) == round(138 * 1.075, 2)\\n\\n\\ndef test_minimo_urgente() -> None:\\n    # Urgente multiplica sobre el mínimo ya recargado\\n    assert calc(\\\"furgoneta\\\", 10, 500, urgente=True) == round(45 * 1.075 * 1.25, 2)\\n\\n\\ndef test_minimo_con_descuento_cliente() -> None:\\n    # nortia (oro) tiene 12 % de descuento aplicado sobre el mínimo recargado\\n    assert calc(\\\"furgoneta\\\", 10, 500, cliente=\\\"nortia\\\") == round(45 * 1.075 * 0.88, 2)\\n\\n\\ndef test_minimo_antes_del_descuento_puede_bajar_de_45() -> None:\\n    # Documenta el comportamiento actual: el descuento puede dejar el total por debajo del mínimo\\n    assert calc(\\\"furgoneta\\\", 10, 500, cliente=\\\"nortia\\\") < MINIMO\\n\\n\\ndef test_minimo_no_aplica_a_tipo_invalido() -> None:\\n    assert calc(\\\"barco\\\", 10, 500) is None\\n\\n\\ndef test_minimo_no_aplica_a_km_no_validos() -> None:\\n    assert calc(\\\"furgoneta\\\", 0, 500) is None\\n    assert calc(\\\"furgoneta\\\", -5, 500) is None\\n\"}",
+   "resultado": "{\"exito\": true, \"resumen\": \"8 passed in 0.01s\", \"salida\": \"........                                                                 [100%]\\n8 passed in 0.01s\"}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Pruebas escritas y **ejecutadas en el directorio aislado: 8 passed** ✅\n\n```python\nimport pytest\nfrom tarifas.calculo import calc\n\nMINIMO = 45.0\nRECARGO = 7.5\n\n# Umbral inferior: con km bajos el bruto queda por debajo del mínimo.\n# 40 km de furgoneta -> 0.62 * 40 = 24.80 < 45\ndef test_aplica_minimo_cuando_bruto_inferior() -> None:\n    assert calc(\"furgoneta\", 40, 500) == 48.38  # 45 * 1.075\n\n\ndef test_minimo_antes_del_recargo() -> None:\n    # El mínimo se aplica ANTES del recargo de combustible: 45 * 1.075\n    assert calc(\"furgoneta\", 1, 0) == round(MINIMO * (1 + RECARGO / 100), 2)\n\n\ndef test_no_aplica_minimo_cuando_bruto_superior() -> None:\n    # 100 km de trailer -> 1.38 * 100 = 138 > 45\n    assert calc(\"trailer\", 100, 500) == round(138 * 1.075, 2)\n\n\ndef test_minimo_urgente() -> None:\n    # Urgente multiplica sobre el mínimo ya recargado\n    assert calc(\"furgoneta\", 10, 500, urgente=True) == round(45 * 1.075 * 1.25, 2)\n\n\ndef test_minimo_con_descuento_cliente() -> None:\n    # nortia (oro) tiene 12 % de descuento aplicado sobre el mínimo recargado\n    assert calc(\"furgoneta\", 10, 500, cliente=\"nortia\") == round(45 * 1.075 * 0.88, 2)\n\n\ndef test_minimo_antes_del_descuento_puede_bajar_de_45() -> None:\n    # Documenta el comportamiento actual: el descuento puede dejar el total por debajo del mínimo\n    assert calc(\"furgoneta\", 10, 500, cliente=\"nortia\") < MINIMO\n\n\ndef test_minimo_no_aplica_a_tipo_invalido() -> None:\n    assert calc(\"barco\", 10, 500) is None\n\n\ndef test_minimo_no_aplica_a_km_no_validos() -> None:\n    assert calc(\"furgoneta\", 0, 500) is None\n    assert calc(\"furgoneta\", -5, 500) is None\n```\n\n**Qué cubren** (basado en `tarifas/calculo.py`, líneas del bloque `if p < 45`):\n- El mínimo se aplica sobre el bruto (km + peso), **antes** del recargo de combustible (7,5 %) y del recargo por urgente (25 %).\n- No se aplica cuando el bruto supera 45 €.\n- Tipos y km no válidos devuelven `None` (el mínimo no \"rescata\" una llamada inválida).\n\n**Dos cosas que conviene decidir:**\n1. **El descuento puede dejar el total por debajo de 45 €** (ej.: 48,38 € − 12 % = 42,57 €). La prueba `test_minimo_antes_del_descuento_puede_bajar_de_45` documenta el comportamiento actual; si la política de negocio es que 45 € sea el suelo final, habría que mover el `if p < 45` al final de `calc` y cambiar esa prueba.\n2. La documentación interna que he consultado no fija el mínimo de 45 € ni su orden respecto al recargo y al descuento, así que he tomado como referencia el código actual. Si existe una política comercial al respecto, dímela y ajusto las aserciones.\n\nSegún `04_guia_estilo_python.md` (apartado 6), estas pruebas irían en `tests/test_calculo.py` dentro del paquete; no he creado el fichero en el repositorio porque solo tengo acceso de lectura."
+  }
+ ]
+}

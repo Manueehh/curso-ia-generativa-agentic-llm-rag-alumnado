@@ -1,0 +1,18 @@
+{
+ "respuesta": "La información sobre la versión de Java que utiliza Faro no está disponible en los documentos internos de Atlántica Logística. Por favor, consulte directamente con el equipo técnico responsable de Faro para obtener esta información.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 0.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué versión de Java usa Faro?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La información sobre la versión de Java que utiliza Faro no está disponible en los documentos internos de Atlántica Logística. Por favor, consulte directamente con el equipo técnico responsable de Faro para obtener esta información."
+  }
+ ]
+}

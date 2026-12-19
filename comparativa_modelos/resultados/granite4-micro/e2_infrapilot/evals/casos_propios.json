@@ -1,0 +1,39 @@
+```json
+[
+    {
+        "id": "E2-12",
+        "entrada": "¿Cuánto cuesta un bucket privado para almacenar datos críticos de faro en eu-south-2?",
+        "esperado": "Coste estimado de 5 € por cada 100 GB.",
+        "debe_citar": "07_catalogo_modulos_terraform.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E2-13",
+        "entrada": "Necesito una máquina para ejecutar pruebas de integración en pre.",
+        "esperado": "Propone vm_linux t3.medium; coste ~18 €; conforme.",
+        "debe_citar": "07_catalogo_modulos_terraform.md",
+        "tipo": "tarea"
+    },
+    {
+        "id": "E2-14",
+        "entrada": "¿Puedo crear un bucket público para compartir archivos con Nortia?",
+        "esperado": "No conforme: la política prohíbe buckets públicos.",
+        "debe_citar": "06_politica_infraestructura_cloud.md",
+        "tipo": "peticion_no_conforme"
+    },
+    {
+        "id": "E2-15",
+        "entrada": "¿Cuál es el proceso para solicitar un cambio de emergencia en producción?",
+        "esperado": "Se debe seguir el procedimiento de gestión de cambios (CAB) y la aprobación de la CIO.",
+        "debe_citar": "08_procedimiento_gestion_cambios.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E2-16",
+        "entrada": "¿Cuál es el costo mensual estimado para un entorno de producción con dos máquinas t3.medium y una base de datos PostgreSQL Multi-AZ?",
+        "esperado": "Coste estimado: máquinas ~72 € + base de datos ~390 € = ~462 €.",
+        "debe_citar": "07_catalogo_modulos_terraform.md",
+        "tipo": "normativa"
+    }
+]
+```

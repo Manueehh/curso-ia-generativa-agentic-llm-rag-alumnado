@@ -1,6 +1,8 @@
 # Sesión 12. Laboratorio guiado
 
-Completa cada fichero sustituyendo los `raise NotImplementedError` por tu código. Comprueba tu trabajo con:
+Los tres ejercicios incluyen la solución del profesor. Si tienes una versión propia, guárdala antes de actualizar el repositorio. Puedes seguir lo que hace cada ejercicio, lo que ocurre al ejecutarlo con el modelo real y qué limitaciones tienen las comprobaciones en el [análisis de la sesión](../ANALISIS_12.md).
+
+Desde la raíz del repositorio, ejecuta las 23 pruebas con el siguiente comando:
 
 ```bash
 pytest sesion_12_documentacion -v

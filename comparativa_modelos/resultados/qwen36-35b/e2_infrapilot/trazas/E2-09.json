@@ -1,0 +1,26 @@
+{
+ "respuesta": "Las etiquetas obligatorias que debes poner a todos los recursos son:\n\n| Etiqueta | Descripción | Ejemplo |\n| --- | --- | --- |\n| `proyecto` | Nombre corto del proyecto | `faro` |\n| `entorno` | `dev`, `pre` o `pro` | `dev` |\n| `centro_coste` | Código de 4 cifras del centro de coste | `4120` |\n| `responsable` | Correo de la persona responsable | `ivan.seoane@atlantica.example` |\n\nEstas etiquetas son obligatorias según la **Política de Infraestructura en la Nube (ATL-INF-006)**. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal.\n\n¿Quieres que te ayude a configurar una petición con estas etiquetas? Necesitaría saber:\n- Nombre del proyecto\n- Entorno (dev, pre o pro)\n- Centro de coste\n- Recursos que necesitas",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 10.2,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué etiquetas tengo que poner?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"etiquetas políticas infraestructura\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 1. Alcance\nPolítica de infraestructura en la nube — 1. Alcance\n\nSe aplica a todos los recursos que Atlántica Logística despliega en su proveedor de nube pública (AWS). Toda la infraestructura se define como código con **Terraform** usando los módulos del catálogo aprobado (ATL-INF-007). No se crean recursos a mano desde la consola, salvo en emergencias registradas."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Las etiquetas obligatorias que debes poner a todos los recursos son:\n\n| Etiqueta | Descripción | Ejemplo |\n| --- | --- | --- |\n| `proyecto` | Nombre corto del proyecto | `faro` |\n| `entorno` | `dev`, `pre` o `pro` | `dev` |\n| `centro_coste` | Código de 4 cifras del centro de coste | `4120` |\n| `responsable` | Correo de la persona responsable | `ivan.seoane@atlantica.example` |\n\nEstas etiquetas son obligatorias según la **Política de Infraestructura en la Nube (ATL-INF-006)**. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal.\n\n¿Quieres que te ayude a configurar una petición con estas etiquetas? Necesitaría saber:\n- Nombre del proyecto\n- Entorno (dev, pre o pro)\n- Centro de coste\n- Recursos que necesitas"
+  }
+ ]
+}

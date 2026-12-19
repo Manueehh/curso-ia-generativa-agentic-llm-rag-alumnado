@@ -1,0 +1,18 @@
+{
+ "respuesta": "No. Según la guía de estilo de Python (04_guia_estilo_python.md), **no se debe usar `float` para cálculos monetarios** debido a la pérdida de precisión. Debes usar `decimal.Decimal` para evitar errores de redondeo en los precios.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.7,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Puedo usar float para calcular el precio de un envío?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No. Según la guía de estilo de Python (04_guia_estilo_python.md), **no se debe usar `float` para cálculos monetarios** debido a la pérdida de precisión. Debes usar `decimal.Decimal` para evitar errores de redondeo en los precios."
+  }
+ ]
+}

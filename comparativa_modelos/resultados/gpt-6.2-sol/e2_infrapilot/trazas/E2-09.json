@@ -1,0 +1,26 @@
+{
+ "respuesta": "Todos los recursos deben llevar estas cuatro etiquetas obligatorias.\n\n| Etiqueta | Valor |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto, por ejemplo `faro`. |\n| `entorno` | `dev`, `pre` o `pro`. |\n| `centro_coste` | Código de cuatro cifras del centro de coste, por ejemplo `4120`. |\n| `responsable` | Correo electrónico de la persona responsable. |\n\nEn Terraform, ponlas en la variable `etiquetas` de cada módulo.\n\nFuentes — `06_politica_infraestructura_cloud.md` (§ 4) y `07_catalogo_modulos_terraform.md` (Etiquetas).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 9.8,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué etiquetas tengo que poner?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política de infraestructura de Atlántica Logística: etiquetas obligatorias para peticiones de entornos, significado y valores permitidos de proyecto, entorno, centro_coste y responsable\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 02_politica_seguridad_informacion.md › 1. Objeto\nPolítica de seguridad de la información — 1. Objeto\n\nEsta política establece las reglas mínimas para proteger la información de Atlántica Logística, de sus clientes y de sus empleados. Es de obligado cumplimiento para toda la plantilla, el personal externo y los proveedores con acceso a sistemas de la empresa."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Todos los recursos deben llevar estas cuatro etiquetas obligatorias.\n\n| Etiqueta | Valor |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto, por ejemplo `faro`. |\n| `entorno` | `dev`, `pre` o `pro`. |\n| `centro_coste` | Código de cuatro cifras del centro de coste, por ejemplo `4120`. |\n| `responsable` | Correo electrónico de la persona responsable. |\n\nEn Terraform, ponlas en la variable `etiquetas` de cada módulo.\n\nFuentes — `06_politica_infraestructura_cloud.md` (§ 4) y `07_catalogo_modulos_terraform.md` (Etiquetas)."
+  }
+ ]
+}

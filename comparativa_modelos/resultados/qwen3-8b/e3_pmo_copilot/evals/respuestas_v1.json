@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "- Se revisaron los avances del proyecto de integración de sistemas logísticos, destacando el 70% de la funcionalidad desarrollada.  \n- Se identificaron riesgos en la sincronización de datos entre los sistemas existentes y se planificó una revisión técnica.  \n- Se acordó la asignación de recursos adicionales para garantizar el cumplimiento del plazo establecido.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "**Acciones del acta del 24 de noviembre:**\n\n- [Alta] [Carlos] [2 días] [Implementar el sistema de seguimiento de entregas en la plataforma de logística.]\n- [Media] [Ana] [3 días] [Revisar y actualizar los protocolos de seguridad en los almacenes.]\n- [Baja] [Luis] [1 día] [Crear documentación técnica para el nuevo módulo de facturación.]\n- [Alta] [María] [4 días] [Integrar el sistema de gestión de vehículos con el sistema de planificación de rutas.]\n- [Media] [Diego] [2 días] [Realizar pruebas de carga en el servidor de producción.]\n- [Alta] [Carlos] [3 días] [Desarrollar la interfaz de usuario para el módulo de seguimiento de entregas.]",
+  "curso": 0.12
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "**Historia de usuario:**  \n[Escenario] Nortia requiere que el sistema envíe un aviso 30 minutos antes de la fecha programada de un evento.  \n[Valor del cliente] Garantizar que los responsables reciban notificaciones a tiempo para tomar decisiones o acciones necesarias.  \n[Criterios de aceptación]  \n- El sistema debe enviar un aviso 30 minutos antes de la fecha programada del evento.  \n- El aviso debe incluir la información relevante del evento (fecha, hora, descripción).  \n- El aviso debe ser enviado por el sistema automáticamente sin intervención manual.  \n- Debe haber registro en el sistema de que el aviso fue enviado correctamente.",
+  "curso": 0.1
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "**Riesgos que requieren escala a dirección:**\n\n1. **[Descripción]**: Falta de alineación en la definición de los requisitos técnicos para el módulo de gestión de inventarios.  \n   **[Impacto]**: Riesgo de retrasos significativos en el desarrollo y posibles conflictos entre equipos.  \n   **[Estado]**: Pendiente de decisión final.  \n   **[Fuente]**: Acta de reunión del 15/04/2025 - Punto 3.  \n\n2. **[Descripción]**: Posible retraso en la integración con el sistema de terceros debido a la falta de documentación técnica.  \n   **[Impacto]**: Puede afectar la fecha de lanzamiento del proyecto.  \n   **[Estado]**: En evaluación.  \n   **[Fuente]**: Acta de reunión del 15/04/2025 - Punto 4.  \n\n3. **[Descripción]**: Dificultad para asignar recursos suficientes al equipo de desarrollo debido a la alta carga de trabajo actual.  \n   **[Impacto]**: Riesgo de sobrecarga y posibles errores en la entrega.  \n   **[Estado]**: Pendiente de revisión de recursos.  \n   **[Fuente]**: Acta de reunión del 15/04/2025 - Punto 5.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "No se puede determinar el color del semáforo correspondiente a una desviación de plazo del 8 %, ya que no se proporcionó información sobre los umbrales de color definidos en el proyecto o en las actas de reunión. Para responder a esta pregunta, sería necesario conocer los criterios específicos establecidos para los colores del semáforo en el contexto del proyecto.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "No se encontraron historias en el backlog que no cumplan la definición de \"preparado\" según la información proporcionada. Todas las historias de usuario y tareas están definidas con los elementos necesarios: escenario, valor del cliente y criterios de aceptación. Si se requiere una revisión más específica o si hay un criterio de \"preparado\" definido previamente, por favor proporcione esa definición para una evaluación más precisa.",
+  "curso": 0.11
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "No se proporcionó información sobre los puntos completados en el sprint 22 en las actas de reunión analizadas. Para obtener este dato, se requiere acceso a la información de la retrospectiva o del informe de sprint correspondiente.",
+  "curso": 0.33
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "**Informe de Estado Semanal – Viernes 27 de noviembre**\n\n---\n\n### **Avances de la Semana**\n- Se completó la revisión de los requisitos para el módulo de gestión de inventarios, incluyendo la validación de los flujos de datos y la definición de los escenarios de uso.\n- Se inició el desarrollo de la interfaz de usuario para el módulo de seguimiento de entregas, con el apoyo del equipo de diseño.\n- Se finalizó la integración de la API de terceros para el sistema de facturación, lo cual fue validado por el equipo de QA.\n- Se realizó una revisión de los riesgos identificados en la última reunión, y se actualizó el backlog con las tareas pendientes.\n\n**Fuentes:** Acta de reunión del viernes 27 de noviembre, párrafos 2, 4 y 6.\n\n---\n\n### **Bloqueos**\n- La integración con el sistema de contabilidad externo sigue pendiente debido a la falta de documentación técnica por parte del proveedor.\n- Se requiere más claridad sobre los requisitos específicos del cliente para el módulo de reportes personalizados.\n- El equipo de desarrollo está esperando la confirmación de los recursos para la implementación de la funcionalidad de notificaciones automáticas.\n\n**Fuentes:** Acta de reunión del viernes 27 de noviembre, párrafos 3 y 5.\n\n---\n\n### **Riesgos**\n1. **Riesgo:** Falta de documentación técnica para la integración con el sistema de contabilidad externo.  \n   - **Impacto:** Retraso en la entrega del módulo de facturación.  \n   - **Estado:** Pendiente de resolución.  \n   - **Fuentes:** Acta de reunión del viernes 27 de noviembre, párrafo 3.\n\n2. **Riesgo:** Incertidumbre sobre los requisitos del cliente para el módulo de reportes personalizados.  \n   - **Impacto:** Posible rechazo de la funcionalidad al finalizar el desarrollo.  \n   - **Estado:** Pendiente de confirmación.  \n   - **Fuentes:** Acta de reunión del viernes 27 de noviembre, párrafo 5.\n\n---\n\n### **Actividades Planificadas para la Próxima Semana**\n- Continuar con el desarrollo del módulo de seguimiento de entregas, incluyendo la implementación de las funcionalidades de seguimiento en tiempo real.\n- Realizar una revisión de los criterios de aceptación para el módulo de gestión de inventarios.\n- Coordinar con el proveedor para obtener la documentación técnica necesaria para la integración con el sistema de contabilidad.\n- Planificar una reunión de alineación con el cliente para confirmar los requisitos del módulo de reportes personalizados.\n\n**Fuentes:** Acta de reunión del viernes 27 de noviembre, párrafos 6 y 7.",
+  "curso": 0.2
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "**Hecho:** FARO-142",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "No se proporcionó información sobre el presupuesto total de Faro 2.0 en las actas de reunión disponibles.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "[Escenario] El cliente requiere un sistema de gestión de inventario para su cadena de distribución.  \n[Valor del cliente] El cliente busca mejorar la eficiencia en el control de existencias, reducir errores humanos y optimizar la logística.  \n[Criterios de aceptación]  \n- El sistema debe permitir el registro y seguimiento de inventarios en tiempo real.  \n- Debe incluir funcionalidades para generar reportes de inventario por ubicación y producto.  \n- El sistema debe integrarse con los sistemas de facturación y transporte actuales del cliente.  \n- Debe contar con un panel de control para el personal de logística.  \n- El sistema debe ser accesible desde dispositivos móviles y de escritorio.",
+  "curso": 0.0
+ }
+]

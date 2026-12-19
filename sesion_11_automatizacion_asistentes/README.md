@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Viernes 18 de diciembre de 2026 | 09:00-15:00 | Remoto | M5 · Agentic AI y herramientas avanzadas (2 h) + M6 · Aplicaciones prácticas de IA Generativa (4 h) | H4 · Aplicación y proyecto |
+| Jueves 17 de diciembre de 2026 | 08:00-14:30 | Remoto | M5 · Agentic AI y herramientas avanzadas (2 h) + M6 · Aplicaciones prácticas de IA Generativa (4 h) | H4 · Aplicación y proyecto |
 
 **Objetivo:** Convertir un proceso en un flujo automatizable y definir una experiencia conversacional útil.
 <!-- cabecera:fin -->
@@ -15,14 +15,15 @@ Al terminar esta sesión sabrás analizar un proceso de negocio para decidir qu�
 
 | Hora | Min | Tipo | Módulo | Bloque |
 | --- | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | M5 | Activación: ¿qué tarea quitarías de tu semana? |
-| 09:15 | 45 | Teoría | M5 | Teoría: automatización de procesos con agentes |
-| 10:00 | 60 | Práctica | M5 | Laboratorio: mapa AS-IS/TO-BE del proceso del reto |
-| 11:00 | 10 | Pausa | M6 | Pausa |
-| 11:10 | 60 | Teoría | M6 | Teoría: asistentes inteligentes y chatbots |
-| 12:10 | 66 | Práctica | M6 | Laboratorio: interfaz de chat con Streamlit |
-| 13:16 | 80 | Práctica | M6 | Reto: primer incremento del asistente y backlog priorizado |
-| 14:36 | 24 | Teoría | M6 | Cierre: demo rápida de cada equipo |
+| 08:00 | 15 | Teoría | M5 | Activación: ¿qué tarea quitarías de tu semana? |
+| 08:15 | 45 | Teoría | M5 | Teoría: automatización de procesos con agentes |
+| 09:00 | 60 | Práctica | M5 | Laboratorio: mapa AS-IS/TO-BE del proceso del reto |
+| 10:00 | 10 | Pausa | M6 | Pausa |
+| 10:10 | 60 | Teoría | M6 | Teoría: asistentes inteligentes y chatbots |
+| 11:10 | 66 | Práctica | M6 | Laboratorio: interfaz de chat con Streamlit |
+| 12:16 | 80 | Práctica | M6 | Reto: primer incremento del asistente y backlog priorizado |
+| 13:36 | 24 | Teoría | M6 | Cierre: demo rápida de cada equipo |
+| 14:00 | 30 | Recuperación |  | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

@@ -1,0 +1,109 @@
+```json
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "Cuál es el formato del título para las historias de usuario?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "«Como <rol> quiero <objetivo> para <beneficio>»."
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "En qué fecha se debe enviar el informe de estado semanal?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Cada viernes antes de las 13:00."
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "Qué criterios se requieren para que una historia entre en un sprint (DoR)?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas."
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "Cuál es el color del semáforo si la desviación de plazo o coste es superior al 15%?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Rojo."
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "Qué acciones se acordaron en el acta del 17 de noviembre de 2026?",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "respuesta": "Andrés: repriorizar el backlog para el piloto antes del 19/11; Iván: plan de pruebas de carga con 20 tiendas antes del 1/12; Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes."
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cómo se definen las tareas terminadas según la metodología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué sucede si una historia de usuario supera los 13 puntos de estimación?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Una historia de más de 13 puntos se divide antes de entrar en un sprint."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuál es el objetivo de la caché de posiciones presentada por Iván?",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "respuesta": "Reducir las peticiones al servicio de mapas en un 80 %."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué decisión se tomó respecto a las notificaciones push?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "Las notificaciones push quedan para la segunda versión; el aviso de llegada se enviará por correo electrónico en la primera."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué cambio se solicitó en el prototipo de la pantalla de seguimiento para dispositivos móviles?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "El mapa debe ocupar la mitad superior en móvil."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "Cuál es el estado actual de la historia FARO-142?",
+    "fuente": "backlog.json",
+    "respuesta": "Por hacer"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "Qué puntos tiene asignados el error FARO-149?",
+    "fuente": "backlog.json",
+    "respuesta": "2"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "Quién es el responsable de la tarea FARO-147?",
+    "fuente": "backlog.json",
+    "respuesta": "Iván Seoane"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el presupuesto total asignado al proyecto Faro 2.0?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿A qué hora exacta se realiza la reunión de retrospectiva?",
+    "fuente": null,
+    "respuesta": null
+  }
+]
+```

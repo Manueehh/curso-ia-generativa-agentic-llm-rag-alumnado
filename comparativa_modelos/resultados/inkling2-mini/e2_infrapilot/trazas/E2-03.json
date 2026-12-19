@@ -1,0 +1,40 @@
+{
+ "respuesta": "Antes de validar, necesito aclarar:\n\n- **GPU / g5.xlarge**: la política (06_politica_infraestructura_cloud.md §5) solo permite `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Las instancias con GPU **no están permitidas** y requieren aprobación previa de la Oficina de Arquitectura. ¿Quieres que lo registre como petición pendiente de esa aprobación, o prefieres una instancia estándar?\n- **Región**: no la has indicado.\n- **Responsable**: asumo que eres tú (ivan.seoane@atlantica.example), ¿confirmas?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 198.6,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"GPU máquina dev centro de coste etiquetas\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"GPU g5.xlarge instancias GPU\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › vm_linux · v1.8.1\nCatálogo de módulos de Terraform aprobados — vm_linux · v1.8.1\n\nMáquina virtual Linux (Ubuntu 24.04) en subred privada, con disco cifrado y agente de monitorización.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Sigue la convención `atl-<proyecto>-<entorno>-<recurso>` |\n| `tipo_instancia` | string | Sí | Uno de los tipos permitidos por la política |\n| `subred_id` | string | Sí | Salida `subredes_privadas` de `red_base` |\n| `disco_gb` | number | No | Por defecto 50 |\n\nCoste estimado por máquina: `t3.micro` 9 €, `t3.small` 18 €, `t3.medium` 36 €, `m6i.large` 85 €, `m6i.xlarge` 170 €."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Antes de validar, necesito aclarar:\n\n- **GPU / g5.xlarge**: la política (06_politica_infraestructura_cloud.md §5) solo permite `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Las instancias con GPU **no están permitidas** y requieren aprobación previa de la Oficina de Arquitectura. ¿Quieres que lo registre como petición pendiente de esa aprobación, o prefieres una instancia estándar?\n- **Región**: no la has indicado.\n- **Responsable**: asumo que eres tú (ivan.seoane@atlantica.example), ¿confirmas?"
+  }
+ ]
+}

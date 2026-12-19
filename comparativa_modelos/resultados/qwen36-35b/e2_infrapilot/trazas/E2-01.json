@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para completar la petición del entorno **pre** para el proyecto **faro**, necesito aclarar algunos detalles según la política de infraestructura:\n\n1.  **Región:** ¿En qué región deseas desplegar los recursos?\n2.  **Base de datos PostgreSQL:**\n    *   ¿Qué **clase** de instancia necesitas? (Consulta el catálogo para ver las opciones disponibles).\n    *   ¿Requieres **Multi-AZ** (alta disponibilidad)?\n    *   ¿Cuántos **días de copia de seguridad** deseas conservar?\n3.  **Etiquetas:** Además del centro de coste (4120), ¿quién será el **responsable** del entorno?\n4.  **Recursos adicionales:** ¿Los dos servidores `t3.medium` son para la API? ¿Necesitas algún balanceador de carga o almacenamiento adicional (S3)?\n\nPor favor, proporciona estos datos para poder validar la petición y generar el Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 8.1,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para completar la petición del entorno **pre** para el proyecto **faro**, necesito aclarar algunos detalles según la política de infraestructura:\n\n1.  **Región:** ¿En qué región deseas desplegar los recursos?\n2.  **Base de datos PostgreSQL:**\n    *   ¿Qué **clase** de instancia necesitas? (Consulta el catálogo para ver las opciones disponibles).\n    *   ¿Requieres **Multi-AZ** (alta disponibilidad)?\n    *   ¿Cuántos **días de copia de seguridad** deseas conservar?\n3.  **Etiquetas:** Además del centro de coste (4120), ¿quién será el **responsable** del entorno?\n4.  **Recursos adicionales:** ¿Los dos servidores `t3.medium` son para la API? ¿Necesitas algún balanceador de carga o almacenamiento adicional (S3)?\n\nPor favor, proporciona estos datos para poder validar la petición y generar el Terraform correspondiente."
+  }
+ ]
+}

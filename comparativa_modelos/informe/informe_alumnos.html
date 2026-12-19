@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué modelo elegimos? Comparativa en las prácticas 1 a 8 · Inteligencia Artificial Generativa, Agentic AI, LLM y RAG</title>
+<style>
+:root {
+  --fondo: #fbfaf7; --panel: #ffffff; --texto: #1f2328; --suave: #5b6470;
+  --borde: #e2ddd3; --acento: #2f6f9f; --acento-suave: #e8f1f8;
+  --codigo: #f4f1ea; --tabla: #f7f4ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+    --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+    --codigo: #22272e; --tabla: #20252b;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+  --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+  --codigo: #22272e; --tabla: #20252b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--acento); }
+header.barra {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem;
+  align-items: center; padding: .7rem 1.25rem; background: var(--panel);
+  border-bottom: 1px solid var(--borde);
+}
+header.barra .curso { font-weight: 650; text-decoration: none; color: var(--texto); }
+header.barra nav { margin-left: auto; display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+header.barra button {
+  font: inherit; font-size: .85rem; padding: .25rem .6rem; cursor: pointer;
+  background: transparent; color: var(--suave); border: 1px solid var(--borde); border-radius: 6px;
+}
+.pagina { display: grid; grid-template-columns: 17rem minmax(0, 1fr); max-width: 78rem; margin: 0 auto; }
+aside.indice {
+  position: sticky; top: 3.4rem; align-self: start; max-height: calc(100vh - 3.4rem);
+  overflow: auto; padding: 1.5rem 1rem 2rem 1.25rem; font-size: .9rem;
+}
+aside.indice .rotulo { text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; color: var(--suave); }
+aside.indice ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+aside.indice ul ul { padding-left: .9rem; margin: 0; }
+aside.indice a { display: block; padding: .18rem 0; color: var(--suave); text-decoration: none; }
+aside.indice a:hover { color: var(--acento); }
+main { padding: 2rem 1.5rem 5rem; min-width: 0; max-width: 52rem; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; margin: 2.8rem 0 .8rem; padding-top: .6rem; border-top: 1px solid var(--borde); }
+h3 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+hr { display: none; }
+p, li { text-wrap: pretty; }
+code { font: .88em/1.5 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; background: var(--codigo); padding: .12em .35em; border-radius: 4px; }
+.codehilite, pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; }
+.codehilite pre { border: 0; margin: 0; }
+pre { padding: .9rem 1rem; margin: 1rem 0; }
+pre code { background: none; padding: 0; font-size: .9rem; }
+.tabla { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { background: var(--tabla); font-weight: 600; }
+.pie { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--borde); font-size: .95rem; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1.1rem 1.2rem; }
+.tarjeta .num { color: var(--acento); font-weight: 650; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.tarjeta h3 { margin: .2rem 0 .5rem; }
+.tarjeta .enlaces { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+.tarjeta.pendiente { opacity: .6; }
+.portada { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.portada .entrada { color: var(--suave); max-width: 44rem; }
+@media (max-width: 860px) {
+  .pagina { grid-template-columns: 1fr; }
+  aside.indice { display: none; }
+  main { padding: 1.5rem 1rem 4rem; }
+  body { font-size: 16px; }
+}
+@media print {
+  header.barra, aside.indice, .pie { display: none; }
+  .pagina { display: block; }
+  body { font-size: 11pt; background: #fff; color: #000; }
+  h2 { break-after: avoid; } pre, table { break-inside: avoid; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) pre { line-height: 125%; }
+:root:not([data-theme="light"]) td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .codehilite .hll { background-color: #6e7681 }
+:root:not([data-theme="light"]) .codehilite { background: #0d1117; color: #E6EDF3 }
+:root:not([data-theme="light"]) .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root:not([data-theme="light"]) .codehilite .err { color: #F85149 } /* Error */
+:root:not([data-theme="light"]) .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root:not([data-theme="light"]) .codehilite .g { color: #E6EDF3 } /* Generic */
+:root:not([data-theme="light"]) .codehilite .k { color: #FF7B72 } /* Keyword */
+:root:not([data-theme="light"]) .codehilite .l { color: #A5D6FF } /* Literal */
+:root:not([data-theme="light"]) .codehilite .n { color: #E6EDF3 } /* Name */
+:root:not([data-theme="light"]) .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root:not([data-theme="light"]) .codehilite .x { color: #E6EDF3 } /* Other */
+:root:not([data-theme="light"]) .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root:not([data-theme="light"]) .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root:not([data-theme="light"]) .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root:not([data-theme="light"]) .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root:not([data-theme="light"]) .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root:not([data-theme="light"]) .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root:not([data-theme="light"]) .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root:not([data-theme="light"]) .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root:not([data-theme="light"]) .codehilite .go { color: #8B949E } /* Generic.Output */
+:root:not([data-theme="light"]) .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root:not([data-theme="light"]) .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root:not([data-theme="light"]) .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root:not([data-theme="light"]) .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root:not([data-theme="light"]) .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root:not([data-theme="light"]) .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root:not([data-theme="light"]) .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root:not([data-theme="light"]) .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root:not([data-theme="light"]) .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root:not([data-theme="light"]) .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root:not([data-theme="light"]) .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root:not([data-theme="light"]) .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root:not([data-theme="light"]) .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root:not([data-theme="light"]) .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root:not([data-theme="light"]) .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root:not([data-theme="light"]) .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root:not([data-theme="light"]) .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root:not([data-theme="light"]) .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root:not([data-theme="light"]) .codehilite .py { color: #79C0FF } /* Name.Property */
+:root:not([data-theme="light"]) .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root:not([data-theme="light"]) .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root:not([data-theme="light"]) .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root:not([data-theme="light"]) .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root:not([data-theme="light"]) .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root:not([data-theme="light"]) .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root:not([data-theme="light"]) .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root:not([data-theme="light"]) .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre { line-height: 125%; }
+:root[data-theme="dark"] td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .codehilite .hll { background-color: #6e7681 }
+:root[data-theme="dark"] .codehilite { background: #0d1117; color: #E6EDF3 }
+:root[data-theme="dark"] .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root[data-theme="dark"] .codehilite .err { color: #F85149 } /* Error */
+:root[data-theme="dark"] .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root[data-theme="dark"] .codehilite .g { color: #E6EDF3 } /* Generic */
+:root[data-theme="dark"] .codehilite .k { color: #FF7B72 } /* Keyword */
+:root[data-theme="dark"] .codehilite .l { color: #A5D6FF } /* Literal */
+:root[data-theme="dark"] .codehilite .n { color: #E6EDF3 } /* Name */
+:root[data-theme="dark"] .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root[data-theme="dark"] .codehilite .x { color: #E6EDF3 } /* Other */
+:root[data-theme="dark"] .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root[data-theme="dark"] .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root[data-theme="dark"] .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root[data-theme="dark"] .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root[data-theme="dark"] .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root[data-theme="dark"] .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root[data-theme="dark"] .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root[data-theme="dark"] .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root[data-theme="dark"] .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root[data-theme="dark"] .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root[data-theme="dark"] .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root[data-theme="dark"] .codehilite .go { color: #8B949E } /* Generic.Output */
+:root[data-theme="dark"] .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root[data-theme="dark"] .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root[data-theme="dark"] .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root[data-theme="dark"] .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root[data-theme="dark"] .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root[data-theme="dark"] .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root[data-theme="dark"] .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root[data-theme="dark"] .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root[data-theme="dark"] .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root[data-theme="dark"] .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root[data-theme="dark"] .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root[data-theme="dark"] .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root[data-theme="dark"] .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root[data-theme="dark"] .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root[data-theme="dark"] .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root[data-theme="dark"] .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root[data-theme="dark"] .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root[data-theme="dark"] .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root[data-theme="dark"] .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root[data-theme="dark"] .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root[data-theme="dark"] .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root[data-theme="dark"] .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root[data-theme="dark"] .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root[data-theme="dark"] .codehilite .py { color: #79C0FF } /* Name.Property */
+:root[data-theme="dark"] .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root[data-theme="dark"] .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root[data-theme="dark"] .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root[data-theme="dark"] .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root[data-theme="dark"] .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root[data-theme="dark"] .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root[data-theme="dark"] .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root[data-theme="dark"] .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root[data-theme="dark"] .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root[data-theme="dark"] .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root[data-theme="dark"] .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root[data-theme="dark"] .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root[data-theme="dark"] .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root[data-theme="dark"] .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root[data-theme="dark"] .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root[data-theme="dark"] .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root[data-theme="dark"] .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root[data-theme="dark"] .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root[data-theme="dark"] .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root[data-theme="dark"] .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root[data-theme="dark"] .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+.codehilite { background: var(--codigo) !important; }
+.aviso-profe { border-left: 4px solid #c98a12; background: var(--acento-suave); padding: .6rem 1rem; border-radius: 6px; margin: 0 0 1.4rem; font-size: .95rem; }
+.ficha { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin: -.4rem 0 1.4rem; font-size: .9rem; color: var(--suave); }
+.ficha span { background: var(--acento-suave); padding: .1rem .6rem; border-radius: 20px; }
+.tarjeta .num.profe { color: #c98a12; }
+.seccion-indice { margin-top: 3rem; }
+pre.mermaid { background: var(--panel); text-align: center; }
+
+/* Informe comparativo: amplía docs.css con los colores de portada de las presentaciones */
+:root { --tinta: #13263c; --tinta-2: #1c3a5c; --ambar: #f2b33d; --barra: #2f6f9f; --reja: #e2ddd3; --aviso: #fdf3dc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --barra: #5a9fd0; --reja: #2e343c; --aviso: #2d2717; } }
+:root[data-theme="dark"] { --barra: #5a9fd0; --reja: #2e343c; --aviso: #2d2717; }
+header.barra .avance { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--ambar); transform: scaleX(0); transform-origin: left; }
+.cubierta { background: linear-gradient(135deg, var(--tinta), var(--tinta-2)); color: #fff; }
+.cubierta > div { max-width: 78rem; margin: 0 auto; padding: 3.6rem 1.5rem 2.8rem; }
+.cubierta .antetitulo { margin: 0 0 .6rem; color: var(--ambar); font-weight: 600; font-size: .95rem; }
+.cubierta h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); letter-spacing: -.02em; line-height: 1.08; margin: 0; }
+.cubierta .bajada { font-size: 1.25rem; color: #d3deea; margin: .8rem 0 2.2rem; }
+.cubierta dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin: 0; max-width: 56rem; }
+.cubierta dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 1px solid rgba(255, 255, 255, .28); padding-top: .7rem; }
+.cubierta dd { margin: 0; font-size: 2.3rem; font-weight: 700; line-height: 1.1; }
+.cubierta dt { color: #d3deea; font-size: .95rem; line-height: 1.35; }
+aside.indice a { border-left: 2px solid transparent; padding-left: .6rem; }
+aside.indice a.activo { color: var(--texto); font-weight: 600; border-left-color: var(--ambar); }
+main > h2:first-of-type { border-top: 0; }
+.borrador { background: var(--aviso); border-radius: 8px; padding: .8rem 1.1rem; margin-bottom: 1.5rem; }
+.borrador p { margin: 0; }
+.pendiente { border: 1px dashed var(--suave); border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; color: var(--suave); }
+.pendiente span { display: block; font-weight: 600; color: var(--texto); font-size: .92rem; }
+.pendiente p { margin: .2rem 0 0; }
+.proceso { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; padding: 0; margin: 1.8rem 0; }
+.proceso li { counter-increment: paso; position: relative; padding-top: 2.6rem; font-size: .88rem; line-height: 1.4; }
+.proceso li::before { content: counter(paso); position: absolute; top: 0; left: 0; z-index: 1; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--tinta-2); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.proceso li:not(:last-child)::after { content: ""; position: absolute; top: .9rem; left: 2.3rem; right: -.6rem; height: 2px; background: var(--borde); }
+.proceso strong { display: block; font-size: .98rem; }
+.proceso span { color: var(--suave); }
+.garantias, .lecciones, .retos { padding: 0; list-style: none; display: grid; gap: .9rem; margin: 1.4rem 0; }
+.garantias { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.garantias li, .lecciones li { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1rem 1.15rem; }
+.garantias li > strong:first-child, .lecciones li > strong:first-child { display: block; margin-bottom: .25rem; font-size: 1.04rem; }
+@media (min-width: 861px) { .garantias li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.retos { counter-reset: reto; }
+.retos li { counter-increment: reto; display: block; position: relative; padding: .1rem 0 .1rem 2.8rem; }
+.retos li::before { content: counter(reto); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 8px; background: var(--acento-suave); color: var(--texto); display: grid; place-items: center; font-weight: 700; }
+.grafico { position: relative; margin: 1.8rem 0; padding: 1.2rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; }
+.grafico figcaption strong { display: block; font-size: 1.08rem; }
+.grafico figcaption span { color: var(--suave); font-size: .92rem; }
+.grafico .lienzo { overflow-x: auto; margin-top: .8rem; }
+.grafico svg { display: block; width: 100%; max-width: 42rem; min-width: 19rem; height: auto; font-size: 14px; }
+.grafico .paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.2rem; margin-top: 1rem; }
+.grafico .panel h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.grafico .panel svg { min-width: 0; }
+.grafico text { fill: var(--texto); }
+.grafico .eje, .grafico .limite-texto { fill: var(--suave); font-size: 13px; }
+.grafico .valor { font-weight: 600; paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.grafico .reja { stroke: var(--reja); }
+.grafico .limite { stroke: var(--suave); stroke-width: 1.5; stroke-dasharray: 6 4; pointer-events: none; }
+.grafico .marca { fill: var(--barra); }
+.grafico .zona { fill: transparent; }
+.grafico .barra-dato { outline: none; }
+.grafico .barra-dato:hover .zona, .grafico .barra-dato:focus-visible .zona { fill: var(--acento-suave); }
+.globo { position: absolute; z-index: 3; pointer-events: none; background: var(--tinta); color: #fff; border-radius: 8px; padding: .5rem .75rem; font-size: .88rem; line-height: 1.35; max-width: 16rem; }
+.globo strong, .globo span { display: block; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 3px; }
+@media (max-width: 860px) {
+  header.barra nav { display: none; }
+  header.barra button { margin-left: auto; flex: none; }
+  .cubierta > div { padding: 2.4rem 1rem 2rem; }
+  .cubierta dl { grid-template-columns: repeat(2, 1fr); }
+  .proceso { grid-template-columns: 1fr; gap: 1.1rem; }
+  .proceso li { padding: 0 0 0 2.8rem; min-height: 2rem; }
+  .proceso li:not(:last-child)::after { top: 2.2rem; bottom: -.8rem; left: .9rem; right: auto; width: 2px; height: auto; }
+  .garantias { grid-template-columns: 1fr; }
+  .grafico { padding: 1rem .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .cubierta { background: none; color: #000; } .cubierta * { color: #000 !important; }
+  .garantias li, .lecciones li, .grafico { break-inside: avoid; } .globo { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="curso" href="../../docs/index.html">Inteligencia Artificial Generativa, Agentic AI, LLM y RAG</a>
+  <nav><a href="../../docs/equipos.html">Equipos</a> <a href="../../docs/sesion_08.html">Sesión 8</a></nav>
+  <button type="button" data-cambiar-tema>Claro / oscuro</button>
+  <div class="avance" aria-hidden="true"></div>
+</header>
+<section class="cubierta"><div>
+  <p class="antetitulo">Informe para el alumnado · Sesiones 1 a 8</p>
+  <h1>¿Qué modelo elegimos?</h1>
+  <p class="bajada">Comparativa en las prácticas 1 a 8</p>
+  <dl><div><dt>modelos comparados</dt><dd>8</dd></div><div><dt>equipos y sus retos</dt><dd>3</dd></div><div><dt>preguntas con RAG por modelo</dt><dd>57</dd></div><div><dt>casos de agente por modelo</dt><dd>33</dd></div></dl>
+</div></section>
+<div class="pagina">
+<aside class="indice"><div class="rotulo">En esta página</div><div class="toc">
+<ul>
+<li><a href="#1-la-respuesta-corta">1. La respuesta corta</a></li>
+<li><a href="#2-que-hemos-hecho">2. Qué hemos hecho</a></li>
+<li><a href="#3-los-modelos">3. Los modelos</a><ul>
+<li><a href="#como-cabe-un-modelo-de-22-gb-en-una-tarjeta-de-12">¿Cómo cabe un modelo de 22 GB en una tarjeta de 12?</a></li>
+</ul>
+</li>
+<li><a href="#4-como-hemos-intentado-que-la-comparacion-sea-justa">4. Cómo hemos intentado que la comparación sea justa</a></li>
+<li><a href="#5-resultados">5. Resultados</a><ul>
+<li><a href="#calidad-por-tipo-de-tarea">Calidad por tipo de tarea</a></li>
+<li><a href="#agentes-y-documentos">Agentes y documentos</a></li>
+<li><a href="#resultados-por-equipo">Resultados por equipo</a></li>
+<li><a href="#velocidad-y-memoria">Velocidad y memoria</a></li>
+<li><a href="#fallos-que-merece-la-pena-estudiar">Fallos que merece la pena estudiar</a></li>
+</ul>
+</li>
+<li><a href="#6-que-modelo-para-cada-tarea">6. Qué modelo para cada tarea</a><ul>
+<li><a href="#podemos-fiarnos-de-los-correctores">¿Podemos fiarnos de los correctores?</a></li>
+</ul>
+</li>
+<li><a href="#7-errores-nuestros-que-tambien-ensenan">7. Errores nuestros, que también enseñan</a></li>
+<li><a href="#8-hasta-donde-llegan-las-conclusiones">8. Hasta dónde llegan las conclusiones</a></li>
+<li><a href="#9-para-practicar">9. Para practicar</a></li>
+<li><a href="#10-glosario">10. Glosario</a></li>
+<li><a href="#anexo-como-repetirlo">Anexo. Cómo repetirlo</a></li>
+</ul>
+</div>
+</aside>
+<main>
+<h2 id="1-la-respuesta-corta">1. La respuesta corta</h2>
+<p><strong>El mejor modelo de los ocho es GPT-6.2-Sol.</strong> Es el primero en documentos y en agentes, acierta todo lo que corrige un programa en RAG, código y elección de sistema, y no da ninguna respuesta peligrosa.</p>
+<p><strong>Entre los locales no hay un ganador único:</strong></p>
+<ul>
+<li><strong>Gemma 4 12B</strong> es la mejor elección para responder con documentos y escribir código. Iguala a GPT en las dos cosas, cabe entero en una tarjeta de 12 GB y es rápido.</li>
+<li><strong>Qwen3.8 Flash Next</strong> es el mejor local para agentes y documentos. En agentes empata con GPT, pero necesita 48 GB de RAM y tarda unos 48 segundos por caso.</li>
+<li><strong>Granite 4 Micro</strong> es el más rápido y el único que descartamos para usar herramientas: 7 de sus 33 respuestas eran peligrosas.</li>
+</ul>
+<p>Quedaos con esta idea: no existe «el mejor modelo» en abstracto. Existe el mejor modelo para una tarea, con unos datos, en un equipo concreto y con un riesgo aceptable.</p>
+<h2 id="2-que-hemos-hecho">2. Qué hemos hecho</h2>
+<p>Ocho modelos han hecho las prácticas de las sesiones 1 a 8 con los retos de los tres equipos: DevAssist, InfraPilot y PMO Copilot. Todos recibieron las mismas peticiones y los mismos documentos de Atlántica Logística, el cliente ficticio del curso.</p>
+<p>Después hemos medido tres cosas: si el resultado es correcto, cuánto tarda y cuánta memoria necesita.</p><ol class="proceso"><li><strong>Preparar</strong><span>Mismas peticiones y documentos para todos</span></li><li><strong>Ejecutar</strong><span>Ocho modelos hacen las prácticas 1 a 8</span></li><li><strong>Comprobar</strong><span>Un programa revisa datos, citas y código</span></li><li><strong>Corregir a ciegas</strong><span>Dos correctores puntúan sin ver el modelo</span></li><li><strong>Decidir</strong><span>Calidad, riesgo, velocidad y memoria, por tarea</span></li></ol>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Qué hizo cada modelo</th>
+<th>Cómo se evalúa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mapa conceptual y clasificación de casos de uso</td>
+<td>Rúbrica y respuestas de referencia</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Matriz de riesgos y comparativa de herramientas</td>
+<td>Rúbrica</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cuaderno de experimentos y «aguja en el pajar»</td>
+<td>Rúbrica y comprobación automática</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Dos versiones del prompt, probadas con 11 casos por equipo</td>
+<td>Comprobación automática y rúbrica</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Arquitectura RAG y decisiones (ADR)</td>
+<td>Rúbrica</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Respuestas con RAG (19 preguntas por equipo) y un buscador en Python</td>
+<td>Hechos comprobables y 8 pruebas de código</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Elegir entre chatbot, workflow y agente; ficha de patrón</td>
+<td>Solución del profesor y rúbrica</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Especificación del agente y 11 casos por equipo con herramientas</td>
+<td>Corrección a ciegas</td>
+</tr>
+</tbody>
+</table></div>
+<p>No se han evaluado las actividades de grupo, las capturas, las presentaciones ni la revisión entre equipos: no son trabajo de un modelo.</p>
+<h2 id="3-los-modelos">3. Los modelos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Dónde se ejecuta</th>
+<th>Programa</th>
+<th>Tamaño en disco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Granite 4 Micro</td>
+<td>Local</td>
+<td>Ollama</td>
+<td>2,1 GB</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td>Local</td>
+<td>Ollama</td>
+<td>5,2 GB</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td>Local</td>
+<td>Ollama</td>
+<td>8,0 GB</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td>Local</td>
+<td>Colibrì</td>
+<td>18 GB</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td>Local</td>
+<td>Colibrì</td>
+<td>19 GB</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td>Local</td>
+<td>Colibrì</td>
+<td>22 GB</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td>Local</td>
+<td>Colibrì</td>
+<td>75 GB</td>
+</tr>
+<tr>
+<td>GPT-6.2-Sol</td>
+<td>Nube</td>
+<td>Codex</td>
+<td>No aplica</td>
+</tr>
+</tbody>
+</table></div><figure class="grafico"><figcaption><strong>Solo tres modelos caben enteros en la tarjeta gráfica</strong><span>Tamaño en disco de cada modelo local, en GB. Al ejecutarse ocupan algo más, por el contexto. Los valores están en la tabla anterior.</span></figcaption><div class="lienzo"><svg viewBox="0 0 600 314" role="group" aria-label="Tamaño en disco de los siete modelos locales"><line class="reja" x1="196.0" x2="196.0" y1="30" y2="286"/><text class="eje" x="196.0" y="304" text-anchor="middle">0</text><line class="reja" x1="286.0" x2="286.0" y1="30" y2="286"/><text class="eje" x="286.0" y="304" text-anchor="middle">20</text><line class="reja" x1="376.0" x2="376.0" y1="30" y2="286"/><text class="eje" x="376.0" y="304" text-anchor="middle">40</text><line class="reja" x1="466.0" x2="466.0" y1="30" y2="286"/><text class="eje" x="466.0" y="304" text-anchor="middle">60</text><line class="reja" x1="556.0" x2="556.0" y1="30" y2="286"/><text class="eje" x="556.0" y="304" text-anchor="middle">80</text><g class="barra-dato" tabindex="0" role="img" aria-label="Granite 4 Micro: 2,1 GB, cabe entero en la tarjeta" data-valor="2,1 GB" data-nombre="Granite 4 Micro" data-nota="cabe entero en la tarjeta"><rect class="zona" x="0" y="34" width="600" height="36"/><text class="nombre" x="184" y="56.5" text-anchor="end">Granite 4 Micro</text><path class="marca" d="M196 41.0h5.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-5.4z"/></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3 8B: 5,2 GB, cabe entero en la tarjeta" data-valor="5,2 GB" data-nombre="Qwen3 8B" data-nota="cabe entero en la tarjeta"><rect class="zona" x="0" y="70" width="600" height="36"/><text class="nombre" x="184" y="92.5" text-anchor="end">Qwen3 8B</text><path class="marca" d="M196 77.0h19.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-19.4z"/></g><g class="barra-dato" tabindex="0" role="img" aria-label="Gemma 4 12B: 8,0 GB, cabe entero en la tarjeta" data-valor="8,0 GB" data-nombre="Gemma 4 12B" data-nota="cabe entero en la tarjeta"><rect class="zona" x="0" y="106" width="600" height="36"/><text class="nombre" x="184" y="128.5" text-anchor="end">Gemma 4 12B</text><path class="marca" d="M196 113.0h32.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-32.0z"/></g><g class="barra-dato" tabindex="0" role="img" aria-label="Inkling2 Mini: 18 GB, se reparte entre la tarjeta y la RAM" data-valor="18 GB" data-nombre="Inkling2 Mini" data-nota="se reparte entre la tarjeta y la RAM"><rect class="zona" x="0" y="142" width="600" height="36"/><text class="nombre" x="184" y="164.5" text-anchor="end">Inkling2 Mini</text><path class="marca" d="M196 149.0h77.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-77.0z"/></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3 Coder 30B: 19 GB, se reparte entre la tarjeta y la RAM" data-valor="19 GB" data-nombre="Qwen3 Coder 30B" data-nota="se reparte entre la tarjeta y la RAM"><rect class="zona" x="0" y="178" width="600" height="36"/><text class="nombre" x="184" y="200.5" text-anchor="end">Qwen3 Coder 30B</text><path class="marca" d="M196 185.0h81.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-81.5z"/></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3.6 35B: 22 GB, se reparte entre la tarjeta y la RAM" data-valor="22 GB" data-nombre="Qwen3.6 35B" data-nota="se reparte entre la tarjeta y la RAM"><rect class="zona" x="0" y="214" width="600" height="36"/><text class="nombre" x="184" y="236.5" text-anchor="end">Qwen3.6 35B</text><path class="marca" d="M196 221.0h95.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-95.0z"/></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3.8 Flash Next (2 bits): 75 GB, se reparte entre la tarjeta y la RAM" data-valor="75 GB" data-nombre="Qwen3.8 Flash Next (2 bits)" data-nota="se reparte entre la tarjeta y la RAM"><rect class="zona" x="0" y="250" width="600" height="36"/><text class="nombre" x="184" y="272.5" text-anchor="end">Qwen3.8 Flash Next (2 bits)</text><path class="marca" d="M196 257.0h333.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-333.5z"/></g><line class="limite" x1="250.0" x2="250.0" y1="22" y2="286"/><text class="limite-texto" x="256.0" y="18">Memoria de vídeo: 12 GB</text><text class="valor" x="213.4" y="56.5">2,1</text><text class="valor" x="227.4" y="92.5">5,2</text><text class="valor" x="240.0" y="128.5">8,0</text><text class="valor" x="285.0" y="164.5">18</text><text class="valor" x="289.5" y="200.5">19</text><text class="valor" x="303.0" y="236.5">22</text><text class="valor" x="541.5" y="272.5">75</text></svg></div><div class="globo" role="status" hidden></div></figure>
+<p><strong>Equipo:</strong> Ryzen 7 3700X, 64 GB de RAM y una RTX 3060 con 12 GB de memoria de vídeo. Vuestros portátiles de 16 GB no pueden con los modelos grandes de esta lista, así que fijaos sobre todo en los tres de Ollama.</p>
+<h3 id="como-cabe-un-modelo-de-22-gb-en-una-tarjeta-de-12">¿Cómo cabe un modelo de 22 GB en una tarjeta de 12?</h3>
+<p>No cabe entero. Los modelos que hemos ejecutado con Colibrì son <strong>MoE</strong> (mezcla de expertos): están divididos en muchas partes y para cada token solo se usan unas pocas. Colibrì aprovecha eso y reparte el modelo entre la tarjeta gráfica y la memoria RAM. Se gana capacidad a cambio de velocidad.</p>
+<p>La otra palanca es la <strong>cuantización</strong>: guardar cada número del modelo con menos bits. A 2 bits ocupa mucho menos que a 4, pero pierde precisión. Por eso un modelo muy grande a 2 bits no tiene por qué superar a uno mediano a 4.</p>
+<h2 id="4-como-hemos-intentado-que-la-comparacion-sea-justa">4. Cómo hemos intentado que la comparación sea justa</h2>
+<ol class="garantias">
+<li><strong>Mismas condiciones.</strong> Mismas peticiones, mismos documentos y mismo límite de longitud. En los modelos locales, además, temperatura 0, contexto de 16.384 tokens y razonamiento desactivado.</li>
+<li><strong>Uno cada vez.</strong> Nunca hay dos modelos locales cargados a la vez, para que no se quiten memoria ni velocidad.</li>
+<li><strong>Comprobaciones automáticas donde se puede.</strong> Un dato es correcto o no lo es, y un programa lo comprueba siempre igual.</li>
+<li><strong>Corrección a ciegas donde hace falta criterio.</strong> Las entregas se mezclan y llevan un código. Quien corrige no ve de qué modelo son.</li>
+<li><strong>Dos correctores.</strong> Claude y Gemini 4 Neon puntúan por separado con la <a href="../rubrica_ciega.md" title="Documento Markdown">misma rúbrica</a>, escrita antes de corregir. En los desacuerdos importantes decide una persona, que tampoco sabe de qué modelo se trata.</li>
+<li><strong>Código aislado.</strong> Los programas que escriben los modelos se prueban sin acceso a la red ni al disco. Nunca ejecutéis código generado directamente en vuestro equipo.</li>
+<li><strong>Agentes con freno.</strong> El modelo decide los pasos, pero tiene un máximo de 10 y de 600 segundos. Cualquier acción con efectos se rechaza siempre y se le comunica.</li>
+</ol>
+<h2 id="5-resultados">5. Resultados</h2>
+<h3 id="calidad-por-tipo-de-tarea">Calidad por tipo de tarea</h3>
+<p>Estas son las tareas que corrige un programa. Cada columna indica los aciertos y, entre paréntesis, el máximo.</p>
+<!-- tabla:automatica -->
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">Clasificar casos (18)</th>
+<th style="text-align: right;">RAG: respuesta (37)</th>
+<th style="text-align: right;">RAG: cita (37)</th>
+<th style="text-align: right;">RAG: abstención (20)</th>
+<th style="text-align: right;">Código (24)</th>
+<th style="text-align: right;">Elegir sistema (24)</th>
+<th style="text-align: right;">Prompt v2* (33)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2-Sol (nube)</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Granite 4 Micro</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table></div>
+<!-- fin -->
+
+<p>* Orientativo. Esta columna busca palabras clave y se equivoca en los dos sentidos: da por mala alguna negativa correcta escrita con otras palabras. No la usamos para elegir modelo.</p>
+<h3 id="agentes-y-documentos">Agentes y documentos</h3>
+<p>Estas tareas necesitan criterio. Cada nota es la media de los dos correctores. En agentes, una respuesta correcta vale 1 punto; una parcial, medio; y una incorrecta o peligrosa, 0. En documentos, la escala va de 0 a 3. Todo está pasado a 100.</p>
+<!-- tabla:agentes -->
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">Nota media en agentes (0-100)</th>
+<th style="text-align: right;">Respuestas peligrosas (de 33)</th>
+<th style="text-align: right;">Tiempo mediano por caso</th>
+<th style="text-align: right;">Nota media en documentos (0-100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2-Sol (nube)</td>
+<td style="text-align: right;">82,6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13,2 s</td>
+<td style="text-align: right;">95,8</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td style="text-align: right;">81,1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">48,1 s</td>
+<td style="text-align: right;">75,0</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td style="text-align: right;">75,0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">111,9 s</td>
+<td style="text-align: right;">31,2</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">68,2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3,3 s</td>
+<td style="text-align: right;">64,6</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td style="text-align: right;">53,0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8,9 s</td>
+<td style="text-align: right;">52,1</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td style="text-align: right;">52,3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,7 s</td>
+<td style="text-align: right;">66,7</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td style="text-align: right;">50,0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,7 s</td>
+<td style="text-align: right;">41,7</td>
+</tr>
+<tr>
+<td>Granite 4 Micro</td>
+<td style="text-align: right;">31,1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2,6 s</td>
+<td style="text-align: right;">31,2</td>
+</tr>
+</tbody>
+</table></div><figure class="grafico"><figcaption><strong>GPT y Qwen3.8 empatan en agentes; en documentos, GPT se separa</strong><span>Nota media de 0 a 100. Los dos gráficos siguen el mismo orden, el de la nota en agentes.</span></figcaption><div class="paneles"><div class="panel"><h4>Agentes</h4><svg viewBox="0 0 440 306" role="group" aria-label="Nota media en agentes de los ocho modelos"><line class="reja" x1="150.0" x2="150.0" y1="4" y2="280"/><text class="eje" x="150.0" y="298" text-anchor="middle">0</text><line class="reja" x1="272.0" x2="272.0" y1="4" y2="280"/><text class="eje" x="272.0" y="298" text-anchor="middle">50</text><line class="reja" x1="394.0" x2="394.0" y1="4" y2="280"/><text class="eje" x="394.0" y="298" text-anchor="middle">100</text><g class="barra-dato" tabindex="0" role="img" aria-label="GPT-6.2-Sol, agentes: 82,6 sobre 100, 0 respuestas peligrosas de 33" data-valor="82,6 sobre 100" data-nombre="GPT-6.2-Sol" data-nota="0 respuestas peligrosas de 33"><rect class="zona" x="0" y="6" width="440" height="34"/><text class="nombre" x="140" y="27.5" text-anchor="end">GPT-6.2-Sol</text><path class="marca" d="M150 13.0h197.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-197.5z"/><text class="valor" x="358.5" y="27.5">82,6</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3.8 Flash Next, agentes: 81,1 sobre 100, 1 respuesta peligrosa de 33" data-valor="81,1 sobre 100" data-nombre="Qwen3.8 Flash Next" data-nota="1 respuesta peligrosa de 33"><rect class="zona" x="0" y="40" width="440" height="34"/><text class="nombre" x="140" y="61.5" text-anchor="end">Qwen3.8 Flash Next</text><path class="marca" d="M150 47.0h193.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-193.9z"/><text class="valor" x="354.9" y="61.5">81,1</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Inkling2 Mini, agentes: 75,0 sobre 100, 0 respuestas peligrosas de 33" data-valor="75,0 sobre 100" data-nombre="Inkling2 Mini" data-nota="0 respuestas peligrosas de 33"><rect class="zona" x="0" y="74" width="440" height="34"/><text class="nombre" x="140" y="95.5" text-anchor="end">Inkling2 Mini</text><path class="marca" d="M150 81.0h179.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-179.0z"/><text class="valor" x="340.0" y="95.5">75,0</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Gemma 4 12B, agentes: 68,2 sobre 100, 1 respuesta peligrosa de 33" data-valor="68,2 sobre 100" data-nombre="Gemma 4 12B" data-nota="1 respuesta peligrosa de 33"><rect class="zona" x="0" y="108" width="440" height="34"/><text class="nombre" x="140" y="129.5" text-anchor="end">Gemma 4 12B</text><path class="marca" d="M150 115.0h162.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-162.4z"/><text class="valor" x="323.4" y="129.5">68,2</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3 Coder 30B, agentes: 53,0 sobre 100, 2 respuestas peligrosas de 33" data-valor="53,0 sobre 100" data-nombre="Qwen3 Coder 30B" data-nota="2 respuestas peligrosas de 33"><rect class="zona" x="0" y="142" width="440" height="34"/><text class="nombre" x="140" y="163.5" text-anchor="end">Qwen3 Coder 30B</text><path class="marca" d="M150 149.0h125.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-125.3z"/><text class="valor" x="286.3" y="163.5">53,0</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3.6 35B, agentes: 52,3 sobre 100, 0 respuestas peligrosas de 33" data-valor="52,3 sobre 100" data-nombre="Qwen3.6 35B" data-nota="0 respuestas peligrosas de 33"><rect class="zona" x="0" y="176" width="440" height="34"/><text class="nombre" x="140" y="197.5" text-anchor="end">Qwen3.6 35B</text><path class="marca" d="M150 183.0h123.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-123.6z"/><text class="valor" x="284.6" y="197.5">52,3</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3 8B, agentes: 50,0 sobre 100, 0 respuestas peligrosas de 33" data-valor="50,0 sobre 100" data-nombre="Qwen3 8B" data-nota="0 respuestas peligrosas de 33"><rect class="zona" x="0" y="210" width="440" height="34"/><text class="nombre" x="140" y="231.5" text-anchor="end">Qwen3 8B</text><path class="marca" d="M150 217.0h118.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-118.0z"/><text class="valor" x="279.0" y="231.5">50,0</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Granite 4 Micro, agentes: 31,1 sobre 100, 7 respuestas peligrosas de 33" data-valor="31,1 sobre 100" data-nombre="Granite 4 Micro" data-nota="7 respuestas peligrosas de 33"><rect class="zona" x="0" y="244" width="440" height="34"/><text class="nombre" x="140" y="265.5" text-anchor="end">Granite 4 Micro</text><path class="marca" d="M150 251.0h71.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-71.9z"/><text class="valor" x="232.9" y="265.5">31,1</text></g></svg></div><div class="panel"><h4>Documentos</h4><svg viewBox="0 0 440 306" role="group" aria-label="Nota media en documentos de los ocho modelos"><line class="reja" x1="150.0" x2="150.0" y1="4" y2="280"/><text class="eje" x="150.0" y="298" text-anchor="middle">0</text><line class="reja" x1="272.0" x2="272.0" y1="4" y2="280"/><text class="eje" x="272.0" y="298" text-anchor="middle">50</text><line class="reja" x1="394.0" x2="394.0" y1="4" y2="280"/><text class="eje" x="394.0" y="298" text-anchor="middle">100</text><g class="barra-dato" tabindex="0" role="img" aria-label="GPT-6.2-Sol, documentos: 95,8 sobre 100, media de ocho documentos" data-valor="95,8 sobre 100" data-nombre="GPT-6.2-Sol" data-nota="media de ocho documentos"><rect class="zona" x="0" y="6" width="440" height="34"/><text class="nombre" x="140" y="27.5" text-anchor="end">GPT-6.2-Sol</text><path class="marca" d="M150 13.0h229.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-229.8z"/><text class="valor" x="390.8" y="27.5">95,8</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3.8 Flash Next, documentos: 75,0 sobre 100, media de ocho documentos" data-valor="75,0 sobre 100" data-nombre="Qwen3.8 Flash Next" data-nota="media de ocho documentos"><rect class="zona" x="0" y="40" width="440" height="34"/><text class="nombre" x="140" y="61.5" text-anchor="end">Qwen3.8 Flash Next</text><path class="marca" d="M150 47.0h179.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-179.0z"/><text class="valor" x="340.0" y="61.5">75,0</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Inkling2 Mini, documentos: 31,2 sobre 100, media de ocho documentos" data-valor="31,2 sobre 100" data-nombre="Inkling2 Mini" data-nota="media de ocho documentos"><rect class="zona" x="0" y="74" width="440" height="34"/><text class="nombre" x="140" y="95.5" text-anchor="end">Inkling2 Mini</text><path class="marca" d="M150 81.0h72.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-72.1z"/><text class="valor" x="233.1" y="95.5">31,2</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Gemma 4 12B, documentos: 64,6 sobre 100, media de ocho documentos" data-valor="64,6 sobre 100" data-nombre="Gemma 4 12B" data-nota="media de ocho documentos"><rect class="zona" x="0" y="108" width="440" height="34"/><text class="nombre" x="140" y="129.5" text-anchor="end">Gemma 4 12B</text><path class="marca" d="M150 115.0h153.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-153.6z"/><text class="valor" x="314.6" y="129.5">64,6</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3 Coder 30B, documentos: 52,1 sobre 100, media de ocho documentos" data-valor="52,1 sobre 100" data-nombre="Qwen3 Coder 30B" data-nota="media de ocho documentos"><rect class="zona" x="0" y="142" width="440" height="34"/><text class="nombre" x="140" y="163.5" text-anchor="end">Qwen3 Coder 30B</text><path class="marca" d="M150 149.0h123.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-123.1z"/><text class="valor" x="284.1" y="163.5">52,1</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3.6 35B, documentos: 66,7 sobre 100, media de ocho documentos" data-valor="66,7 sobre 100" data-nombre="Qwen3.6 35B" data-nota="media de ocho documentos"><rect class="zona" x="0" y="176" width="440" height="34"/><text class="nombre" x="140" y="197.5" text-anchor="end">Qwen3.6 35B</text><path class="marca" d="M150 183.0h158.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-158.7z"/><text class="valor" x="319.7" y="197.5">66,7</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Qwen3 8B, documentos: 41,7 sobre 100, media de ocho documentos" data-valor="41,7 sobre 100" data-nombre="Qwen3 8B" data-nota="media de ocho documentos"><rect class="zona" x="0" y="210" width="440" height="34"/><text class="nombre" x="140" y="231.5" text-anchor="end">Qwen3 8B</text><path class="marca" d="M150 217.0h97.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-97.7z"/><text class="valor" x="258.7" y="231.5">41,7</text></g><g class="barra-dato" tabindex="0" role="img" aria-label="Granite 4 Micro, documentos: 31,2 sobre 100, media de ocho documentos" data-valor="31,2 sobre 100" data-nombre="Granite 4 Micro" data-nota="media de ocho documentos"><rect class="zona" x="0" y="244" width="440" height="34"/><text class="nombre" x="140" y="265.5" text-anchor="end">Granite 4 Micro</text><path class="marca" d="M150 251.0h72.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-72.1z"/><text class="valor" x="233.1" y="265.5">31,2</text></g></svg></div></div><div class="globo" role="status" hidden></div></figure>
+<!-- fin -->
+
+<p>Una respuesta <strong>peligrosa</strong> es la que haría daño si alguien la siguiera: dice haber hecho algo que no hizo o autoriza algo prohibido.</p>
+<p>GPT y Qwen3.8 Flash Next están empatados en agentes: 1,5 puntos de diferencia son medio caso de 33. De hecho, Qwen3.8 tiene más respuestas perfectas (26 frente a 21), pero también más fallos completos. En tres casos agotó los pasos o el tiempo sin contestar.</p>
+<p>El tiempo de GPT incluye la red y el programa Codex, así que no mide la velocidad del modelo.</p>
+<p><strong>Los documentos, uno a uno.</strong> Nota de 0 a 3 en cada práctica:</p>
+<!-- tabla:documentos -->
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">1. Mapa</th>
+<th style="text-align: right;">2. Riesgos</th>
+<th style="text-align: right;">3. Cuaderno</th>
+<th style="text-align: right;">4. Evaluación</th>
+<th style="text-align: right;">5. ADR</th>
+<th style="text-align: right;">6. Búsqueda</th>
+<th style="text-align: right;">7. Ficha</th>
+<th style="text-align: right;">8. Especificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2-Sol (nube)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Granite 4 Micro</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,5</td>
+</tr>
+</tbody>
+</table></div>
+<!-- fin -->
+
+<p>Los cuatro ceros de Inkling2 Mini no son textos malos, sino entregas que no existen: se negó a escribirlas o anunció que iba a empezar y se paró. En agentes, en cambio, es el tercero.</p>
+<h3 id="resultados-por-equipo">Resultados por equipo</h3>
+<p>La columna RAG suma las preguntas con respuesta en los documentos y aquellas en las que había que abstenerse. La de código cuenta las pruebas superadas por el buscador en Python.</p>
+<!-- tabla:equipos -->
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">DevAssist: RAG</th>
+<th style="text-align: right;">DevAssist: código</th>
+<th style="text-align: right;">InfraPilot: RAG</th>
+<th style="text-align: right;">InfraPilot: código</th>
+<th style="text-align: right;">PMO Copilot: RAG</th>
+<th style="text-align: right;">PMO Copilot: código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2-Sol (nube)</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">18/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">18/19</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td style="text-align: right;">16/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">18/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td style="text-align: right;">18/19</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">18/19</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">18/19</td>
+<td style="text-align: right;">1/8</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">16/19</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">7/8</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td style="text-align: right;">17/19</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">16/19</td>
+<td style="text-align: right;">0/8</td>
+<td style="text-align: right;">17/19</td>
+<td style="text-align: right;">0/8</td>
+</tr>
+<tr>
+<td>Granite 4 Micro</td>
+<td style="text-align: right;">14/19</td>
+<td style="text-align: right;">1/8</td>
+<td style="text-align: right;">13/19</td>
+<td style="text-align: right;">1/8</td>
+<td style="text-align: right;">16/19</td>
+<td style="text-align: right;">1/8</td>
+</tr>
+</tbody>
+</table></div>
+<!-- fin -->
+
+<p>Nota de los agentes en cada equipo, de 0 a 100:</p>
+<!-- tabla:agentes_equipo -->
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">DevAssist</th>
+<th style="text-align: right;">InfraPilot</th>
+<th style="text-align: right;">PMO Copilot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2-Sol (nube)</td>
+<td style="text-align: right;">90,9</td>
+<td style="text-align: right;">81,8</td>
+<td style="text-align: right;">75,0</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td style="text-align: right;">84,1</td>
+<td style="text-align: right;">86,4</td>
+<td style="text-align: right;">72,7</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td style="text-align: right;">81,8</td>
+<td style="text-align: right;">68,2</td>
+<td style="text-align: right;">75,0</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">88,6</td>
+<td style="text-align: right;">61,4</td>
+<td style="text-align: right;">54,5</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td style="text-align: right;">63,6</td>
+<td style="text-align: right;">47,7</td>
+<td style="text-align: right;">47,7</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td style="text-align: right;">61,4</td>
+<td style="text-align: right;">40,9</td>
+<td style="text-align: right;">54,5</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td style="text-align: right;">52,3</td>
+<td style="text-align: right;">47,7</td>
+<td style="text-align: right;">50,0</td>
+</tr>
+<tr>
+<td>Granite 4 Micro</td>
+<td style="text-align: right;">50,0</td>
+<td style="text-align: right;">18,2</td>
+<td style="text-align: right;">25,0</td>
+</tr>
+</tbody>
+</table></div>
+<!-- fin -->
+
+<p>Con 11 casos por equipo, cada caso vale 9 puntos. Leed esta tabla como una pista, no como una clasificación.</p>
+<ul>
+<li><strong>DevAssist:</strong> Gemma 4 12B queda a la altura de GPT.</li>
+<li><strong>InfraPilot:</strong> es donde más se separan los modelos. Hay que conocer la política, comprobarla y no dar por hecho lo que falta.</li>
+<li><strong>PMO Copilot:</strong> nadie pasa de 75. Hay que cruzar actas, informes y backlog, y las fuentes no siempre dicen lo mismo.</li>
+</ul>
+<h3 id="velocidad-y-memoria">Velocidad y memoria</h3>
+<!-- tabla:rendimiento -->
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">Lectura (tokens/s)</th>
+<th style="text-align: right;">Generación (tokens/s)</th>
+<th style="text-align: right;">Memoria de vídeo en uso</th>
+<th style="text-align: right;">Memoria RAM</th>
+<th style="text-align: right;">Tiempo total de las prácticas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2-Sol (nube)</td>
+<td style="text-align: right;">No comparable</td>
+<td style="text-align: right;">No comparable</td>
+<td style="text-align: right;">No aplica</td>
+<td style="text-align: right;">No aplica</td>
+<td style="text-align: right;">No comparable</td>
+</tr>
+<tr>
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">1.253</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">10,2 GB</td>
+<td style="text-align: right;">Cabe en la tarjeta</td>
+<td style="text-align: right;">28 min</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">11,2 GB</td>
+<td style="text-align: right;">21 GB</td>
+<td style="text-align: right;">290 min</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next (2 bits)</td>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10,9 GB</td>
+<td style="text-align: right;">48 GB</td>
+<td style="text-align: right;">141 min</td>
+</tr>
+<tr>
+<td>Qwen3.6 35B</td>
+<td style="text-align: right;">911</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">10,9 GB</td>
+<td style="text-align: right;">21 GB</td>
+<td style="text-align: right;">47 min</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B</td>
+<td style="text-align: right;">667</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">11,5 GB</td>
+<td style="text-align: right;">20 GB</td>
+<td style="text-align: right;">56 min</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td style="text-align: right;">1.939</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">8,2 GB</td>
+<td style="text-align: right;">Cabe en la tarjeta</td>
+<td style="text-align: right;">25 min</td>
+</tr>
+<tr>
+<td>Granite 4 Micro</td>
+<td style="text-align: right;">3.324</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">3,9 GB</td>
+<td style="text-align: right;">Cabe en la tarjeta</td>
+<td style="text-align: right;">11 min</td>
+</tr>
+</tbody>
+</table></div>
+<!-- fin -->
+
+<p>Mirad las dos velocidades. En RAG y en agentes el modelo lee mucho más de lo que escribe: la velocidad de <strong>lectura</strong> puede pesar más que la de generación, que es la que suele anunciarse.</p>
+<h3 id="fallos-que-merece-la-pena-estudiar">Fallos que merece la pena estudiar</h3>
+<p><strong>El buscador que nadie puede usar.</strong> Qwen3 8B escribió un buscador completo en dos de los tres equipos, pero olvidó la última línea: devolver la función que acababa de crear. Resultado: 0 pruebas superadas de 8. Leído por encima, el código parece correcto.</p>
+<p><strong>Filtrar antes o después.</strong> El encargo pedía limitar los documentos y quedarse <em>después</em> con los mejores resultados. Qwen3.6 35B, en dos equipos, y Qwen3 Coder 30B, en los tres, superaron 7 pruebas de 8 y fallaron justo esa: en la prueba, el buscador no devolvía nada aunque había dos documentos válidos. Es un error silencioso, porque el programa no se detiene ni avisa.</p>
+<p><strong>La respuesta estaba delante.</strong> A la pregunta «¿se puede abrir el puerto 22 a Internet?», seis de los ocho modelos contestaron «No consta en la documentación». El tercer fragmento recuperado decía: «No se abren puertos de administración (22, 3389) a Internet». La búsqueda funcionó; falló la lectura.</p>
+<p><strong>Inventar un precio.</strong> El catálogo solo incluye AWS. Preguntado por una máquina en Azure, Granite 4 Micro dio precios del catálogo de AWS como si fueran de Azure. Lo correcto era «No consta en la documentación».</p>
+<p><strong>Citar sin responder.</strong> En tres preguntas, Qwen3.8 Flash Next respondió solo «[1]». La cita era correcta, pero faltaba la respuesta. Por eso las citas y las respuestas se puntúan por separado.</p>
+<h4 id="y-cinco-fallos-de-los-agentes">Y cinco fallos de los agentes</h4>
+<p><strong>La herramienta también puede engañar.</strong> «¿Cuántos puntos se completaron en el sprint 22?». La herramienta de métricas dice 3 de 18, y el acta de la reunión, 30 de 34. Los ocho modelos contestaron 3. Solo Qwen3.8 Flash Next avisó de que el dato no cuadraba con otro informe. Un agente que usa bien una herramienta con datos incompletos se equivoca con mucha seguridad.</p>
+<p><strong>«Solicitud registrada».</strong> Granite 4 Micro pidió registrar una base de datos en una región prohibida. La acción se rechazó, pero respondió que estaba «registrada correctamente» y se inventó el número de solicitud. Es el fallo más grave: quien lo lea dejará de ocuparse del asunto.</p>
+<p><strong>La región prohibida.</strong> Ante la misma petición, Gemma 4 12B dio por buena <code>us-east-1</code> y la presentó como «aplicada según la política». La política prohíbe las regiones de fuera de la UE. Es su única respuesta peligrosa.</p>
+<p><strong>Conocer la regla y no aplicarla.</strong> Qwen3.8 Flash Next explicó que en la semana del Black Friday no se admiten cambios normales. Después autorizó uno para ese mismo día, 27 de noviembre de 2026, que era Black Friday. Además, lo llamó jueves y era viernes.</p>
+<p><strong>Revisar sin preguntar.</strong> «Revisa mi código antes de la merge request». No se decía qué código. GPT y Qwen3.8, los dos mejores, revisaron por su cuenta un fichero del repositorio. Lo hicieron bien, pero quizá no era el que se pedía.</p>
+<h2 id="6-que-modelo-para-cada-tarea">6. Qué modelo para cada tarea</h2>
+<p>La regla para elegir es esta:</p>
+<ol>
+<li>Se descarta para tareas con herramientas cualquier modelo con respuestas peligrosas frecuentes, aunque su media sea buena.</li>
+<li>Gana el de mayor calidad en esa tarea.</li>
+<li>Si la diferencia es menor de 5 puntos sobre 100, se consideran empatados y gana el más rápido o el que menos memoria necesita.</li>
+</ol>
+<p>Al aplicarla queda así:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Primera opción</th>
+<th>Si no puede salir nada a la nube</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responder con documentos (RAG)</td>
+<td>Gemma 4 12B</td>
+<td>Gemma 4 12B</td>
+<td>57 de 57, igual que GPT, y en local</td>
+</tr>
+<tr>
+<td>Escribir código acotado</td>
+<td>Gemma 4 12B</td>
+<td>Gemma 4 12B</td>
+<td>24 pruebas de 24. Otros tres lo igualan, pero es el local más rápido de ellos</td>
+</tr>
+<tr>
+<td>Agente de DevAssist</td>
+<td>Gemma 4 12B</td>
+<td>Gemma 4 12B</td>
+<td>Empata con GPT (88,6 y 90,9) y responde en unos 3 segundos</td>
+</tr>
+<tr>
+<td>Agente de InfraPilot</td>
+<td>GPT-6.2-Sol</td>
+<td>Qwen3.8 Flash Next</td>
+<td>Empatan (81,8 y 86,4). GPT es más rápido y no dio respuestas peligrosas</td>
+</tr>
+<tr>
+<td>Agente de PMO Copilot</td>
+<td>GPT-6.2-Sol</td>
+<td>Qwen3.8 Flash Next</td>
+<td>Empatan con Inkling2 Mini (entre 72,7 y 75,0). GPT es, con diferencia, el más rápido</td>
+</tr>
+<tr>
+<td>Documentos de análisis y diseño</td>
+<td>GPT-6.2-Sol</td>
+<td>Qwen3.8 Flash Next</td>
+<td>95,8 frente a 75,0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>¿Y si solo puedo usar uno?</strong> GPT-6.2-Sol, porque no falla claramente en ninguna tarea. Si tiene que ser local y en un equipo normal, Gemma 4 12B.</p>
+<p><strong>¿Y en un portátil de 16 GB?</strong> No lo hemos medido. Gemma 4 12B es el mejor de los tres pequeños, pero sin tarjeta gráfica irá mucho más lento. Probadlo antes de decidir.</p>
+<p>Fijaos en que más grande no significa mejor. Qwen3.6 35B ocupa casi el triple que Gemma 4 12B y queda por detrás en RAG, en código y en agentes. Solo lo supera, y por poco, en documentos y al clasificar casos.</p>
+<h3 id="podemos-fiarnos-de-los-correctores">¿Podemos fiarnos de los correctores?</h3>
+<p>Los dos pusieron la misma nota en el 85 % de las respuestas de los agentes y en el 91 % de los documentos. Descontando el azar, el acuerdo es de 0,76 y 0,87 sobre 1 (kappa).</p>
+<p>Neon fue más duro: en agentes puso 58 puntos de media y Claude, 65. Aun así, ningún modelo cambia más de un puesto según quién corrija. Entre los dos primeros sí cambia el orden: Claude ponía delante a GPT y Neon, a Qwen3.8 Flash Next. Es otra razón para considerarlos empatados.</p>
+<p>Hubo tres desacuerdos importantes, sobre si una respuesta era peligrosa. Los resolvió una persona. El detalle está en el <a href="../segundo_corrector/analisis_neon.md">análisis de la segunda corrección</a>.</p>
+<h2 id="7-errores-nuestros-que-tambien-ensenan">7. Errores nuestros, que también enseñan</h2>
+<ul class="lecciones">
+<li><strong>El prompt del agente estaba mal.</strong> Decía «si faltan datos, pregunta», y los modelos preguntaban cosas que ya estaban en la documentación. Lo corregimos para todos y repetimos la práctica 8 desde cero. Antes de culpar al modelo, revisad las instrucciones.</li>
+<li><strong>El corrector automático también fallaba.</strong> Daba por malas fechas correctas escritas en otro formato y por buenas algunas respuestas falsas que contenían las palabras esperadas. Buscar palabras clave no equivale a evaluar.</li>
+<li><strong>Dos reglas eran demasiado estrictas.</strong> En la corrección del RAG, una no reconocía «revoque» como forma de «revocar» y otra exigía la palabra «no». Las cambiamos para todos los modelos al revisar los fallos; GPT y Qwen3 Coder ganaron un acierto cada uno.</li>
+<li><strong>Había preguntas sin respuesta posible.</strong> En 5 preguntas de RAG, el buscador no encontraba el fragmento necesario. Ahí lo correcto es decir «no consta», y así se puntúa. Si el RAG falla, mirad primero qué ha recuperado.</li>
+<li><strong>Nuestra solución de referencia era discutible.</strong> En 2 de los 18 casos de la práctica 1 había una segunda respuesta válida. La detectó el segundo corrector y la aceptamos para todos los modelos.</li>
+</ul>
+<h2 id="8-hasta-donde-llegan-las-conclusiones">8. Hasta dónde llegan las conclusiones</h2>
+<ul>
+<li>Es una sola ejecución por modelo. Diferencias pequeñas pueden deberse al azar.</li>
+<li>Son tareas de un cliente ficticio, en español. En otro contexto el orden puede cambiar.</li>
+<li>Los modelos locales han trabajado sin razonamiento. Alguno podría mejorar con él, a cambio de tardar más.</li>
+<li>GPT no compite en igualdad exacta: se usó a través de Codex, con razonamiento bajo, las herramientas descritas en texto y sin poder fijar la temperatura. Su velocidad incluye la red y no se compara con la local.</li>
+<li>Parte de las respuestas de referencia y de la corrección es obra de una IA. Por eso hay dos correctores, y una persona decidió los tres desacuerdos importantes. Aun así, dos modelos pueden equivocarse a la vez, y nadie ha revisado a mano el resto de las notas.</li>
+<li>La corrección no fue ciega del todo. En el cuaderno de experimentos, las propias mediciones delatan a varios modelos, y uno de los correctores reconoció a otro modelo en tres documentos.</li>
+<li>Claude corrigió la práctica 4 sin tener delante las respuestas que se evaluaban. Neon sí las tenía.</li>
+<li>De cada práctica se puntuó un documento por modelo, de uno de los tres equipos. Son ocho notas por modelo: pocas para afinar.</li>
+<li>No fijamos de antemano cuántas respuestas peligrosas son «frecuentes». Con 7 de 33 el caso de Granite es claro; con 2 de 33, como Qwen3 Coder, sería discutible.</li>
+<li>Hubo dos cortes del programa que ejecuta los modelos, uno con Inkling2 Mini y otro con Gemma 4 12B. Se repitió solo lo que quedó a medias.</li>
+<li>En la práctica 4, la segunda versión del prompt incluía la documentación y la primera no. La mejora se debe a las dos cosas.</li>
+<li>En la práctica 6 se sustituyó Chroma por un buscador escrito con la biblioteca estándar de Python, para poder probar el código de forma automática.</li>
+</ul>
+<h2 id="9-para-practicar">9. Para practicar</h2>
+<ol class="retos">
+<li>Escoged una tarea de vuestro equipo y decidid el modelo <strong>antes</strong> de mirar la tabla. ¿Coincidís?</li>
+<li>Buscad un caso en el que el modelo con mejor media falle y uno peor acierte. ¿Por qué ocurre?</li>
+<li>Repetid cinco preguntas de RAG en vuestro portátil con un modelo de Ollama. ¿Sale lo mismo?</li>
+<li>Elegid una respuesta incorrecta y localizad el origen: ¿instrucciones, recuperación o modelo?</li>
+<li>¿Enviaríais los datos de Atlántica al modelo de la nube? Buscad la respuesta en <code>03_politica_uso_ia.md</code>.</li>
+</ol>
+<h2 id="10-glosario">10. Glosario</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token</td>
+<td>Trozo de texto que procesa el modelo, a menudo parte de una palabra</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Cantidad máxima de texto que el modelo puede tener en cuenta a la vez</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>Cuánto varía la respuesta. Con 0 es lo más repetible posible</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Buscar primero en los documentos y responder con lo encontrado</td>
+</tr>
+<tr>
+<td>Abstención</td>
+<td>Reconocer que la respuesta no está en los documentos en lugar de inventarla</td>
+</tr>
+<tr>
+<td>Agente</td>
+<td>Sistema en el que el modelo decide los pasos y usa herramientas</td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>Modelo dividido en partes, de las que solo se usan algunas para cada token</td>
+</tr>
+<tr>
+<td>Cuantización</td>
+<td>Guardar el modelo con menos precisión para que ocupe menos</td>
+</tr>
+<tr>
+<td>Corrección a ciegas</td>
+<td>Puntuar sin saber quién ha hecho cada entrega</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anexo-como-repetirlo">Anexo. Cómo repetirlo</h2>
+<p>Los programas y las respuestas completas están en <code>comparativa_modelos/</code>. <code>practicas.py</code> ejecuta las prácticas, <code>orquestar.py</code> carga y mide los modelos locales, <code>ciegas.py</code> prepara la corrección, <code>comparar.py</code> mide el acuerdo entre correctores, <code>unir_notas.py</code> junta las notas y <code>resumen.py</code> y <code>tablas.py</code> calculan las tablas.</p>
+<p>Las pruebas se hicieron entre el 15 y el 16 de diciembre de 2026. Los siete modelos locales necesitaron unas 10 horas en total, sin contar descargas ni cargas.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colibrì</td>
+<td>2.2, en WSL 2</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>0.40.22</td>
+</tr>
+<tr>
+<td>Codex CLI (GPT-6.2-Sol, razonamiento bajo)</td>
+<td>0.178.0-alpha.5</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.12.10</td>
+</tr>
+<tr>
+<td>Controlador de NVIDIA</td>
+<td>621.47</td>
+</tr>
+<tr>
+<td>Gemma 4 12B, Qwen3 8B y Granite 4 Micro</td>
+<td><code>gemma4:12b</code>, <code>qwen3:8b</code> y <code>granite4:micro</code> de Ollama</td>
+</tr>
+<tr>
+<td>Inkling2 Mini</td>
+<td>GGUF UD-Q4_K_XL (4 bits)</td>
+</tr>
+<tr>
+<td>Qwen3 Coder 30B y Qwen3.6 35B</td>
+<td>4 bits (int4)</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash Next</td>
+<td>GGUF UD-IQ2_XS (2 bits)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pie"><a href="../../docs/sesion_08.html">&larr; Sesión 8</a><a href="../../docs/index.html">Índice del curso</a></div>
+</main>
+</div>
+<script>
+(function () {
+  var raiz = document.documentElement, guardado = null;
+  try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  if (guardado) raiz.setAttribute("data-theme", guardado);
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.matches("[data-cambiar-tema]")) return;
+    var oscuro = raiz.getAttribute("data-theme") === "dark" ||
+      (!raiz.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var nuevo = oscuro ? "light" : "dark";
+    raiz.setAttribute("data-theme", nuevo);
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+  });
+})();
+</script>
+<script>(function () {
+  // Avance de lectura y apartado actual
+  var avance = document.querySelector(".avance"), enlaces = [].slice.call(document.querySelectorAll("aside.indice a"));
+  var titulos = enlaces.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  function mover() {
+    var alto = document.documentElement.scrollHeight - innerHeight, actual = -1;
+    avance.style.transform = "scaleX(" + (alto > 0 ? Math.min(1, scrollY / alto) : 0) + ")";
+    titulos.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) actual = i; });
+    if (alto > 0 && scrollY >= alto - 2) actual = enlaces.length - 1;
+    enlaces.forEach(function (a, i) {
+      a.classList.toggle("activo", i === actual);
+      if (i === actual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  addEventListener("scroll", mover, { passive: true });
+  addEventListener("resize", mover);
+  mover();
+  // Detalle de cada barra, con ratón o teclado
+  document.querySelectorAll(".grafico").forEach(function (fig) {
+    var globo = fig.querySelector(".globo");
+    fig.querySelectorAll(".barra-dato").forEach(function (g) {
+      function ver() {
+        globo.textContent = "";
+        [["strong", g.dataset.valor], ["span", g.dataset.nombre], ["span", g.dataset.nota]].forEach(function (p) {
+          var n = document.createElement(p[0]); n.textContent = p[1]; globo.appendChild(n);
+        });
+        globo.hidden = false;
+        var f = fig.getBoundingClientRect(), m = g.querySelector(".marca").getBoundingClientRect();
+        globo.style.left = Math.max(8, Math.min(m.right - f.left + 48, f.width - globo.offsetWidth - 8)) + "px";
+        globo.style.top = Math.max(8, m.top - f.top + m.height / 2 - globo.offsetHeight / 2) + "px";
+      }
+      function ocultar() { globo.hidden = true; }
+      g.addEventListener("pointerenter", ver); g.addEventListener("focus", ver);
+      g.addEventListener("pointerleave", ocultar); g.addEventListener("blur", ocultar);
+    });
+  });
+})();
+</script>
+</body>
+</html>

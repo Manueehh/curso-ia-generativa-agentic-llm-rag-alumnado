@@ -1,0 +1,56 @@
+[
+ {
+  "modelo": "granite4:micro",
+  "num_ctx": 4096,
+  "memoria_total_gb": 2.51,
+  "en_gpu_gb": 2.51
+ },
+ {
+  "modelo": "granite4:micro",
+  "num_ctx": 8192,
+  "memoria_total_gb": 2.93,
+  "en_gpu_gb": 2.93
+ },
+ {
+  "modelo": "granite4:micro",
+  "num_ctx": 16384,
+  "memoria_total_gb": 3.61,
+  "en_gpu_gb": 3.61
+ },
+ {
+  "modelo": "gemma3:4b",
+  "num_ctx": 4096,
+  "memoria_total_gb": 2.88,
+  "en_gpu_gb": 2.88
+ },
+ {
+  "modelo": "gemma3:4b",
+  "num_ctx": 8192,
+  "memoria_total_gb": 3.04,
+  "en_gpu_gb": 3.04
+ },
+ {
+  "modelo": "gemma3:4b",
+  "num_ctx": 16384,
+  "memoria_total_gb": 3.06,
+  "en_gpu_gb": 3.06
+ },
+ {
+  "modelo": "qwen3:4b",
+  "num_ctx": 4096,
+  "memoria_total_gb": 3.19,
+  "en_gpu_gb": 3.19
+ },
+ {
+  "modelo": "qwen3:4b",
+  "num_ctx": 8192,
+  "memoria_total_gb": 3.89,
+  "en_gpu_gb": 3.89
+ },
+ {
+  "modelo": "qwen3:4b",
+  "num_ctx": 16384,
+  "memoria_total_gb": 5.11,
+  "en_gpu_gb": 5.11
+ }
+]

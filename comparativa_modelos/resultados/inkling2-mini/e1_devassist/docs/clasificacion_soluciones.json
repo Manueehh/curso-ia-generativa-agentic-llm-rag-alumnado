@@ -1,0 +1,10 @@
+[
+  {"n": 1, "sistema": "chatbot_rag", "patron": "recuperar_y_responder", "justificacion": "Consulta puntual a una fuente documental con respuesta directa, sin acciones ni decisiones."},
+  {"n": 2, "sistema": "workflow", "patron": "encadenamiento", "justificacion": "Proceso periódico con pasos fijos y estructura predefinida, sin decisiones abiertas."},
+  {"n": 3, "sistema": "agente", "patron": "agente_con_herramientas", "justificacion": "Investigación abierta que requiere consultar registros, cambios y documentación de forma iterativa."},
+  {"n": 4, "sistema": "workflow", "patron": "enrutador", "justificacion": "Clasificación y reenvío según categorías definidas, sin necesidad de razonamiento abierto."},
+  {"n": 5, "sistema": "agente", "patron": "agente_con_herramientas", "justificacion": "Petición variable que puede requerir validación, política y aprobación humana, con decisiones condicionales."},
+  {"n": 6, "sistema": "workflow", "patron": "prompt_unico", "justificacion": "Tarea única y acotada de traducción, sin recuperación ni decisiones."},
+  {"n": 7, "sistema": "workflow", "patron": "paralelizacion", "justificacion": "Tres revisiones independientes que se combinan, sin necesidad de herramientas ni bucle abierto."},
+  {"n": 8, "sistema": "workflow", "patron": "evaluador_optimizador", "justificacion": "Redacción iterativa con criterio de aceptación explícito hasta cumplir la definición de preparado."}
+]

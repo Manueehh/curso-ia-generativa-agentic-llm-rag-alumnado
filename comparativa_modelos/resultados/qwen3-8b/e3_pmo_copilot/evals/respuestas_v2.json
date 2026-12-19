@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "- El proveedor de telemetría entregó las credenciales el 13 de noviembre, cerrando el riesgo de retraso.  \n- Se aprobó la caché de posiciones para reducir el costo del servicio de mapas, que pasará a costar 220 € al mes.  \n- Nortia adelantó la puesta en marcha piloto a 20 tiendas al 15 de enero de 2027, sin incluir el informe de puntualidad.",
+  "curso": 0.47
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "- **Reclamar el certificado de correo corporativo**  \n  [Responsable: Lucía Prieto] [Fecha: 25/11/2026]  \n\n- **Hablar con el equipo de diseño del portal de empleados**  \n  [Responsable: Lucía Prieto] [Fecha: 26/11/2026]  \n\n- **Fusionar las historias duplicadas sobre el inicio de sesión de las tiendas**  \n  [Responsable: Andrés Couto] [Fecha: 26/11/2026]  \n\n- **Preparar el entorno de pruebas de carga**  \n  [Responsable: Iván Seoane] [Fecha: 28/11/2026]",
+  "curso": 0.75
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "**Historia de usuario:**  \nComo tienda quiero recibir un aviso cuando el camión esté a 30 minutos de su destino, para garantizar que los responsables reciban notificaciones a tiempo y puedan tomar decisiones o acciones necesarias.  \n\n**Valor del cliente:**  \nGarantizar que los responsables reciban notificaciones a tiempo para tomar decisiones o acciones necesarias.  \n\n**Criterios de aceptación:**  \n- Dado un envío a 30 minutos de su destino, cuando se recalcula la hora estimada, entonces la tienda recibe un correo con la hora prevista.  \n- El aviso debe incluir información clara sobre el evento y la fecha programada.",
+  "curso": 0.2
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "Los riesgos que requieren escalar a dirección son los siguientes:\n\n### 1. **Plazo ajustado del piloto por Navidad y congelación de cambios**\n- **Descripción:** La fecha del piloto con 20 tiendas de Nortia está programada para el 15 de enero de 2027, pero coincide con las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Esto limita la capacidad de realizar ajustes o pruebas adicionales.\n- **Impacto:** 4\n- **Probabilidad:** 4\n- **Exposición:** 16\n- **Estado:** Pendiente de decisión\n- **Fuente:** Acta de reunión del 24/11/2026 - Punto 4\n\n### 2. **Riesgo de retraso en la entrega de credenciales del proveedor de telemetría**\n- **Descripción:** El proveedor de telemetría no entregó las credenciales del entorno de pruebas antes del 14 de noviembre, lo que retrasó la integración con el GPS de los camiones frigoríficos.\n- **Impacto:** 4\n- **Probabilidad:** 3\n- **Exposición:** 12\n- **Estado:** Cerrado\n- **Fuente:** Acta de reunión del 3/11/2026 - Punto 4\n\n### 3. **Ausencia de la única diseñadora durante dos semanas antes de la congelación**\n- **Descripción:** Nerea Galdós, la única diseñadora, se ausentará del 9 al 20 de diciembre, lo que podría afectar el diseño de las pantallas de errores y la capacidad de cumplir con los plazos.\n- **Impacto:** 3\n- **Probabilidad:** 5\n- **Exposición:** 15\n- **Estado:** Pendiente de decisión\n- **Fuente:** Acta de reunión del 24/11/2026 - Punto 4\n\n### 4. **Riesgo de superar el límite de peticiones al servicio de mapas**\n- **Descripción:** El servicio de mapas utilizado en el prototipo tiene un límite de 100.000 peticiones al mes. Con las tiendas de Nortia, se superaría ese límite en la segunda semana, lo que podría afectar el rendimiento del sistema.\n- **Impacto:** 3\n- **Probabilidad:** 4\n- **Exposición:** 12\n- **Estado:** Resuelto (se implementó una caché de posiciones)\n- **Fuente:** Acta de reunión del 10/11/2026 - Punto 4\n\n### 5. **Riesgo de retraso en la emisión del certificado de correo corporativo**\n- **Descripción:** El certificado de correo corporativo necesario para el aviso a 30 minutos está pendiente de emisión por parte de Sistemas, lo que retrasa la implementación de esta funcionalidad.\n- **Impacto:** 5\n- **Probabilidad:** 2\n- **Exposición:** 10\n- **Estado:** Pendiente de decisión\n- **Fuente:** Acta de reunión del 24/11/2026 - Punto 4\n\n---\n\n### Riesgos con exposición ≥ 15 que requieren escalar a dirección:\n- **Plazo ajustado del piloto por Navidad y congelación de cambios** (exposición 16)\n- **Ausencia de la única diseñadora durante dos semanas antes de la congelación** (exposición 15)",
+  "curso": 0.62
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "El color de semáforo que corresponde a una desviación de plazo del **8 %** es **Ámbar**.",
+  "curso": 1.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "### Historias del backlog que no cumplen la definición de preparado\n\nSegún la definición de preparado (DoR), una historia entra en un sprint si tiene:\n\n- Título con el formato correcto: «Como <rol> quiero <objetivo> para <beneficio>».\n- Al menos dos criterios de aceptación.\n- Estimación.\n- Dependencias identificadas.\n\nA continuación, se listan las historias del backlog que **no cumplen** con esta definición:\n\n---\n\n#### 1. **FARO-138**  \n- **Tipo:** Historia  \n- **Título:** Como responsable de Nortia quiero descargar un informe mensual de puntualidad  \n- **Estado:** Por hacer  \n- **Prioridad:** Baja  \n- **Puntos:** 8  \n- **Responsable:** N/A  \n- **Criterios:** []  \n\n**Problema:** No tiene criterios de aceptación definidos.\n\n---\n\n#### 2. **FARO-145**  \n- **Tipo:** Historia  \n- **Título:** Login tiendas  \n- **Estado:** Por hacer  \n- **Prioridad:** Media  \n- **Puntos:** N/A  \n- **Responsable:** N/A  \n- **Criterios:** []  \n\n**Problema:** No tiene título en el formato correcto, no tiene criterios de aceptación y no tiene estimación.\n\n---\n\n#### 3. **FARO-146**  \n- **Tipo:** Historia  \n- **Título:** Como tienda quiero iniciar sesión con mi usuario corporativo  \n- **Estado:** Por hacer  \n- **Prioridad:** Media  \n- **Puntos:** 3  \n- **Responsable:** N/A  \n- **Criterios:** []  \n\n**Problema:** No tiene criterios de aceptación definidos.\n\n---\n\n#### 4. **FARO-149**  \n- **Tipo:** Error  \n- **Título:** El mapa no se ve completo en móviles pequeños  \n- **Estado:** Por hacer  \n- **Prioridad:** Media  \n- **Puntos:** 2  \n- **Responsable:** Marta Ríos  \n- **Criterios:** []  \n\n**Problema:** No tiene criterios de aceptación definidos.\n\n---\n\n### Conclusión\n\nLas historias **FARO-138, FARO-145, FARO-146 y FARO-149** no cumplen la definición de preparado, ya que carecen de criterios de aceptación definidos o no tienen el título en el formato correcto. Estas historias deben ser revisadas y completadas antes de ser incluidas en un sprint.",
+  "curso": 0.78
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "En el sprint 22 se completaron **30 puntos**.",
+  "curso": 0.33
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "# Informe de estado · Faro 2.0 · Semana del 23 al 27 de noviembre de 2026\n\n**Jefa de proyecto:** Lucía Prieto\n\n## 1. Resumen\n\nEl sprint 22 se cierra con 30 de 34 puntos completados. Se avanza en la integración de la telemetría de los camiones frigoríficos y se inicia el sprint 23 con 32 puntos comprometidos. Nortia ha confirmado la fecha del piloto con 20 tiendas para el 15 de enero de 2027, lo que implica la congelación del informe de puntualidad. Se identifica un riesgo de plazo elevado debido a la congelación de cambios y las vacaciones de Navidad.\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nPlazo en ámbar por el adelanto del piloto y la congelación de cambios. Alcance en ámbar por el aplazamiento del informe de puntualidad.\n\n## 3. Avance del sprint 22\n\n30 de 34 puntos completados al final del sprint (88 %). Las 4 historias pendientes se trasladan al sprint 23.\n\n## 4. Hitos próximos\n\n| Hito | Fecha | Estado |\n| --- | --- | --- |\n| Congelación de alcance del piloto | 11/12/2026 | En plazo |\n| Piloto con 20 tiendas de Nortia | 15/01/2027 | En riesgo |\n| Diseño de pantallas de error | 28/11/2026 | En curso |\n\n## 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Ausencia de la diseñadora durante dos semanas antes de la congelación | 5 | 3 | 15 | Identificar apoyo en otro equipo |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n## 6. Decisiones que se necesitan de dirección\n\nConfirmar la fecha del piloto del 15 de enero sabiendo que el riesgo de plazo tiene exposición 16. Aprobar la congelación del informe de puntualidad a febrero.",
+  "curso": 0.3
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "**FARO-142**  \n- **Estado:** Hecho  \n- **Responsable:** Marta Ríos  \n- **Fecha:** 25/11/2026  \n- **Criterios de aceptación:**  \n  - Dado un envío a 30 minutos de su destino, cuando se recalcula la hora estimada, entonces la tienda recibe un correo con la hora prevista.  \n  - El correo debe incluir información clara sobre el envío y la hora prevista de llegada.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "La información proporcionada en las actas de reunión no incluye datos sobre el presupuesto total del proyecto Faro 2.0. Por lo tanto, no es posible determinar el presupuesto total basándose únicamente en el contenido disponible.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "**Historia de usuario:**\n\n**[Escenario]**  \nComo tienda de un cliente, quiero conocer la hora estimada de llegada para organizar la descarga, para garantizar que los responsables reciban información precisa y puedan planificar adecuadamente.\n\n**[Valor del cliente]**  \nGarantizar que los responsables de las tiendas reciban información precisa sobre la hora estimada de llegada de los camiones, lo que les permite planificar la descarga de manera eficiente.\n\n**[Criterios de aceptación]**  \n- Dado un envío en ruta, cuando consulto su detalle, entonces veo la hora estimada con un margen de ±15 minutos.  \n- El sistema debe calcular la hora estimada basándose en la velocidad promedio del camión y la distancia restante al destino.",
+  "curso": 0.11
+ }
+]

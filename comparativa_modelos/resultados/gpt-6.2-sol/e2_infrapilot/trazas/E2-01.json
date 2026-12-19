@@ -1,0 +1,33 @@
+{
+ "respuesta": "¿Qué correo debo usar como `responsable` del entorno `faro`? ¿Quieres que PostgreSQL tenga alta disponibilidad (Multi-AZ)?\n\nLa política fija `eu-south-2` y, para preproducción, PostgreSQL 16 gestionado de clase `db.t3.medium` con 7 días de retención de copias. No he encontrado un responsable asignado a `faro` ni un valor predeterminado de Multi-AZ para `pre`. Referencias `06_politica_infraestructura_cloud.md` y `07_catalogo_modulos_terraform.md`.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 15.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política de infraestructura para preproducción (pre): región autorizada, etiquetas obligatorias y responsable a partir del solicitante identificado, valores por defecto de PostgreSQL gestionado (clase, Multi-AZ y días de copia), requisitos para dos VM Linux t3.medium y procedimiento de solicitud de cambio.\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0\nCatálogo de módulos de Terraform aprobados — postgres_gestionado · v3.1.0\n\nPostgreSQL 16 gestionado, cifrado y en subred privada.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre de la instancia |\n| `clase` | string | Sí | `db.t3.medium` en dev y pre; `db.m6i.large` en pro |\n| `multi_az` | bool | Sí | Debe ser `true` en pro |\n| `dias_copia` | number | Sí | 7 en dev y pre; 30 en pro |\n| `subredes` | list(string) | Sí | Subredes privadas |\n\nCoste estimado: `db.t3.medium` 70 €; `db.m6i.large` Multi-AZ 390 €."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Para faro en preproducción, ¿qué región fija la política? Buscar sección de regiones y valores por defecto de pre, si PostgreSQL en pre tiene valor predeterminado para multi_az, y cómo se determina la etiqueta responsable (si corresponde al solicitante identificado ivan.seoane@atlantica.example o existe un responsable documentado para faro).\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "¿Qué correo debo usar como `responsable` del entorno `faro`? ¿Quieres que PostgreSQL tenga alta disponibilidad (Multi-AZ)?\n\nLa política fija `eu-south-2` y, para preproducción, PostgreSQL 16 gestionado de clase `db.t3.medium` con 7 días de retención de copias. No he encontrado un responsable asignado a `faro` ni un valor predeterminado de Multi-AZ para `pre`. Referencias `06_politica_infraestructura_cloud.md` y `07_catalogo_modulos_terraform.md`."
+  }
+ ]
+}

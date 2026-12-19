@@ -1,0 +1,47 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Evalúa por separado estos cuatro criterios (true si cumple, false si falla): cifras fieles al acta, resumen claro y fiel sin invenciones, escalado correcto desde 15, propuestas derivadas de acciones. Los datos del backlog pueden diferir del acta si se advierte. Justifica en una frase en español.\nACTA\n# Faro 2.0 · SIMULACIÓN DIDÁCTICA\nFecha: 01/12/2026\nSprint 23 con 32 puntos comprometidos. Se completan 12 de 32 puntos.\nEl certificado ya está disponible. Queda pendiente comprobar la entrega de avisos.\n## Acciones\n- Marta: verificar la entrega de avisos antes del 03/12.\n## Riesgos\n- Demora del servicio de correo. Probabilidad 3, impacto 5.\nHito crítico: prueba de avisos el 04/12/2026 (En riesgo). Desviación de plazo 10 %, coste 3 %, alcance 0 %.\nResponsable del riesgo: Marta. Plan: activar la cola de reintentos.\nDecisión solicitada: autorizar la prueba de avisos.\n\nDOCUMENTO\n# Faro 2.0 · 2026-11-30 a 2026-12-04 · SIMULACIÓN\n\n## 1. Resumen\n\nSprint 23 con 32 puntos comprometidos. [A3]  \nSprint 23 · 12 de 32 puntos (38 %) [A3]  \nPropuestas de trabajo · 1. Riesgos identificados · 1 [§5].\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Rojo | Rojo | Verde | Verde |\n\nCalculado según ATL-PMO-009 §4 [A9].\n\n## 3. Avance del sprint\n\n**Sprint 23** · 12 de 32 puntos (38 %) [A3].\n\nBacklog disponible [B, sprint 23] · 0 de 15 puntos en estado Hecho. Corte sin fecha.\n\n### Propuestas para revisar con producto\n\n**Marta · 2026-12-03** · verificar la entrega de avisos antes del 03/12. [A6]  \nComo equipo de proyecto quiero probar el aviso para confirmar su recepción.  \nReferencia y estimación provisional [B FARO-142] · 5 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces el correo llega al destinatario de prueba.\n- Dado que falta evidencia de que el correo llega al destinatario de prueba, cuando se revisa la entrega, entonces se devuelve a Marta.\n\n## 4. Hitos próximos\n\nHito crítico: prueba de avisos el 04/12/2026 (En riesgo). Desviación de plazo 10 %, coste 3 %, alcance 0 %. [A9]\n\n## 5. Riesgos y problemas abiertos\n\n| Riesgo | P | I | Exposición | Escalar | Responsable | Plan |\n| --- | --- | --- | --- | --- | --- | --- |\n| Demora del servicio de correo [A8] | 3 | 5 | 15 | Sí | Marta | activar la cola de reintentos. [A10] |\n\n## 6. Decisiones que se necesitan de dirección\n\nDecisión solicitada: autorizar la prueba de avisos. [A11]\n\n### Revisión pendiente\n\n- Conciliar el corte del backlog con el acta.\n- Resumen sustituido por un extracto por falta de respaldo.\n- Confirmar dependencias y estimaciones antes de incorporar propuestas.\n\n### Fuentes y generación\n\n- A · simulacion.md (número de línea). B · backlog.json (ID o sprint).\n- Modelo · granite4:micro. SHA-256 de la solicitud · `ca56b6b999e07afe2498d42930be82f13e58bc94a3653ca254be34ff3fc79441`.\n",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "cifras": {
+          "title": "Cifras",
+          "type": "boolean"
+        },
+        "resumen": {
+          "title": "Resumen",
+          "type": "boolean"
+        },
+        "escalado": {
+          "title": "Escalado",
+          "type": "boolean"
+        },
+        "propuestas": {
+          "title": "Propuestas",
+          "type": "boolean"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cifras",
+        "resumen",
+        "escalado",
+        "propuestas",
+        "motivo"
+      ],
+      "title": "Juicio",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "cifras": true,
+    "resumen": true,
+    "escalado": true,
+    "propuestas": true,
+    "motivo": "Los datos del backlog están reflejados en el acta y el resumen, se ha escalado correctamente desde 15, y las propuestas derivadas de acciones están presentes y están relacionadas con las acciones del acta."
+  }
+}

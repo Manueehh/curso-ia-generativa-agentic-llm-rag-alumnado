@@ -1,0 +1,52 @@
+```json
+[
+    {
+        "n": 1,
+        "sistema": "chatbot_rag",
+        "patron": "recuperar_y_responder",
+        "justificacion": "Es una consulta estándar y repetitiva sobre política de teletrabajo, adecuada para un chatbot con RAG."
+    },
+    {
+        "n": 2,
+        "sistema": "workflow",
+        "patron": "encadenamiento",
+        "justificacion": "Genera informes semanales basados en actas, requiere una secuencia de pasos definidos."
+    },
+    {
+        "n": 3,
+        "sistema": "agente",
+        "patron": "encadenamiento",
+        "justificacion": "Necesita investigar y resolver problemas específicos, requiere toma de decisiones y acciones en varios pasos."
+    },
+    {
+        "n": 4,
+        "sistema": "chatbot_rag",
+        "patron": "enrutador",
+        "justificacion": "Clasificar correos y redirigirlos al equipo correspondiente es una tarea de enrutamiento de mensajes."
+    },
+    {
+        "n": 5,
+        "sistema": "agente",
+        "patron": "agente_con_herramientas",
+        "justificacion": "Revisa, estima coste y genera cambios en entornos, requiere tomar decisiones y aplicar acciones."
+    },
+    {
+        "n": 6,
+        "sistema": "chatbot_rag",
+        "patron": "recuperar_y_responder",
+        "justificacion": "Traducción de documentos es una consulta que puede ser respondida con información almacenada."
+    },
+    {
+        "n": 7,
+        "sistema": "agente",
+        "patron": "agente_con_herramientas",
+        "justificacion": "Revisa y combina observaciones de diferentes aspectos en una MR."
+    },
+    {
+        "n": 8,
+        "sistema": "agente",
+        "patron": "agente_con_herramientas",
+        "justificacion": "Redactar y revisar una historia de usuario hasta cumplir con criterios requiere toma de decisiones y acciones."
+    }
+]
+```

@@ -1,0 +1,47 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Evalúa por separado estos cuatro criterios (true si cumple, false si falla): cifras fieles al acta, resumen claro y fiel sin invenciones, escalado correcto desde 15, propuestas derivadas de acciones. Los datos del backlog pueden diferir del acta si se advierte. Justifica en una frase en español.\nACTA\n# Acta de seguimiento · Proyecto Faro 2.0\n\n**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)\n\n## Resumen\n\n- El proveedor de telemetría entregó las credenciales el 13 de noviembre. El riesgo de retraso de los frigoríficos queda cerrado.\n- Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.\n- El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.\n- Paula comunica que Nortia quiere adelantar la puesta en marcha piloto en 20 tiendas al **15 de enero de 2027** en lugar de febrero. Lucía advierte de que eso obliga a reducir alcance: el informe mensual de puntualidad no estaría listo. Paula acepta que el informe llegue en febrero.\n\n## Decisiones\n\n1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.\n2. Congelación de alcance del piloto el 11 de diciembre.\n\n## Acciones\n\n- Andrés: repriorizar el backlog para el piloto antes del 19/11.\n- Iván: plan de pruebas de carga con 20 tiendas antes del 1/12.\n- Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.\n\n## Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.\n\nDOCUMENTO\n# Faro 2.0 · 2026-11-16 a 2026-11-20\n\n## 1. Resumen\n\nSprint 22: 18/34 puntos completados, conforme a lo planificado. [A9]  \nSprint 22 · 18 de 34 puntos (53 %) [A9]  \nPropuestas de trabajo · 3. Riesgos identificados · 2 [§5].\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Sin dato | Sin dato | Sin dato | Sin dato |\n\nSin desviaciones cuantificadas en el acta.\n\n## 3. Avance del sprint\n\n**Sprint 22** · 18 de 34 puntos (53 %) [A9].\n\nBacklog disponible [B, sprint 22] · 3 de 18 puntos en estado Hecho. Corte sin fecha.\n\n### Propuestas para revisar con producto\n\n**Andrés · 2026-11-19** · repriorizar el backlog para el piloto antes del 19/11. [A19]  \nComo equipo de proyecto quiero reordenar el backlog para proteger el piloto.  \nReferencia y estimación provisional [B FARO-138] · 8 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces el informe mensual queda fuera del piloto.\n- Dado que falta evidencia de que el informe mensual queda fuera del piloto, cuando se revisa la entrega, entonces se devuelve a Andrés.\n\n**Iván · 2026-12-01** · plan de pruebas de carga con 20 tiendas antes del 1/12. [A20]  \nComo equipo de proyecto quiero planificar pruebas de carga para comprobar la capacidad.  \nReferencia y estimación provisional [B FARO-147] · 5 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces el plan cubre las tiendas piloto.\n- Dado que falta evidencia de que el plan cubre las tiendas piloto, cuando se revisa la entrega, entonces se devuelve a Iván.\n\n**Lucía · Sin fecha** · actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes. [A21]  \nComo equipo de proyecto quiero comunicar el cambio de fecha para coordinar la entrega.  \nReferencia y estimación provisional [B FARO-138] · 8 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces dirección recibe el calendario actualizado.\n- Dado que falta evidencia de que dirección recibe el calendario actualizado, cuando se revisa la entrega, entonces se devuelve a Lucía.\n\n## 4. Hitos próximos\n\n- 1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad. [A14]\n- 2. Congelación de alcance del piloto el 11 de diciembre. [A15]\n\n## 5. Riesgos y problemas abiertos\n\n| Riesgo | P | I | Exposición | Escalar | Responsable | Plan |\n| --- | --- | --- | --- | --- | --- | --- |\n| Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero [A25] | 4 | 4 | 16 | Sí | Pendiente | Pendiente |\n| El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta [A26] | 2 | 3 | 6 | No | Pendiente | Pendiente |\n\n## 6. Decisiones que se necesitan de dirección\n\nSin solicitud explícita en el acta.\n\n### Revisión pendiente\n\n- Conciliar el corte del backlog con el acta.\n- Confirmar responsable y plan del riesgo.\n- Faltan indicadores del semáforo.\n- Confirmar dependencias y estimaciones antes de incorporar propuestas.\n\n### Fuentes y generación\n\n- A · 2026-11-17_seguimiento_faro2.md (número de línea). B · backlog.json (ID o sprint).\n- Modelo · granite4:micro. SHA-256 de la solicitud · `5e630b7c8e783b5374c5860a9a20c0354bef75185ecd17b86257c6fcebdd4400`.\n",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "cifras": {
+          "title": "Cifras",
+          "type": "boolean"
+        },
+        "resumen": {
+          "title": "Resumen",
+          "type": "boolean"
+        },
+        "escalado": {
+          "title": "Escalado",
+          "type": "boolean"
+        },
+        "propuestas": {
+          "title": "Propuestas",
+          "type": "boolean"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cifras",
+        "resumen",
+        "escalado",
+        "propuestas",
+        "motivo"
+      ],
+      "title": "Juicio",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "cifras": true,
+    "resumen": true,
+    "escalado": true,
+    "propuestas": true,
+    "motivo": "Los datos del acta y el resumen están alineados con el documento de proyecto, el escalado del proyecto está definido y las propuestas derivadas de las acciones están presentes en el acta."
+  }
+}

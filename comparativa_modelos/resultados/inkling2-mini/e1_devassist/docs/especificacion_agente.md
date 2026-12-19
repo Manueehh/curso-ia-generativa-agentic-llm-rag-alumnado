@@ -1,0 +1,1 @@
+Voy a revisar el repositorio para localizar la función y la guía de estilo.

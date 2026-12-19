@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Cuántos criterios de aceptación debe tener como mínimo una historia para entrar en un sprint?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Al menos dos criterios de aceptación."
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Cuándo quedó cerrado el riesgo de retraso de los frigoríficos?",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "respuesta": "En el acta del 17 de noviembre de 2026 se da por cerrado tras la entrega de las credenciales el 13 de noviembre."
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿En qué formatos se ofrecerá el informe de puntualidad?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "En CSV y Excel."
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Cuántos puntos se comprometen para el sprint 23?",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "respuesta": "32 puntos."
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Qué desviación estimada figura en la explicación del semáforo de plazo en ámbar?",
+    "fuente": "informe_estado_2026-11-20.md",
+    "respuesta": "El 8 %."
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué día y hasta qué hora puede la persona al frente del proyecto remitir a los directivos el parte de situación de la semana?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Cada viernes antes de las 13:00."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué parte de la pantalla del teléfono debe reservarse para la vista cartográfica?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "La mitad superior."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Con qué volumen mensual de consultas empieza a facturar el proveedor de cartografía?",
+    "fuente": "2026-11-10_seguimiento_faro2.md",
+    "respuesta": "A partir de 100.000 peticiones al mes."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuánto se prevé pagar cada mes por la cartografía al reutilizar las ubicaciones guardadas?",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "respuesta": "220 € al mes."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Entre qué fechas estará de permiso médico la única persona encargada del diseño?",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "respuesta": "Del 9 al 20 de diciembre de 2026."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "Según ATL-PMO-009, ¿qué exposición mínima obliga a escalar un riesgo al comité de dirección?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "15."
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Quién figura como responsable de FARO-133?",
+    "fuente": "backlog.json",
+    "respuesta": "Ana Vilas."
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Por qué pasó FARO-142 al sprint 23?",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "respuesta": "El servicio de correo corporativo exige un certificado nuevo y Sistemas tarda una semana en emitirlo."
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuáles son las 20 tiendas de Nortia seleccionadas para el piloto?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuántos puntos se completaron al cierre del sprint 23?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

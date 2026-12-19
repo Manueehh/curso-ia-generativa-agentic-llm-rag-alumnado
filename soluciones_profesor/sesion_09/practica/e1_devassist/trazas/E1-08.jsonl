@@ -1,0 +1,7 @@
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:20", "tipo": "entrada", "equipo": "e1_devassist", "texto": "¿Cuánto cuesta un envío urgente en rígido de 120 km y 1.500 kg para Nortia?", "ocultos": {}, "alertas": []}
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:20", "tipo": "inicio", "objetivo": "¿Cuánto cuesta un envío urgente en rígido de 120 km y 1.500 kg para Nortia?"}
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:25", "tipo": "modelo", "herramientas": ["calcular_tarifa"]}
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:25", "tipo": "herramienta", "herramienta": "calcular_tarifa", "argumentos": "{\"urgente\":true,\"cliente\":\"nortia\",\"tipo\":\"rigido\",\"km\":120,\"kg\":1500}", "resultado": "{\"ok\": true, \"datos\": {\"importe_eur\": 149.0, \"moneda\": \"EUR\", \"parametros\": {\"tipo\": \"rigido\", \"km\": 120.0, \"kg\": 1500.0, \"cliente\": \"nortia\", \"urgente\": true}, \"aviso\": \"Cálculo obtenido de tarifas/calculo.py (código heredado con float).\"}}"}
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:30", "tipo": "modelo", "herramientas": []}
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:30", "tipo": "fin", "motivo": "respuesta"}
+{"ejecucion": "c94d887b", "momento": "2026-12-16T09:55:30", "tipo": "resultado_final", "motivo": "respuesta", "llamadas_modelo": 2, "respuesta": "El envío urgente en rígido de 120 km y 1 500 kg para Nortia cuesta **149 €**."}

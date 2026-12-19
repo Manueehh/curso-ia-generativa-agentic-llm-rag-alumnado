@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "La consulta es estática y puede resolverse con recuperación de información de una base de conocimiento fija."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "El proceso sigue un flujo fijo y predecible: leer actas → generar informe → estructurar datos."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere múltiples fuentes de información y acciones autónomas para investigar y diagnosticar."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Los correos se clasifican y enrutados según su contenido, lo cual es un proceso de decisión estructurado."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Necesita evaluar, validar y tomar decisiones basadas en políticas y aprobaciones, con posibles acciones humanas."
+  },
+  {
+    "n": 6,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Traducción de un documento fijo, sin necesidad de razonamiento complejo ni interacción."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Revisión en paralelo desde tres perspectivas distintas, con combinación de resultados."
+  },
+  {
+    "n": 8,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere iteración y validación contra criterios definidos, con retroalimentación hasta cumplir."
+  }
+]

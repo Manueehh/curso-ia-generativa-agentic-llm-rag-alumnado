@@ -24,7 +24,7 @@ def url_nativa() -> str:
 
 
 def _cabeceras() -> dict[str, str]:
-    """Cabecera de autenticación: el proxy del servidor compartido exige la clave; Ollama en local la ignora."""
+    """Cabecera de autenticación: Ollama la ignora (al servidor compartido se entra por Tailscale, sin clave)."""
     return {"Authorization": f"Bearer {llm.CLAVE_API}"}
 
 

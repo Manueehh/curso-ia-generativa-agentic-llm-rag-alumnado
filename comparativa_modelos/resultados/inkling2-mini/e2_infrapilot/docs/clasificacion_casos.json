@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "regresión temporal / series temporales",
+    "justificacion": "Usa 24 meses de facturas históricas como datos de entrenamiento para estimar un valor continuo (coste mensual). Requiere datos etiquetados o series temporales consistentes; el coste de entrenamiento es moderado y el riesgo es bajo porque el resultado es una estimación, no una acción.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No ejecuta cambios; solo produce una estimación que debe validarse antes de tomar decisiones de presupuesto.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "detección de anomalías (clustering, modelos de densidad, series temporales)",
+    "justificacion": "Detecta picos anómalos sin etiquetas previas de anomalías; los datos son métricas de CPU y el objetivo es identificar desviaciones. El coste es bajo-medio y el riesgo es medio porque una alerta falsa o un pico no detectado puede afectar a la operación.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Las anomalías pueden no detectarse o dispararse falsamente; requiere revisión humana antes de actuar sobre los servidores.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "modelo de lenguaje para generación de código",
+    "justificacion": "Convierte lenguaje natural en código Terraform; requiere un modelo generativo entrenado para código. El coste es bajo-medio y el riesgo es alto porque el código generado puede ser incorrecto o inseguro si no se valida.",
+    "riesgo": "alto",
+    "motivo_riesgo": "El código generado puede introducir errores o configuraciones no aprobadas; debe validarse contra la política antes de aplicarse.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "optimización / planificación (asignación de recursos)",
+    "justificacion": "Asigna nodos de Kubernetes a cargas según reglas y restricciones; es un problema de optimización con criterios definidos, no de aprendizaje. El coste es bajo y el riesgo es medio porque una mala asignación puede afectar a la disponibilidad o al rendimiento.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una asignación incorrecta puede degradar el servicio; requiere validación de reglas y revisión humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "clasificación (texto o métricas)",
+    "justificacion": "Clasifica alertas por servicio afectado usando datos etiquetados de alertas históricas; es un problema de clasificación supervisada. El coste es bajo y el riesgo es bajo-medio porque una clasificación errónea puede enrutar la alerta al equipo equivocado.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Una clasificación incorrecta puede retrasar la respuesta pero no ejecuta cambios; requiere revisión humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "agente de IA con herramientas (preparación de solicitud de cambio)",
+    "justificacion": "El agente recoge datos, propone recursos, valida y prepara la solicitud de cambio; es un sistema de agente que orquesta pasos y herramientas. El coste es medio y el riesgo es alto porque el agente puede preparar una solicitud incorrecta o incompleta si no se supervisa.",
+    "riesgo": "alto",
+    "motivo_riesgo": "El agente prepara cambios que requieren aprobación humana; una solicitud errónea puede propagarse si no se valida.",
+    "supervision_humana": true
+  }
+]

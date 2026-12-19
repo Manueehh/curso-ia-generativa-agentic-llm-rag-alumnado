@@ -1,0 +1,26 @@
+{
+ "respuesta": "Según el procedimiento de gestión de cambios (08_procedimiento_gestion_cambios.md):\n\n- Los cambios normales en producción se ejecutan en las ventanas de **martes y jueves, de 22:00 a 02:00**. Fuera de esas ventanas solo se permiten cambios estándar y de emergencia.\n- Durante el cierre de año (15 de diciembre al 7 de enero) y la semana del Black Friday solo se admiten cambios de emergencia.\n- Además, los cambios normales requieren aprobación del Comité de Cambios (CAB), que se reúne los jueves a las 10:00; las solicitudes deben registrarse antes del martes a las 14:00 de la misma semana.\n\nComo hoy es 27/11/2026, la próxima ventana útil sería martes 1 de diciembre o jueves 3 de diciembre (22:00–02:00), siempre que la solicitud esté registrada antes del martes 14:00 y cuente con la aprobación del CAB.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 115.9,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuándo puedo aplicar un cambio normal en producción?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"ventana de aplicación cambios producción normal\"}",
+   "resultado": "[1] Fuente: 08_procedimiento_gestion_cambios.md › 3. Ventanas de cambio\nProcedimiento de gestión de cambios — 3. Ventanas de cambio\n\nLos cambios normales en producción se ejecutan en las ventanas de **martes y jueves de 22:00 a 02:00**. Fuera de ellas solo se permiten cambios estándar y de emergencia.\n\nDurante el periodo de cierre de año (del 15 de diciembre al 7 de enero) y la semana del Black Friday solo se admiten cambios de emergencia.\n\n[2] Fuente: 08_procedimiento_gestion_cambios.md › 1. Tipos de cambio\nProcedimiento de gestión de cambios — 1. Tipos de cambio\n\n| Tipo | Definición | Aprobación |\n| --- | --- | --- |\n| Estándar | Cambio repetitivo, de bajo riesgo y documentado en el catálogo de cambios estándar (por ejemplo, añadir un nodo al clúster con el módulo aprobado) | Preaprobado: basta con registrarlo |\n| Normal | Cualquier otro cambio planificado en producción | Comité de Cambios (CAB) |\n| Emergencia | Cambio necesario para resolver un incidente P1 o P2 en curso | Directora de Sistemas (CIO) por teléfono o correo |\n\n[3] Fuente: 08_procedimiento_gestion_cambios.md › 2. Comité de Cambios (CAB)\nProcedimiento de gestión de cambios — 2. Comité de Cambios (CAB)\n\n- Se reúne los **jueves a las 10:00**.\n- Las solicitudes de cambio normal se registran antes del **martes a las 14:00** de la misma semana.\n- Toda solicitud incluye: descripción, motivo, sistemas afectados, plan de despliegue, **plan de marcha atrás (rollback)**, pruebas realizadas en preproducción, ventana propuesta y responsable.\n- Una solicitud sin plan de marcha atrás se rechaza sin evaluarla."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Según el procedimiento de gestión de cambios (08_procedimiento_gestion_cambios.md):\n\n- Los cambios normales en producción se ejecutan en las ventanas de **martes y jueves, de 22:00 a 02:00**. Fuera de esas ventanas solo se permiten cambios estándar y de emergencia.\n- Durante el cierre de año (15 de diciembre al 7 de enero) y la semana del Black Friday solo se admiten cambios de emergencia.\n- Además, los cambios normales requieren aprobación del Comité de Cambios (CAB), que se reúne los jueves a las 10:00; las solicitudes deben registrarse antes del martes a las 14:00 de la misma semana.\n\nComo hoy es 27/11/2026, la próxima ventana útil sería martes 1 de diciembre o jueves 3 de diciembre (22:00–02:00), siempre que la solicitud esté registrada antes del martes 14:00 y cuente con la aprobación del CAB."
+  }
+ ]
+}

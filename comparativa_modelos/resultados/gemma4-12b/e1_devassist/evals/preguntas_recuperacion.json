@@ -1,0 +1,109 @@
+```json
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "Cuál es la versión de Python permitida?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "3.12"
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "Cuál es la cobertura mínima en los módulos nuevos o modificados?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "80 %"
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "En qué carpeta se deben guardar los ADR?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "docs/adr/"
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "A qué hora se reúne el Comité de Cambios (CAB)?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "jueves a las 10:00"
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "Qué tecnología se usa para la mensajería y eventos?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "RabbitMQ"
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cómo deben nombrarse las variables y las funciones?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Deben usar snake_case y los conceptos de negocio deben estar en español sin abreviaturas."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué restricción existe para el uso de modelos de lenguaje de IA?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "Solo pueden acceder a través de la pasarela de Faro-IA; no se permite la conexión directa a proveedores externos."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué sucede si una solicitud de cambio no incluye un plan de retorno?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Se rechaza sin ser evaluada."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuál es la regla para el manejo de valores monetarios?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "No se pueden usar floats; se debe emplear decimal.Decimal y redondear a 2 decimales con ROUND_HALF_UP solo al finalizar."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué requisitos debe cumplir una merge request para ser aprobada?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Necesita una aprobación de un compañero, el pipeline debe estar en verde y no debe superar las 400 líneas cambiadas."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "Según el archivo calculo.py, ¿cuál es el precio base por km para un vehículo 'frigorifico'?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "1.62"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "En el archivo descuentos.py, ¿qué porcentaje de descuento tiene el cliente 'frescamar'?",
+    "fuente": "codigo/tarifas/descuentos.py",
+    "respuesta": "0.08"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "En calculo.py, ¿cuál es el valor de la constante RECARGO_COMBUSTIBLE?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "7.5"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el horario de atención al cliente de Atlántica Logística?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el presupuesto anual para el departamento de Desarrollo?",
+    "fuente": null,
+    "respuesta": null
+  }
+]
+```

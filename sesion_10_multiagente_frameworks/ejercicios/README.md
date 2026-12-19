@@ -1,6 +1,8 @@
 # Sesión 10. Laboratorio guiado
 
-Completa cada fichero sustituyendo los `raise NotImplementedError` por tu código. Comprueba tu trabajo con:
+Los cuatro ejercicios incluyen la solución del profesor. Si tienes una versión propia, guárdala antes de actualizar el repositorio. Puedes comparar ambas versiones con el [análisis en PDF](../Analisis_sesion_10.pdf) o descargar el [documento editable en Word](../Analisis_sesion_10.docx).
+
+Desde la raíz del repositorio, ejecuta las 14 pruebas con el siguiente comando.
 
 ```bash
 pytest sesion_10_multiagente_frameworks -v

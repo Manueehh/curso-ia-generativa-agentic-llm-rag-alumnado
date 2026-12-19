@@ -23,7 +23,7 @@ El bloque empieza con el ejercicio 4 (10 min); después, backlog (15 min) e incr
 
 ### 1. Backlog (15 min)
 
-Escribid entre 10 y 12 historias para vuestro asistente, con valor, esfuerzo y MoSCoW, e incluid obligatoriamente historias de evaluación y de seguridad. Priorizadlas con el ejercicio 4 y planificad los sprints que quedan hasta el Demo Day (capacidad: lo que el equipo puede hacer en las sesiones 12 a 14). El resultado va a `docs/backlog_asistente.md`.
+Escribid entre 10 y 12 historias para vuestro asistente, con valor, esfuerzo y MoSCoW, e incluid obligatoriamente historias de evaluación y de seguridad. Priorizadlas con el ejercicio 4 y planificad los sprints que quedan hasta el Demo Day (capacidad: lo que el equipo puede hacer en las sesiones 12 y 13 y en los 100 minutos de finalización de la sesión 14, el martes 22). El resultado va a `docs/backlog_asistente.md`.
 
 ### 2. Primer incremento (55 min)
 

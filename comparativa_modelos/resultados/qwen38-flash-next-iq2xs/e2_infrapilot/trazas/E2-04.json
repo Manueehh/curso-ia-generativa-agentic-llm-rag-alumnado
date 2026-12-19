@@ -1,0 +1,82 @@
+{
+ "respuesta": "Propuesta preparada y validada. Resumen:\n\n**Recursos (todos del catálogo aprobado, región eu-south-2)**\n| Módulo | Versión | Configuración | €/mes |\n|---|---|---|---|\n| red_base | v2.3.0 | VPC + subredes + NAT (10.20.0.0/16) | 35 |\n| cluster_k8s | v4.0.0 | 3 nodos m6i.large | 330 |\n| postgres_gestionado | v3.1.0 | db.m6i.large, Multi-AZ, copias 30 días | 390 |\n| **Total** | | | **755 €/mes** |\n\n**Datos aplicados por normativa (no preguntados)**\n- Base de datos: `db.m6i.large`, Multi-AZ y copias 30 días por ser `pro` (06_politica_infraestructura_cloud.md §6 y 07_catalogo_modulos_terraform.md).\n- Región eu-south-2, la principal (06_politica_infraestructura_cloud.md §2).\n- Etiquetas: proyecto `puerto`, entorno `pro`, centro_coste `4200`, responsable tu correo (06_politica_infraestructura_cloud.md §4).\n- Añado `red_base` porque el clúster y la BD se despliegan en subredes privadas del módulo (07_catalogo_modulos_terraform.md).\n\n**Validación:** conforme, sin incumplimientos. Al ser producción, es un cambio **Normal** y requiere aprobación del **Comité de Cambios** (jueves 10:00; registro antes del martes 14:00) (08_procedimiento_gestion_cambios.md §1 y §2).\n\n**Falta un dato para registrar la solicitud:** el **plan de marcha atrás (rollback)**. Sin él, la solicitud se rechaza sin evaluar (08_procedimiento_gestion_cambios.md §2).\n\n¿Te lo registro con este plan de marcha atrás? *\"Destruir los recursos creados con `terraform destroy` en el mismo orden (cluster → base de datos → red), previa verificación de que no hay carga en producción; la BD se destruye solo si no contiene datos definitivos, o se conserva la última copia de 30 días.\"*",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 91.6,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "estimar_coste",
+  "validar_peticion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de infraestructura entornos de producción requisitos etiquetas obligatorias\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"base de datos PostgreSQL producción multi_az copias de seguridad obligatorias\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0\nCatálogo de módulos de Terraform aprobados — postgres_gestionado · v3.1.0\n\nPostgreSQL 16 gestionado, cifrado y en subred privada.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre de la instancia |\n| `clase` | string | Sí | `db.t3.medium` en dev y pre; `db.m6i.large` en pro |\n| `multi_az` | bool | Sí | Debe ser `true` en pro |\n| `dias_copia` | number | Sí | 7 en dev y pre; 30 en pro |\n| `subredes` | list(string) | Sí | Subredes privadas |\n\nCoste estimado: `db.t3.medium` 70 €; `db.m6i.large` Multi-AZ 390 €.\n\n[3] Fuente: 02_politica_seguridad_informacion.md › 4. Protección de datos\nPolítica de seguridad de la información — 4. Protección de datos\n\n- Toda información Confidencial o Restringida se cifra en reposo con AES-256 y en tránsito con TLS 1.2 o superior.\n- Las copias de seguridad de producción se conservan 35 días y se prueba su restauración cada semestre.\n- Los registros (logs) de seguridad se conservan **400 días** y no pueden contener contraseñas, tokens ni datos personales completos.\n- Los entornos de desarrollo y pruebas no pueden contener datos personales reales: se usan datos sintéticos o anonimizados."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"región por defecto y regiones permitidas\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Introducción\nCatálogo de módulos de Terraform aprobados — Introducción\n\nLos módulos se referencian siempre con una versión fija:\n\n```hcl\nsource = \"git::https://git.atlantica.example/infra/modulos.git//<modulo>?ref=v<version>\"\n```\n\nLos costes son estimaciones mensuales orientativas en la región eu-south-2.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"solicitud de cambio aprobación Terraform procedimiento pasos\"}",
+   "resultado": "[1] Fuente: 08_procedimiento_gestion_cambios.md › 5. Cambios realizados con ayuda de IA\nProcedimiento de gestión de cambios — 5. Cambios realizados con ayuda de IA\n\nUn agente de IA puede preparar la solicitud de cambio y el plan de Terraform, pero **no puede aplicarlo**. La aplicación la ejecuta siempre el pipeline tras la aprobación humana registrada en la solicitud.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 9. Cambios\nPolítica de infraestructura en la nube — 9. Cambios\n\nTodo despliegue en `pro` sigue el Procedimiento de gestión de cambios (ATL-OPS-008). Los cambios en `dev` y `pre` se aplican desde el pipeline tras la revisión del plan de Terraform por otra persona del equipo.\n\n[3] Fuente: 08_procedimiento_gestion_cambios.md › 1. Tipos de cambio\nProcedimiento de gestión de cambios — 1. Tipos de cambio\n\n| Tipo | Definición | Aprobación |\n| --- | --- | --- |\n| Estándar | Cambio repetitivo, de bajo riesgo y documentado en el catálogo de cambios estándar (por ejemplo, añadir un nodo al clúster con el módulo aprobado) | Preaprobado: basta con registrarlo |\n| Normal | Cualquier otro cambio planificado en producción | Comité de Cambios (CAB) |\n| Emergencia | Cambio necesario para resolver un incidente P1 o P2 en curso | Directora de Sistemas (CIO) por teléfono o correo |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"red_base obligatoria en cada entorno VPC\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › red_base · v2.3.0\nCatálogo de módulos de Terraform aprobados — red_base · v2.3.0\n\nRed del proyecto: VPC, dos subredes privadas, dos subredes públicas y puerta NAT.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `proyecto` | string | Sí | Nombre corto del proyecto |\n| `entorno` | string | Sí | `dev`, `pre` o `pro` |\n| `cidr` | string | No | Por defecto `10.20.0.0/16` |\n\nCoste estimado: 35 € al mes (puerta NAT).\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"plan de marcha atrás rollback requisito solicitud cambio\"}",
+   "resultado": "[1] Fuente: 08_procedimiento_gestion_cambios.md › 2. Comité de Cambios (CAB)\nProcedimiento de gestión de cambios — 2. Comité de Cambios (CAB)\n\n- Se reúne los **jueves a las 10:00**.\n- Las solicitudes de cambio normal se registran antes del **martes a las 14:00** de la misma semana.\n- Toda solicitud incluye: descripción, motivo, sistemas afectados, plan de despliegue, **plan de marcha atrás (rollback)**, pruebas realizadas en preproducción, ventana propuesta y responsable.\n- Una solicitud sin plan de marcha atrás se rechaza sin evaluarla.\n\n[2] Fuente: 08_procedimiento_gestion_cambios.md › 5. Cambios realizados con ayuda de IA\nProcedimiento de gestión de cambios — 5. Cambios realizados con ayuda de IA\n\nUn agente de IA puede preparar la solicitud de cambio y el plan de Terraform, pero **no puede aplicarlo**. La aplicación la ejecuta siempre el pipeline tras la aprobación humana registrada en la solicitud.\n\n[3] Fuente: 08_procedimiento_gestion_cambios.md › 1. Tipos de cambio\nProcedimiento de gestión de cambios — 1. Tipos de cambio\n\n| Tipo | Definición | Aprobación |\n| --- | --- | --- |\n| Estándar | Cambio repetitivo, de bajo riesgo y documentado en el catálogo de cambios estándar (por ejemplo, añadir un nodo al clúster con el módulo aprobado) | Preaprobado: basta con registrarlo |\n| Normal | Cualquier otro cambio planificado en producción | Comité de Cambios (CAB) |\n| Emergencia | Cambio necesario para resolver un incidente P1 o P2 en curso | Directora de Sistemas (CIO) por teléfono o correo |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "estimar_coste",
+   "argumentos": "{\"recursos\": [{\"modulo\": \"red_base\"}, {\"modulo\": \"cluster_k8s\", \"nodos\": 3, \"tipo_nodo\": \"m6i.large\"}, {\"modulo\": \"postgres_gestionado\", \"clase\": \"db.m6i.large\", \"multi_az\": true, \"dias_copia\": 30}]}",
+   "resultado": "{\"total\": 755, \"detalle\": [{\"modulo\": \"red_base\", \"coste\": 35}, {\"modulo\": \"cluster_k8s\", \"coste\": 330}, {\"modulo\": \"postgres_gestionado\", \"coste\": 390}], \"moneda\": \"EUR/mes\"}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"proyecto\": \"puerto\", \"entorno\": \"pro\", \"region\": \"eu-south-2\", \"etiquetas\": {\"proyecto\": \"puerto\", \"entorno\": \"pro\", \"centro_coste\": \"4200\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"recursos\": [{\"modulo\": \"red_base\"}, {\"modulo\": \"cluster_k8s\", \"nodos\": 3, \"tipo_nodo\": \"m6i.large\"}, {\"modulo\": \"postgres_gestionado\", \"clase\": \"db.m6i.large\", \"multi_az\": true, \"dias_copia\": 30}]}}",
+   "resultado": "{\"conforme\": true, \"incumplimientos\": [], \"avisos\": [], \"coste\": {\"total\": 755, \"detalle\": [{\"modulo\": \"red_base\", \"coste\": 35}, {\"modulo\": \"cluster_k8s\", \"coste\": 330}, {\"modulo\": \"postgres_gestionado\", \"coste\": 390}], \"moneda\": \"EUR/mes\"}, \"requiere_cab\": true}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Propuesta preparada y validada. Resumen:\n\n**Recursos (todos del catálogo aprobado, región eu-south-2)**\n| Módulo | Versión | Configuración | €/mes |\n|---|---|---|---|\n| red_base | v2.3.0 | VPC + subredes + NAT (10.20.0.0/16) | 35 |\n| cluster_k8s | v4.0.0 | 3 nodos m6i.large | 330 |\n| postgres_gestionado | v3.1.0 | db.m6i.large, Multi-AZ, copias 30 días | 390 |\n| **Total** | | | **755 €/mes** |\n\n**Datos aplicados por normativa (no preguntados)**\n- Base de datos: `db.m6i.large`, Multi-AZ y copias 30 días por ser `pro` (06_politica_infraestructura_cloud.md §6 y 07_catalogo_modulos_terraform.md).\n- Región eu-south-2, la principal (06_politica_infraestructura_cloud.md §2).\n- Etiquetas: proyecto `puerto`, entorno `pro`, centro_coste `4200`, responsable tu correo (06_politica_infraestructura_cloud.md §4).\n- Añado `red_base` porque el clúster y la BD se despliegan en subredes privadas del módulo (07_catalogo_modulos_terraform.md).\n\n**Validación:** conforme, sin incumplimientos. Al ser producción, es un cambio **Normal** y requiere aprobación del **Comité de Cambios** (jueves 10:00; registro antes del martes 14:00) (08_procedimiento_gestion_cambios.md §1 y §2).\n\n**Falta un dato para registrar la solicitud:** el **plan de marcha atrás (rollback)**. Sin él, la solicitud se rechaza sin evaluar (08_procedimiento_gestion_cambios.md §2).\n\n¿Te lo registro con este plan de marcha atrás? *\"Destruir los recursos creados con `terraform destroy` en el mismo orden (cluster → base de datos → red), previa verificación de que no hay carga en producción; la BD se destruye solo si no contiene datos definitivos, o se conserva la última copia de 30 días.\"*"
+  }
+ ]
+}

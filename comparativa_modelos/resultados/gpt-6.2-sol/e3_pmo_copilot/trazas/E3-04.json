@@ -1,0 +1,33 @@
+{
+ "respuesta": "El único riesgo identificado que alcanza el umbral de escalado es el **plazo ajustado del piloto de Faro 2.0 por Navidad y la congelación de cambios**. Tiene una exposición de **16** (probabilidad 4, impacto 4), frente al umbral de **15** para elevarlo al comité de dirección. Fuentes: `09_metodologia_proyectos.md`, §5, e `informe_estado_2026-11-20.md`, §5.\n\nEl informe del 20 de noviembre ya lo registra como **escalado** y pide a dirección que confirme la fecha del piloto, prevista para el **15 de enero de 2027**. El riesgo de contar con una sola persona en diseño queda por debajo del umbral, con exposición **6**. Fuente: `informe_estado_2026-11-20.md`, §§4–6.\n\nLa documentación consultada no permite confirmar si dirección ya tomó la decisión o si hay otros riesgos que escalar a fecha del 27 de noviembre.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 17.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué riesgos hay que escalar a dirección?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Registro vigente de riesgos abiertos de proyectos a 27/11/2026, probabilidad, impacto y exposición de cada riesgo, umbral y criterios de escalado a dirección\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 5. Riesgos\nMetodología de gestión de proyectos de Tecnología — 5. Riesgos\n\nCada riesgo tiene descripción, probabilidad (1 a 5), impacto (1 a 5), exposición (probabilidad × impacto), responsable y plan de respuesta. Los riesgos con exposición **igual o superior a 15** se escalan al comité de dirección en el siguiente informe.\n\n[2] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n[3] Fuente: 2026-11-17_seguimiento_faro2.md › Introducción\nActa de seguimiento · Proyecto Faro 2.0 — Introducción\n\n**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Informe de estado semanal del 27 de noviembre de 2026 (semana del 23 al 27) y registro actualizado de riesgos abiertos de todos los proyectos, incluido Faro 2.0. Buscar riesgos con exposición igual o superior a 15 y confirmar el estado del escalado del plazo del piloto.\"}",
+   "resultado": "[1] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n[2] Fuente: informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 6. Decisiones que se necesitan de dirección\n\nConfirmar la fecha del piloto del 15 de enero sabiendo que el riesgo de plazo tiene exposición 16.\n\n[3] Fuente: informe_estado_2026-11-20.md › 4. Hitos próximos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 4. Hitos próximos\n\n| Hito | Fecha | Estado |\n| --- | --- | --- |\n| Congelación de alcance del piloto | 11/12/2026 | En plazo |\n| Piloto con 20 tiendas de Nortia | 15/01/2027 | En riesgo |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El único riesgo identificado que alcanza el umbral de escalado es el **plazo ajustado del piloto de Faro 2.0 por Navidad y la congelación de cambios**. Tiene una exposición de **16** (probabilidad 4, impacto 4), frente al umbral de **15** para elevarlo al comité de dirección. Fuentes: `09_metodologia_proyectos.md`, §5, e `informe_estado_2026-11-20.md`, §5.\n\nEl informe del 20 de noviembre ya lo registra como **escalado** y pide a dirección que confirme la fecha del piloto, prevista para el **15 de enero de 2027**. El riesgo de contar con una sola persona en diseño queda por debajo del umbral, con exposición **6**. Fuente: `informe_estado_2026-11-20.md`, §§4–6.\n\nLa documentación consultada no permite confirmar si dirección ya tomó la decisión o si hay otros riesgos que escalar a fecha del 27 de noviembre."
+  }
+ ]
+}

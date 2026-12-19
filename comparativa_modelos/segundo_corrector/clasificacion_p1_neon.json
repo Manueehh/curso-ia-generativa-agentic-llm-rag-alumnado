@@ -1,0 +1,140 @@
+[
+  {
+    "id": "E1-C1",
+    "principal": "reglas_optimizacion",
+    "aceptables": [
+      "ml_no_supervisado"
+    ],
+    "duda": "baja",
+    "motivo": "La detección de código duplicado en un repositorio se resuelve de forma precisa y determinista mediante análisis estático (tokens, AST y hashing). Si se busca detectar duplicación semántica con distinta sintaxis, también sería válido buscar similitudes sin etiquetas mediante embeddings."
+  },
+  {
+    "id": "E1-C2",
+    "principal": "ia_generativa",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Consiste en generar código nuevo (pruebas unitarias) a partir de código fuente existente, lo cual corresponde directamente a un modelo de lenguaje."
+  },
+  {
+    "id": "E1-C3",
+    "principal": "ml_supervisado",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Se trata de un problema de clasificación binaria entrenado con datos históricos etiquetados (merge requests pasados y si rompieron o no el pipeline)."
+  },
+  {
+    "id": "E1-C4",
+    "principal": "ia_generativa",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Traducir comentarios de un idioma a otro es una transformación de texto que se resuelve de forma directa con un modelo de lenguaje."
+  },
+  {
+    "id": "E1-C5",
+    "principal": "ml_no_supervisado",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Agrupar entradas de registro por similitud o causa sin categorías predefinidas es un caso clásico de clustering sin etiquetas."
+  },
+  {
+    "id": "E1-C6",
+    "principal": "ia_generativa",
+    "aceptables": [
+      "agente"
+    ],
+    "duda": "media",
+    "motivo": "Responder preguntas sobre un documento citándolo es un caso típico de generación aumentada con recuperación (RAG) basada en un modelo de lenguaje. También puede aceptarse como agente si el asistente decide dinámicamente qué consultas o herramientas de búsqueda invocar."
+  },
+  {
+    "id": "E2-C1",
+    "principal": "ml_supervisado",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Prever un valor numérico futuro a partir de un histórico de 24 meses de facturas conocidas es un problema clásico de regresión o previsión de series temporales."
+  },
+  {
+    "id": "E2-C2",
+    "principal": "ml_no_supervisado",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Identificar comportamientos o picos anómalos en métricas de CPU sin disponer de ejemplos etiquetados corresponde a detección de anomalías no supervisada."
+  },
+  {
+    "id": "E2-C3",
+    "principal": "ia_generativa",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Traducir una petición en lenguaje natural a código declarativo de infraestructura (Terraform) es una tarea directa de generación de código con un modelo de lenguaje."
+  },
+  {
+    "id": "E2-C4",
+    "principal": "reglas_optimizacion",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "La planificación de cargas sobre nodos de Kubernetes es un problema determinista de asignación y optimización sujeto a restricciones de recursos y políticas."
+  },
+  {
+    "id": "E2-C5",
+    "principal": "ml_supervisado",
+    "aceptables": [
+      "reglas_optimizacion"
+    ],
+    "duda": "media",
+    "motivo": "Clasificar alertas entre un conjunto conocido de servicios encaja en aprendizaje supervisado entrenado con alertas históricas etiquetadas. Si las alertas contienen metadatos estructurados o patrones fijos por servicio, también puede resolverse con reglas deterministas."
+  },
+  {
+    "id": "E2-C6",
+    "principal": "agente",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Preparar una solicitud de cambio requiere que el modelo decida pasos y use herramientas externas (consultar estado, incidencias o plantillas y rellenar la solicitud)."
+  },
+  {
+    "id": "E3-C1",
+    "principal": "ml_supervisado",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Estimar una variable continua (duración) aprendiendo de proyectos pasados con duración conocida es un problema clásico de regresión supervisada."
+  },
+  {
+    "id": "E3-C2",
+    "principal": "ia_generativa",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Resumir actas de reunión es una tarea de síntesis y transformación de texto propia de un modelo de lenguaje."
+  },
+  {
+    "id": "E3-C3",
+    "principal": "ml_no_supervisado",
+    "aceptables": [
+      "ia_generativa"
+    ],
+    "duda": "media",
+    "motivo": "Detectar historias redactadas de forma distinta pero equivalentes en un backlog sin etiquetas se resuelve buscando similitudes semánticas mediante embeddings o clustering. En backlogs acotados, un modelo de lenguaje también puede comparar historias y detectar duplicados."
+  },
+  {
+    "id": "E3-C4",
+    "principal": "reglas_optimizacion",
+    "aceptables": [],
+    "duda": "baja",
+    "motivo": "Asignar personas a tareas cumpliendo restricciones de disponibilidad es un problema clásico de planificación y optimización combinatoria sin necesidad de aprender de datos."
+  },
+  {
+    "id": "E3-C5",
+    "principal": "ml_supervisado",
+    "aceptables": [
+      "ia_generativa"
+    ],
+    "duda": "media",
+    "motivo": "Clasificar el tono o sentimiento de correos es un problema clásico de clasificación supervisada de texto. Cuando no se dispone de correos etiquetados para entrenar, un modelo de lenguaje también resulta una alternativa válida."
+  },
+  {
+    "id": "E3-C6",
+    "principal": "ia_generativa",
+    "aceptables": [
+      "agente"
+    ],
+    "duda": "baja",
+    "motivo": "Redactar un informe semanal a partir de la información de seguimiento es una tarea de generación de texto con un modelo de lenguaje. Si además debe recopilar autónomamente datos de distintas herramientas de gestión antes de redactarlo, también encajaría como agente."
+  }
+]

@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para proceder con la petición de entorno de producción, necesito aclarar varios datos imprescindibles según la política de infraestructura:\n\n1.  **Nombre del proyecto**: ¿Cómo se llama el proyecto asociado a este puerto?\n2.  **Región**: ¿En qué región se desplegará la infraestructura?\n3.  **Base de datos**: Especifica los detalles de la base de datos gestionada:\n    *   Clase de instancia.\n    *   ¿Requiere Multi-AZ?\n    *   Días de retención de copias de seguridad.\n4.  **Etiquetas**: Además del centro de coste (4200), necesito:\n    *   Etiqueta de entorno (confirmar si es \"pro\").\n    *   Responsable del proyecto.\n5.  **Otros recursos**: ¿Se requieren máquinas virtuales (VM) adicionales o buckets de almacenamiento junto con el clúster y la base de datos?\n\nPor favor, proporciona estos detalles para poder validar la petición contra la política y estimar el coste.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 8.1,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para proceder con la petición de entorno de producción, necesito aclarar varios datos imprescindibles según la política de infraestructura:\n\n1.  **Nombre del proyecto**: ¿Cómo se llama el proyecto asociado a este puerto?\n2.  **Región**: ¿En qué región se desplegará la infraestructura?\n3.  **Base de datos**: Especifica los detalles de la base de datos gestionada:\n    *   Clase de instancia.\n    *   ¿Requiere Multi-AZ?\n    *   Días de retención de copias de seguridad.\n4.  **Etiquetas**: Además del centro de coste (4200), necesito:\n    *   Etiqueta de entorno (confirmar si es \"pro\").\n    *   Responsable del proyecto.\n5.  **Otros recursos**: ¿Se requieren máquinas virtuales (VM) adicionales o buckets de almacenamiento junto con el clúster y la base de datos?\n\nPor favor, proporciona estos detalles para poder validar la petición contra la política y estimar el coste."
+  }
+ ]
+}

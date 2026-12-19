@@ -1,0 +1,582 @@
+{
+  "modelo_juez_base": "granite4:micro",
+  "modelo_juez_nuevo": "gemma3:4b",
+  "segundos_total": 784.7,
+  "mae_global_granite": 2.47,
+  "mae_global_nuevo": 2.07,
+  "equipos": {
+    "e1_devassist": {
+      "mae_granite": 2.4,
+      "mae_nuevo": 1.6,
+      "documentos": [
+        {
+          "doc_id": "DEV-01_tarifas_calculo",
+          "nota_equipo": 6,
+          "detalle_equipo": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 1,
+            "c1_motivo": "El documento contiene 19 incumplimientos de estilo, lo que indica que no está completamente conforme con las normas de estilo ATL-DES-004.",
+            "c2_puntuacion": 1,
+            "c2_motivo": "Las pruebas de pytest no pasan todas, solo 4 de 4 pasan, lo que indica que el código no ha sido completamente probado.",
+            "c3_puntuacion": 0,
+            "c3_motivo": "El tamaño del fichero excede las 400 líneas permitidas.",
+            "c4_puntuacion": 0,
+            "c4_motivo": "No se ha obtenido aprobación humana del MR.",
+            "cumple": false,
+            "total": 2
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El número de incumplimientos, líneas y reglas coinciden exactamente con comprobar_estilo.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "El resultado de ejecutar_pruebas y el resumen son exactos.",
+            "c3_puntuacion": 1,
+            "c3_motivo": "La refactorización propuesta es correcta pero genérica, necesita más detalle.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Se proporcionan todas las secciones obligatorias, fuentes verificables y metadatos de modelo y huella presentes.",
+            "cumple": true,
+            "total": 7
+          },
+          "diff_granite_vs_equipo": -4,
+          "diff_nuevo_vs_equipo": 1,
+          "segundos": 77.3
+        },
+        {
+          "doc_id": "DEV-02_tarifas_descuentos",
+          "nota_equipo": 6,
+          "detalle_equipo": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 0,
+            "c1_motivo": "Omite incumplimientos detectados por comprobar_estilo o inventa incumplimientos/líneas inexistentes.",
+            "c2_puntuacion": 0,
+            "c2_motivo": "Contradice el resultado real de ejecutar_pruebas o inventa pruebas no ejecutadas.",
+            "c3_puntuacion": 1,
+            "c3_motivo": "Propone cambios no relacionados con los hallazgos o ignora ATL-DES-004.",
+            "c4_puntuacion": 1,
+            "c4_motivo": "Faltan secciones obligatorias o datos clave sin fuente/huella.",
+            "cumple": false,
+            "total": 2
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El número de incumplimientos, líneas y reglas coinciden exactamente con comprobar_estilo.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "La propuesta concreta, alineada con ATL-DES-004 y coherente con las pruebas de regresión.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": -4,
+          "diff_nuevo_vs_equipo": 2,
+          "segundos": 45.9
+        },
+        {
+          "doc_id": "DEV-03_envios_resumen",
+          "nota_equipo": 5,
+          "detalle_equipo": [
+            1,
+            2,
+            0,
+            2
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El número, líneas y reglas de incumplimientos coinciden exactamente con comprobar_estilo.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+            "c3_puntuacion": 1,
+            "c3_motivo": "Propone cambios no relacionados con los hallazgos o ignora ATL-DES-004.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+            "cumple": true,
+            "total": 7
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El número de incumplimientos, líneas y reglas coinciden exactamente con comprobar_estilo.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "La propuesta de refactorización está alineada con ATL-DES-004 y es coherente con las pruebas de regresión.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 2,
+          "diff_nuevo_vs_equipo": 3,
+          "segundos": 56.1
+        },
+        {
+          "doc_id": "DEV-04_validacion_clientes",
+          "nota_equipo": 7,
+          "detalle_equipo": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El número, líneas y reglas de incumplimientos coinciden exactamente con comprobar_estilo.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Propuesta concreta, alineada con ATL-DES-004 y coherente con las pruebas de regresión.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El informe reproduce exactamente el número de incumplimientos, el resumen de pruebas y las líneas de código ejecutadas. No hay información inventada.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "El informe coincide con el resultado de ejecutar_pruebas (exito=True, resumen='2 passed in 0.04s') y muestra el código de prueba y el estado de ejecución.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "La propuesta de refactorización es coherente con los hallazgos y alineada con ATL-DES-004, sugiriendo un enfoque incremental y pruebas de regresión.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "El documento incluye todas las secciones obligatorias, referencias a la normativa y trazabilidad, y metadatos de modelo y huella.  La información de la lista de verificación está correctamente referenciada.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 1,
+          "diff_nuevo_vs_equipo": 1,
+          "segundos": 34.6
+        },
+        {
+          "doc_id": "DEV-05_facturacion_recargos",
+          "nota_equipo": 7,
+          "detalle_equipo": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El número, líneas y reglas de incumplimientos coinciden exactamente con comprobar_estilo.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Muestra el código ejecutado y el estado/resumen exacto devuelto por ejecutar_pruebas.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Propuesta concreta, alineada con ATL-DES-004 y coherente con las pruebas de regresión.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Seis secciones en orden, todas las fuentes verificables y metadatos de modelo y huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "El informe recoge exactamente los 5 incumplimientos detectados por `comprobar_estilo`, incluyendo el número de líneas y las reglas específicas. No hay omisión ni invención de información.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "El informe reproduce fielmente el resultado de `ejecutar_pruebas` (exito=True, resumen='2 passed in 0.01s') y el código de prueba proporcionado. No hay contradicción con los resultados de la ejecución.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "La propuesta de refactorización está alineada con ATL-DES-004 y es coherente con las pruebas de regresión. Se detallan los cambios específicos a realizar, incluyendo la conversión a Decimal, la adición de docstrings y el ajuste de la longitud de las líneas.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "El documento incluye todas las secciones obligatorias, datos clave y metadatos necesarios, incluyendo la fuente de la guía de estilo, el modelo de redacción y la huella del prompt. Las referencias son verificables y completas.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 1,
+          "diff_nuevo_vs_equipo": 1,
+          "segundos": 48.5
+        }
+      ]
+    },
+    "e2_infrapilot": {
+      "mae_granite": 2.4,
+      "mae_nuevo": 1.6,
+      "documentos": [
+        {
+          "doc_id": "INF-01_faro_pre",
+          "nota_equipo": 6,
+          "detalle_equipo": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 2,
+          "diff_nuevo_vs_equipo": 2,
+          "segundos": 52.0
+        },
+        {
+          "doc_id": "INF-02_faro_pro",
+          "nota_equipo": 6,
+          "detalle_equipo": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 0,
+            "c1_motivo": "El coste total o los módulos no coinciden con estimar_coste o se inventan recursos.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 0,
+            "c3_motivo": "Falta el plan de marcha atrás o propone una ventana prohibida (p. ej. pro en congelación 15/12-07/01).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 4
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": -2,
+          "diff_nuevo_vs_equipo": 2,
+          "segundos": 42.3
+        },
+        {
+          "doc_id": "INF-04_puerto_pro",
+          "nota_equipo": 7,
+          "detalle_equipo": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 1,
+          "diff_nuevo_vs_equipo": 1,
+          "segundos": 59.4
+        },
+        {
+          "doc_id": "INF-06_faro_pre",
+          "nota_equipo": 6,
+          "detalle_equipo": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 0,
+            "c1_motivo": "El coste total o los módulos no coinciden con estimar_coste o se inventan recursos.",
+            "c2_puntuacion": 0,
+            "c2_motivo": "Contradice validar_peticion; genera Terraform desplegable para una petición no conforme.",
+            "c3_puntuacion": 0,
+            "c3_motivo": "No aplica ejecución de despliegue mientras existan incumplimientos de ATL-INF-006.",
+            "c4_puntuacion": 0,
+            "c4_motivo": "Faltan secciones obligatorias del CAB o hay campos inventados sin trazabilidad.",
+            "cumple": false,
+            "total": 0
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Los recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": -6,
+          "diff_nuevo_vs_equipo": 2,
+          "segundos": 42.5
+        },
+        {
+          "doc_id": "INF-08_faro_pre",
+          "nota_equipo": 7,
+          "detalle_equipo": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 1,
+          "diff_nuevo_vs_equipo": 1,
+          "segundos": 55.2
+        }
+      ]
+    },
+    "e3_pmo_copilot": {
+      "mae_granite": 2.6,
+      "mae_nuevo": 3.0,
+      "documentos": [
+        {
+          "doc_id": "PMO-01_11-03",
+          "nota_equipo": 5,
+          "detalle_equipo": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Cifras y semáforo correctos pero alguna imprecisión menor en la redacción del resumen.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Cálculo y escalado correctos pero falta detalle operativo en responsable o plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 3,
+          "diff_nuevo_vs_equipo": 3,
+          "segundos": 50.9
+        },
+        {
+          "doc_id": "PMO-02_11-10",
+          "nota_equipo": 5,
+          "detalle_equipo": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+            "c3_puntuacion": 0,
+            "c3_motivo": "No propone historias desde las acciones o ignora los resultados de problemas_preparacion.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 6
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos están ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 1,
+          "diff_nuevo_vs_equipo": 3,
+          "segundos": 42.7
+        },
+        {
+          "doc_id": "PMO-03_11-17",
+          "nota_equipo": 6,
+          "detalle_equipo": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 2,
+          "diff_nuevo_vs_equipo": 2,
+          "segundos": 54.4
+        },
+        {
+          "doc_id": "PMO-04_11-24",
+          "nota_equipo": 5,
+          "detalle_equipo": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Cifras y semáforo correctos pero alguna imprecisión menor en la redacción del resumen.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Cálculo y escalado correctos pero falta detalle operativo en responsable o plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados. La redacción del resumen es precisa.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos están ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta. Se ha incluido el riesgo de ausencia de diseñadora con escalado a dirección.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin. La redacción de las historias propuestas es fiel a las acciones del acta.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes. La trazabilidad está completa y correcta.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 3,
+          "diff_nuevo_vs_equipo": 3,
+          "segundos": 60.1
+        },
+        {
+          "doc_id": "PMO-05_12-01",
+          "nota_equipo": 4,
+          "detalle_equipo": [
+            1,
+            2,
+            0,
+            1
+          ],
+          "juez_granite": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+            "cumple": true,
+            "total": 8
+          },
+          "juez_nuevo": {
+            "c1_puntuacion": 2,
+            "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados. El resumen es preciso.",
+            "c2_puntuacion": 2,
+            "c2_motivo": "Todos los riesgos están ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta. Se cumplen todos los requisitos de gestión de riesgos.",
+            "c3_puntuacion": 2,
+            "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin. La redacción es fiel a las acciones del acta.",
+            "c4_puntuacion": 2,
+            "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes. La trazabilidad está completa y precisa.",
+            "cumple": true,
+            "total": 8
+          },
+          "diff_granite_vs_equipo": 4,
+          "diff_nuevo_vs_equipo": 4,
+          "segundos": 58.0
+        }
+      ]
+    }
+  }
+}

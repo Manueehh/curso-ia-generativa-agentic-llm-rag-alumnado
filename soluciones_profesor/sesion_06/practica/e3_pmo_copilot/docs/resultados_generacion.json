@@ -1,0 +1,1736 @@
+{
+ "k": 4,
+ "max_por_documento": 1,
+ "variantes": {
+  "granite4:micro · texto": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.143,
+    "cobertura_respuesta": 0.659,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 18.24,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.86
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.29
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "granite4:micro · texto + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.143,
+    "cobertura_respuesta": 0.268,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 18.24,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "granite4:micro · estructurado": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.814,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 17.48,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.67
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.14
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "granite4:micro · estructurado + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.814,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 17.48,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.67
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.14
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "gemma3:4b · texto": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.81,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 19.12,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.62
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.14
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "gemma3:4b · texto + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.81,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 19.12,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.62
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.14
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "gemma3:4b · estructurado": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 1.0,
+    "cobertura_respuesta": 0.73,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 24.73,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.14
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "gemma3:4b · estructurado + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 1.0,
+    "cobertura_respuesta": 0.73,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 24.73,
+   "por_pregunta": [
+    {
+     "id": "E3-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E3-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.83
+    },
+    {
+     "id": "E3-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E3-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.14
+    },
+    {
+     "id": "E3-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E3-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E3-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E3-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  }
+ },
+ "respuestas": {
+  "granite4:micro · texto": [
+   {
+    "id": "E3-R01",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "02_politica_seguridad_informacion.md",
+     "01_presentacion_empresa.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Los sprints duran **2 semanas**.",
+    "segundos": 12.49,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R02",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "04_guia_estilo_python.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "La serie de puntos que se usa para estimar las historias es **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint.",
+    "segundos": 14.72,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R03",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Cada viernes antes de las 13:00.",
+    "segundos": 12.96,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R04",
+    "tipo": "literal",
+    "fuente": "informe_estado_2026-11-20.md",
+    "documentos": [
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "El estado del hito del piloto con 20 tiendas de Nortia es En riesgo.",
+    "segundos": 17.53,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R05",
+    "tipo": "literal",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "07_catalogo_modulos_terraform.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "El coste estimado del servicio de mapas con caché es de 220 € al mes.",
+    "segundos": 20.82,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R06",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "03_politica_uso_ia.md",
+     "informe_estado_2026-11-20.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "A partir de qué nivel hay que subir un riesgo a dirección, se establece en el documento [2] de la Política de uso responsable de la inteligencia artificial (ATL-IA-003) que:\n\n- **Prohibido**: Puntuación social de conductores. No se permite.\n- **Alto riesgo**: Selección automatizada de candidatos. No se implanta sin evaluación de conformidad.\n- **Riesgo limitado**: Chatbot de seguimiento de envíos para clientes. Requiere transparencia, informando de que es IA.\n- **Riesgo mínimo**: Asistente interno para redactar documentación técnica. Requiere buenas prácticas de esta política.\n\nPor lo tanto, los riesgos que requieren subir a la dirección son aquellos con nivel **Prohibido** y **Alto riesgo**.",
+    "segundos": 24.44,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R07",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas. [1]",
+    "segundos": 22.2,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R08",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "La integración con el GPS de los camiones frigoríficos estaba parada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas.",
+    "segundos": 22.29,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R09",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-10_seguimiento_faro2.md",
+    "documentos": [
+     "12_manual_onboarding.md",
+     "02_politica_seguridad_informacion.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 16.51,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R10",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.",
+    "segundos": 17.44,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R11",
+    "tipo": "codigo",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "Por qué FARO-142 pasa al sprint 23:\n\nFARO-142 es la historia del aviso a 30 minutos y pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.",
+    "segundos": 19.81,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R12",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "05_arquitectura_referencia.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Los identificadores del backlog tienen el tipo **FARO-123**.",
+    "segundos": 11.28,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E3-R13",
+    "tipo": "codigo",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 14.03,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R14",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "09_metodologia_proyectos.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md"
+    ],
+    "respuesta": "[2] [2. Historias de usuario] - Definición de preparado (DoR): Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas.\n\n[3] [2. Historias de usuario] - Definición de hecho (DoD): Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n\n[4] [2. Historias de usuario] - Definición de hecho (DoD): Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.",
+    "segundos": 39.5,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 6.58,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 19.21,
+    "descartada_por_citas": false
+   }
+  ],
+  "granite4:micro · estructurado": [
+   {
+    "id": "E3-R01",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "02_politica_seguridad_informacion.md",
+     "01_presentacion_empresa.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Los sprints duran 2 semanas. [1]",
+    "segundos": 13.74,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R02",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "04_guia_estilo_python.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "La serie de puntos que se usa para estimar las historias es **1, 2, 3, 5, 8 y 13**. [1]",
+    "segundos": 16.08,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R03",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Cada viernes antes de las 13:00 [1]",
+    "segundos": 14.91,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R04",
+    "tipo": "literal",
+    "fuente": "informe_estado_2026-11-20.md",
+    "documentos": [
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "En riesgo [2]",
+    "segundos": 17.82,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R05",
+    "tipo": "literal",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "07_catalogo_modulos_terraform.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "220 € [2]",
+    "segundos": 21.33,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R06",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "03_politica_uso_ia.md",
+     "informe_estado_2026-11-20.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "A partir de un nivel de riesgo con exposición igual o superior a 15 se debe subir el riesgo a dirección. [1][2]",
+    "segundos": 15.67,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R07",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas. [1]",
+    "segundos": 20.06,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R08",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "La integración con el GPS de los camiones frigoríficos estaba parada porque el proveedor de telemetría no había enviado las credenciales del entorno de pruebas. [1]",
+    "segundos": 17.8,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R09",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-10_seguimiento_faro2.md",
+    "documentos": [
+     "12_manual_onboarding.md",
+     "02_politica_seguridad_informacion.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "Marcos Rial pidió que el acceso de las tiendas de los clientes use autenticación multifactor y que el portal no muestre la matrícula ni el nombre del conductor, porque son datos personales clasificados como confidenciales. [3]",
+    "segundos": 17.52,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R10",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Andrés propone pedir ayuda al equipo de diseño del portal de empleados. [2]",
+    "segundos": 17.07,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R11",
+    "tipo": "codigo",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "FARO-142 pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. [1]",
+    "segundos": 19.33,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R12",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "05_arquitectura_referencia.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Los identificadores del backlog tienen el formato FARO-123 [1]",
+    "segundos": 10.8,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R13",
+    "tipo": "codigo",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "Se decidió el 17/11 el piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad. [1]",
+    "segundos": 17.82,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R14",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "09_metodologia_proyectos.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md"
+    ],
+    "respuesta": "La Definición de Riesgo (DoR) establece que una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas. [2]",
+    "segundos": 25.51,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 7.12,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "Se decidió cerrar el sprint 22 con 30 de 34 puntos y pasar las 4 restantes al sprint 23. Se comprometieron 32 puntos para el sprint 23, incluyendo 5 puntos para las pruebas de carga. Se abogó por adelantar el diseño de las pantallas de errores o buscar apoyo externo debido a la ausencia de Nerea del 9 al 20 de diciembre. [2][3]",
+    "segundos": 27.05,
+    "descartada_por_citas": false
+   }
+  ],
+  "gemma3:4b · texto": [
+   {
+    "id": "E3-R01",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "02_politica_seguridad_informacion.md",
+     "01_presentacion_empresa.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Los sprints duran 2 semanas [1].",
+    "segundos": 11.53,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R02",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "04_guia_estilo_python.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "Se estiman en puntos con la serie **1, 2, 3, 5, 8 y 13** [1].",
+    "segundos": 13.86,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R03",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "El informe de estado semanal se envía cada viernes antes de las 13:00 [1].",
+    "segundos": 14.23,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R04",
+    "tipo": "literal",
+    "fuente": "informe_estado_2026-11-20.md",
+    "documentos": [
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "El hito del piloto con 20 tiendas de Nortia está en riesgo [2].",
+    "segundos": 18.32,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R05",
+    "tipo": "literal",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "07_catalogo_modulos_terraform.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "El coste estimado del servicio de mapas con caché es de 220 € al mes [2]. El coste de la instancia de PostgreSQL en el entorno `dev` es de hasta 300 € [1]. En el entorno `pre` puede ser hasta 800 € [1]. En el entorno `pro` siempre pasa por el Comité de Cambios (CAB) [1]. La instancia de PostgreSQL en el entorno `pro` utiliza la clase `db.m6i.large` que tiene un coste estimado de 390 € [3]. La instancia de PostgreSQL en el entorno `dev` utiliza la clase `db.t3.medium` que tiene un coste estimado de 70 € [3].",
+    "segundos": 31.51,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R06",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "03_politica_uso_ia.md",
+     "informe_estado_2026-11-20.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Los riesgos con exposición igual o superior a 15 se escalan al comité de dirección en el siguiente informe [1]. Confirmar la fecha del piloto del 15 de enero sabiendo que el riesgo de plazo tiene exposición 16 [3].",
+    "segundos": 15.22,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R07",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Una historia tiene que cumplir el siguiente formato: «Como <rol> quiero <objetivo> para <beneficio>», tener al menos dos criterios de aceptación en formato Gherkin, una estimación y dependencias identificadas [1].",
+    "segundos": 20.62,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R08",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "La integración con el GPS de los camiones frigoríficos estaba parada porque el proveedor de telemetría no había enviado las credenciales del entorno de pruebas [1].",
+    "segundos": 21.57,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R09",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-10_seguimiento_faro2.md",
+    "documentos": [
+     "12_manual_onboarding.md",
+     "02_politica_seguridad_informacion.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "Marcos Rial pidió que el portal no mostrara la matrícula ni el nombre del conductor, porque son datos personales clasificados como confidenciales [3].",
+    "segundos": 16.25,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R10",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Según la documentación, Andrés propone pedir ayuda al equipo de diseño del portal de empleados [4]. Lucía lo gestiona [2].",
+    "segundos": 18.85,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R11",
+    "tipo": "codigo",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "FARO-142 pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir [1].",
+    "segundos": 21.07,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R12",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "05_arquitectura_referencia.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Cada elemento del backlog tiene identificador `FARO-123` [1].",
+    "segundos": 11.91,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R13",
+    "tipo": "codigo",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad. [1]\n2. Congelación de alcance del piloto el 11 de diciembre. [2]",
+    "segundos": 17.95,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R14",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "09_metodologia_proyectos.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md"
+    ],
+    "respuesta": "La Definición de Preparado (DoR) requiere que una historia tenga título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas [2].",
+    "segundos": 27.35,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.04,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "La metodología de gestión de proyectos de Tecnología (ATL-PMO-009) establece que se genera un acta en 24 horas después de cada reunión de seguimiento, incluyendo asistentes, decisiones, acciones (responsable y fecha) y riesgos detectados [1].\n\nEn la reunión del 17 de noviembre de 2026, se decidió realizar un piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad [2]. También se congeló el alcance del piloto el 11 de diciembre [2].\n\nEn la reunión del 24 de noviembre de 2026, se cerró el sprint 22 con 30 de 34 puntos, y se acordaron acciones como pedir el certificado de correo a Lucía, hablar con el equipo de diseño del portal de empleados, fusionar historias duplicadas y preparar el entorno de pruebas de carga [3]. Se identificó un riesgo de ausencia de la diseñadora durante dos semanas [3].",
+    "segundos": 35.63,
+    "descartada_por_citas": false
+   }
+  ],
+  "gemma3:4b · estructurado": [
+   {
+    "id": "E3-R01",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "02_politica_seguridad_informacion.md",
+     "01_presentacion_empresa.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Los sprints duran 2 semanas. [1]",
+    "segundos": 13.62,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R02",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "04_guia_estilo_python.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "La serie de puntos que se usa para estimar las historias es 1, 2, 3, 5, 8 y 13. [1]",
+    "segundos": 16.09,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R03",
+    "tipo": "literal",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Cada viernes antes de las 13:00 el jefe de proyecto envía el informe de estado a dirección. [1]",
+    "segundos": 18.21,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R04",
+    "tipo": "literal",
+    "fuente": "informe_estado_2026-11-20.md",
+    "documentos": [
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "El hito del piloto con 20 tiendas de Nortia está en riesgo. [2][1]",
+    "segundos": 23.12,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R05",
+    "tipo": "literal",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "07_catalogo_modulos_terraform.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "El coste estimado del servicio de mapas con caché es de 220 € al mes. [2]",
+    "segundos": 30.12,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R06",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "03_politica_uso_ia.md",
+     "informe_estado_2026-11-20.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Los riesgos con exposición igual o superior a 15 se escalan al comité de dirección en el siguiente informe. [1]",
+    "segundos": 19.39,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R07",
+    "tipo": "parafrasis",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md"
+    ],
+    "respuesta": "Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas. [1][2]",
+    "segundos": 26.18,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R08",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "La integración con el GPS de los camiones frigoríficos estaba parada porque el proveedor de telemetría no había enviado las credenciales del entorno de pruebas. [1]",
+    "segundos": 26.87,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R09",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-10_seguimiento_faro2.md",
+    "documentos": [
+     "12_manual_onboarding.md",
+     "02_politica_seguridad_informacion.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "Marcos Rial pidió que el portal no mostrara la matrícula ni el nombre del conductor, porque son datos personales clasificados como confidenciales. [3]",
+    "segundos": 24.59,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R10",
+    "tipo": "parafrasis",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "informe_estado_2026-11-20.md"
+    ],
+    "respuesta": "Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona. [2]",
+    "segundos": 26.86,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R11",
+    "tipo": "codigo",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-24_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-03_seguimiento_faro2.md"
+    ],
+    "respuesta": "FARO-142 pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. [1]",
+    "segundos": 29.0,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R12",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "05_arquitectura_referencia.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Los identificadores del backlog tienen el formato FARO-123. [1]",
+    "segundos": 19.48,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R13",
+    "tipo": "codigo",
+    "fuente": "2026-11-17_seguimiento_faro2.md",
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "Se decidió realizar un piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad. [1][2]",
+    "segundos": 24.75,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R14",
+    "tipo": "codigo",
+    "fuente": "09_metodologia_proyectos.md",
+    "documentos": [
+     "2026-11-03_seguimiento_faro2.md",
+     "09_metodologia_proyectos.md",
+     "2026-11-10_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md"
+    ],
+    "respuesta": "Se cierran 26 de los 31 puntos comprometidos en el sprint 21. Queda pendiente la integración con el GPS de los camiones frigoríficos debido a la falta de credenciales del proveedor de telemetría. Se acuerda estudiar una caché de posiciones para evitar superar el límite de peticiones del servicio de mapas. [1][2][3][4]",
+    "segundos": 44.49,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "2026-11-17_seguimiento_faro2.md",
+     "informe_estado_2026-11-20.md",
+     "2026-11-03_seguimiento_faro2.md",
+     "01_presentacion_empresa.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 17.97,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E3-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "09_metodologia_proyectos.md",
+     "2026-11-17_seguimiento_faro2.md",
+     "2026-11-24_seguimiento_faro2.md",
+     "2026-11-10_seguimiento_faro2.md"
+    ],
+    "respuesta": "Se decidió realizar un piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad, y congelar el alcance del piloto el 11 de diciembre. [2]",
+    "segundos": 34.99,
+    "descartada_por_citas": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Qué regiones están permitidas para el despliegue de infraestructura según la política?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "La región principal es eu-south-2 (España) y la de recuperación ante desastres es eu-west-1 (Irlanda). Está prohibido desplegar en regiones fuera de la Unión Europea."
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Cuáles son las cuatro etiquetas obligatorias que debe llevar todo recurso?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Las etiquetas obligatorias son: proyecto, entorno, centro_coste y responsable."
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué tipos de instancia de cómputo están permitidos sin aprobación adicional?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Los tipos permitidos son: t3.micro, t3.small, t3.medium, m6i.large y m6i.xlarge."
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el coste mensual máximo que puede aprobar el responsable del proyecto en el entorno 'pre'?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Hasta 800 €."
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Qué requisito tiene toda solicitud de cambio normal para no ser rechazada sin evaluación?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Debe incluir un plan de marcha atrás (rollback)."
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Dónde deben ubicarse las bases de datos y los servidores de aplicación dentro de la red?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Deben estar en subredes privadas. Solo los balanceadores pueden estar en subredes públicas."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué ocurre si un recurso no incluye las etiquetas definidas en la política?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Se considera no conforme y se elimina durante la revisión semanal."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Quién tiene la autoridad para autorizar un cambio de emergencia?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "La Directora de Sistemas (CIO), quien debe aprobarlo por teléfono o correo."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué restricción existe sobre el acceso público a los buckets de almacenamiento?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Está prohibido cualquier bucket con acceso público; todos deben ser privados y cifrados."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Puede un agente de IA aplicar directamente los cambios de infraestructura?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "No, un agente de IA puede preparar la solicitud y el código, pero la aplicación la ejecuta siempre el pipeline tras la aprobación humana."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el código de la política que regula la infraestructura en la nube?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "ATL-INF-006"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué versión del módulo 'postgres_gestionado' está aprobada en el catálogo?",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "respuesta": "v3.1.0"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Qué siglas identifican al comité que aprueba los cambios normales en producción?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "CAB"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el número de teléfono directo de la Oficina de Arquitectura para solicitar aprobaciones?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué marca de hardware físico utiliza el proveedor de nube pública para los servidores m6i?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

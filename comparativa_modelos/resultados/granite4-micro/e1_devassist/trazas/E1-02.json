@@ -1,0 +1,26 @@
+{
+ "respuesta": "La longitud máxima de línea que usamos en el código de Atlántica Logística es **100 caracteres**. Esta regla está establecida en la guía de estilo de Python (04_guia_estilo_python.md) bajo la sección “Versión y herramientas”, donde especifica que el formateador `black` se configura con una longitud de línea de **100**.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.3,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué longitud máxima de línea usamos?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"longitud maxima de linea guia estilo python\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos.\n\n[2] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[3] Fuente: 04_guia_estilo_python.md › Introducción\nGuía de estilo de Python — Introducción\n\nEsta guía se aplica a todo el código Python nuevo de Atlántica Logística (Faro, integraciones y herramientas internas). El código heredado se adapta cuando se modifica."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La longitud máxima de línea que usamos en el código de Atlántica Logística es **100 caracteres**. Esta regla está establecida en la guía de estilo de Python (04_guia_estilo_python.md) bajo la sección “Versión y herramientas”, donde especifica que el formateador `black` se configura con una longitud de línea de **100**."
+  }
+ ]
+}

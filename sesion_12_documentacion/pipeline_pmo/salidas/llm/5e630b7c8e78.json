@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Escribe una frase ejecutiva muy breve en español sobre el avance o bloqueo. No añadas causas ni pronósticos. Fuente única: - El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "frase": {
+          "title": "Frase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frase"
+      ],
+      "title": "Resumen",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "frase": "Sprint 22: 18/34 puntos completados, conforme a lo planificado."
+  }
+}

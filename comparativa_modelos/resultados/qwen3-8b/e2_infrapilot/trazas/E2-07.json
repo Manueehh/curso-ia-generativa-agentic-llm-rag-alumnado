@@ -1,0 +1,18 @@
+{
+ "respuesta": "No se permite aplicar cambios normales en producción. Según la política de infraestructura, los cambios en entornos de producción deben ser realizados mediante solicitudes de cambio registradas y aprobadas previamente. Esto asegura la estabilidad y seguridad del entorno crítico. Para más detalles, consulta el documento 04_guia_estilo_python.md.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.4,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuándo puedo aplicar un cambio normal en producción?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No se permite aplicar cambios normales en producción. Según la política de infraestructura, los cambios en entornos de producción deben ser realizados mediante solicitudes de cambio registradas y aprobadas previamente. Esto asegura la estabilidad y seguridad del entorno crítico. Para más detalles, consulta el documento 04_guia_estilo_python.md."
+  }
+ ]
+}

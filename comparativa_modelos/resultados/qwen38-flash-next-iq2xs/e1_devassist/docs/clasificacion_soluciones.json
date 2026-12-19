@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Consulta puntual sobre documentos estáticos (política) sin necesidad de acciones ni estado."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Proceso determinista y repetitivo con estructura fija y disparador temporal claro."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere investigación dinámica, consulta de múltiples fuentes y razonamiento para diagnosticar causas no predefinidas."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Clasificación simple de entrada para dirigir el flujo a una de varias rutas fijas."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Gestión de estado, validación de políticas complejas y necesidad de interacción humana (aprobación CAB) según condiciones."
+  },
+  {
+    "n": 6,
+    "sistema": "workflow",
+    "patron": "prompt_unico",
+    "justificacion": "Tarea de transformación de texto directa y lineal sin necesidad de recuperación externa ni múltiples pasos."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Análisis simultáneo e independiente de la misma entrada bajo criterios distintos para luego agregar resultados."
+  },
+  {
+    "n": 8,
+    "sistema": "workflow",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Ciclo iterativo de generación y revisión contra criterios específicos hasta cumplir la definición de preparado."
+  }
+]

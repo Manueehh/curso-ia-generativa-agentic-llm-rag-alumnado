@@ -13,7 +13,7 @@
 
 ## 2. Resultados
 
-| Métrica | Umbral | Línea base S13 | Final S14 | ¿Cumple? |
+| Métrica | Umbral | Línea base | Final (v1.0) | ¿Cumple? |
 | --- | --- | --- | --- | --- |
 | Exactitud (conjunto dorado) | | | | |
 | Cita correcta | | | | |

@@ -1,0 +1,109 @@
+```json
+[
+    {
+        "id": 1,
+        "tipo": "literal",
+        "pregunta": "¿Cuál es la versión de Python utilizada en la guía de estilo?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "3.12"
+    },
+    {
+        "id": 2,
+        "tipo": "literal",
+        "pregunta": "¿Qué herramientas se utilizan para formato y análisis estático del código?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "black, ruff"
+    },
+    {
+        "id": 3,
+        "tipo": "literal",
+        "pregunta": "¿Cómo se deben nombrar las funciones en Python?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "snake_case"
+    },
+    {
+        "id": 4,
+        "tipo": "literal",
+        "pregunta": "¿Qué tipo de excepción se recomienda heredar para las propias excepciones del proyecto?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "AtlanticaError"
+    },
+    {
+        "id": 5,
+        "tipo": "literal",
+        "pregunta": "¿Cuál es el mínimo de cobertura de pruebas requerido en los módulos nuevos?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "80%"
+    },
+    {
+        "id": 6,
+        "tipo": "parafraseada",
+        "pregunta": "¿Cómo se debe manejar el registro de información sensible en el código?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "No se registran datos personales completos ni secretos"
+    },
+    {
+        "id": 7,
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué herramienta se utiliza para verificar el cumplimiento de las reglas de estilo?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "ruff"
+    },
+    {
+        "id": 8,
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el identificador de la constante para el impuesto general en el módulo de tarifas?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "IVA_GENERAL"
+    },
+    {
+        "id": 9,
+        "tipo": "codigo",
+        "pregunta": "¿Qué tipo de datos se utilizan para representar importes monetarios en el código?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "decimal.Decimal"
+    },
+    {
+        "id": 10,
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el nombre del módulo que contiene las excepciones propias del proyecto?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "atlantica.errores"
+    },
+    {
+        "id": 11,
+        "tipo": "sin_fuente",
+        "pregunta": "¿Cuál es el porcentaje de descuento para clientes de oro en el módulo de descuentos?",
+        "fuente": null,
+        "respuesta": "0.12"
+    },
+    {
+        "id": 12,
+        "tipo": "sin_fuente",
+        "pregunta": "¿Qué es el registro de decisión de arquitectura (ADR) y dónde se guarda?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "Un ADR documenta una decisión relevante con este formato: contexto, decisión, alternativas consideradas, consecuencias y estado (propuesto, aceptado, sustituido). Se guardan en la carpeta `docs/adr/` del repositorio del servicio."
+    },
+    {
+        "id": 13,
+        "tipo": "parafraseada",
+        "pregunta": "¿Cuál es el formato de los mensajes de commit en el proyecto?",
+        "fuente": "07_control_versiones_y_revisión.md",
+        "respuesta": "feat:, fix:, refactor:, test:, docs:, chore:"
+    },
+    {
+        "id": 14,
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué es el catálogo de cambios estándar?",
+        "fuente": "07_control_versiones_y_revisión.md",
+        "respuesta": "Un ADR documenta una decisión relevante con este formato: contexto, decisión, alternativas consideradas, consecuencias y estado (propuesto, aceptado, sustituido). Se guardan en la carpeta `docs/adr/` del repositorio del servicio."
+    },
+    {
+        "id": 15,
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el nombre del módulo que calcula el precio con IVA en el servicio de tarifas?",
+        "fuente": "07_control_versiones_y_revisión.md",
+        "respuesta": "precio_con_iva"
+    }
+]
+```

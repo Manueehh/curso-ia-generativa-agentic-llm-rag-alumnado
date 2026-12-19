@@ -1,0 +1,47 @@
+{
+ "respuesta": "Para preparar la propuesta de infraestructura del Portal Faro en preproducción (`faro`, `pre`), necesito estos datos:\n\n- ¿Qué debe ejecutar el entorno y de qué servicios depende? Si existe una ficha técnica del portal, puedes indicarme dónde está.\n- ¿Qué centro de coste de cuatro cifras y qué correo de responsable debemos asignar a los recursos?\n- ¿En qué región debe desplegarse? El catálogo usa `eu-south-2` como referencia de precios y la documentación consultada no indica una región por defecto para `pre`.\n\nFuentes `06_politica_infraestructura_cloud.md` y `07_catalogo_modulos_terraform.md`.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 23.8,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "consultar_catalogo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito algo para el portal de faro en pre."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Portal Faro proyecto faro entorno pre preproducción arquitectura recursos requisitos región etiquetas centro_coste responsable valores obligatorios y predeterminados\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro Portal Faro ficha del proyecto inventario aplicaciones arquitectura preproducción componentes dependencias centro de coste asignado correo responsable región autorizada y región por defecto para pre según 06_politica_infraestructura_cloud.md\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"06_politica_infraestructura_cloud.md regiones permitidas región predeterminada eu-west preproducción. 07_catalogo_modulos_terraform.md valores por defecto parámetros obligatorios por módulo. Ficha o runbook del Portal Faro con arquitectura y titularidad.\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › Introducción\nCatálogo de módulos de Terraform aprobados — Introducción\n\nLos módulos se referencian siempre con una versión fija:\n\n```hcl\nsource = \"git::https://git.atlantica.example/infra/modulos.git//<modulo>?ref=v<version>\"\n```\n\nLos costes son estimaciones mensuales orientativas en la región eu-south-2.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para preparar la propuesta de infraestructura del Portal Faro en preproducción (`faro`, `pre`), necesito estos datos:\n\n- ¿Qué debe ejecutar el entorno y de qué servicios depende? Si existe una ficha técnica del portal, puedes indicarme dónde está.\n- ¿Qué centro de coste de cuatro cifras y qué correo de responsable debemos asignar a los recursos?\n- ¿En qué región debe desplegarse? El catálogo usa `eu-south-2` como referencia de precios y la documentación consultada no indica una región por defecto para `pre`.\n\nFuentes `06_politica_infraestructura_cloud.md` y `07_catalogo_modulos_terraform.md`."
+  }
+ ]
+}

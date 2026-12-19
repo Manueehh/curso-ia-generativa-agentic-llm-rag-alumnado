@@ -1,0 +1,92 @@
+[
+  {
+    "id": "1",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el formato del título de las historias de usuario?",
+    "fuente": "09_metodologia_proyectos.md"
+  },
+  {
+    "id": "2",
+    "tipo": "literal",
+    "pregunta": "¿Qué criterios deben tener las historias de usuario?",
+    "fuente": "09_metodologia_proyectos.md"
+  },
+  {
+    "id": "3",
+    "tipo": "literal",
+    "pregunta": "¿Cuáles son los puntos de estimación utilizados?",
+    "fuente": "09_metodologia_proyectos.md"
+  },
+  {
+    "id": "4",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la definición de preparado (DoR)?",
+    "fuente": "09_metodologia_proyectos.md"
+  },
+  {
+    "id": "5",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la definición de hecho (DoD)?",
+    "fuente": "09_metodologia_proyectos.md"
+  },
+  {
+    "id": "6",
+    "tipo": "parafraseada",
+    "pregunta": "¿Cómo se llama el formato de los títulos para las historias de usuario?",
+    "fuente": null
+  },
+  {
+    "id": "7",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué elementos deben incluir las historias de usuario?",
+    "fuente": null
+  },
+  {
+    "id": "8",
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuáles son los valores numéricos que se utilizan para estimar las tareas?",
+    "fuente": null
+  },
+  {
+    "id": "9",
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador del semáforo de estado?",
+    "fuente": null
+  },
+  {
+    "id": "10",
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador del formato de los títulos de las historias?",
+    "fuente": null
+  },
+  {
+    "id": "11",
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de los criterios de aceptación?",
+    "fuente": null
+  },
+  {
+    "id": "12",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cómo se mide el progreso de las historias de usuario?",
+    "fuente": null
+  },
+  {
+    "id": "13",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el criterio para considerar una historia lista para la revisión?",
+    "fuente": null
+  },
+  {
+    "id": "14",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué identificador se utiliza para el semáforo de riesgo en el informe de estado?",
+    "fuente": null
+  },
+  {
+    "id": "15",
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuál es el identificador de la definición de hecho para las historias de usuario?",
+    "fuente": null
+  }
+]

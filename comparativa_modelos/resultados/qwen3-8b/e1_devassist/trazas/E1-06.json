@@ -1,0 +1,18 @@
+{
+ "respuesta": "La documentación no menciona específicamente qué framework se usa para las API. Para obtener esta información, necesito consultar la documentación interna de Atlántica Logística. ¿Te gustaría que lo haga?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 0.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué framework se usa para las API?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La documentación no menciona específicamente qué framework se usa para las API. Para obtener esta información, necesito consultar la documentación interna de Atlántica Logística. ¿Te gustaría que lo haga?"
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "modelo": "Inkling-2-Mini",
+ "motor": "colibri",
+ "equipo": "RTX 3060 12 GB, 64 GB de RAM",
+ "num_ctx": 16384,
+ "tokens": [
+  {
+   "texto": "Español",
+   "caracteres": 62,
+   "palabras": 10,
+   "tokens": 16
+  },
+  {
+   "texto": "Inglés",
+   "caracteres": 61,
+   "palabras": 9,
+   "tokens": 14
+  },
+  {
+   "texto": "Código",
+   "caracteres": 307,
+   "palabras": 33,
+   "tokens": 131
+  },
+  {
+   "texto": "06_politica_infraestructura_cloud.md",
+   "caracteres": 2874,
+   "palabras": 459,
+   "tokens": 896
+  },
+  {
+   "texto": "07_catalogo_modulos_terraform.md",
+   "caracteres": 3118,
+   "palabras": 548,
+   "tokens": 1084
+  },
+  {
+   "texto": "08_procedimiento_gestion_cambios.md",
+   "caracteres": 1891,
+   "palabras": 320,
+   "tokens": 515
+  }
+ ],
+ "aguja": [
+  {
+   "tokens_entrada": 3430,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 54.43
+  },
+  {
+   "tokens_entrada": 3430,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 39.9
+  },
+  {
+   "tokens_entrada": 3430,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 39.21
+  },
+  {
+   "tokens_entrada": 11680,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 154.77
+  },
+  {
+   "tokens_entrada": 11680,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 155.99
+  },
+  {
+   "tokens_entrada": 11680,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 155.75
+  }
+ ],
+ "temperatura": [
+  {
+   "temperatura": 0.0,
+   "respuestas": [
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 0.7,
+   "respuestas": [
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 1.2,
+   "respuestas": [
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot",
+    "InfraPilot",
+    "Asistente InfraPilot"
+   ],
+   "distintas": 2
+  }
+ ],
+ "velocidad_local": {
+  "tokens_salida": 219,
+  "segundos": 26.0,
+  "tokens_s": 8.4
+ },
+ "servidor_compartido": "sin medir",
+ "memoria": [
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.51,
+   "en_gpu_gb": 2.51
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 8192,
+   "memoria_total_gb": 2.93,
+   "en_gpu_gb": 2.93
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.61,
+   "en_gpu_gb": 3.61
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.88,
+   "en_gpu_gb": 2.88
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.04,
+   "en_gpu_gb": 3.04
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.06,
+   "en_gpu_gb": 3.06
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 3.19,
+   "en_gpu_gb": 3.19
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.89,
+   "en_gpu_gb": 3.89
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 5.11,
+   "en_gpu_gb": 5.11
+  }
+ ]
+}

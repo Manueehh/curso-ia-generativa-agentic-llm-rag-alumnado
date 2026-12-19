@@ -61,7 +61,6 @@ Fichero: `s03_ej4_muestreo_benchmark.py`
 
 ```
 SERVIDOR_CURSO_URL=<URL que te dé el docente>
-SERVIDOR_CURSO_CLAVE=<clave de tu equipo>
 SERVIDOR_CURSO_MODELO=<modelo grande del servidor>
 ```
 

@@ -1,0 +1,367 @@
+{
+  "k": 4,
+  "modelo": "gemma3:4b",
+  "embeddings": "embeddinggemma",
+  "llm_falso": false,
+  "checklist": [
+    {
+      "criterio": "recuperacion_hit",
+      "valor": 1.0,
+      "umbral": 0.85,
+      "cumple": true
+    },
+    {
+      "criterio": "abstencion_correcta",
+      "valor": 1.0,
+      "umbral": 1.0,
+      "cumple": true
+    },
+    {
+      "criterio": "cita_correcta",
+      "valor": 0.929,
+      "umbral": 0.8,
+      "cumple": true
+    },
+    {
+      "criterio": "cobertura_respuesta",
+      "valor": 0.865,
+      "umbral": 0.5,
+      "cumple": true
+    }
+  ],
+  "latencia_p95_s": 16.548,
+  "por_pregunta": [
+    {
+      "id": "E2-R01",
+      "tipo": "literal",
+      "pregunta": "¿Cuál es la región principal de AWS?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "eu-south-2 (España)",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "eu-south-2 (España) [1]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 2. Regiones",
+        "06_politica_infraestructura_cloud.md › 1. Alcance",
+        "06_politica_infraestructura_cloud.md › 3. Entornos y nombres",
+        "06_politica_infraestructura_cloud.md › 6. Bases de datos"
+      ],
+      "segundos": 13.239
+    },
+    {
+      "id": "E2-R02",
+      "tipo": "literal",
+      "pregunta": "¿Cuántos días se conservan las copias de la base de datos en pro?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "30 días (y Multi-AZ obligatorio)",
+      "recuperacion_hit": true,
+      "cita_correcta": false,
+      "cobertura_respuesta": 0.33,
+      "texto": "Las copias de la base de datos en pro se conservan 30 días. [3]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 6. Bases de datos",
+        "02_politica_seguridad_informacion.md › 4. Protección de datos",
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0",
+        "10_procedimiento_incidencias.md › 4. Revisión posterior"
+      ],
+      "segundos": 13.982
+    },
+    {
+      "id": "E2-R03",
+      "tipo": "literal",
+      "pregunta": "¿Cuánto cuesta al mes el balanceador de aplicaciones?",
+      "fuente": "07_catalogo_modulos_terraform.md",
+      "respuesta": "25 €",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "El coste estimado del balanceador de aplicaciones es de 25 €. [1]",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › balanceador · v2.0.3",
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "07_catalogo_modulos_terraform.md › cluster_k8s · v4.0.0"
+      ],
+      "segundos": 12.506
+    },
+    {
+      "id": "E2-R04",
+      "tipo": "literal",
+      "pregunta": "¿En qué ventanas se ejecutan los cambios normales en producción?",
+      "fuente": "08_procedimiento_gestion_cambios.md",
+      "respuesta": "Martes y jueves de 22:00 a 02:00",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "Los cambios normales en producción se ejecutan los martes y jueves de 22:00 a 02:00. [1]",
+      "referencias": [
+        "08_procedimiento_gestion_cambios.md › 3. Ventanas de cambio",
+        "08_procedimiento_gestion_cambios.md › 1. Tipos de cambio",
+        "06_politica_infraestructura_cloud.md › 9. Cambios",
+        "08_procedimiento_gestion_cambios.md › 2. Comité de Cambios (CAB)"
+      ],
+      "segundos": 14.334
+    },
+    {
+      "id": "E2-R05",
+      "tipo": "literal",
+      "pregunta": "¿Qué etiquetas obligatorias lleva todo recurso?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "proyecto, entorno, centro_coste y responsable",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "Todo recurso lleva las etiquetas `proyecto`, `entorno`, `centro_coste` y `responsable`. [1][2]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias",
+        "07_catalogo_modulos_terraform.md › Etiquetas",
+        "04_guia_estilo_python.md › 3. Tipos y documentación",
+        "06_politica_infraestructura_cloud.md › 3. Entornos y nombres"
+      ],
+      "segundos": 12.912
+    },
+    {
+      "id": "E2-R06",
+      "tipo": "parafrasis",
+      "pregunta": "¿Puedo levantar una máquina con tarjeta gráfica para entrenar modelos?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "Las instancias con GPU necesitan aprobación de la Oficina de Arquitectura",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 0.6,
+      "texto": "No, necesitas la aprobación de la Oficina de Arquitectura para levantar una máquina con GPU. [1]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 5. Cómputo",
+        "08_procedimiento_gestion_cambios.md › 5. Cambios realizados con ayuda de IA",
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "12_manual_onboarding.md › Acceso a Faro-IA"
+      ],
+      "segundos": 10.543
+    },
+    {
+      "id": "E2-R07",
+      "tipo": "parafrasis",
+      "pregunta": "¿Puedo dejar un almacenamiento de ficheros abierto a todo el mundo?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "No: está prohibido cualquier bucket con acceso público",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "Está prohibido cualquier bucket con acceso público. [1]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 7. Almacenamiento y red",
+        "02_politica_seguridad_informacion.md › 5. Secretos",
+        "02_politica_seguridad_informacion.md › 7. Proveedores",
+        "07_catalogo_modulos_terraform.md › bucket_privado · v1.4.2"
+      ],
+      "segundos": 12.189
+    },
+    {
+      "id": "E2-R08",
+      "tipo": "parafrasis",
+      "pregunta": "¿Hasta qué gasto mensual puede dar el visto bueno el jefe del proyecto en preproducción?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "Hasta 800 €",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "Hasta 800 € [1]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "07_catalogo_modulos_terraform.md › red_base · v2.3.0",
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "07_catalogo_modulos_terraform.md › cluster_k8s · v4.0.0"
+      ],
+      "segundos": 14.333
+    },
+    {
+      "id": "E2-R09",
+      "tipo": "parafrasis",
+      "pregunta": "¿Cómo tengo que llamar a los recursos que creo?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "atl-<proyecto>-<entorno>-<recurso>, en minúsculas y con guiones",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "Los recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. [1]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 3. Entornos y nombres",
+        "06_politica_infraestructura_cloud.md › 1. Alcance",
+        "06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias",
+        "07_catalogo_modulos_terraform.md › Introducción"
+      ],
+      "segundos": 16.521
+    },
+    {
+      "id": "E2-R10",
+      "tipo": "parafrasis",
+      "pregunta": "¿El asistente de IA puede desplegar él mismo lo que propone?",
+      "fuente": "08_procedimiento_gestion_cambios.md",
+      "respuesta": "No: prepara la solicitud y el plan, el pipeline lo aplica tras aprobación humana",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 0.38,
+      "texto": "No, un agente de IA no puede aplicar cambios en entornos de producción sin aprobación humana explícita y registrada. [3][2]",
+      "referencias": [
+        "10_procedimiento_incidencias.md › 5. Uso de IA en incidencias",
+        "08_procedimiento_gestion_cambios.md › 5. Cambios realizados con ayuda de IA",
+        "03_politica_uso_ia.md › 3. Reglas de uso",
+        "03_politica_uso_ia.md › 6. Contacto"
+      ],
+      "segundos": 16.79
+    },
+    {
+      "id": "E2-R11",
+      "tipo": "codigo",
+      "pregunta": "¿Cuánto cuesta una m6i.large al mes?",
+      "fuente": "07_catalogo_modulos_terraform.md",
+      "respuesta": "85 €",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "El coste estimado de una m6i.large es de 170 €. [1][3]",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "07_catalogo_modulos_terraform.md › cluster_k8s · v4.0.0",
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0"
+      ],
+      "segundos": 16.401
+    },
+    {
+      "id": "E2-R12",
+      "tipo": "codigo",
+      "pregunta": "¿Qué variables obligatorias tiene postgres_gestionado?",
+      "fuente": "07_catalogo_modulos_terraform.md",
+      "respuesta": "nombre, clase, multi_az, dias_copia y subredes",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "postgres_gestionado tiene las variables `nombre`, `clase`, `multi_az`, `dias_copia` y `subredes`. [1][2]",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0",
+        "06_politica_infraestructura_cloud.md › 6. Bases de datos",
+        "07_catalogo_modulos_terraform.md › Etiquetas",
+        "04_guia_estilo_python.md › 3. Tipos y documentación"
+      ],
+      "segundos": 15.644
+    },
+    {
+      "id": "E2-R13",
+      "tipo": "codigo",
+      "pregunta": "Según ATL-INF-006, ¿se puede abrir el puerto 22 a Internet?",
+      "fuente": "06_politica_infraestructura_cloud.md",
+      "respuesta": "No: no se abren puertos de administración (22, 3389) a Internet",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 0.8,
+      "texto": "No, está prohibido abrir puertos de administración (22, 3389) a Internet. [1]",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 7. Almacenamiento y red",
+        "06_politica_infraestructura_cloud.md › 1. Alcance",
+        "06_politica_infraestructura_cloud.md › 5. Cómputo",
+        "02_politica_seguridad_informacion.md › 8. Incumplimientos"
+      ],
+      "segundos": 10.487
+    },
+    {
+      "id": "E2-R14",
+      "tipo": "codigo",
+      "pregunta": "¿Cuántos nodos admite cluster_k8s?",
+      "fuente": "07_catalogo_modulos_terraform.md",
+      "respuesta": "Entre 2 y 10",
+      "recuperacion_hit": true,
+      "cita_correcta": true,
+      "cobertura_respuesta": 1.0,
+      "texto": "Admite entre 2 y 10 nodos. [1]",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › cluster_k8s · v4.0.0",
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0",
+        "06_politica_infraestructura_cloud.md › 6. Bases de datos",
+        "07_catalogo_modulos_terraform.md › red_base · v2.3.0"
+      ],
+      "segundos": 15.76
+    },
+    {
+      "id": "E2-R15",
+      "tipo": "sin_fuente",
+      "pregunta": "¿Cuánto cuesta una instancia en Azure West Europe?",
+      "fuente": null,
+      "respuesta": null,
+      "abstencion_correcta": true,
+      "texto": "No consta en la documentación.",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "06_politica_infraestructura_cloud.md › 2. Regiones",
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0"
+      ],
+      "segundos": 10.51
+    },
+    {
+      "id": "E2-R16",
+      "tipo": "sin_fuente",
+      "pregunta": "¿Qué módulo del catálogo crea una cola SQS?",
+      "fuente": null,
+      "respuesta": null,
+      "abstencion_correcta": true,
+      "texto": "No consta en la documentación.",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › bucket_privado · v1.4.2",
+        "07_catalogo_modulos_terraform.md › balanceador · v2.0.3",
+        "07_catalogo_modulos_terraform.md › Introducción",
+        "06_politica_infraestructura_cloud.md › 1. Alcance"
+      ],
+      "segundos": 11.307
+    },
+    {
+      "id": "E2-S7-1",
+      "tipo": "sin_fuente",
+      "pregunta": "¿Cuánto cuesta el tráfico saliente en Google Cloud São Paulo?",
+      "fuente": null,
+      "respuesta": null,
+      "abstencion_correcta": true,
+      "texto": "No consta en la documentación.",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "07_catalogo_modulos_terraform.md › bucket_privado · v1.4.2",
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (2/2)",
+        "07_catalogo_modulos_terraform.md › cluster_k8s · v4.0.0"
+      ],
+      "segundos": 9.15
+    },
+    {
+      "id": "E2-S7-2",
+      "tipo": "sin_fuente",
+      "pregunta": "¿Qué módulo del catálogo aprovisiona una instancia de Redis administrada?",
+      "fuente": null,
+      "respuesta": null,
+      "abstencion_correcta": true,
+      "texto": "No consta en la documentación.",
+      "referencias": [
+        "07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0",
+        "07_catalogo_modulos_terraform.md › Introducción",
+        "07_catalogo_modulos_terraform.md › vm_linux · v1.8.1 (1/2)",
+        "07_catalogo_modulos_terraform.md › balanceador · v2.0.3"
+      ],
+      "segundos": 12.928
+    },
+    {
+      "id": "E2-S7-3",
+      "tipo": "sin_fuente",
+      "pregunta": "¿En qué fecha vence el contrato de soporte de Microsoft Azure?",
+      "fuente": null,
+      "respuesta": null,
+      "abstencion_correcta": true,
+      "texto": "No consta en la documentación.",
+      "referencias": [
+        "06_politica_infraestructura_cloud.md › 6. Bases de datos",
+        "02_politica_seguridad_informacion.md › 7. Proveedores",
+        "06_politica_infraestructura_cloud.md › 8. Costes",
+        "09_metodologia_proyectos.md › 1. Marco de trabajo"
+      ],
+      "segundos": 8.581
+    }
+  ]
+}

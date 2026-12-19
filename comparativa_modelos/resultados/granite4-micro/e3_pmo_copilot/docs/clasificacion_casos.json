@@ -1,0 +1,56 @@
+[
+    {
+        "caso": 1,
+        "paradigma": "ml_supervisado",
+        "tipo_modelo": "regresión",
+        "justificacion": "Permite predecir la duración de proyectos basándose en datos históricos, reduciendo el tiempo de planificación y aumentando la precisión.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los datos históricos son precisos y completos.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 2,
+        "paradigma": "ia_generativa",
+        "tipo_modelo": "texto",
+        "justificacion": "Permite resumir actas de reunión de manera eficiente y coherente, ahorrando tiempo y mejorando la comprensión de los documentos.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "El modelo se basa en datos de actas anteriores.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 3,
+        "paradigma": "ml_no_supervisado",
+        "tipo_modelo": "clustering",
+        "justificacion": "Identifica historias duplicadas en el backlog, optimizando el uso de recursos y reduciendo el trabajo repetitivo.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los datos pueden no ser completamente representativos.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 4,
+        "paradigma": "ml_supervisado",
+        "tipo_modelo": "aprendizaje por refuerzo",
+        "justificacion": "Asigna personas a tareas de manera óptima, considerando disponibilidad y habilidades, mejorando la eficiencia y la satisfacción laboral.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los datos de disponibilidad pueden variar.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 5,
+        "paradigma": "ml_no_supervisado",
+        "tipo_modelo": "clustering",
+        "justificacion": "Clasifica el tono de los correos del cliente, permitiendo una respuesta rápida y adecuada, mejorando la experiencia del cliente.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los datos pueden no ser completamente representativos.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 6,
+        "paradigma": "ia_generativa",
+        "tipo_modelo": "texto",
+        "justificacion": "Redacta el informe de estado semanal de manera coherente y completa, ahorrando tiempo y asegurando la consistencia de la información.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "El modelo se basa en datos de informes anteriores.",
+        "supervision_humana": true
+    }
+]

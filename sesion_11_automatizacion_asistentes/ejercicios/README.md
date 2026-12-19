@@ -1,6 +1,8 @@
 # Sesión 11. Laboratorio guiado
 
-Completa cada fichero sustituyendo los `raise NotImplementedError` por tu código. Comprueba tu trabajo con:
+Los cuatro ejercicios incluyen la solución del profesor. Si tienes una versión propia, guárdala antes de actualizar el repositorio. Puedes seguir lo que hace cada ejercicio y lo que ocurre al ejecutarlo en el [análisis de la sesión](../Analisis_sesion_11.md).
+
+Desde la raíz del repositorio, ejecuta las 15 pruebas con el siguiente comando:
 
 ```bash
 pytest sesion_11_automatizacion_asistentes -v
@@ -38,8 +40,10 @@ Fichero: `s11_ej3_app.py`
 Lanza la aplicación:
 
 ```bash
-streamlit run sesion_11_automatizacion_asistentes/ejercicios/s11_ej3_app.py
+python -m streamlit run sesion_11_automatizacion_asistentes/ejercicios/s11_ej3_app.py
 ```
+
+*(Si en tu equipo `streamlit run` funciona directamente puedes usarlo; `python -m streamlit run` evita bloqueos de Control de aplicaciones en Windows.)*
 
 Haz tres preguntas, una de ellas sin respuesta en la documentación, y pide «hablar con una persona». Pulsa «Nueva conversación».
 

@@ -1,0 +1,1736 @@
+{
+ "k": 4,
+ "max_por_documento": null,
+ "variantes": {
+  "granite4:micro · texto": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.071,
+    "cobertura_respuesta": 0.634,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 10.09,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.67
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "granite4:micro · texto + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.071,
+    "cobertura_respuesta": 0.155,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 10.09,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.17
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "granite4:micro · estructurado": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.544,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 10.56,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.71
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "granite4:micro · estructurado + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.544,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 10.56,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.71
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": false
+    }
+   ]
+  },
+  "gemma3:4b · texto": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.857,
+    "cobertura_respuesta": 0.639,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 14.15,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · texto + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.857,
+    "cobertura_respuesta": 0.639,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 14.15,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · estructurado": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.595,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 13.19,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.17
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.71
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · estructurado + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.595,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 13.19,
+   "por_pregunta": [
+    {
+     "id": "E1-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.17
+    },
+    {
+     "id": "E1-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E1-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.2
+    },
+    {
+     "id": "E1-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.71
+    },
+    {
+     "id": "E1-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E1-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  }
+ },
+ "respuestas": {
+  "granite4:micro · texto": [
+   {
+    "id": "E1-R01",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "La longitud de línea que se usa con `black` es **100**.",
+    "segundos": 1.52,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R02",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "La cobertura mínima de pruebas que se exige en los módulos nuevos o modificados es del **80 %**.",
+    "segundos": 8.67,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R03",
+    "tipo": "literal",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "El framework de API que forma parte de la pila tecnológica estándar es FastAPI.",
+    "segundos": 8.74,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R04",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Una merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.",
+    "segundos": 12.52,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R05",
+    "tipo": "literal",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Las credenciales y claves de API se guardan en el gestor de secretos corporativo. Está prohibido guardarlas en el código fuente, en ficheros de configuración versionados, en tickets o en chats. Si una credencial se expone, se revoca de inmediato.",
+    "segundos": 12.82,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R06",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 9.49,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R07",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Para registrar mensajes en lugar de usar `print` en producción, se debe usar el módulo `logging` con el registrador del módulo. Especificamente, se debe obtener el registrador con `logger = logging.getLogger(__name__)` y luego usar este registrador para registrar mensajes en lugar de imprimirlos directamente con `print`. Esto asegura que los mensajes de registro se manejen de manera adecuada y no interfieran con el flujo de ejecución del programa.",
+    "segundos": 15.0,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R08",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 12.59,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R09",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Las carpetas de un microservicio nuevo se organizan de la siguiente manera:\n\n```\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n```",
+    "segundos": 15.61,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R10",
+    "tipo": "parafrasis",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "02_politica_seguridad_informacion.md",
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 7.76,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R11",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "03_politica_uso_ia.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "El documento ATL-DES-004 exige las siguientes reglas de `ruff`:\n\n- Reglas `E`: Reglas de estilo y estilo de código.\n- Reglas `F`: Reglas de formato y formateo de código.\n- Reglas `I`: Reglas de indentación y indentación de código.\n- Reglas `B`: Reglas de bucles y bloques de código.\n- Reglas `UP`: Reglas de uso y uso de funciones y funciones.\n\n[2]",
+    "segundos": 14.92,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R12",
+    "tipo": "codigo",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "12_manual_onboarding.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Según ATL-ARQ-005, para usar una tecnología que no está en la pila estándar, se requiere un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura.",
+    "segundos": 11.13,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R13",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Se redondea con `ROUND_HALF_UP`.",
+    "segundos": 4.52,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R14",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.",
+    "segundos": 9.04,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E1-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 8.43,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "El ORM estándar es SQLAlchemy.",
+    "segundos": 8.62,
+    "descartada_por_citas": true
+   }
+  ],
+  "granite4:micro · estructurado": [
+   {
+    "id": "E1-R01",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "100 [1]",
+    "segundos": 1.88,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R02",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Cobertura mínima del 80 % [1]",
+    "segundos": 9.37,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R03",
+    "tipo": "literal",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "FastAPI [2]",
+    "segundos": 9.43,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R04",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Una merge request necesita una aprobación de otra persona del equipo y el pipeline en verde. [1]",
+    "segundos": 12.67,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R05",
+    "tipo": "literal",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Las credenciales y claves de API se guardan en el gestor de secretos corporativo. [1]",
+    "segundos": 11.61,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R06",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "No, no puedes guardar un precio en un número con decimales normal de Python. Debes usar decimal.Decimal. [1]",
+    "segundos": 11.25,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R07",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Usar el módulo `logging` con el registrador del módulo: `logger = logging.getLogger(__name__)`. [1]",
+    "segundos": 10.71,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R08",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 12.25,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R09",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Las carpetas de un microservicio nuevo se organizan de la siguiente manera:\n\n```\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n``` [1]",
+    "segundos": 16.71,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R10",
+    "tipo": "parafrasis",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "02_politica_seguridad_informacion.md",
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Debe revocar inmediatamente el token y reportar el incidente en el procedimiento de gestión de incidencias. [2][4]",
+    "segundos": 10.74,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R11",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "03_politica_uso_ia.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "Las reglas de ruff exigidas son E, F, I y B. [2]",
+    "segundos": 9.13,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R12",
+    "tipo": "codigo",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "12_manual_onboarding.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Un ADR documenta la decisión [2]",
+    "segundos": 9.25,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R13",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Se redondea con ROUND_HALF_UP [2]",
+    "segundos": 5.79,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R14",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "feat:, fix:, refactor:, test:, docs:, chore: [1]",
+    "segundos": 9.03,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 16.59,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "SQLAlchemy [1]",
+    "segundos": 12.6,
+    "descartada_por_citas": false
+   }
+  ],
+  "gemma3:4b · texto": [
+   {
+    "id": "E1-R01",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "La longitud de línea con `black` es de 100 [2].",
+    "segundos": 19.12,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R02",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "La cobertura mínima del **80 %** en los módulos nuevos o modificados [1].",
+    "segundos": 21.72,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R03",
+    "tipo": "literal",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "FastAPI [1].",
+    "segundos": 11.59,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R04",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Una merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde [1].",
+    "segundos": 11.52,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R05",
+    "tipo": "literal",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Las credenciales y claves de API se guardan en el gestor de secretos corporativo [1].",
+    "segundos": 10.81,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R06",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.02,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R07",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Se usa el módulo `logging` con el registrador del módulo: `logger = logging.getLogger(__name__)` [1]. No se registran datos personales completos ni secretos [1].",
+    "segundos": 12.53,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R08",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 21.88,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R09",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Según la documentación, la estructura de un servicio es la siguiente [1]:\n\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n\nAdemás, los servicios se comunican mediante API REST documentadas con OpenAPI [2] y se deben nombrar los recursos siguiendo el formato `atl-<proyecto>-<entorno>-<recurso>` [4].",
+    "segundos": 26.96,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R10",
+    "tipo": "parafrasis",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "02_politica_seguridad_informacion.md",
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Se debe revocar la credencial de inmediato [2]. Además, se debe documentar cada acción en la incidencia [3].",
+    "segundos": 14.93,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R11",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "03_politica_uso_ia.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "El análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). [2] El pipeline de integración continua falla si hay avisos. [2]",
+    "segundos": 11.25,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R12",
+    "tipo": "codigo",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "12_manual_onboarding.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Según ATL-ARQ-005, cualquier tecnología fuera de la tabla requiere un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura [2].",
+    "segundos": 11.7,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R13",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Se redondea con `ROUND_HALF_UP` [2]. Los costes son estimaciones mensuales orientativas en la región eu-south-2 [4].",
+    "segundos": 10.68,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R14",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Los mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:` [1].",
+    "segundos": 12.43,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.36,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 8.9,
+    "descartada_por_citas": false
+   }
+  ],
+  "gemma3:4b · estructurado": [
+   {
+    "id": "E1-R01",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Se usa una longitud de línea de 100. [1]",
+    "segundos": 14.79,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R02",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "La cobertura mínima de pruebas es del 80 %. [1]",
+    "segundos": 14.98,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R03",
+    "tipo": "literal",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "FastAPI [1]",
+    "segundos": 14.97,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R04",
+    "tipo": "literal",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Una merge request necesita una aprobación de otra persona del equipo y el pipeline en verde. [1]",
+    "segundos": 13.51,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R05",
+    "tipo": "literal",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Las credenciales y claves de API se guardan en el gestor de secretos corporativo. [1]",
+    "segundos": 13.68,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R06",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "No, los importes nunca se representan con `float`. Se usa `decimal.Decimal`. [1]",
+    "segundos": 16.18,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R07",
+    "tipo": "parafrasis",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "11_politica_vacaciones_teletrabajo.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Se usa el módulo `logging` con el registrador del módulo. [1]",
+    "segundos": 11.76,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R08",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 14.79,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R09",
+    "tipo": "parafrasis",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Las carpetas de un microservicio nuevo deben organizarse siguiendo la estructura definida en el fragmento 1: dominio, aplicacion, adaptadores y tests. [1]",
+    "segundos": 13.17,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R10",
+    "tipo": "parafrasis",
+    "fuente": "02_politica_seguridad_informacion.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "02_politica_seguridad_informacion.md",
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Se debe revocar la credencial de inmediato. [2]",
+    "segundos": 10.35,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R11",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "03_politica_uso_ia.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "El pipeline de integración continua falla si hay avisos. [2]",
+    "segundos": 10.45,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R12",
+    "tipo": "codigo",
+    "fuente": "05_arquitectura_referencia.md",
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md",
+     "12_manual_onboarding.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "Según ATL-ARQ-005, cualquier tecnología fuera de la tabla requiere un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura. [1][2]",
+    "segundos": 13.21,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R13",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Se redondea con ROUND_HALF_UP. [1][2]",
+    "segundos": 12.88,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R14",
+    "tipo": "codigo",
+    "fuente": "04_guia_estilo_python.md",
+    "documentos": [
+     "04_guia_estilo_python.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Los mensajes de commit usan los prefijos `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`. [1]",
+    "segundos": 11.95,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "05_arquitectura_referencia.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 11.07,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E1-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "05_arquitectura_referencia.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "05_arquitectura_referencia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 13.27,
+    "descartada_por_citas": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "análisis estático de código",
+    "justificacion": "Requiere reglas fijas para identificar patrones de duplicación. No necesita entrenamiento, se basa en heurísticas y coincidencias de código. Bajo coste y riesgo.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica toma de decisiones complejas ni afecta a la funcionalidad del sistema.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "generación de código a partir de especificaciones",
+    "justificacion": "Utiliza modelos de lenguaje para generar código de prueba. Requiere entrenamiento con ejemplos de código y pruebas. Riesgo medio por posibles errores en la generación.",
+    "riesgo": "medio",
+    "motivo_riesgo": "La generación automática puede producir pruebas incorrectas o incompletas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "clasificación de MRs con riesgo de fallo",
+    "justificacion": "Se basa en datos históricos de MRs y sus resultados. Requiere entrenamiento con etiquetas de éxito o fallo. Riesgo medio por posibles falsos positivos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Puede fallar al predecir errores en MRs nuevos o no representativos del historial.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "traducción automática de texto",
+    "justificacion": "Utiliza modelos de traducción para transformar comentarios. Requiere grandes volúmenes de pares de oraciones en inglés y español. Bajo riesgo si se usa con revisión humana.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La traducción es un proceso de bajo impacto en la funcionalidad del sistema.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "agrupamiento de errores por causa",
+    "justificacion": "Agrupa errores sin etiquetas previas. Requiere análisis de patrones en registros. Riesgo bajo, pero puede ser impreciso si los errores son muy diversos.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No afecta directamente al funcionamiento del sistema, solo ayuda en el diagnóstico.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "asistente de consulta de guía de estilo",
+    "justificacion": "Responde a preguntas basadas en reglas fijas de estilo. No requiere aprendizaje, solo acceso a documentos. Bajo coste y riesgo.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica toma de decisiones ni modificación del código.",
+    "supervision_humana": false
+  }
+]

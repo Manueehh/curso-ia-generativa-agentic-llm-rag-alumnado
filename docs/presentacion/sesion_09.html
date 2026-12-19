@@ -11,9 +11,9 @@
 <body class="alumnos">
 <div class="reveal">
 <div class="slides">
-<section class="especial inicio" id="portada" data-menu="Portada" data-transition="fade"><div class="portada"><div class="formas" aria-hidden="true"><i></i><i></i><i></i></div><p class="curso">Introducción a GenAI, Agentic AI, LLM y RAG</p><p class="modulo">Sesión 9 · Miércoles 16 de diciembre de 2026 · 09:00-15:00 · Remoto</p><h1>Herramientas y APIs: tool calling seguro y verificable</h1><div class="objetivo"><p>Al terminar esta sesión sabrás diseñar herramientas para agentes como contratos: con esquema, validación de entradas y salidas, errores comprensibles y nivel de permiso explícito. Integrarás una API REST real (simulada) con timeouts y reintentos, y probarás todo con pytest sin necesidad de un modelo.</p></div><div class="cifras"><div class="cifra"><b data-cuenta="6">6</b><span>horas</span></div><div class="cifra"><b data-cuenta="6">6</b><span>unidades</span></div><div class="cifra"><b data-cuenta="3">3</b><span>ejercicios</span></div></div><p class="navega">Avanza con <kbd>→</kbd> o <kbd>Espacio</kbd> · <kbd>M</kbd> índice · <kbd>Esc</kbd> vista general</p></div></section>
+<section class="especial inicio" id="portada" data-menu="Portada" data-transition="fade"><div class="portada"><div class="formas" aria-hidden="true"><i></i><i></i><i></i></div><p class="curso">Introducción a GenAI, Agentic AI, LLM y RAG</p><p class="modulo">Sesión 9 · Miércoles 16 de diciembre de 2026 · 08:00-14:30 · Remoto</p><h1>Herramientas y APIs: tool calling seguro y verificable</h1><div class="objetivo"><p>Al terminar esta sesión sabrás diseñar herramientas para agentes como contratos: con esquema, validación de entradas y salidas, errores comprensibles y nivel de permiso explícito. Integrarás una API REST real (simulada) con timeouts y reintentos, y probarás todo con pytest sin necesidad de un modelo.</p></div><div class="cifras"><div class="cifra"><b data-cuenta="6">6</b><span>horas</span></div><div class="cifra"><b data-cuenta="6">6</b><span>unidades</span></div><div class="cifra"><b data-cuenta="3">3</b><span>ejercicios</span></div></div><p class="navega">Avanza con <kbd>→</kbd> o <kbd>Espacio</kbd> · <kbd>M</kbd> índice · <kbd>Esc</kbd> vista general</p></div></section>
 <section class="agenda" id="agenda" data-menu="Contenido de la sesión"><header class="cabecera"><p class="antetitulo">Sesión 9 · M5 · Agentic AI y herramientas avanzadas (6 h)</p><h2>Contenido de la sesión</h2></header><div class="cuerpo"><div class="tarjetas n6"><a class="tarjeta" href="#/u9-1"><span class="n">9.1</span><span class="t">Una herramienta es un contrato</span></a><a class="tarjeta" href="#/u9-2"><span class="n">9.2</span><span class="t">Diseñar buenas herramientas</span></a><a class="tarjeta" href="#/u9-3"><span class="n">9.3</span><span class="t">Validación de entradas y salidas</span></a><a class="tarjeta" href="#/u9-4"><span class="n">9.4</span><span class="t">Integrar APIs externas</span></a><a class="tarjeta" href="#/u9-5"><span class="n">9.5</span><span class="t">Gestión de errores y recuperación</span></a><a class="tarjeta" href="#/u9-6"><span class="n">9.6</span><span class="t">Probar herramientas y agentes</span></a></div></div></section>
-<section id="horario" data-menu="Agenda del día"><header class="cabecera"><p class="antetitulo">Sesión 9 · Miércoles 16 de diciembre de 2026</p><h2>Agenda del día</h2></header><div class="cuerpo"><div class="tabla"><table>
+<section id="horario" data-menu="Agenda del día"><header class="cabecera"><p class="antetitulo">Sesión 9 · Miércoles 16 de diciembre de 2026</p><h2>Agenda del día <span class="parte">1/2</span></h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>
 <th>Hora</th>
@@ -24,61 +24,68 @@
 </thead>
 <tbody>
 <tr>
-<td>09:00</td>
+<td>08:00</td>
 <td>15</td>
 <td>Teoría</td>
 <td>Activación: ¿qué puede salir mal al llamar a una API?</td>
 </tr>
 <tr>
-<td>09:15</td>
+<td>08:15</td>
 <td>55</td>
 <td>Teoría</td>
 <td>Teoría I: contratos de herramientas y validación</td>
 </tr>
 <tr>
-<td>10:10</td>
+<td>09:10</td>
 <td>70</td>
 <td>Práctica</td>
 <td>Laboratorio: herramientas validadas y API simulada</td>
 </tr>
 <tr>
-<td>11:20</td>
+<td>10:20</td>
 <td>10</td>
 <td>Pausa</td>
 <td>Pausa</td>
 </tr>
 <tr>
-<td>11:30</td>
+<td>10:30</td>
 <td>50</td>
 <td>Teoría</td>
 <td>Teoría II: gestión de errores y recuperación</td>
 </tr>
 <tr>
-<td>12:20</td>
+<td>11:20</td>
 <td>70</td>
 <td>Práctica</td>
 <td>Reto 1: agente del equipo con dos herramientas</td>
 </tr>
 <tr>
-<td>13:30</td>
+<td>12:30</td>
 <td>10</td>
 <td>Pausa</td>
 <td>Pausa</td>
 </tr>
 <tr>
-<td>13:40</td>
+<td>12:40</td>
 <td>56</td>
 <td>Práctica</td>
 <td>Reto 2: casos de prueba con pytest</td>
 </tr>
 <tr>
-<td>14:36</td>
+<td>13:36</td>
 <td>24</td>
 <td>Teoría</td>
 <td>Cierre: revisión de contratos entre equipos</td>
 </tr>
+<tr>
+<td>14:00</td>
+<td>30</td>
+<td>Recuperación</td>
+<td>Contenido de la sesión 7 (Lun 14/12, sin clase)</td>
+</tr>
 </tbody>
-</table></div><p>Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).</p></div></section>
+</table></div></div></section>
+<section><header class="cabecera"><p class="antetitulo">Sesión 9 · Miércoles 16 de diciembre de 2026</p><h2>Agenda del día <span class="parte">2/2</span></h2></header><div class="cuerpo"><p>Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).</p></div></section>
 <section data-menu="Lo que entregas hoy"><header class="cabecera"><p class="antetitulo">Sesión 9</p><h2>Lo que entregas hoy</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>
@@ -381,8 +388,8 @@
 <li>Documentación de Pydantic: <a href="https://docs.pydantic.dev/" target="_blank" rel="noopener">docs.pydantic.dev</a></li>
 </ul></div></section>
 <section class="especial seccion practica" id="laboratorio" data-menu="Laboratorio guiado" data-transition="fade"><div class="divisor"><span class="numero">Lab</span><h2>Laboratorio guiado</h2><ul class=puntos><li>Preparación: la API simulada del backlog</li><li>Ejercicio 1. Herramientas con contrato validado (laboratorio, 70 min)</li><li>Ejercicio 2. Cliente de API robusto (Reto 1, 35 min)</li><li>Ejercicio 3. Agente con dos herramientas y modo degradado (Reto 1, 35 min)</li></ul></div></section>
-<section class="ejercicio"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Cómo se trabaja</h2></header><div class="cuerpo"><p>Completa cada fichero sustituyendo los <code>raise NotImplementedError</code> por tu código. Comprueba tu trabajo con:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">terminal</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>pytest<span class="w"> </span>sesion_09_herramientas_apis<span class="w"> </span>-v</code></pre></div><p>Todas las pruebas de hoy son deterministas: ni el modelo ni la API real son necesarios para ponerlas en verde.</p></div></section>
-<section class="ejercicio" data-menu="Preparación: la API simulada del backlog"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Preparación: la API simulada del backlog</h2></header><div class="cuerpo"><p>Abre una segunda terminal (con el entorno virtual activado) y arranca la API:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">terminal</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>python<span class="w"> </span>-m<span class="w"> </span>comun.api_backlog<span class="w"> </span>--reiniciar</code></pre></div><p>Prueba en el navegador <code>http://127.0.0.1:8765/historias?sprint=23</code>. Para el ejercicio 2 la arrancarás con fallos simulados: <code>python -m comun.api_backlog --fallos 0.3</code>.</p></div></section>
+<section class="ejercicio"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Cómo se trabaja</h2></header><div class="cuerpo"><p>Los tres ejercicios incluyen la solución del profesor. Guarda una copia de tu trabajo antes de actualizar y compárala con la versión publicada. Comprueba tu trabajo con:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">terminal</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>pytest<span class="w"> </span>sesion_09_herramientas_apis<span class="w"> </span>-v</code></pre></div><p>Todas las pruebas de hoy son deterministas: ni el modelo ni la API real son necesarios para ponerlas en verde.</p></div></section>
+<section class="ejercicio" data-menu="Preparación: la API simulada del backlog"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Preparación: la API simulada del backlog</h2></header><div class="cuerpo"><p>Abre una segunda terminal (con el entorno virtual activado), sitúate en la <strong>raíz del repositorio</strong> y arranca la API:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">terminal</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>python<span class="w"> </span>-m<span class="w"> </span>comun.api_backlog<span class="w"> </span>--reiniciar</code></pre></div><p>Prueba en el navegador <code>http://127.0.0.1:8765/historias?sprint=23</code>. Para el ejercicio 2 la arrancarás con fallos simulados: <code>python -m comun.api_backlog --fallos 0.3</code>.</p><p>La API es un programa aparte: deja esa terminal abierta mientras trabajas. Si el ejercicio 2 muestra <code>ErrorAPI: None Sin respuesta del servidor (ConnectError)</code>, o el 3 responde siempre que el sistema «no responde en este momento», la API no está arrancada.</p></div></section>
 <section class="ejercicio" data-menu="Ejercicio 1. Herramientas con contrato validado (laboratorio, 70 min)"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Ejercicio 1. Herramientas con contrato validado (laboratorio, 70 min)</h2></header><div class="cuerpo"><p>Fichero: <code>s09_ej1_herramientas.py</code></p><ol>
 <li><code>ResultadoHerramienta.como_texto()</code>.</li>
 <li><code>describir_errores(error)</code>: convierte un <code>ValidationError</code> en una línea que el modelo entienda.</li>

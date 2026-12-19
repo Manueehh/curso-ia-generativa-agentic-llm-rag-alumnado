@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Regresión",
+    "justificacion": "Requiere proyectos comparables con su duración real registrada. Preparar y validar esos datos tiene un coste. Conviene revisar la estimación antes de usarla para fijar plazos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Un historial poco representativo puede dar lugar a plazos inviables.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje para resumen",
+    "justificacion": "Usa el acta como fuente sin requerir un conjunto de resúmenes etiquetados. El coste principal es la generación y la revisión de acuerdos, responsables y fechas que consten en el acta.",
+    "riesgo": "medio",
+    "motivo_riesgo": "El resumen puede omitir acuerdos o atribuir acciones a la persona equivocada.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Similitud semántica mediante embeddings",
+    "justificacion": "Compara los textos de las historias sin exigir pares etiquetados. Calcular sus representaciones y revisar las coincidencias tiene un coste. Cualquier cambio en el backlog requiere confirmación humana.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Dos historias con redacción similar pueden cubrir necesidades diferentes.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Programación por restricciones",
+    "justificacion": "Usa tareas y disponibilidades como datos de entrada. El coste está en mantener esos datos actualizados y resolver la asignación. La revisión humana permite comprobar si la propuesta es viable en la práctica.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una disponibilidad desactualizada puede provocar sobrecarga o retrasos.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador de texto entrenado con ejemplos etiquetados",
+    "justificacion": "Requiere correos con el tono etiquetado. El coste principal es etiquetar y validar ejemplos representativos. La etiqueta puede servir como señal orientativa para revisar el mensaje.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Un error de clasificación puede sesgar la lectura inicial, aunque el correo original sigue disponible para comprobar el contexto.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje para redacción con fuentes",
+    "justificacion": "Usa las actas y el backlog como fuentes para redactar el borrador. El coste incluye recopilar las fuentes y contrastar las afirmaciones antes de difundirlo.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Un estado incorrecto, un riesgo omitido o una fuente mal citada pueden afectar a las decisiones de seguimiento.",
+    "supervision_humana": true
+  }
+]

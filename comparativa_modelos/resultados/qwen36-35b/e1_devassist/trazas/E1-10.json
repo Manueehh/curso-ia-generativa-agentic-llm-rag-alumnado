@@ -1,0 +1,18 @@
+{
+ "respuesta": "No dispongo de información sobre la versión de Java que usa Faro en la documentación interna ni en los ficheros del repositorio disponibles. Mi acceso se limita a la documentación de Atlántica Logística sobre políticas, guías, procedimientos y código Python.\n\nTe recomiendo consultar con el equipo de infraestructuras o revisar la documentación específica de Faro en su repositorio o wiki interna.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.0,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué versión de Java usa Faro?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No dispongo de información sobre la versión de Java que usa Faro en la documentación interna ni en los ficheros del repositorio disponibles. Mi acceso se limita a la documentación de Atlántica Logística sobre políticas, guías, procedimientos y código Python.\n\nTe recomiendo consultar con el equipo de infraestructuras o revisar la documentación específica de Faro en su repositorio o wiki interna."
+  }
+ ]
+}

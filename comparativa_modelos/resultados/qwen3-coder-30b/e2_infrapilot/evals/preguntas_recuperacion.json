@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Qué región se considera como región principal para desplegar infraestructura?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "eu-south-2 (España)"
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Qué tipo de instancias están permitidas según la política de cómputo?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "t3.micro, t3.small, t3.medium, m6i.large y m6i.xlarge"
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué etiquetas son obligatorias para todos los recursos según la política?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "proyecto, entorno, centro_coste y responsable"
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Qué módulo se debe usar para crear una base de datos PostgreSQL gestionada?",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "respuesta": "postgres_gestionado"
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el procedimiento que se sigue para desplegar cambios en producción?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Procedimiento de gestión de cambios (ATL-OPS-008)"
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de acceso se prohíbe en los buckets de almacenamiento?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": null
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se requiere para desplegar instancias no estándar en la nube?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": null
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuál es el límite de gastos mensuales permitido para entornos de desarrollo?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": null
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se debe incluir en una solicitud de cambio normal?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": null
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de recursos pueden estar en subredes públicas según la política?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": null
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el código de la política de infraestructura en la nube?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "ATL-INF-006"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué módulo de Terraform se usa para crear un clúster de Kubernetes?",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "respuesta": "cluster_k8s"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el código del procedimiento de gestión de cambios?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "ATL-OPS-008"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué herramienta se utiliza para definir la infraestructura como código?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuánto cuesta estimadamente un balanceador de aplicaciones en la región eu-south-2?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

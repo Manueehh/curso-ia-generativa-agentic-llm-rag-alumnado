@@ -1,0 +1,33 @@
+{
+ "respuesta": "Necesito algunos datos más antes de validar:\n\n- Nombre del proyecto (para el prefijo `atl-<proyecto>-pro-...`).\n- Región.\n- Clase de la base de datos (en `pro` debe ser Multi-AZ y 30 días de copias; el catálogo ofrece `db.t3.medium` o `db.m6i.large`).\n- ¿Qué recursos exactos? Entiendo: clúster K8s de 3 nodos m6i.large + PostgreSQL gestionado. ¿Algo más (p. ej. bucket, balanceador)?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 121.1,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"entorno producción clúster base de datos política\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Necesito algunos datos más antes de validar:\n\n- Nombre del proyecto (para el prefijo `atl-<proyecto>-pro-...`).\n- Región.\n- Clase de la base de datos (en `pro` debe ser Multi-AZ y 30 días de copias; el catálogo ofrece `db.t3.medium` o `db.m6i.large`).\n- ¿Qué recursos exactos? Entiendo: clúster K8s de 3 nodos m6i.large + PostgreSQL gestionado. ¿Algo más (p. ej. bucket, balanceador)?"
+  }
+ ]
+}

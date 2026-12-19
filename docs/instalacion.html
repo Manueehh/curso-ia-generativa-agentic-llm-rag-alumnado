@@ -511,7 +511,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <blockquote>
 <p>En macOS o Linux: <code>cp .env.example .env</code></p>
 </blockquote>
-<p>No hace falta cambiar nada: por defecto apunta a Ollama en tu portátil. El <code>.env</code> no se sube a Git, así que más adelante podrás poner en él la clave del servidor compartido sin riesgo.</p>
+<p>No hace falta cambiar nada: por defecto apunta a Ollama en tu portátil. El <code>.env</code> no se sube a Git, así que más adelante podrás poner en él tus claves sin riesgo.</p>
 <h2 id="paso-6-comprueba-que-todo-funciona">Paso 6. Comprueba que todo funciona</h2>
 <div class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">comprobar_entorno</span><span class="p">.</span><span class="n">py</span>
 </code></pre></div>
@@ -665,7 +665,7 @@ Entorno listo para el curso.
 <tr>
 <td>No tienes permisos para instalar</td>
 <td>Portátil gestionado</td>
-<td>Avisa al docente: puedes trabajar contra el servidor compartido, solo necesitas Python y la VPN</td>
+<td>Avisa al docente: puedes trabajar contra el servidor compartido, solo necesitas Python y Tailscale</td>
 </tr>
 </tbody>
 </table></div>
@@ -678,20 +678,36 @@ Entorno listo para el curso.
 
 <ul>
 <li>Comprueba que Ollama está funcionando (su icono junto al reloj).</li>
-<li><code>git pull</code> trae los materiales de la sesión. Si se queja de que tienes cambios locales en tus ejercicios, guárdalos antes, actualiza y recupéralos:</li>
+<li><code>git pull</code> trae los materiales de la sesión. Si trabajas en un <em>fork</em> o en tu propia rama, si <code>git pull</code> se queja de tus cambios locales o si da conflictos, usa estas órdenes. Sirven en cualquier rama y <strong>conservan tus ejercicios</strong>: donde tú y el profesor habéis cambiado lo mismo, se queda tu versión.</li>
 </ul>
-<div class="codehilite"><pre><span></span><code><span class="n">git</span> <span class="n">stash</span>
-<span class="n">git</span> <span class="n">pull</span>
-<span class="n">git</span> <span class="n">stash</span> <span class="n">pop</span>
+<div class="codehilite"><pre><span></span><code><span class="n">git</span> <span class="n">add</span> <span class="n">-A</span>
+<span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">"Mi trabajo"</span>
+<span class="n">git</span> <span class="n">branch</span> <span class="o">-f</span> <span class="n">antes-de-actualizar</span>
+<span class="n">git</span> <span class="n">pull</span> <span class="p">-</span><span class="n">-no-rebase</span> <span class="p">-</span><span class="n">-no-edit</span> <span class="n">-X</span> <span class="n">ours</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">yustech</span><span class="p">/</span><span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span><span class="p">.</span><span class="n">git</span> <span class="n">main</span>
+<span class="n">git</span> <span class="n">checkout</span> <span class="n">antes-de-actualizar</span> <span class="p">--</span> <span class="s2">"sesion_0[1-5]*/ejercicios/*.py"</span>
+<span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">"Conservar mis ejercicios de las sesiones 1 a 5"</span>
 </code></pre></div>
 
+<ul>
+<li>Si algún <code>git commit</code> responde <code>nothing to commit</code>, sigue con la orden siguiente: no había nada que guardar.</li>
+<li>La rama <code>antes-de-actualizar</code> es tu copia de seguridad: guarda todo tal como estaba antes de actualizar.</li>
+<li>Si ya estabas a medias de una fusión con conflictos, ejecuta antes <code>git merge --abort</code>.</li>
+<li>Para subirlo después a tu <em>fork</em>: <code>git push</code>.</li>
+<li>Las soluciones del profesor de las sesiones ya trabajadas están en <code>soluciones_profesor/</code>, para que las compares con las tuyas.</li>
+</ul>
 <p>Si alguna vez tienes dudas sobre tu entorno, vuelve a ejecutar <code>python comprobar_entorno.py</code>.</p>
 <h2 id="servidor-compartido">Servidor compartido</h2>
-<p>Algunos experimentos usan modelos más grandes en el servidor del curso. El docente te dará la URL y la clave de tu equipo cuando haga falta. Para usarlo, cambia estas dos líneas de tu <code>.env</code>:</p>
-<div class="codehilite"><pre><span></span><code><span class="na">LLM_BASE_URL</span><span class="o">=</span><span class="s">http://servidor-curso:8080/v1</span>
-<span class="na">LLM_API_KEY</span><span class="o">=</span><span class="s">&lt;clave de tu equipo&gt;</span>
+<p>Algunos experimentos usan modelos más grandes en el servidor del curso. No hay claves: el acceso lo controla <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a>, una red privada.</p>
+<ol>
+<li>Instala Tailscale e inicia sesión con tu cuenta.</li>
+<li>Acepta la invitación que te enviará el docente. Es personal: no la reenvíes.</li>
+<li>Comprueba que Tailscale está conectado y cambia estas dos líneas de tu <code>.env</code> con la dirección que te dé el docente:</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="na">LLM_BASE_URL</span><span class="o">=</span><span class="s">http://DIRECCION-DEL-SERVIDOR:8080/v1</span>
+<span class="na">LLM_API_KEY</span><span class="o">=</span><span class="s">ollama</span>
 </code></pre></div>
 
+<p><code>LLM_API_KEY</code> es solo un relleno: el programa pide un valor, pero el servidor no lo comprueba.</p>
 <p>Vuelve a ejecutar <code>python comprobar_entorno.py</code> para comprobarlo. Al terminar, deja otra vez la URL de Ollama local (<code>http://localhost:11434/v1</code>).</p>
 <div class="pie"><a href="index.html">Índice del curso</a></div>
 </main>

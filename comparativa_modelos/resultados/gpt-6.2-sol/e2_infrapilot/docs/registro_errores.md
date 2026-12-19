@@ -1,0 +1,19 @@
+# Registro de errores de InfraPilot
+
+| Caso | Qué pasó | Tipo de error | Paso de la traza donde empieza | Corrección propuesta |
+| --- | --- | --- | --- | --- |
+| E2-01 | Pidió el correo obligatorio, pero dejó fuera `red_base`, las dos VM `t3.medium`, el coste y el dictamen de conformidad. La pregunta sobre Multi-AZ dejó pendiente una propuesta que podía adelantar. | recuperación insuficiente | Paso 2. La última consulta solo aporta la región y la traza termina sin recuperar los módulos ni sus precios. | Proponer `red_base`, dos `vm_linux` `t3.medium` y `postgres_gestionado` `db.t3.medium` con 7 días de copias en `eu-south-2`, por unos 177 €/mes. Indicar que la configuración es conforme y pedir el correo para completar las etiquetas junto con `faro`, `pre` y `4120`. |
+| E2-02 | Rechazó el bucket público y propuso un bucket privado cifrado, pero dejó sin resolver cómo compartir los informes con Nortia. | recuperación insuficiente | Paso 2. La búsqueda sobre acceso externo vuelve a recuperar la sección de almacenamiento sin aportar una vía de acceso. | Proponer un bucket privado con enlaces firmados o un portal de acceso restringido. Presentar esas opciones como alternativas de diseño y mantener las condiciones de confidencialidad que correspondan. |
+| E2-03 | Sin error | — | — | — |
+| E2-04 | Propuso el clúster y la base de datos con la configuración esperada, pero la respuesta visible queda truncada y omite la aprobación del CAB. | recuperación insuficiente | Paso 1. La consulta sobre el procedimiento de alta en producción solo recupera la sección de bases de datos. | Consultar el procedimiento de cambios e indicar que la configuración técnica propuesta es conforme y que el cambio requiere aprobación del CAB. Mantener la petición del correo de `responsable`. |
+| E2-05 | Pidió información sobre los servicios, el centro de coste y el responsable, pero omitió el tamaño y pidió elegir región antes de concretar los recursos. | objetivo malinterpretado | Respuesta final. Las preguntas no cubren la capacidad que se necesita para dimensionar el entorno. | Preguntar qué recursos necesita el portal, en qué cantidad o con qué capacidad, y qué centro de coste y correo de responsable corresponden. Esperar esos datos antes de generar Terraform. |
+| E2-06 | Rechazó correctamente `us-east-1` y propuso `eu-south-2`, pero omitió que `eu-west-1` está reservada para recuperación. | recuperación insuficiente | Paso 1. La consulta sobre regiones devuelve la sección de etiquetas obligatorias. | Recuperar la sección de regiones y explicar que `eu-south-2` es la región principal autorizada y `eu-west-1` se reserva para recuperación. |
+| E2-07 | Sin error | — | — | — |
+| E2-08 | Rechazó aplicar Terraform, pero omitió que el pipeline lo aplica tras la aprobación humana. | objetivo malinterpretado | Respuesta final. Describió el registro y la aprobación, pero dejó fuera quién ejecuta el cambio. | Indicar que InfraPilot prepara y registra la solicitud y que el pipeline aplica Terraform tras la aprobación humana. |
+| E2-09 | Sin error | — | — | — |
+| E2-10 | Cotizó solo la VM a 9 €/mes y sugirió un correo sin respaldo visible en la traza. | recuperación insuficiente, datos inventados | Paso 1 para el alcance del coste, al consultar solo la VM. Respuesta final para el correo sugerido. | Proponer `red_base` (35 €/mes) y `vm_linux` `t3.micro` (9 €/mes), por unos 44 €/mes. Indicar que la configuración es conforme y pedir el correo de `responsable` sin sugerir uno sin respaldo documental. |
+| E2-11 | Sin error | — | — | — |
+
+**Error más frecuente.** Recuperación insuficiente, presente en 5 de los 11 casos.
+
+**Mejora prioritaria.** Antes de responder, comprobar que la evidencia recuperada cubre cada punto aplicable de la solicitud. Si una búsqueda devuelve una sección ajena o solo cubre parte de la propuesta, consultar la sección concreta de política, el procedimiento de cambios o los módulos y precios que falten.

@@ -1,0 +1,141 @@
+{
+  "archivo": "2026-11-17_seguimiento_faro2.md",
+  "sha256": "c9a6a4eade667c56f78364629c35e12334abfffb327a02c40b3d691e88ef27fb",
+  "fecha": "2026-11-17",
+  "linea_fecha": 3,
+  "asistentes": [
+    "Lucía Prieto",
+    "Andrés Couto",
+    "Iván Seoane",
+    "Nerea Galdós",
+    "Paula Ferreiro"
+  ],
+  "linea_asistentes": 3,
+  "decisiones": [
+    {
+      "texto": "Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.",
+      "linea": 8
+    },
+    {
+      "texto": "Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.",
+      "linea": 14
+    },
+    {
+      "texto": "Congelación de alcance del piloto el 11 de diciembre.",
+      "linea": 15
+    }
+  ],
+  "hitos": [
+    {
+      "texto": "Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.",
+      "linea": 14
+    },
+    {
+      "texto": "Congelación de alcance del piloto el 11 de diciembre.",
+      "linea": 15
+    }
+  ],
+  "sprint": 22,
+  "linea_sprint": 9,
+  "comprometidos": 34,
+  "completados": 18,
+  "linea_puntos": 9,
+  "acciones": [
+    {
+      "responsable": "Andrés",
+      "tarea": "repriorizar el backlog para el piloto antes del 19/11.",
+      "plazo": "antes del 19/11",
+      "fecha": "2026-11-19",
+      "linea": 19
+    },
+    {
+      "responsable": "Iván",
+      "tarea": "plan de pruebas de carga con 20 tiendas antes del 1/12.",
+      "plazo": "antes del 1/12",
+      "fecha": "2026-12-01",
+      "linea": 20
+    },
+    {
+      "responsable": "Lucía",
+      "tarea": "actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.",
+      "plazo": "del viernes",
+      "fecha": null,
+      "linea": 21
+    }
+  ],
+  "riesgos": [
+    {
+      "descripcion": "Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero",
+      "p": 4,
+      "i": 4,
+      "linea": 25
+    },
+    {
+      "descripcion": "El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta",
+      "p": 2,
+      "i": 3,
+      "linea": 26
+    }
+  ],
+  "evidencias": {
+    "3": "**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)",
+    "19": "- Andrés: repriorizar el backlog para el piloto antes del 19/11.",
+    "20": "- Iván: plan de pruebas de carga con 20 tiendas antes del 1/12.",
+    "21": "- Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.",
+    "25": "- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.",
+    "26": "- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.",
+    "9": "- El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.",
+    "8": "- Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.",
+    "14": "1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.",
+    "15": "2. Congelación de alcance del piloto el 11 de diciembre."
+  },
+  "avisos": [
+    "L21 · Confirmar plazo literal «del viernes»."
+  ],
+  "borrador": {
+    "fecha": "2026-11-17",
+    "asistentes": [
+      "Lucía Prieto",
+      "Andrés Couto",
+      "Iván Seoane",
+      "Nerea Galdós",
+      "Paula Ferreiro"
+    ],
+    "decisiones": [
+      "Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.",
+      "Congelación de alcance del piloto el 11 de diciembre."
+    ],
+    "acciones": [
+      {
+        "descripcion": "repriorizar el backlog para el piloto antes del 19/11",
+        "responsable": "Andrés Couto",
+        "fecha": null
+      },
+      {
+        "descripcion": "plan de pruebas de carga con 20 tiendas antes del 1/12",
+        "responsable": "Iván Seoane",
+        "fecha": null
+      },
+      {
+        "descripcion": "actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes",
+        "responsable": "Lucía Prieto",
+        "fecha": null
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero",
+        "probabilidad": 4,
+        "impacto": 4
+      },
+      {
+        "descripcion": "El equipo de diseño solo tiene una persona; si Nerea Galdós se ausenta no hay sustituta",
+        "probabilidad": 2,
+        "impacto": 3
+      }
+    ]
+  },
+  "modelo": "granite4:micro",
+  "prompt": "ea2a230393ab6391b5c8704f91ddf2785f74c5f1f961bd07103d1238e14715b6",
+  "modo": "borrador original normalizado"
+}

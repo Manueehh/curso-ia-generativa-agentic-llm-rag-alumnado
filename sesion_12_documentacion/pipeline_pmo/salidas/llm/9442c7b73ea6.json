@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Escribe una frase ejecutiva muy breve en español sobre el avance o bloqueo. No añadas causas ni pronósticos. Fuente única: **Estado del sprint 21.** Se cierran 26 de los 31 puntos comprometidos. Queda pendiente la integración con el GPS de los camiones frigoríficos, bloqueada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas.",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "frase": {
+          "title": "Frase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frase"
+      ],
+      "title": "Resumen",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "frase": "Problema de bloqueo en la integración GPS de camiones frigoríficos debido a falta de credenciales de prueba por parte del proveedor de telemetría."
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "respuesta": "Una desviación de plazo del 8 % corresponde a un semáforo **Ámbar**.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 6.5,
+ "herramientas": [
+  "semaforo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "semaforo",
+   "argumentos": "{\"desviacion_porcentaje\": 8, \"hito_critico_en_peligro\": false}",
+   "resultado": "Ámbar"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Una desviación de plazo del 8 % corresponde a un semáforo **Ámbar**."
+  }
+ ]
+}

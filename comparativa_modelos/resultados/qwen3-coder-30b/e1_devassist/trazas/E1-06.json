@@ -1,0 +1,26 @@
+{
+ "respuesta": "El framework utilizado para las APIs en Atlántica Logística no se especifica explícitamente en la documentación. Sin embargo, se indica que los servicios se comunican mediante **API REST documentadas con OpenAPI**, lo que sugiere el uso de un framework que permita desarrollar y documentar APIs REST de forma eficiente.\n\nDado que la arquitectura sigue los principios de una **arquitectura hexagonal**, los adaptadores (incluyendo la API) están desacoplados de los frameworks específicos, lo que permite una mayor flexibilidad en la elección del framework.\n\nPara más detalles, consulta la guía de estilo de Python (04_guia_estilo_python.md) o la documentación de los servicios específicos.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 10.8,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué framework se usa para las API?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"framework API\"}",
+   "resultado": "[1] Fuente: 05_arquitectura_referencia.md › 1. Principios\nArquitectura de referencia de aplicaciones — 1. Principios\n\n1. **Arquitectura hexagonal.** La lógica de negocio no depende de frameworks, bases de datos ni servicios externos. Se comunica con ellos a través de puertos (interfaces) y adaptadores.\n2. **Servicios pequeños con un propietario claro.** Cada servicio tiene un equipo responsable y su propia base de datos.\n3. **Todo por API.** Los servicios se comunican mediante API REST documentadas con OpenAPI o mediante eventos.\n4. **Observabilidad desde el inicio.** Todo servicio expone métricas, trazas y registros estructurados.\n\n[2] Fuente: 02_politica_seguridad_informacion.md › 5. Secretos\nPolítica de seguridad de la información — 5. Secretos\n\nLas credenciales y claves de API se guardan en el gestor de secretos corporativo. Está prohibido guardarlas en el código fuente, en ficheros de configuración versionados, en tickets o en chats. Si una credencial se expone, se revoca de inmediato.\n\n[3] Fuente: 05_arquitectura_referencia.md › 3. Estructura de un servicio\nArquitectura de referencia de aplicaciones — 3. Estructura de un servicio\n\n```\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n```"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El framework utilizado para las APIs en Atlántica Logística no se especifica explícitamente en la documentación. Sin embargo, se indica que los servicios se comunican mediante **API REST documentadas con OpenAPI**, lo que sugiere el uso de un framework que permita desarrollar y documentar APIs REST de forma eficiente.\n\nDado que la arquitectura sigue los principios de una **arquitectura hexagonal**, los adaptadores (incluyendo la API) están desacoplados de los frameworks específicos, lo que permite una mayor flexibilidad en la elección del framework.\n\nPara más detalles, consulta la guía de estilo de Python (04_guia_estilo_python.md) o la documentación de los servicios específicos."
+  }
+ ]
+}

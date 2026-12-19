@@ -1,4 +1,4 @@
-"""Sesión 9 - Ejercicio 3: agente con dos herramientas y recuperación ante fallos.
+"""Sesión 9 - Ejercicio 3: agente con dos herramientas y recuperación ante fallos. Solución del profesor.
 
 Con la API simulada arrancada (``python -m comun.api_backlog --fallos 0.3``):
     python sesion_09_herramientas_apis/ejercicios/s09_ej3_agente_backlog.py
@@ -43,20 +43,35 @@ def crear_registro(cliente: ClienteBacklog) -> Registro:
     """
     registro = Registro()
 
-    raise NotImplementedError("Completa este bloque")
+    @registro.herramienta(ArgsListar, "Lista elementos del backlog filtrando por estado y/o sprint.")
+    def listar_historias(estado: str | None = None, sprint: int | None = None) -> list[dict]:
+        return [{k: h[k] for k in ("id", "titulo", "estado", "puntos")} for h in cliente.listar(estado, sprint)]
+
+    @registro.herramienta(ArgsConsultar, "Devuelve todos los datos de un elemento del backlog.")
+    def consultar_historia(identificador: str) -> dict:
+        return cliente.obtener(identificador)
 
     return registro
 
 
 def api_disponible(cliente: ClienteBacklog) -> bool:
     """True si ``GET /salud`` responde (con los reintentos del cliente)."""
-    raise NotImplementedError("Completa este bloque")
+    try:
+        cliente._peticion("GET", "/salud")
+        return True
+    except ErrorAPI as error:
+        print(f"[aviso] {error}", file=sys.stderr)
+        return False
 
 
 def responder(pregunta: str, cliente: ClienteBacklog, max_pasos: int = 5) -> str:
     """Si la API no está disponible devuelve ``MENSAJE_DEGRADADO`` sin llamar al modelo.
     Si lo está, ejecuta un ``AgenteReAct`` con el registro y devuelve su respuesta."""
-    raise NotImplementedError("Completa este bloque")
+    if not api_disponible(cliente):
+        return MENSAJE_DEGRADADO
+    registro = crear_registro(cliente)
+    agente = AgenteReAct(registro.ejecutor(), registro.esquemas(), SISTEMA, max_pasos=max_pasos, nombre_traza="s09_backlog")
+    return agente.ejecutar(pregunta).respuesta
 
 
 if __name__ == "__main__":

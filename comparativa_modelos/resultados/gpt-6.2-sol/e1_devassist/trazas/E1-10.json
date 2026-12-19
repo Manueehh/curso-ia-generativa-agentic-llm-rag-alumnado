@@ -1,0 +1,33 @@
+{
+ "respuesta": "La documentación consultada no indica si Faro-IA usa Java ni qué versión usaría. `05_arquitectura_referencia.md` recoge la pila tecnológica estándar, y `03_politica_uso_ia.md` identifica Faro-IA como plataforma interna sin detallar su tecnología.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 10.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué versión de Java usa Faro?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro versión de Java JDK runtime arquitectura requisitos técnicos\"}",
+   "resultado": "[1] Fuente: 03_politica_uso_ia.md › 5. Formación\nPolítica de uso responsable de la inteligencia artificial — 5. Formación\n\nPara acceder a Faro-IA es obligatorio haber superado la certificación interna de uso responsable de la IA, de 4 horas, disponible en el portal Ancla.\n\n[2] Fuente: 12_manual_onboarding.md › Acceso a Faro-IA\nManual de incorporación al área de Tecnología — Acceso a Faro-IA\n\nPara usar la plataforma interna de IA generativa debes superar la **certificación de uso responsable de la IA** (4 horas en el portal Ancla). Hasta entonces no se te concede acceso.\n\n[3] Fuente: 05_arquitectura_referencia.md › 2. Pila tecnológica estándar\nArquitectura de referencia de aplicaciones — 2. Pila tecnológica estándar\n\n| Capa | Tecnología |\n| --- | --- |\n| Lenguaje de servicios | Python 3.12 |\n| Framework de API | FastAPI |\n| Base de datos relacional | PostgreSQL 16 |\n| Mensajería y eventos | RabbitMQ |\n| Caché | Redis |\n| Contenedores y orquestación | Docker y Kubernetes |\n| Observabilidad | OpenTelemetry, Prometheus y Grafana |\n| Integración continua | GitLab CI |\n\nCualquier tecnología fuera de esta tabla requiere un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro Faro-IA Java JDK JVM OpenJDK versión ADR ficha técnica despliegue dependencias\"}",
+   "resultado": "[1] Fuente: 03_politica_uso_ia.md › 5. Formación\nPolítica de uso responsable de la inteligencia artificial — 5. Formación\n\nPara acceder a Faro-IA es obligatorio haber superado la certificación interna de uso responsable de la IA, de 4 horas, disponible en el portal Ancla.\n\n[2] Fuente: 03_politica_uso_ia.md › 2. Herramientas aprobadas\nPolítica de uso responsable de la inteligencia artificial — 2. Herramientas aprobadas\n\n- **Faro-IA**, la plataforma interna con modelos de lenguaje ejecutados en servidores de la empresa, es la herramienta aprobada para trabajar con información Interna y Confidencial.\n- Las herramientas de IA externas (servicios en la nube de terceros) solo pueden usarse con información **Pública**, salvo que el Comité de IA las haya aprobado expresamente y exista contrato con el proveedor.\n- Está **prohibido** introducir información Confidencial o Restringida en herramientas de IA externas no aprobadas.\n\n[3] Fuente: 12_manual_onboarding.md › Acceso a Faro-IA\nManual de incorporación al área de Tecnología — Acceso a Faro-IA\n\nPara usar la plataforma interna de IA generativa debes superar la **certificación de uso responsable de la IA** (4 horas en el portal Ancla). Hasta entonces no se te concede acceso."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La documentación consultada no indica si Faro-IA usa Java ni qué versión usaría. `05_arquitectura_referencia.md` recoge la pila tecnológica estándar, y `03_politica_uso_ia.md` identifica Faro-IA como plataforma interna sin detallar su tecnología."
+  }
+ ]
+}

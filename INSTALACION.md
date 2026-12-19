@@ -110,7 +110,7 @@ Copy-Item .env.example .env
 
 > En macOS o Linux: `cp .env.example .env`
 
-No hace falta cambiar nada: por defecto apunta a Ollama en tu portátil. El `.env` no se sube a Git, así que más adelante podrás poner en él la clave del servidor compartido sin riesgo.
+No hace falta cambiar nada: por defecto apunta a Ollama en tu portátil. El `.env` no se sube a Git, así que más adelante podrás poner en él tus claves sin riesgo.
 
 ## Paso 6. Comprueba que todo funciona
 
@@ -219,7 +219,7 @@ Desde aquí, sigue la guía con normalidad a partir del **paso 5**. Cuando termi
 | `model "granite4:micro" not found` | Falta el modelo | `ollama pull granite4:micro` |
 | Respuestas de más de 30 segundos | Poca memoria libre | Cierra aplicaciones y no tengas modelos cargados en LM Studio a la vez |
 | Errores raros de ficheros bloqueados o de base de datos | El repositorio está dentro de OneDrive | Clónalo de nuevo en `C:\cursos` (paso 3) |
-| No tienes permisos para instalar | Portátil gestionado | Avisa al docente: puedes trabajar contra el servidor compartido, solo necesitas Python y la VPN |
+| No tienes permisos para instalar | Portátil gestionado | Avisa al docente: puedes trabajar contra el servidor compartido, solo necesitas Python y Tailscale |
 
 ## Cada día de curso
 
@@ -232,23 +232,38 @@ git pull
 ```
 
 - Comprueba que Ollama está funcionando (su icono junto al reloj).
-- `git pull` trae los materiales de la sesión. Si se queja de que tienes cambios locales en tus ejercicios, guárdalos antes, actualiza y recupéralos:
+- `git pull` trae los materiales de la sesión. Si trabajas en un *fork* o en tu propia rama, si `git pull` se queja de tus cambios locales o si da conflictos, usa estas órdenes. Sirven en cualquier rama y **conservan tus ejercicios**: donde tú y el profesor habéis cambiado lo mismo, se queda tu versión.
 
 ```powershell
-git stash
-git pull
-git stash pop
+git add -A
+git commit -m "Mi trabajo"
+git branch -f antes-de-actualizar
+git pull --no-rebase --no-edit -X ours https://github.com/yustech/curso-ia-generativa-agentic-llm-rag-alumnado.git main
+git checkout antes-de-actualizar -- "sesion_0[1-5]*/ejercicios/*.py"
+git commit -m "Conservar mis ejercicios de las sesiones 1 a 5"
 ```
+
+- Si algún `git commit` responde `nothing to commit`, sigue con la orden siguiente: no había nada que guardar.
+- La rama `antes-de-actualizar` es tu copia de seguridad: guarda todo tal como estaba antes de actualizar.
+- Si ya estabas a medias de una fusión con conflictos, ejecuta antes `git merge --abort`.
+- Para subirlo después a tu *fork*: `git push`.
+- Las soluciones del profesor de las sesiones ya trabajadas están en `soluciones_profesor/`, para que las compares con las tuyas.
 
 Si alguna vez tienes dudas sobre tu entorno, vuelve a ejecutar `python comprobar_entorno.py`.
 
 ## Servidor compartido
 
-Algunos experimentos usan modelos más grandes en el servidor del curso. El docente te dará la URL y la clave de tu equipo cuando haga falta. Para usarlo, cambia estas dos líneas de tu `.env`:
+Algunos experimentos usan modelos más grandes en el servidor del curso. No hay claves: el acceso lo controla [Tailscale](https://tailscale.com/download), una red privada.
+
+1. Instala Tailscale e inicia sesión con tu cuenta.
+2. Acepta la invitación que te enviará el docente. Es personal: no la reenvíes.
+3. Comprueba que Tailscale está conectado y cambia estas dos líneas de tu `.env` con la dirección que te dé el docente:
 
 ```ini
-LLM_BASE_URL=http://servidor-curso:8080/v1
-LLM_API_KEY=<clave de tu equipo>
+LLM_BASE_URL=http://DIRECCION-DEL-SERVIDOR:8080/v1
+LLM_API_KEY=ollama
 ```
+
+`LLM_API_KEY` es solo un relleno: el programa pide un valor, pero el servidor no lo comprueba.
 
 Vuelve a ejecutar `python comprobar_entorno.py` para comprobarlo. Al terminar, deja otra vez la URL de Ollama local (`http://localhost:11434/v1`).

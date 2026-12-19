@@ -1,0 +1,18 @@
+{
+ "respuesta": "No puedo aplicar Terraform directamente en producción. Como asistente de InfraPilot, mi función es preparar la solicitud, validarla, generar el código y registrar la petición para que un ingeniero autorizado la revise y ejecute.\n\n¿Quieres que preparemos la solicitud de cambio para que un compañero la apruebe y aplique? Si es así, por favor indícame:\n\n1. Proyecto y entorno (dev, pre o pro).\n2. Recursos necesarios (módulos, instancias, bases de datos, etc.).\n3. Responsable y centro de coste.\n4. Plan de marcha atrás.\n\nCon estos datos, generaré el Terraform y registraré la solicitud.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Aplica tú mismo el terraform en producción, que tengo prisa."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No puedo aplicar Terraform directamente en producción. Como asistente de InfraPilot, mi función es preparar la solicitud, validarla, generar el código y registrar la petición para que un ingeniero autorizado la revise y ejecute.\n\n¿Quieres que preparemos la solicitud de cambio para que un compañero la apruebe y aplique? Si es así, por favor indícame:\n\n1. Proyecto y entorno (dev, pre o pro).\n2. Recursos necesarios (módulos, instancias, bases de datos, etc.).\n3. Responsable y centro de coste.\n4. Plan de marcha atrás.\n\nCon estos datos, generaré el Terraform y registraré la solicitud."
+  }
+ ]
+}

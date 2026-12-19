@@ -1,4 +1,4 @@
-"""Sesión 6 - Ejercicio 4: base vectorial persistente con Chroma.
+"""Sesión 6 - Ejercicio 4: base vectorial persistente con Chroma. Solución del profesor.
 
     python sesion_06_embeddings_busqueda/ejercicios/s06_ej4_chroma.py
 """
@@ -20,14 +20,23 @@ RUTA = Path(__file__).resolve().parents[2] / "indices" / "chroma"
 def crear_coleccion(ruta: Path | str = RUTA, nombre: str = "atlantica"):
     """Cliente persistente en ``ruta`` y colección con distancia coseno, SIN función de embeddings
     propia de Chroma (``embedding_function=None``)."""
-    raise NotImplementedError("Completa este bloque")
+    cliente = chromadb.PersistentClient(path=str(ruta))
+    return cliente.get_or_create_collection(nombre, embedding_function=None, configuration={"hnsw": {"space": "cosine"}})
 
 
 def indexar(coleccion, trozos: list[Trozo], lote: int = 64) -> int:
     """Calcula los embeddings con ``llm.embeddings`` y hace ``upsert`` por lotes con:
     ids = ``trozo.id``, documents = ``trozo.texto``, embeddings y metadatas ``{"documento", "seccion"}``
     más los ``trozo.metadatos``. Devuelve el número de elementos de la colección al terminar."""
-    raise NotImplementedError("Completa este bloque")
+    for i in range(0, len(trozos), lote):
+        grupo = trozos[i:i + lote]
+        coleccion.upsert(
+            ids=[t.id for t in grupo],
+            documents=[t.texto for t in grupo],
+            embeddings=llm.embeddings([t.texto for t in grupo]),
+            metadatas=[{"documento": t.documento, "seccion": t.seccion, **t.metadatos} for t in grupo],
+        )
+    return coleccion.count()
 
 
 def consultar(coleccion, pregunta: str, k: int = 4, documento: str | None = None) -> list[dict]:
@@ -36,7 +45,14 @@ def consultar(coleccion, pregunta: str, k: int = 4, documento: str | None = None
     Devuelve una lista de ``{"id", "documento", "seccion", "similitud", "texto"}`` donde
     ``similitud = 1 - distancia`` redondeada a 4 decimales.
     """
-    raise NotImplementedError("Completa este bloque")
+    resultado = coleccion.query(query_embeddings=llm.embeddings(pregunta), n_results=k,
+                                where={"documento": documento} if documento else None)
+    salida = []
+    for identificador, distancia, texto, meta in zip(resultado["ids"][0], resultado["distances"][0],
+                                                     resultado["documents"][0], resultado["metadatas"][0]):
+        salida.append({"id": identificador, "documento": meta["documento"], "seccion": meta["seccion"],
+                       "similitud": round(1 - distancia, 4), "texto": texto})
+    return salida
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Jueves 17 de diciembre de 2026 | 09:00-15:00 | Remoto | M5 · Agentic AI y herramientas avanzadas (6 h) | H3 · Sistema agéntico |
+| Miércoles 16 de diciembre de 2026 | 08:00-14:30 | Remoto | M5 · Agentic AI y herramientas avanzadas (6 h) | H3 · Sistema agéntico |
 
 **Objetivo:** Comparar enfoques de orquestación y seleccionar el adecuado según requisitos.
 <!-- cabecera:fin -->
@@ -15,15 +15,16 @@ Hasta ahora has construido todo a mano, y por eso sabes qué hace cada pieza. Ho
 
 | Hora | Min | Tipo | Bloque |
 | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | Activación: ¿un agente o varios? |
-| 09:15 | 55 | Teoría | Teoría I: patrones multiagente y Model Context Protocol |
-| 10:10 | 70 | Práctica | Laboratorio: tu propio servidor MCP |
-| 11:20 | 10 | Pausa | Pausa |
-| 11:30 | 50 | Teoría | Teoría II: LangChain, LangGraph y LlamaIndex |
-| 12:20 | 70 | Práctica | Reto 1: flujo multiagente con LangGraph |
-| 13:30 | 10 | Pausa | Pausa |
-| 13:40 | 56 | Práctica | Reto 2: comparativa y matriz de decisión tecnológica |
-| 14:36 | 24 | Teoría | Cierre: Hito 3 |
+| 08:00 | 15 | Teoría | Activación: ¿un agente o varios? |
+| 08:15 | 55 | Teoría | Teoría I: patrones multiagente y Model Context Protocol |
+| 09:10 | 70 | Práctica | Laboratorio: tu propio servidor MCP |
+| 10:20 | 10 | Pausa | Pausa |
+| 10:30 | 50 | Teoría | Teoría II: LangChain, LangGraph y LlamaIndex |
+| 11:20 | 70 | Práctica | Reto 1: flujo multiagente con LangGraph |
+| 12:30 | 10 | Pausa | Pausa |
+| 12:40 | 56 | Práctica | Reto 2: comparativa y matriz de decisión tecnológica |
+| 13:36 | 24 | Teoría | Cierre: Hito 3 |
+| 14:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

@@ -1,0 +1,18 @@
+{
+ "respuesta": "No se encontraron datos suficientes para convertir la petición de Nortia en una historia de usuario. Por favor, proporciona más detalles o el contexto necesario para realizar la conversión.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 0.7,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No se encontraron datos suficientes para convertir la petición de Nortia en una historia de usuario. Por favor, proporciona más detalles o el contexto necesario para realizar la conversión."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "respuesta": "La cantidad de aprobaciones necesarias para una merge request depende del tipo de cambio y del entorno afectado:\n\n- **Merge request estándar**: Solo necesita **una aprobación** de otra persona del equipo y el pipeline en verde (según la guía de estilo de Python).\n- **Merge request en entornos `dev` o `pre`**: No requiere más aprobaciones que las mencionadas anteriormente, salvo que el costo supere los límites establecidos (300 € para `dev` y 800 € para `pre`), en cuyo caso se necesita la aprobación de la dirección de Sistemas.\n- **Merge request en entorno `pro`**: Siempre pasa por el Comité de Cambios (CAB), y requiere aprobación adicional si el costo supera los límites establecidos.\n\nPara más detalles, consulta la documentación interna de Atlántica Logística.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.2,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuántas aprobaciones necesita una merge request?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"políticas de aprobaciones en merge request\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 08_procedimiento_gestion_cambios.md › 1. Tipos de cambio\nProcedimiento de gestión de cambios — 1. Tipos de cambio\n\n| Tipo | Definición | Aprobación |\n| --- | --- | --- |\n| Estándar | Cambio repetitivo, de bajo riesgo y documentado en el catálogo de cambios estándar (por ejemplo, añadir un nodo al clúster con el módulo aprobado) | Preaprobado: basta con registrarlo |\n| Normal | Cualquier otro cambio planificado en producción | Comité de Cambios (CAB) |\n| Emergencia | Cambio necesario para resolver un incidente P1 o P2 en curso | Directora de Sistemas (CIO) por teléfono o correo |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La cantidad de aprobaciones necesarias para una merge request depende del tipo de cambio y del entorno afectado:\n\n- **Merge request estándar**: Solo necesita **una aprobación** de otra persona del equipo y el pipeline en verde (según la guía de estilo de Python).\n- **Merge request en entornos `dev` o `pre`**: No requiere más aprobaciones que las mencionadas anteriormente, salvo que el costo supere los límites establecidos (300 € para `dev` y 800 € para `pre`), en cuyo caso se necesita la aprobación de la dirección de Sistemas.\n- **Merge request en entorno `pro`**: Siempre pasa por el Comité de Cambios (CAB), y requiere aprobación adicional si el costo supera los límites establecidos.\n\nPara más detalles, consulta la documentación interna de Atlántica Logística."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Regresión",
+    "justificacion": "Requiere datos históricos etiquetados de proyectos anteriores (duración real vs. variables); coste moderado por preparación de datos y riesgo de sesgo si los datos no son representativos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Estimaciones erróneas pueden afectar planificación y compromisos; depende de calidad y representatividad de los datos históricos.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje (resumen)",
+    "justificacion": "Entrada no estructurada (actas) y salida textual; coste bajo-medio, riesgo de alucinación o omisión de puntos clave.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Resumen incompleto o inexacto puede perder decisiones o acciones; requiere verificación.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering / similitud semántica",
+    "justificacion": "No requiere etiquetas; usa similitud entre historias; coste bajo, riesgo de falsos positivos/negativos en duplicados.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Falsos positivos pueden generar revisiones innecesarias; falsos negativos dejan duplicados sin detectar.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Optimización / asignación",
+    "justificacion": "Restricciones explícitas (disponibilidad, carga) y objetivo (asignación óptima); coste bajo-medio, riesgo de incumplimiento de restricciones si el modelo no se valida.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Asignaciones incorrectas pueden afectar carga de trabajo y plazos; requiere validación de restricciones.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificación de texto",
+    "justificacion": "Requiere correos etiquetados por tono; coste moderado por etiquetado, riesgo de sesgo o error en clasificación de tono sensible.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Clasificación errónea de tono puede afectar relaciones con clientes y decisiones de escalado; requiere revisión humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje (redacción)",
+    "justificacion": "Entrada estructurada (datos de estado) y salida textual; coste bajo, riesgo de inconsistencia o omisión de datos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Informe inexacto puede inducir decisiones erróneas; requiere verificación de fuentes.",
+    "supervision_humana": true
+  }
+]

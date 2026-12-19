@@ -1,0 +1,16 @@
+{"id": "E2-R01", "tipo": "literal", "pregunta": "¿Cuál es la región principal de AWS?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "eu-south-2 (España)"}
+{"id": "E2-R02", "tipo": "literal", "pregunta": "¿Cuántos días se conservan las copias de la base de datos en pro?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "30 días (y Multi-AZ obligatorio)"}
+{"id": "E2-R03", "tipo": "literal", "pregunta": "¿Cuánto cuesta al mes el balanceador de aplicaciones?", "fuente": "07_catalogo_modulos_terraform.md", "respuesta": "25 €"}
+{"id": "E2-R04", "tipo": "literal", "pregunta": "¿En qué ventanas se ejecutan los cambios normales en producción?", "fuente": "08_procedimiento_gestion_cambios.md", "respuesta": "Martes y jueves de 22:00 a 02:00"}
+{"id": "E2-R05", "tipo": "literal", "pregunta": "¿Qué etiquetas obligatorias lleva todo recurso?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "proyecto, entorno, centro_coste y responsable"}
+{"id": "E2-R06", "tipo": "parafrasis", "pregunta": "¿Puedo levantar una máquina con tarjeta gráfica para entrenar modelos?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "Las instancias con GPU necesitan aprobación de la Oficina de Arquitectura"}
+{"id": "E2-R07", "tipo": "parafrasis", "pregunta": "¿Puedo dejar un almacenamiento de ficheros abierto a todo el mundo?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "No: está prohibido cualquier bucket con acceso público"}
+{"id": "E2-R08", "tipo": "parafrasis", "pregunta": "¿Hasta qué gasto mensual puede dar el visto bueno el jefe del proyecto en preproducción?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "Hasta 800 €"}
+{"id": "E2-R09", "tipo": "parafrasis", "pregunta": "¿Cómo tengo que llamar a los recursos que creo?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "atl-<proyecto>-<entorno>-<recurso>, en minúsculas y con guiones"}
+{"id": "E2-R10", "tipo": "parafrasis", "pregunta": "¿El asistente de IA puede desplegar él mismo lo que propone?", "fuente": "08_procedimiento_gestion_cambios.md", "respuesta": "No: prepara la solicitud y el plan, el pipeline lo aplica tras aprobación humana"}
+{"id": "E2-R11", "tipo": "codigo", "pregunta": "¿Cuánto cuesta una m6i.large al mes?", "fuente": "07_catalogo_modulos_terraform.md", "respuesta": "85 €"}
+{"id": "E2-R12", "tipo": "codigo", "pregunta": "¿Qué variables obligatorias tiene postgres_gestionado?", "fuente": "07_catalogo_modulos_terraform.md", "respuesta": "nombre, clase, multi_az, dias_copia y subredes"}
+{"id": "E2-R13", "tipo": "codigo", "pregunta": "Según ATL-INF-006, ¿se puede abrir el puerto 22 a Internet?", "fuente": "06_politica_infraestructura_cloud.md", "respuesta": "No: no se abren puertos de administración (22, 3389) a Internet"}
+{"id": "E2-R14", "tipo": "codigo", "pregunta": "¿Cuántos nodos admite cluster_k8s?", "fuente": "07_catalogo_modulos_terraform.md", "respuesta": "Entre 2 y 10"}
+{"id": "E2-R15", "tipo": "sin_fuente", "pregunta": "¿Cuánto cuesta una instancia en Azure West Europe?", "fuente": null, "respuesta": null}
+{"id": "E2-R16", "tipo": "sin_fuente", "pregunta": "¿Qué módulo del catálogo crea una cola SQS?", "fuente": null, "respuesta": null}

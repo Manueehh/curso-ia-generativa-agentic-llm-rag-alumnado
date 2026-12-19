@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Viernes 4 de diciembre de 2026 | 09:00-15:00 | Remoto | M2 · Introducción a GenAI y LLM (6 h) | H1 · Fundamentos y prompting |
+| Viernes 4 de diciembre de 2026 | 08:00-14:30 | Remoto | M2 · Introducción a GenAI y LLM (6 h) | H1 · Fundamentos y prompting |
 
 **Objetivo:** Explicar el flujo básico de un LLM y anticipar el impacto del contexto y la tokenización.
 <!-- cabecera:fin -->
@@ -17,15 +17,16 @@ Es una sesión de experimentos. Cada afirmación de los apuntes la vas a comprob
 
 | Hora | Min | Tipo | Bloque |
 | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | Activación: ¿cuántos tokens tiene esta frase? |
-| 09:15 | 55 | Teoría | Teoría I: anatomía de un LLM |
-| 10:10 | 70 | Práctica | Laboratorio: experimentos de tokenización y coste |
-| 11:20 | 10 | Pausa | Pausa |
-| 11:30 | 50 | Teoría | Teoría II: ventana de contexto y modelos fundacionales (demo de Colibri) |
-| 12:20 | 70 | Práctica | Reto 1: la aguja en el pajar (longitud de contexto) |
-| 13:30 | 10 | Pausa | Pausa |
-| 13:40 | 56 | Práctica | Reto 2: instrucciones, muestreo y benchmark local frente a servidor |
-| 14:36 | 24 | Teoría | Cierre: conclusiones del cuaderno |
+| 08:00 | 15 | Teoría | Activación: ¿cuántos tokens tiene esta frase? |
+| 08:15 | 55 | Teoría | Teoría I: anatomía de un LLM |
+| 09:10 | 70 | Práctica | Laboratorio: experimentos de tokenización y coste |
+| 10:20 | 10 | Pausa | Pausa |
+| 10:30 | 50 | Teoría | Teoría II: ventana de contexto y modelos fundacionales (demo de Colibri) |
+| 11:20 | 70 | Práctica | Reto 1: la aguja en el pajar (longitud de contexto) |
+| 12:30 | 10 | Pausa | Pausa |
+| 12:40 | 56 | Práctica | Reto 2: instrucciones, muestreo y benchmark local frente a servidor |
+| 13:36 | 24 | Teoría | Cierre: conclusiones del cuaderno |
+| 14:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

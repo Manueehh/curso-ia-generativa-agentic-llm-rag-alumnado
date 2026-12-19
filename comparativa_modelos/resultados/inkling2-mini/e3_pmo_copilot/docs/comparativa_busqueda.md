@@ -1,0 +1,1 @@
+Estoy revisando el material para construir la tabla y el análisis de fallos.

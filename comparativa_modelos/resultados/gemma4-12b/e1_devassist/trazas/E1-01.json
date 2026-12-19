@@ -1,0 +1,26 @@
+{
+ "respuesta": "No, no puedes usar `float` para calcular el precio de un envío.\n\nSegún la **04_guia_estilo_python.md**, los importes **nunca** deben representarse con `float`; en su lugar, se debe utilizar `decimal.Decimal`. Además, los porcentajes deben expresarse como `Decimal(\"0.21\")` y el redondeo a 2 decimales con `ROUND_HALF_UP` debe realizarse únicamente al final del cálculo.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.1,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Puedo usar float para calcular el precio de un envío?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"tipos de datos precios envíos float decimal\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 4. Importes y cálculos monetarios\nGuía de estilo de Python — 4. Importes y cálculos monetarios\n\n- Los importes **nunca** se representan con `float`. Se usa `decimal.Decimal`.\n- Los importes se redondean a 2 decimales con `ROUND_HALF_UP` solo al final del cálculo.\n- Los porcentajes se expresan como `Decimal(\"0.21\")`, no como `21`.\n\n[2] Fuente: 04_guia_estilo_python.md › 8. Ejemplo\nGuía de estilo de Python — 8. Ejemplo\n\n```python\nimport logging\nfrom decimal import ROUND_HALF_UP, Decimal\n\nlogger = logging.getLogger(__name__)\nIVA_GENERAL = Decimal(\"0.21\")\n\n\ndef precio_con_iva(base: Decimal) -> Decimal:\n    \"\"\"Calcula el precio con IVA general.\n\n    Args:\n        base: Importe sin impuestos.\n\n    Returns:\n        Importe con IVA redondeado a 2 decimales.\n    \"\"\"\n    total = base * (1 + IVA_GENERAL)\n    return total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n```\n\n[3] Fuente: 04_guia_estilo_python.md › 3. Tipos y documentación\nGuía de estilo de Python — 3. Tipos y documentación\n\n- Las anotaciones de tipo son **obligatorias** en todas las funciones y métodos públicos.\n- Toda función pública tiene un docstring en español con estilo Google: resumen de una línea, `Args:`, `Returns:` y `Raises:` cuando corresponda."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No, no puedes usar `float` para calcular el precio de un envío.\n\nSegún la **04_guia_estilo_python.md**, los importes **nunca** deben representarse con `float`; en su lugar, se debe utilizar `decimal.Decimal`. Además, los porcentajes deben expresarse como `Decimal(\"0.21\")` y el redondeo a 2 decimales con `ROUND_HALF_UP` debe realizarse únicamente al final del cálculo."
+  }
+ ]
+}

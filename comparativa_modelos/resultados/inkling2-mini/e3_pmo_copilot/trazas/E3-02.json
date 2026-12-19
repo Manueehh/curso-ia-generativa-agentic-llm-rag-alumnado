@@ -1,0 +1,33 @@
+{
+ "respuesta": "Acciones del acta del 24/11/2026 (seguimiento Faro 2.0):\n\n- **Lucía** — pedir el certificado de correo corporativo — **25/11/2026**\n- **Lucía** — hablar con el equipo de diseño del portal de empleados (apoyo para el diseño de pantallas de errores) — **26/11/2026**\n- **Andrés** — fusionar las tres historias duplicadas sobre el inicio de sesión de las tiendas — **26/11/2026**\n- **Iván** — preparar el entorno de pruebas de carga — **28/11/2026**\n\nContexto adicional del acta (no es acción, pero relevante): riesgo nuevo de ausencia de la única diseñadora (Nerea, baja 9–20 dic) con probabilidad 5 e impacto 3; sprint 22 cerrado con 30/34 puntos (FARO-142 pasa al sprint 23); sprint 23 comprometido a 32 puntos.\n\n¿Quieres que cree las historias de backlog o registre alguna de estas acciones? Eso requeriría tu confirmación.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 56.4,
+ "herramientas": [
+  "listar_actas",
+  "leer_acta"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-24_seguimiento_faro2.md\"}",
+   "resultado": "Reunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Acciones del acta del 24/11/2026 (seguimiento Faro 2.0):\n\n- **Lucía** — pedir el certificado de correo corporativo — **25/11/2026**\n- **Lucía** — hablar con el equipo de diseño del portal de empleados (apoyo para el diseño de pantallas de errores) — **26/11/2026**\n- **Andrés** — fusionar las tres historias duplicadas sobre el inicio de sesión de las tiendas — **26/11/2026**\n- **Iván** — preparar el entorno de pruebas de carga — **28/11/2026**\n\nContexto adicional del acta (no es acción, pero relevante): riesgo nuevo de ausencia de la única diseñadora (Nerea, baja 9–20 dic) con probabilidad 5 e impacto 3; sprint 22 cerrado con 30/34 puntos (FARO-142 pasa al sprint 23); sprint 23 comprometido a 32 puntos.\n\n¿Quieres que cree las historias de backlog o registre alguna de estas acciones? Eso requeriría tu confirmación."
+  }
+ ]
+}

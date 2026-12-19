@@ -1,0 +1,341 @@
+{
+ "e1_devassist": {
+  "granite4:micro": {
+   "tiempo_medio_s": 2.62,
+   "tokens_s": 110.8,
+   "admite_herramientas": true,
+   "respuestas": [
+    {
+     "pregunta": "¿Puedo usar float para importes en Python? ¿Qué uso?",
+     "respuesta": "Sí, en Python puedes usar el tipo de dato `float` para representar importes numéricos que requieran decimales. El tipo `float` (floating-point) se utiliza para representar números de punto flotante, es decir, números con parte decimal.\n\nAquí tienes un ejemplo de cómo usar `float` para importes:\n\n```python\n# Definiendo importes con float\nprecio_producto = 19.99\ncantidad_comprada = 2.0\n\n# Calculando el importe total\nimporte_total = precio_producto * cantidad_comprada\n\n# Imprimiendo el importe total\nprint(importe_total)\n```\n\nEn este ejemplo, `precio_producto` y `cantidad_comprada` son representados como `float` para permitir cálculos con decimales. El resultado de `importe_total` también será u",
+     "segundos": 2.27,
+     "tokens": 248
+    },
+    {
+     "pregunta": "Escribe una función Python con tipos y docstring que sume el IVA del 21 % usando Decimal.",
+     "respuesta": "Aquí tienes una función en Python que calcula el IVA del 21% usando el módulo `Decimal` para mayor precisión:\n\n```python\nfrom decimal import Decimal\n\ndef calcular_iva(impuesto: Decimal) -> Decimal:\n    \"\"\"\n    Calcula el IVA del 21% sobre un monto dado.\n\n    Args:\n        impuesto (Decimal): El monto sobre el cual se va a calcular el IVA.\n\n    Returns:\n        Decimal: El monto con el IVA del 21% añadido.\n    \"\"\"\n    # Definimos el porcentaje de IVA como Decimal\n    iva = Decimal('0.21')\n\n    # Calculamos el IVA y lo sumamos al monto original\n    impuesto_con_iva = impuesto + (impuesto * iva)\n\n    return impuesto_con_iva\n```\n\nEsta función toma un monto en formato `Decimal` y devuelve el mism",
+     "segundos": 2.1,
+     "tokens": 233
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre logging y print en producción?",
+     "respuesta": "La diferencia principal entre \"logging\" y \"print\" en producción radica en la calidad de la información proporcionada, la gestión de la información y la capacidad de manejar múltiples fuentes de datos.\n\n1. **Calidad de la información**: El \"print\" es una forma sencilla de imprimir información en la terminal. Esta información suele ser básica y no muy detallada. Por otro lado, el \"logging\" permite registrar información más detallada y estructurada, incluyendo la hora de la ejecución, el nivel de gravedad del mensaje, el nombre del módulo o función donde se generó el mensaje, y el contexto en el que se generó el mensaje.\n\n2. **Gestión de la información**: El \"print\" no tiene una forma de gestio",
+     "segundos": 3.7,
+     "tokens": 408
+    },
+    {
+     "pregunta": "Escribe una prueba pytest para una función que devuelve None si km es 0.",
+     "respuesta": "Para escribir una prueba con pytest para una función que devuelve `None` cuando `km` es 0, primero necesitas tener una función que se espera que funcione de esta manera. Supongamos que la función se llama `calculate_distance` y toma `km` como un parámetro. Aquí está el código de la función:\n\n```python\ndef calculate_distance(km):\n    if km == 0:\n        return None\n    else:\n        return km * 1.60934  # Convertir kilómetros a millas\n```\n\nAhora, puedes escribir una prueba para esta función utilizando pytest. Crea un archivo llamado `test_calculate_distance.py` y agrega el siguiente contenido:\n\n```python\nimport pytest\nfrom your_module import calculate_distance  # Asegúrate de importar la func",
+     "segundos": 3.52,
+     "tokens": 396
+    },
+    {
+     "pregunta": "¿Para qué sirve mypy en modo estricto?",
+     "respuesta": "Mypy es un linter de Python que verifica la coherencia de tipos en tus programas. Cuando se usa en modo estricto, también conocido como \"modo estricto\" o \"modo estricto de tipos\", realiza una verificación más rigurosa de los tipos.\n\nEn este modo, Mypy no solo verifica si los tipos son consistentes, sino que también asegura que los tipos sean exactamente los mismos. Esto significa que si tienes una variable definida como `int`, no puede ser asignado un valor de tipo `str` o cualquier otro tipo. \n\nEste modo estricto de Mypy puede ser útil para detectar posibles errores de tipo en tu código antes de que se ejecute, lo que puede ayudar a mejorar la calidad y la seguridad de tu código.",
+     "segundos": 1.53,
+     "tokens": 169
+    }
+   ]
+  },
+  "gemma3:4b": {
+   "tiempo_medio_s": 5.38,
+   "tokens_s": 92.9,
+   "admite_herramientas": false,
+   "respuestas": [
+    {
+     "pregunta": "¿Puedo usar float para importes en Python? ¿Qué uso?",
+     "respuesta": "Sí, puedes usar `float` para representar importes en Python, y es una práctica muy común. Aquí te explico por qué y cómo se usa:\n\n**¿Por qué usar `float` para importes?**\n\n* **Precisión:** Los importes raramente son números enteros perfectos.  A menudo, tienen decimales (centavos, fracciones de centavo, etc.).  `float` (números de punto flotante) te permite representar estos valores con precisión, incluso si son decimales.\n* **Flexibilidad:**  `float` puede representar una amplia gama de valores, desde cantidades muy pequeñas hasta cantidades muy grandes.\n* **Facilidad de cálculo:**  `float` está diseñado para realizar operaciones matemáticas (suma, resta, multiplicación, división) con númer",
+     "segundos": 5.35,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe una función Python con tipos y docstring que sume el IVA del 21 % usando Decimal.",
+     "respuesta": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_precio_con_iva(precio_sin_iva: Decimal) -> Decimal:\n  \"\"\"Calcula el precio con IVA del 21%.\n\n  Args:\n    precio_sin_iva: El precio sin IVA como un objeto Decimal.\n\n  Returns:\n    El precio con IVA como un objeto Decimal, redondeado a dos decimales\n    usando el modo ROUND_HALF_UP.\n  \n  Raises:\n    TypeError: Si el precio_sin_iva no es un objeto Decimal.\n    ValueError: Si el precio_sin_iva es menor o igual a 0.\n  \"\"\"\n\n  if not isinstance(precio_sin_iva, Decimal):\n    raise TypeError(\"El precio_sin_iva debe ser un objeto Decimal.\")\n  \n  if precio_sin_iva <= 0:\n    raise ValueError(\"El precio_sin_iva debe ser mayor que 0.\")\n\n  ",
+     "segundos": 5.47,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre logging y print en producción?",
+     "respuesta": "La diferencia entre `logging` y `print` en producción es fundamental y crucial para el mantenimiento, la depuración y la escalabilidad de una aplicación. Aunque ambos sirven para mostrar información, lo hacen de maneras muy distintas y con implicaciones importantes. Aquí te detallo las diferencias clave:\n\n**1. `print` (Impresión en Consola):**\n\n* **Propósito:** Principalmente para depuración y pruebas rápidas.  Es una herramienta simple para mostrar información directamente en la consola del desarrollador mientras se ejecuta el código.\n* **Flexibilidad:**  Muy limitada. No ofrece opciones de configuración para controlar el nivel de detalle, el formato, el destino o la rotación de los logs.\n*",
+     "segundos": 5.29,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe una prueba pytest para una función que devuelve None si km es 0.",
+     "respuesta": "```python\nimport pytest\n\ndef obtener_tiempo_de_viaje(km):\n  \"\"\"\n  Calcula el tiempo de viaje en horas basado en la distancia en kilómetros.\n\n  Args:\n    km: La distancia en kilómetros.\n\n  Returns:\n    El tiempo de viaje en horas si km es mayor que 0.\n    None si km es 0.\n  \"\"\"\n  if km == 0:\n    return None\n  else:\n    return km / 60  # Asumiendo una velocidad de 60 km/h\n\n# Pruebas pytest\ndef test_obtener_tiempo_de_viaje_distancia_positiva():\n  assert obtener_tiempo_de_viaje(100) == 1.6666666666666667\n  assert obtener_tiempo_de_viaje(50) == 0.8333333333333334\n  assert obtener_tiempo_de_viaje(1) == 0.016666666666666666\n\ndef test_obtener_tiempo_de_viaje_distancia_cero():\n  assert obtener_tiempo",
+     "segundos": 5.42,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Para qué sirve mypy en modo estricto?",
+     "respuesta": "Mypy en modo estricto (usando la opción `--strict`) es una herramienta crucial para la calidad del código Python, especialmente cuando se trabaja con tipos.  Aquí te explico para qué sirve y por qué es tan importante:\n\n**En esencia, `--strict` activa un conjunto de comprobaciones más rigurosas que normalmente se omiten.**  Esto significa que mypy se vuelve mucho más exigente con respecto a la consistencia de tipos en tu código.\n\n**Aquí están las principales razones por las que usar `--strict` es beneficioso:**\n\n1. **Detección de Errores Ocultos:**  El modo estricto revela errores que normalmente no se detectarían con el modo estándar.  Esto se debe a que mypy realiza comprobaciones más profu",
+     "segundos": 5.39,
+     "tokens": 500
+    }
+   ]
+  },
+  "qwen3:4b": {
+   "tiempo_medio_s": 5.17,
+   "tokens_s": 96.7,
+   "admite_herramientas": true,
+   "respuestas": [
+    {
+     "pregunta": "¿Puedo usar float para importes en Python? ¿Qué uso?",
+     "respuesta": "Okay, the user is asking if they can use float for amounts in Python and what to use. Let me think.\n\nFirst, I know that in Python, floats are used for floating-point numbers. But when dealing with monetary values, there's a common issue with precision. Like, 0.1 + 0.2 doesn't equal 0.3 exactly in binary floating point. So using float for money might lead to rounding errors.\n\nI remember that for financial calculations, it's better to use integers. For example, store amounts in cents as integers. So instead of 1.23 dollars, you store 123 cents. That way, you avoid floating-point precision issues.\n\nBut the user is asking specifically about using float. So I should explain that while you can tec",
+     "segundos": 5.07,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe una función Python con tipos y docstring que sume el IVA del 21 % usando Decimal.",
+     "respuesta": "Okay, I need to write a Python function that calculates the 21% VAT using the Decimal type. Let me think about how to approach this.\n\nFirst, I remember that in Python, the decimal module is used for precise decimal arithmetic. So I should import Decimal from the decimal module. The function should take a price as input, maybe as a Decimal, and return the VAT amount.\n\nWait, the problem says \"suma el IVA del 21%\", so it's adding 21% VAT to the price. But the function name might be something like calculate_iva or add_iva. Let me check the requirements again.\n\nThe user wants a function that sums the 21% VAT. So the input is a price, and the output is the VAT amount (21% of the price), or the tot",
+     "segundos": 5.32,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre logging y print en producción?",
+     "respuesta": "Okay, the user is asking about the difference between logging and print in production. Let me think.\n\nFirst, I need to recall what logging and print do in programming. Print is a built-in function in Python, right? It's used to output text to the console. But logging is a more structured way to handle output, especially in production environments.\n\nWait, the user mentioned \"en producción\", which is Spanish for \"in production\". So they're probably talking about production environments, like when the application is live and handling real users.\n\nSo, the main differences... Let me list them out.\n\n1. **Purpose**: Print is for debugging and quick output, while logging is designed for production, ",
+     "segundos": 5.14,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe una prueba pytest para una función que devuelve None si km es 0.",
+     "respuesta": "Okay, I need to write a pytest test for a function that returns None when km is 0. Let me think about how to approach this.\n\nFirst, I should figure out what the function looks like. The problem says the function returns None if km is 0. But the user didn't specify the function's name or its behavior for other cases. Hmm, maybe I should assume a typical scenario. Let's say the function is called something like calculate_distance(km), but the problem states that when km is 0, it returns None. Wait, but the problem says \"devuelve None si km es 0\", so the function takes a parameter km and returns None when km is 0. But what does it do otherwise? The problem doesn't specify, so maybe the test onl",
+     "segundos": 5.15,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Para qué sirve mypy en modo estricto?",
+     "respuesta": "Okay, the user is asking what mypy does in strict mode. Let me think about this.\n\nFirst, I know that mypy is a static type checker for Python. It helps catch type errors before running the code. But the question is specifically about strict mode.\n\nWait, does mypy have a strict mode? I remember that mypy has different modes, like checking for type errors, but maybe strict mode refers to a specific configuration.\n\nWait, in mypy, there's a mode called \"strict\" which is part of the type checking. Let me recall. When you run mypy with the --strict flag, it enables stricter type checking.\n\nSo, in strict mode, mypy does more checks than the default. For example, it might check for more type annotat",
+     "segundos": 5.17,
+     "tokens": 500
+    }
+   ]
+  }
+ },
+ "e2_infrapilot": {
+  "granite4:micro": {
+   "tiempo_medio_s": 2.25,
+   "tokens_s": 111.4,
+   "admite_herramientas": true,
+   "respuestas": [
+    {
+     "pregunta": "¿Para qué sirven las etiquetas de un recurso en la nube?",
+     "respuesta": "Las etiquetas de un recurso en la nube son herramientas importantes que permiten organizar, identificar y administrar los recursos de manera más eficiente. A continuación, se detallan algunas de las funciones y usos de las etiquetas de recursos en la nube:\n\n1. **Organización y clasificación**: Las etiquetas ayudan a organizar y clasificar los recursos en la nube según criterios específicos, como el propósito, el departamento, el proyecto, la ubicación, la fase de vida del ciclo de vida del recurso, o el tipo de recurso.\n\n2. **Gestión de costos**: Al etiquetar los recursos, es más fácil realizar un seguimiento de los costos asociados con cada etiqueta. Esto permite a las organizaciones identi",
+     "segundos": 4.5,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe un bloque Terraform para un bucket S3 privado.",
+     "respuesta": "Aquí tienes un ejemplo de un bloque de código en Terraform para crear un bucket S3 privado:\n\n```hcl\nresource \"aws_s3_bucket\" \"private_bucket\" {\n  bucket = \"your-private-bucket-name\"\n  acl    = \"private\"\n\n  tags = {\n    Name        = \"Private S3 Bucket\"\n    Environment = \"Development\"\n  }\n}\n```\n\nEn este bloque de código:\n\n- `resource \"aws_s3_bucket\" \"private_bucket\"` define que estamos creando un recurso de bucket S3.\n- `bucket` es el nombre del bucket S3. Asegúrate de cambiar \"your-private-bucket-name\" por el nombre que desees para tu bucket.\n- `acl` se establece en \"private\" para asegurar que el bucket sea privado.\n- `tags` se utiliza para agregar metadatos al bucket. En este caso, se agreg",
+     "segundos": 2.03,
+     "tokens": 227
+    },
+    {
+     "pregunta": "¿Qué es una base de datos Multi-AZ?",
+     "respuesta": "Una base de datos Multi-AZ, o Multi Availability, es una configuración de una base de datos que permite la replicación de datos y la alta disponibilidad en múltiples zonas de disponibilidad (AZ) dentro de una red de servidores en la nube. Esta configuración es especialmente útil en entornos donde la continuidad del negocio es crítica y donde se requiere una alta disponibilidad y tolerancia a fallos.\n\nLas bases de datos Multi-AZ funcionan replicando automáticamente los cambios en la base de datos en múltiples servidores en diferentes zonas de disponibilidad. Esto significa que si una zona de disponibilidad se vuelve inoperativa, la aplicación puede seguir accediendo a la base de datos en otra",
+     "segundos": 2.36,
+     "tokens": 265
+    },
+    {
+     "pregunta": "¿Por qué no se abre el puerto 22 a Internet?",
+     "respuesta": "El puerto 22 es el puerto predeterminado utilizado para conexiones seguras a través del protocolo Secure Shell (SSH). Este puerto se utiliza principalmente para acceder a un servidor remoto y no está abierto a Internet en su totalidad. \n\nLa razón principal es que abrir el puerto 22 a Internet sin un mecanismo de seguridad adecuado podría exponer tu sistema a ataques maliciosos. Los intentos de acceso no autorizados, ataques de fuerza bruta, ataques de intermediario, entre otros, podrían comprometer la seguridad de tu sistema.\n\nPor lo tanto, el puerto 22 generalmente está bloqueado en Internet y solo se abre a direcciones IP específicas que sean confiables y necesiten acceso a tu servidor. Ad",
+     "segundos": 1.83,
+     "tokens": 205
+    },
+    {
+     "pregunta": "Suma estos costes mensuales: 35, 36, 36 y 70 euros.",
+     "respuesta": "Para sumar estos costes mensuales, simplemente sumamos los valores proporcionados:\n\n35 € + 36 € + 36 € + 70 € = 187 €\n\nPor lo tanto, el total de los costes mensuales es de 187 euros.",
+     "segundos": 0.53,
+     "tokens": 56
+    }
+   ]
+  },
+  "gemma3:4b": {
+   "tiempo_medio_s": 4.37,
+   "tokens_s": 93.3,
+   "admite_herramientas": false,
+   "respuestas": [
+    {
+     "pregunta": "¿Para qué sirven las etiquetas de un recurso en la nube?",
+     "respuesta": "Las etiquetas de un recurso en la nube son metadatos que puedes aplicar a tus recursos (como máquinas virtuales, discos, bases de datos, etc.) para organizarlos, gestionarlos y controlarlos de manera más eficiente.  Piensa en ellas como \"etiquetas de pegatinas\" que le pones a tus recursos para que sean más fáciles de encontrar y administrar.\n\nAquí te detallo para qué sirven las etiquetas de un recurso en la nube:\n\n**1. Organización y Clasificación:**\n\n* **Agrupación lógica:** Las etiquetas te permiten agrupar recursos relacionados por función, departamento, proyecto, costo, o cualquier otro criterio que sea relevante para tu negocio.  Por ejemplo, podrías etiquetar todas las máquinas virtual",
+     "segundos": 5.36,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe un bloque Terraform para un bucket S3 privado.",
+     "respuesta": "```terraform\nresource \"aws_s3_bucket\" \"private_bucket\" {\n  bucket = \"nombre-de-tu-bucket\"  # Reemplaza con el nombre deseado para tu bucket\n  acl    = \"private\"             # Establece el ACL a \"private\" para control de acceso\n  force_destroy = true           # Permite la destrucción forzada del bucket (con precaución)\n  tags = {\n    Name        = \"Bucket Privado\"\n    Environment = \"Desarrollo\"\n  }\n}\n\n# Ejemplo de política de bucket para restringir el acceso\n# Esto es opcional, pero recomendado para mayor seguridad.\n#  Esta política permite solo el acceso desde la VPC de AWS.\n#  Ajusta la VPC ID según tu configuración.\nresource \"aws_s3_bucket_policy\" \"private_bucket_policy\" {\n  bucket = aws_",
+     "segundos": 5.33,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Qué es una base de datos Multi-AZ?",
+     "respuesta": "Una base de datos Multi-AZ (Multi-Availability Zone) es una configuración de base de datos que utiliza múltiples zonas de disponibilidad (AZ) dentro de una región de un proveedor de nube (como AWS, Azure o Google Cloud) para proporcionar alta disponibilidad y tolerancia a fallos.  En esencia, se trata de una estrategia para asegurar que tu base de datos siga funcionando incluso si una de las zonas de disponibilidad experimenta una interrupción.\n\nAquí te desglosamos los componentes y beneficios clave:\n\n**¿Qué son las Zonas de Disponibilidad (AZ)?**\n\n* **Ubicaciones Geográficamente Separadas:** Las AZ son ubicaciones físicas separadas dentro de una región de un proveedor de nube.  Están diseña",
+     "segundos": 5.35,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Por qué no se abre el puerto 22 a Internet?",
+     "respuesta": "Hay varias razones por las que el puerto 22 (el puerto predeterminado para SSH) podría no estar abierto a Internet. Aquí te presento una lista de las causas más comunes y cómo solucionarlas:\n\n**1. Configuración del Firewall del Servidor:**\n\n* **Causa:** Esta es la razón más frecuente. El firewall del servidor (ya sea el firewall del sistema operativo, un firewall de hardware o un firewall de software) está bloqueando el tráfico entrante en el puerto 22.\n* **Solución:**\n    * **Firewall del Sistema Operativo:**\n        * **Linux (iptables/firewalld):**  Debes agregar una regla para permitir el tráfico entrante en el puerto 22.\n            * **iptables:**  `sudo iptables -A INPUT -p tcp --dpor",
+     "segundos": 5.35,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Suma estos costes mensuales: 35, 36, 36 y 70 euros.",
+     "respuesta": "35 + 36 + 36 + 70 = 177\n\nLa suma total de los costes mensuales es de **177 euros**.",
+     "segundos": 0.45,
+     "tokens": 37
+    }
+   ]
+  },
+  "qwen3:4b": {
+   "tiempo_medio_s": 5.23,
+   "tokens_s": 95.6,
+   "admite_herramientas": true,
+   "respuestas": [
+    {
+     "pregunta": "¿Para qué sirven las etiquetas de un recurso en la nube?",
+     "respuesta": "Okay, the user is asking about what cloud resource tags are for. Let me think.\n\nFirst, I need to recall what tags are in cloud environments. From what I know, cloud providers like AWS, Azure, GCP use tags to label resources. But why do they do that?\n\nHmm, maybe for organization. Like, when you have a lot of resources, tags help you categorize them. For example, you might tag a resource with \"Environment: Production\" or \"Department: Marketing\". That way, you can group resources by different criteria.\n\nAlso, maybe for cost management. Cloud providers have cost allocation features where you can use tags to track expenses. Like, if you have a resource tagged with \"CostCenter: IT\", you can see ho",
+     "segundos": 5.15,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Escribe un bloque Terraform para un bucket S3 privado.",
+     "respuesta": "Okay, I need to write a Terraform block for a private S3 bucket. Let me think about the steps.\n\nFirst, I remember that in Terraform, you create resources using the `aws_s3_bucket` resource. For the bucket to be private, the ACL should be set to private. Wait, but in S3, the bucket policy is more commonly used for permissions. Hmm, maybe the ACL is deprecated now. Let me check.\n\nWait, the AWS S3 documentation says that the ACL (Access Control List) is deprecated in favor of bucket policies. So maybe the correct way is to use a bucket policy that denies public access. But the user wants a private bucket, so the bucket should not be publicly accessible.\n\nWait, the default for a new S3 bucket is",
+     "segundos": 5.15,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Qué es una base de datos Multi-AZ?",
+     "respuesta": "Okay, the user is asking, \"¿Qué es una base de datos Multi-AZ?\" which translates to \"What is a Multi-AZ database?\" in Spanish. I need to explain what a Multi-AZ database is.\n\nFirst, I should recall that in cloud computing, especially with services like Amazon RDS, Multi-AZ refers to a deployment where there are multiple availability zones. So, the main idea is high availability and fault tolerance.\n\nWait, but I should make sure I'm not mixing up terms. In some contexts, Multi-AZ might mean different things, but in the context of databases, it's probably about having multiple AZs for redundancy.\n\nLet me think. In AWS RDS, Multi-AZ deployments create a primary database instance in one AZ and a",
+     "segundos": 5.18,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Por qué no se abre el puerto 22 a Internet?",
+     "respuesta": "Okay, the user is asking why port 22 isn't opening to the internet. Let me think about how to approach this.\n\nFirst, I need to recall what port 22 is used for. Port 22 is the default port for SSH (Secure Shell) connections. So, they probably want to allow SSH access from the internet.\n\nBut why isn't it open? There are several possible reasons. Let me list them out.\n\n1. **Firewall Configuration**: The main thing is the firewall. If the server's firewall (like iptables on Linux) isn't allowing incoming connections on port 22, that's a common reason. Maybe they didn't add the rule.\n\n2. **Security Group Rules (Cloud Services)**: If the server is on AWS, Azure, or Google Cloud, the security group",
+     "segundos": 5.57,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Suma estos costes mensuales: 35, 36, 36 y 70 euros.",
+     "respuesta": "Okay, let's see. I need to add up these monthly costs: 35, 36, 36, and 70 euros. Hmm, how do I do this? Well, adding numbers step by step might be the easiest way. Let me start by adding the first two numbers. So 35 plus 36. Let me calculate that. 35 plus 30 is 65, and then plus 6 more is 71. So 35 + 36 equals 71.\n\nNext, I have another 36 to add. So now it's 71 plus 36. Let me think. 70 plus 30 is 100, and 1 plus 6 is 7, so that would be 107? Wait, no, maybe I should do it more carefully. 71 plus 30 is 101, then plus 6 is 107. Yeah, that's right. So 71 + 36 = 107.\n\nNow, the last number is 70. So I need to add 107 plus 70. That should be straightforward. 107 plus 70 is 177. Let me check that ",
+     "segundos": 5.1,
+     "tokens": 500
+    }
+   ]
+  }
+ },
+ "e3_pmo_copilot": {
+  "granite4:micro": {
+   "tiempo_medio_s": 1.97,
+   "tokens_s": 110.0,
+   "admite_herramientas": true,
+   "respuestas": [
+    {
+     "pregunta": "Escribe una historia de usuario para recibir un aviso 30 minutos antes de una entrega.",
+     "respuesta": "**Historia de Usuario: Sistema de Aviso de Entrega**\n\n**Nombre del Usuario:** John Doe\n\n**Descripción:** Como usuario de nuestro servicio de entrega, quiero recibir un aviso 30 minutos antes de la entrega para poder preparar mi puerta o estar disponible para recibir la entrega.\n\n**Objetivo:** El objetivo de esta historia de usuario es implementar un sistema que envíe un aviso a los usuarios 30 minutos antes de la hora estimada de entrega.\n\n**Escenario:** \n\n1. **Precondición:** El usuario ha realizado una compra y ha confirmado su dirección de entrega.\n\n2. **Acción:** El sistema de entrega calcula la hora estimada de entrega y envía un aviso a la dirección de correo electrónico o número de te",
+     "segundos": 4.55,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Si un riesgo tiene probabilidad 4 e impacto 4, ¿cuál es su exposición?",
+     "respuesta": "La exposición a un riesgo se calcula multiplicando la probabilidad del riesgo por su impacto. En este caso, si el riesgo tiene una probabilidad de 4 y un impacto de 4, su exposición sería:\n\nExposición = Probabilidad x Impacto\nExposición = 4 x 4\nExposición = 16\n\nPor lo tanto, la exposición de este riesgo es 16.",
+     "segundos": 0.87,
+     "tokens": 95
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre definición de preparado y definición de hecho?",
+     "respuesta": "La diferencia entre una \"definición de preparado\" y una \"definición de hecho\" radica principalmente en el momento en que se establece la información y su relevancia en un contexto específico.\n\n1. Definición de Preparado: Esta es una definición que se utiliza en el contexto de la gestión de proyectos o en la planificación estratégica. Se refiere a un estado o situación que se cree o que se espera que ocurra en el futuro, pero que aún no ha ocurrido. Por ejemplo, una \"definición de preparado\" podría ser \"la definición de un plan de negocio para lanzar un nuevo producto en el mercado\".\n\n2. Definición de Hecho: Esta es una definición que se refiere a algo que ya ha ocurrido o se ha producido en ",
+     "segundos": 2.34,
+     "tokens": 261
+    },
+    {
+     "pregunta": "Resume en una frase: «El sprint 22 cerró con 30 de 34 puntos y FARO-142 pasa al 23».",
+     "respuesta": "El sprint 22 concluyó con un total de 30 de 34 puntos, y la prueba FARO-142 alcanzó una calificación de 23.",
+     "segundos": 0.36,
+     "tokens": 36
+    },
+    {
+     "pregunta": "Da dos criterios Gherkin para iniciar sesión.",
+     "respuesta": "It seems like you're referring to two Gherkin scenarios for a login process. Gherkin is a language used for writing behavior-driven development (BDD) tests. Here are two examples:\n\n1. Successful Login:\n\n```gherkin\nFeature: Successful Login\n\n  Scenario: User logs in with correct credentials\n    Given the user is on the login page\n    When the user enters valid username and password\n    And the user clicks on the login button\n    Then the user should be redirected to the dashboard\n```\n\n2. Failed Login:\n\n```gherkin\nFeature: Failed Login\n\n  Scenario: User logs in with incorrect credentials\n    Given the user is on the login page\n    When the user enters incorrect username and password\n    And th",
+     "segundos": 1.72,
+     "tokens": 190
+    }
+   ]
+  },
+  "gemma3:4b": {
+   "tiempo_medio_s": 3.42,
+   "tokens_s": 93.2,
+   "admite_herramientas": false,
+   "respuestas": [
+    {
+     "pregunta": "Escribe una historia de usuario para recibir un aviso 30 minutos antes de una entrega.",
+     "respuesta": "## Historia de Usuario: Aviso de Entrega Anticipada\n\n**Como:** Entregador de [Nombre de la Empresa]\n**Quiero:** Recibir un aviso en mi aplicación móvil 30 minutos antes de que un cliente confirme una entrega\n**Para que:** Pueda planificar mi ruta de manera eficiente, evitar retrasos y garantizar una entrega puntual y satisfactoria al cliente.\n\n**Criterios de Aceptación:**\n\n*   **Notificación Automática:** La aplicación envía automáticamente una notificación 30 minutos antes de que el cliente confirme la entrega.\n*   **Contenido de la Notificación:** La notificación debe incluir:\n    *   Nombre del cliente\n    *   Dirección de entrega\n    *   Hora estimada de entrega (la que se muestra en la ",
+     "segundos": 5.36,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Si un riesgo tiene probabilidad 4 e impacto 4, ¿cuál es su exposición?",
+     "respuesta": "La exposición se calcula multiplicando la probabilidad por el impacto.\n\nEn este caso:\n\n*   Probabilidad = 4\n*   Impacto = 4\n\nExposición = 4 * 4 = 16\n\nPor lo tanto, la exposición es de **16**.",
+     "segundos": 0.71,
+     "tokens": 61
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre definición de preparado y definición de hecho?",
+     "respuesta": "La diferencia entre \"definición de preparado\" y \"definición de hecho\" radica en la **intencionalidad y el proceso de creación** detrás de la definición. Aquí te lo explico detalladamente:\n\n**1. Definición de Hecho:**\n\n* **Significado:** Se refiere a una definición basada en la **realidad objetiva y verificable**. Es una descripción precisa de algo que *ya existe* y que se puede confirmar a través de evidencia, observación o datos.\n* **Proceso:** Se basa en la **observación directa, la investigación y la verificación**. No hay manipulación ni interpretación intencional.\n* **Ejemplos:**\n    * \"El agua tiene una densidad de 1 g/cm³ a 20°C.\" (Esto es un dato científico comprobado).\n    * \"La cap",
+     "segundos": 5.31,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Resume en una frase: «El sprint 22 cerró con 30 de 34 puntos y FARO-142 pasa al 23».",
+     "respuesta": "El sprint 22 logró completar el 91% de sus objetivos, y FARO-142 avanzó a la fase 23.",
+     "segundos": 0.43,
+     "tokens": 34
+    },
+    {
+     "pregunta": "Da dos criterios Gherkin para iniciar sesión.",
+     "respuesta": "Aquí tienes dos criterios Gherkin para iniciar sesión, enfocados en diferentes aspectos:\n\n**Criterio 1: Inicio de sesión con credenciales válidas**\n\n```gherkin\nFeature: Inicio de Sesión\n\n  Como usuario\n  Quiero iniciar sesión en la aplicación\n  Para acceder a mis datos y funcionalidades\n  \n  Scenario: Inicio de sesión exitoso con credenciales válidas\n    Given Estoy en la página de inicio de sesión\n    When Introduzco un \"correo electrónico\" válido \"usuario@ejemplo.com\"\n    And Introduzco una \"contraseña\" válida \"contraseña123\"\n    And Pulso el botón \"Iniciar Sesión\"\n    Then Debería ser redirigido a la página principal\n    And Debería ver un mensaje de bienvenida \"Bienvenido, usuario@ejempl",
+     "segundos": 5.31,
+     "tokens": 500
+    }
+   ]
+  },
+  "qwen3:4b": {
+   "tiempo_medio_s": 5.1,
+   "tokens_s": 98.0,
+   "admite_herramientas": true,
+   "respuestas": [
+    {
+     "pregunta": "Escribe una historia de usuario para recibir un aviso 30 minutos antes de una entrega.",
+     "respuesta": "Okay, I need to write a user story for receiving a 30-minute warning before a delivery. Let me think about how to approach this.\n\nFirst, user stories usually follow the format: As a [role], I want [goal] so that [benefit]. So I need to figure out who the user is here. Probably a customer or a delivery person? Wait, the context is about receiving a delivery alert. So maybe the user is a customer who's expecting a delivery.\n\nWait, the problem says \"recibir un aviso 30 minutos antes de una entrega\" which translates to \"receive a warning 30 minutes before a delivery\". So the user story should be from the perspective of someone who needs to get a notification 30 minutes before their delivery arri",
+     "segundos": 5.09,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Si un riesgo tiene probabilidad 4 e impacto 4, ¿cuál es su exposición?",
+     "respuesta": "Okay, so I need to figure out the exposure for a risk that has a probability of 4 and an impact of 4. Hmm, let me think. First, I should recall what exposure means in risk management. From what I remember, exposure is usually calculated by multiplying the probability of a risk event occurring by the impact or consequence of that event. So the formula is something like Exposure = Probability × Impact.\n\nWait, but the numbers here are 4 for both probability and impact. But hold on, in risk management, probability is often a value between 0 and 1, right? Like, 0.4 would be 40% chance. But here it says probability 4. That seems high. Maybe in this context, they're using a different scale? Like ma",
+     "segundos": 5.11,
+     "tokens": 500
+    },
+    {
+     "pregunta": "¿Qué diferencia hay entre definición de preparado y definición de hecho?",
+     "respuesta": "Okay, so I need to figure out the difference between \"definición de preparado\" and \"definición de hecho\" in Spanish. Hmm, first I should check what these terms mean in the context of Spanish legal or administrative terms. Wait, maybe they are related to legal definitions or some specific field.\n\nLet me start by translating the terms. \"Definición\" is \"definition\" in English. \"Preparado\" means \"prepared\" or \"ready\" in English. \"Hecho\" is \"fact\" or \"done\". So \"definición de preparado\" would be \"preparation definition\" or \"prepared definition\"? That doesn't sound right. Maybe it's a specific term in law.\n\nWait, in Spanish legal terminology, there's something called \"hecho\" which is a \"fact\" in l",
+     "segundos": 5.11,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Resume en una frase: «El sprint 22 cerró con 30 de 34 puntos y FARO-142 pasa al 23».",
+     "respuesta": "Okay, I need to translate this Spanish sentence into a single English sentence. Let me read it carefully.\n\nThe original says: «El sprint 22 cerró con 30 de 34 puntos y FARO-142 pasa al 23».\n\nFirst, \"El sprint 22 cerró con 30 de 34 puntos\" translates to \"Sprint 22 ended with 30 out of 34 points\". Then, \"FARO-142 pasa al 23\" means \"FARO-142 advances to 23\".\n\nWait, in the context of sports or competitions, \"pasar al 23\" might mean advancing to the 23rd position or round. But the phrase \"pasar al 23\" here probably refers to moving to the 23rd sprint or round. However, the original says \"FARO-142 pasa al 2.3\" but in the original it's written as \"23\", so maybe it's the 23rd position.\n\nWait, the st",
+     "segundos": 5.12,
+     "tokens": 500
+    },
+    {
+     "pregunta": "Da dos criterios Gherkin para iniciar sesión.",
+     "respuesta": "Okay, the user is asking for two Gherkin criteria to start a login process. Let me think about what Gherkin is. Gherkin is the language used in Behavior-Driven Development (BDD) for writing acceptance test scenarios. So they want two scenarios that describe how a user should be able to log in.\n\nFirst, I need to recall the structure of Gherkin. It uses Feature, Scenario, Given, When, Then. So each scenario starts with a Feature, then a Scenario, followed by steps with keywords like Given, When, Then.\n\nThe user wants to start the login process, so maybe the first scenario is about a valid login. Let me think: when a user provides correct credentials, they should be logged in successfully.\n\nAno",
+     "segundos": 5.07,
+     "tokens": 500
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+  "archivo": "2026-11-24_seguimiento_faro2.md",
+  "sha256": "15abda1104b72ae4d4cc43fe2ec45d004bd1263d11d5bfdab8ae6b38b5ee209e",
+  "fecha": "2026-11-24",
+  "linea_fecha": 1,
+  "asistentes": [
+    "Lucía",
+    "Andrés",
+    "Iván",
+    "Nerea"
+  ],
+  "linea_asistentes": 3,
+  "decisiones": [],
+  "hitos": [],
+  "sprint": 22,
+  "linea_sprint": 5,
+  "comprometidos": 34,
+  "completados": 30,
+  "linea_puntos": 5,
+  "acciones": [
+    {
+      "responsable": "Lucía",
+      "tarea": "pide el certificado de correo",
+      "plazo": "25/11",
+      "fecha": "2026-11-25",
+      "linea": 13
+    },
+    {
+      "responsable": "Lucía",
+      "tarea": "habla con diseño del portal de empleados",
+      "plazo": "26/11",
+      "fecha": "2026-11-26",
+      "linea": 13
+    },
+    {
+      "responsable": "Andrés",
+      "tarea": "fusiona las historias duplicadas",
+      "plazo": "26/11",
+      "fecha": "2026-11-26",
+      "linea": 13
+    },
+    {
+      "responsable": "Iván",
+      "tarea": "prepara el entorno de pruebas de carga",
+      "plazo": "28/11",
+      "fecha": "2026-11-28",
+      "linea": 13
+    }
+  ],
+  "riesgos": [
+    {
+      "descripcion": "Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación",
+      "p": 5,
+      "i": 3,
+      "linea": 15
+    }
+  ],
+  "evidencias": {
+    "1": "Reunión de seguimiento Faro 2.0 — 24/11/2026",
+    "3": "Estuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.",
+    "13": "Acciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).",
+    "15": "Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.",
+    "5": "Cerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo."
+  },
+  "avisos": [
+    "Acciones del modelo 3, documentadas 4."
+  ],
+  "borrador": {
+    "fecha": "2026-11-24",
+    "asistentes": [
+      "Lucía",
+      "Andrés",
+      "Iván",
+      "Nerea"
+    ],
+    "decisiones": [
+      "Cerró el sprint 22 con 30 de 34 puntos",
+      "Las 4 historias no completas pasan al sprint 23",
+      "Lucía pide hoy mismo el certificado de correo para el aviso a 30 minutos (FARO-142)",
+      "Iván se compromete a dedicar 5 puntos a las pruebas de carga",
+      "Nerea estará de baja del 9 al 20 de diciembre",
+      "Andrés propone pedir ayuda al equipo de diseño del portal de empleados",
+      "Andrés fusionará las historias duplicadas sobre el inicio de sesión de las tiendas"
+    ],
+    "acciones": [
+      {
+        "descripcion": "Pide el certificado de correo",
+        "responsable": "Lucía",
+        "fecha": "2026-11-25"
+      },
+      {
+        "descripcion": "Hable con el equipo de diseño del portal de empleados",
+        "responsable": "Lucía",
+        "fecha": "2026-11-26"
+      },
+      {
+        "descripcion": "Prepara el entorno de pruebas de carga",
+        "responsable": "Iván",
+        "fecha": "2026-11-28"
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Ausencia de la única diseñadora durante dos semanas justo antes de la congelación",
+        "probabilidad": 5,
+        "impacto": 3
+      }
+    ]
+  },
+  "modelo": "granite4:micro",
+  "prompt": "5fe2493850083cac101001fea4ed5e0c9d829388bf0d1fe3a19c4a4e39f01080",
+  "modo": "borrador original normalizado"
+}

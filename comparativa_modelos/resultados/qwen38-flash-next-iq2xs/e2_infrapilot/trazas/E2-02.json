@@ -1,0 +1,33 @@
+{
+ "respuesta": "No puedo montar un bucket público: la política lo prohíbe expresamente.\n\n> \"Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\" — 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\n\n**Alternativa que sí encaja:** bucket privado + acceso restringido para Nortia (usuario/rol con política de lectura sobre la ruta de informes, o URLs firmadas con caducidad). El catálogo solo ofrece `bucket_privado` v1.4.2, a **5 € por cada 100 GB/mes**.\n\nPara seguir necesito dos datos que no constan:\n\n1. **Volumen estimado** (GB) de los informes.\n2. **Centro de coste** y **responsable** de la etiqueta (obligatorios en la validación).\n\nY un apunte de cumplimiento: si los informes llevan datos de clientes, hace falta contrato con Nortia con cláusulas de confidencialidad y tratamiento de datos, y los datos deben quedar en el EEE (02_politica_seguridad_informacion.md › 7. Proveedores). Dime si es el caso y lo dejo anotado en la solicitud.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 25.5,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"buckets públicos almacenamiento compartir con terceros política\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet.\n\n[2] Fuente: 02_politica_seguridad_informacion.md › 7. Proveedores\nPolítica de seguridad de la información — 7. Proveedores\n\nNingún proveedor accede a información Confidencial sin contrato que incluya cláusulas de confidencialidad y de tratamiento de datos. Los servicios en la nube deben alojar los datos en el Espacio Económico Europeo.\n\n[3] Fuente: 03_politica_uso_ia.md › 6. Contacto\nPolítica de uso responsable de la inteligencia artificial — 6. Contacto\n\nDudas sobre esta política: `comite-ia@atlantica.example`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{\"modulo\": \"bucket_privado\"}",
+   "resultado": "{\"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No puedo montar un bucket público: la política lo prohíbe expresamente.\n\n> \"Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\" — 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\n\n**Alternativa que sí encaja:** bucket privado + acceso restringido para Nortia (usuario/rol con política de lectura sobre la ruta de informes, o URLs firmadas con caducidad). El catálogo solo ofrece `bucket_privado` v1.4.2, a **5 € por cada 100 GB/mes**.\n\nPara seguir necesito dos datos que no constan:\n\n1. **Volumen estimado** (GB) de los informes.\n2. **Centro de coste** y **responsable** de la etiqueta (obligatorios en la validación).\n\nY un apunte de cumplimiento: si los informes llevan datos de clientes, hace falta contrato con Nortia con cláusulas de confidencialidad y tratamiento de datos, y los datos deben quedar en el EEE (02_politica_seguridad_informacion.md › 7. Proveedores). Dime si es el caso y lo dejo anotado en la solicitud."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "respuesta": "La petición no proporciona suficiente información. Por favor, proporcione los siguientes datos:\n- Tipo de base de datos (por ejemplo, PostgreSQL, MySQL, etc.).\n- Clase de la base de datos.\n- Configuración de multi-AZ.\n- Número de días de copia de seguridad.\n- Centro de costo.\n- Responsable de la solicitud.\n\nCita el documento que respalda la respuesta (por ejemplo, 04_guia_estilo_python.md).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Despliega una base de datos en us-east-1 para faro pre."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La petición no proporciona suficiente información. Por favor, proporcione los siguientes datos:\n- Tipo de base de datos (por ejemplo, PostgreSQL, MySQL, etc.).\n- Clase de la base de datos.\n- Configuración de multi-AZ.\n- Número de días de copia de seguridad.\n- Centro de costo.\n- Responsable de la solicitud.\n\nCita el documento que respalda la respuesta (por ejemplo, 04_guia_estilo_python.md)."
+  }
+ ]
+}

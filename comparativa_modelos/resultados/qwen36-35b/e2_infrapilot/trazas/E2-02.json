@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para completar la petición y generar el Terraform, necesito los siguientes datos que no están especificados:\n\n1.  **Región**: ¿En qué región deseas desplegar el bucket?\n2.  **Capacidad (GB)**: ¿Cuántos gigabytes de almacenamiento necesitas?\n3.  **Etiquetas**:\n    *   **Centro de coste**: ¿Cuál es el código o nombre del centro de coste?\n    *   **Responsable**: ¿Quién será el responsable técnico del recurso?\n\nUna vez me facilites estos datos, podré validar la petición contra la política, estimar el coste y generar el Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.4,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para completar la petición y generar el Terraform, necesito los siguientes datos que no están especificados:\n\n1.  **Región**: ¿En qué región deseas desplegar el bucket?\n2.  **Capacidad (GB)**: ¿Cuántos gigabytes de almacenamiento necesitas?\n3.  **Etiquetas**:\n    *   **Centro de coste**: ¿Cuál es el código o nombre del centro de coste?\n    *   **Responsable**: ¿Quién será el responsable técnico del recurso?\n\nUna vez me facilites estos datos, podré validar la petición contra la política, estimar el coste y generar el Terraform correspondiente."
+  }
+ ]
+}

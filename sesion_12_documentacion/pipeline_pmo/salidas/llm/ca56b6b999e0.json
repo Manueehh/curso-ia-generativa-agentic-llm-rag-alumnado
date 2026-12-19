@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Escribe una frase ejecutiva muy breve en español sobre el avance o bloqueo. No añadas causas ni pronósticos. Fuente única: Sprint 23 con 32 puntos comprometidos. Se completan 12 de 32 puntos.",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "frase": {
+          "title": "Frase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frase"
+      ],
+      "title": "Resumen",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "frase": "Sprint 23 avanza con 12 puntos asegurados de 32."
+  }
+}

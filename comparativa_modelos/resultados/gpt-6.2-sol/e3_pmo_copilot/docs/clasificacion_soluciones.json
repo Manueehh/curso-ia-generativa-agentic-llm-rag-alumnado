@@ -1,0 +1,10 @@
+[
+  {"n":1,"sistema":"chatbot_rag","patron":"recuperar_y_responder","justificacion":"Recupera los apartados pertinentes de la política de teletrabajo y responde a cada consulta basándose en ellos."},
+  {"n":2,"sistema":"workflow","patron":"encadenamiento","justificacion":"Cada viernes reúne las actas de la semana, extrae la información con sus fuentes y genera el informe con la estructura fija."},
+  {"n":3,"sistema":"agente","patron":"agente_con_herramientas","justificacion":"Cada hallazgo orienta qué registros, cambios recientes o documentos conviene consultar a continuación para investigar el fallo intermitente."},
+  {"n":4,"sistema":"workflow","patron":"enrutador","justificacion":"Clasifica cada correo y lo envía al equipo que corresponde a su categoría."},
+  {"n":5,"sistema":"workflow","patron":"enrutador","justificacion":"Comprueba si la petición está completa y cumple la política para pedir datos, rechazarla, remitirla al CAB o tramitarla según corresponda."},
+  {"n":6,"sistema":"workflow","patron":"prompt_unico","justificacion":"Una sola instrucción de traducción con la guía como entrada basta para obtener la versión en inglés."},
+  {"n":7,"sistema":"workflow","patron":"paralelizacion","justificacion":"Revisa estilo, seguridad y pruebas en paralelo y reúne las observaciones en una sola revisión."},
+  {"n":8,"sistema":"workflow","patron":"evaluador_optimizador","justificacion":"Redacta la historia, la evalúa contra la definición de preparado y corrige los incumplimientos hasta satisfacer los criterios."}
+]

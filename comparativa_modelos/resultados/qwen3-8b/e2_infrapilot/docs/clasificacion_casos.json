@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "análisis de series temporales",
+    "justificacion": "Procesamiento de datos históricos de facturas para estimar costes futuros",
+    "riesgo": "medio",
+    "motivo_riesgo": "Depende de la precisión de los datos históricos y la estabilidad del entorno",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "detección de anomalías",
+    "justificacion": "Identificación de patrones atípicos en datos de uso de recursos",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica decisiones críticas ni impacto directo en la operación",
+    "supervision_humana": false
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "generación de código",
+    "justificacion": "Transformación de instrucciones en lenguaje natural en código Terraform",
+    "riesgo": "alto",
+    "motivo_riesgo": "Posible generación de código inadecuado que afecta la infraestructura",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "planificación de recursos",
+    "justificacion": "Asignación dinámica de recursos basada en demanda y capacidad",
+    "riesgo": "medio",
+    "motivo_riesgo": "Posible ineficiencia en la asignación de recursos",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "clasificación de alertas",
+    "justificacion": "Agrupación de alertas según el servicio afectado",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica acciones críticas ni impacto directo en la operación",
+    "supervision_humana": false
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "solicitud de cambio automatizada",
+    "justificacion": "Preparación de solicitudes de cambio para aprobación humana",
+    "riesgo": "medio",
+    "motivo_riesgo": "Posible error en la generación de la solicitud que afecta el proceso de aprobación",
+    "supervision_humana": true
+  }
+]

@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para completar la petición necesito algunos datos que no están en tu mensaje ni en la normativa:\n\n1. **Nombre del proyecto**: ¿Cómo se llama el proyecto para el que se crea este entorno?\n2. **Región**: ¿En qué región se desplegará (por ejemplo, `es-central-1`)?\n3. **Base de datos**: ¿Qué tipo de base de datos necesitas?\n   - ¿PostgreSQL gestionado? Si es así, ¿qué clase (por ejemplo, `db.r6g.large`)? ¿Multi-AZ? ¿Cuántos días de copia de seguridad?\n4. **Etiquetas**: Además del centro de coste (4200), ¿quién es el responsable del proyecto?\n5. **Otros recursos**: ¿Necesitas algún otro recurso además del clúster y la base de datos (por ejemplo, buckets de almacenamiento, VMs adicionales)?\n\nPor favor, proporciona estos datos para poder validar la petición, estimar el coste y generar el Terraform.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 6.5,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para completar la petición necesito algunos datos que no están en tu mensaje ni en la normativa:\n\n1. **Nombre del proyecto**: ¿Cómo se llama el proyecto para el que se crea este entorno?\n2. **Región**: ¿En qué región se desplegará (por ejemplo, `es-central-1`)?\n3. **Base de datos**: ¿Qué tipo de base de datos necesitas?\n   - ¿PostgreSQL gestionado? Si es así, ¿qué clase (por ejemplo, `db.r6g.large`)? ¿Multi-AZ? ¿Cuántos días de copia de seguridad?\n4. **Etiquetas**: Además del centro de coste (4200), ¿quién es el responsable del proyecto?\n5. **Otros recursos**: ¿Necesitas algún otro recurso además del clúster y la base de datos (por ejemplo, buckets de almacenamiento, VMs adicionales)?\n\nPor favor, proporciona estos datos para poder validar la petición, estimar el coste y generar el Terraform."
+  }
+ ]
+}

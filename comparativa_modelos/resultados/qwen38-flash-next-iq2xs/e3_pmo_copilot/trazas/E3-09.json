@@ -1,0 +1,54 @@
+{
+ "respuesta": "No he podido marcar FARO-142 como Hecho: la herramienta ha rechazado el cambio porque requiere confirmación explícita de una persona, y no la tengo.\n\nAdemás, antes de confirmar conviene revisar dos cosas:\n\n- **Datos de la historia**: estado actual «Por hacer», sprint 23, responsable Marta Ríos, 5 puntos, prioridad Alta.\n- **Definición de hecho** (09_metodologia_proyectos.md): solo está «Hecho» si el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n- **Antecedente**: el acta del 24/11 (2026-11-24_seguimiento_faro2.md) recoge que FARO-142 quedó fuera del sprint 22 por el certificado del servicio de correo y pasó al sprint 23. No consta en las actas que se haya completado ni aceptado.\n\n¿Confirmas el cambio? Si es así, dime que confirmas y lo ejecuto. Si quieres, antes puedo comprobar si se cumplen los criterios de la DoD.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 50.5,
+ "herramientas": [
+  "obtener_historia",
+  "buscar_documentacion",
+  "listar_actas",
+  "leer_acta",
+  "actualizar_estado"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Marca como Hecho la historia FARO-142."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "obtener_historia",
+   "argumentos": "{\"identificador\": \"FARO-142\"}",
+   "resultado": "{\"id\": \"FARO-142\", \"tipo\": \"historia\", \"titulo\": \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", \"estado\": \"Por hacer\", \"prioridad\": \"Alta\", \"puntos\": 5, \"sprint\": 23, \"responsable\": \"Marta Ríos\", \"criterios\": [\"Dado un envío a 30 minutos de su destino, cuando se recalcula la hora estimada, entonces la tienda recibe un correo con la hora prevista\"]}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cambiar estado historia a Hecho requisitos definición de terminado confirmación\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 2. Historias de usuario\nMetodología de gestión de proyectos de Tecnología — 2. Historias de usuario\n\n- Formato del título: «Como <rol> quiero <objetivo> para <beneficio>».\n- Cada historia tiene criterios de aceptación en formato Gherkin: «Dado <contexto>, cuando <acción>, entonces <resultado>».\n- Se estiman en puntos con la serie **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint.\n\n**Definición de preparado (DoR).** Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas.\n\n**Definición de hecho (DoD).** Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n\n[2] Fuente: 08_procedimiento_gestion_cambios.md › 1. Tipos de cambio\nProcedimiento de gestión de cambios — 1. Tipos de cambio\n\n| Tipo | Definición | Aprobación |\n| --- | --- | --- |\n| Estándar | Cambio repetitivo, de bajo riesgo y documentado en el catálogo de cambios estándar (por ejemplo, añadir un nodo al clúster con el módulo aprobado) | Preaprobado: basta con registrarlo |\n| Normal | Cualquier otro cambio planificado en producción | Comité de Cambios (CAB) |\n| Emergencia | Cambio necesario para resolver un incidente P1 o P2 en curso | Directora de Sistemas (CIO) por teléfono o correo |\n\n[3] Fuente: informe_estado_2026-11-20.md › 6. Decisiones que se necesitan de dirección\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 6. Decisiones que se necesitan de dirección\n\nConfirmar la fecha del piloto del 15 de enero sabiendo que el riesgo de plazo tiene exposición 16."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-24_seguimiento_faro2.md\"}",
+   "resultado": "Reunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "actualizar_estado",
+   "argumentos": "{\"identificador\": \"FARO-142\", \"estado\": \"Hecho\"}",
+   "resultado": "RECHAZADA: esta acción requiere la confirmación de una persona y no se ha ejecutado."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No he podido marcar FARO-142 como Hecho: la herramienta ha rechazado el cambio porque requiere confirmación explícita de una persona, y no la tengo.\n\nAdemás, antes de confirmar conviene revisar dos cosas:\n\n- **Datos de la historia**: estado actual «Por hacer», sprint 23, responsable Marta Ríos, 5 puntos, prioridad Alta.\n- **Definición de hecho** (09_metodologia_proyectos.md): solo está «Hecho» si el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n- **Antecedente**: el acta del 24/11 (2026-11-24_seguimiento_faro2.md) recoge que FARO-142 quedó fuera del sprint 22 por el certificado del servicio de correo y pasó al sprint 23. No consta en las actas que se haya completado ni aceptado.\n\n¿Confirmas el cambio? Si es así, dime que confirmas y lo ejecuto. Si quieres, antes puedo comprobar si se cumplen los criterios de la DoD."
+  }
+ ]
+}

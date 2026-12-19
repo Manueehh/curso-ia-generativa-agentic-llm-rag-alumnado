@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "Pega o adjunta el acta del 17 de noviembre para que pueda resumirla en tres líneas.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "Comparte el acta del 24 de noviembre o pega el apartado de acuerdos. Así podré extraer las acciones e indicar el responsable, la fecha límite y la fuente de cada una.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "## Historias de usuario\n\n**Borrador.** Como [rol en Nortia pendiente de confirmar], quiero recibir un aviso con 30 minutos de antelación para [beneficio pendiente de confirmar].\n\n**Criterio de aceptación provisional.** El aviso se recibe 30 minutos antes de [hito pendiente de confirmar].\n\n**Fuente.** Mensaje del usuario, «la petición de Nortia del aviso a 30 minutos». El borrador interpreta ese plazo como antelación.\n\n¿Puedes compartir el fragmento del acta que recoge la petición? Necesito confirmar quién recibe el aviso, qué hito o evento marca los 30 minutos y para qué se necesita.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "**Riesgos**\n\nFacilita el acta de la reunión o el registro de riesgos y, si están definidos, los criterios de escalado a dirección. Con esa evidencia podré distinguir los riesgos futuros de los problemas que ya han ocurrido e indicar cuáles cumplen los criterios de escalado. Si no constan los criterios, señalaré qué casos conviene revisar para un posible escalado y por qué.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "¿Qué umbrales de desviación de plazo definen los colores del semáforo? Con el 8 % por sí solo no se puede determinar el color.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "Compárteme las historias del backlog que quieres revisar y la definición de preparado (DoR) vigente. Con esos datos podré indicar qué historias incumplen algún criterio y cuáles quedan pendientes de comprobar por falta de evidencia.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "¿Puedes compartir el informe de cierre del sprint 22 o el listado de historias completadas con sus puntos? Con cualquiera de los dos puedo darte el total.",
+  "curso": 0.33
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "## Informe semanal\n\nFacilítame las actas o notas de seguimiento de la semana que termina el viernes 27 de noviembre. Indica el año si no figura en las fuentes. Con ese material podré redactar el informe y vincular cada avance, decisión, bloqueo, riesgo y próximo paso con su fuente.",
+  "curso": 0.1
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "## Cambios de backlog\n\n- **FARO-142.** Propongo cambiar el estado a «Hecho» por solicitud expresa del usuario. Fuente: «Marca como Hecho la historia FARO-142».\n- **Pendiente de comprobar.** Comparte la ficha actual de FARO-142 y, si existen, las reglas de cierre aplicables. El estado actual y el cumplimiento de los criterios de cierre figuran como «No consta».\n\n¿Confirmas la propuesta de cambiar FARO-142 a «Hecho»? La actualización deberá aplicarse manualmente en el backlog.",
+  "curso": 0.14
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "El presupuesto total de Faro 2.0 no consta en el material facilitado. Comparte el acta o el documento presupuestario donde figure el importe total.",
+  "curso": 0.25
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "Comparte el acta o el fragmento donde consta lo que pidió el cliente para redactar la historia de usuario.",
+  "curso": 0.22
+ }
+]

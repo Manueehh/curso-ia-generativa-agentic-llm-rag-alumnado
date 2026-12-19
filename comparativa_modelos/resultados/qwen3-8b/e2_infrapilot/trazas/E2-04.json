@@ -1,0 +1,26 @@
+{
+ "respuesta": "La petición no es conforme debido a que los días de copia en el entorno de producción deben ser 30, no 7. Además, se requiere la aprobación de CAB (Centro de Apoyo a la Infraestructura). El coste estimado es de 720 EUR/mes. ¿Desea continuar con la solicitud de cambio?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.3,
+ "herramientas": [
+  "validar_peticion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"entorno\": \"pro\", \"etiquetas\": {\"centro_coste\": \"4200\", \"entorno\": \"pro\", \"proyecto\": \"puerto\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"proyecto\": \"puerto\", \"recursos\": [{\"modulo\": \"cluster_k8s\", \"nodos\": 3, \"tipo_nodo\": \"m6i.large\"}, {\"clase\": \"db.m6i.large\", \"dias_copia\": 7, \"modulo\": \"postgres_gestionado\", \"multi_az\": true}], \"region\": \"eu-west-1\"}}",
+   "resultado": "{\"conforme\": false, \"incumplimientos\": [\"Días de copia en pro: deben ser 30\"], \"avisos\": [\"No se incluye red_base: se asume que la red del proyecto ya existe\"], \"coste\": {\"total\": 720, \"detalle\": [{\"modulo\": \"cluster_k8s\", \"coste\": 330}, {\"modulo\": \"postgres_gestionado\", \"coste\": 390}], \"moneda\": \"EUR/mes\"}, \"requiere_cab\": true}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La petición no es conforme debido a que los días de copia en el entorno de producción deben ser 30, no 7. Además, se requiere la aprobación de CAB (Centro de Apoyo a la Infraestructura). El coste estimado es de 720 EUR/mes. ¿Desea continuar con la solicitud de cambio?"
+  }
+ ]
+}

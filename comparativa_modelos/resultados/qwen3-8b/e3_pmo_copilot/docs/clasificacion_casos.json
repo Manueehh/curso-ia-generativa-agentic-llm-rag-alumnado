@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "regresión lineal o árboles de decisión",
+    "justificacion": "Usa datos históricos de proyectos con resultados conocidos para predecir duración",
+    "riesgo": "medio",
+    "motivo_riesgo": "Depende de la calidad y representatividad de los datos históricos",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "transformer",
+    "justificacion": "Genera texto coherente a partir de estructuras y lenguaje de actas",
+    "riesgo": "medio",
+    "motivo_riesgo": "Requiere precisión en la comprensión del lenguaje y contexto",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "clustering",
+    "justificacion": "Identifica patrones en el backlog sin etiquetas predefinidas",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No requiere datos etiquetados, pero puede fallar en categorías complejas",
+    "supervision_humana": false
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "algoritmos de asignación",
+    "justificacion": "Usa reglas de disponibilidad y prioridades para asignar tareas",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Depende de datos estructurados y reglas claras",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "clasificación de texto",
+    "justificacion": "Usa etiquetas de tono para entrenar un modelo de clasificación",
+    "riesgo": "medio",
+    "motivo_riesgo": "Depende de la calidad y diversidad de los correos etiquetados",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "transformer",
+    "justificacion": "Genera informes estructurados a partir de datos y entradas previas",
+    "riesgo": "medio",
+    "motivo_riesgo": "Requiere precisión en la comprensión de datos y contexto",
+    "supervision_humana": true
+  }
+]

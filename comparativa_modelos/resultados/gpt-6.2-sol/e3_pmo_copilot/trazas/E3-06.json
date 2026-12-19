@@ -1,0 +1,33 @@
+{
+ "respuesta": "Hay **7 historias** que no cumplen la definición de preparado. Todas necesitan al menos dos criterios de aceptación.\n\n| Historia | Tema | Incumplimientos adicionales |\n|---|---|---|\n| FARO-133 | Hora estimada de llegada para organizar la descarga | — |\n| FARO-138 | Informe mensual de puntualidad de Nortia | Formato del título |\n| FARO-141 | Ocultar la matrícula y el nombre del conductor en el portal | Formato del título |\n| FARO-142 | Aviso a la tienda cuando el camión esté a 30 minutos | Formato del título |\n| FARO-145 | Inicio de sesión de tiendas | Formato del título y estimación fuera de la serie permitida |\n| FARO-146 | Inicio de sesión con usuario corporativo | Formato del título |\n| FARO-148 | Diseño de las pantallas de error del portal | Formato del título |\n\nLa metodología exige el formato «Como \\<rol> quiero \\<objetivo> para \\<beneficio>», al menos dos criterios de aceptación en Gherkin, una estimación de 1, 2, 3, 5, 8 o 13 puntos y dependencias identificadas. Fuente normativa — `09_metodologia_proyectos.md`, sección 2 «Historias de usuario».",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 16.6,
+ "herramientas": [
+  "historias_no_preparadas",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué historias del backlog no cumplen la definición de preparado?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "historias_no_preparadas",
+   "argumentos": "{}",
+   "resultado": "[{\"id\": \"FARO-133\", \"titulo\": \"Como tienda quiero conocer la hora estimada de llegada para organizar la descarga\", \"problemas\": [\"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-138\", \"titulo\": \"Como responsable de Nortia quiero descargar un informe mensual de puntualidad\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-141\", \"titulo\": \"Ocultar la matrícula y el nombre del conductor en el portal\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-142\", \"titulo\": \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-145\", \"titulo\": \"Login tiendas\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\", \"La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos\"]}, {\"id\": \"FARO-146\", \"titulo\": \"Como tienda quiero iniciar sesión con mi usuario corporativo\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-148\", \"titulo\": \"Diseño de las pantallas de error del portal\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Definición de preparado de historias de usuario del backlog: formato del título «Como <rol> quiero <objetivo> para <beneficio>», mínimo de dos criterios de aceptación y estimaciones válidas de 1, 2, 3, 5, 8 o 13 puntos\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 2. Historias de usuario\nMetodología de gestión de proyectos de Tecnología — 2. Historias de usuario\n\n- Formato del título: «Como <rol> quiero <objetivo> para <beneficio>».\n- Cada historia tiene criterios de aceptación en formato Gherkin: «Dado <contexto>, cuando <acción>, entonces <resultado>».\n- Se estiman en puntos con la serie **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint.\n\n**Definición de preparado (DoR).** Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas.\n\n**Definición de hecho (DoD).** Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n\n[2] Fuente: 09_metodologia_proyectos.md › 3. Backlog\nMetodología de gestión de proyectos de Tecnología — 3. Backlog\n\nEl backlog se gestiona en la herramienta de seguimiento corporativa. Cada elemento tiene identificador (`FARO-123`), tipo (historia, tarea, error), estado (`Por hacer`, `En curso`, `En revisión`, `Hecho`), prioridad (`Alta`, `Media`, `Baja`), puntos, sprint y responsable.\n\n[3] Fuente: 09_metodologia_proyectos.md › 4. Informe de estado semanal\nMetodología de gestión de proyectos de Tecnología — 4. Informe de estado semanal\n\nCada **viernes antes de las 13:00** el jefe de proyecto envía a dirección el informe de estado con esta estructura:\n\n1. Resumen en tres líneas.\n2. Semáforo general, de plazo, de coste y de alcance.\n3. Avance del sprint: puntos comprometidos y completados.\n4. Hitos próximos.\n5. Riesgos y problemas abiertos.\n6. Decisiones que se necesitan de dirección.\n\n**Criterios del semáforo:**\n\n| Color | Plazo y coste |\n| --- | --- |\n| Verde | Desviación igual o inferior al 5 % |\n| Ámbar | Desviación entre el 5 % y el 15 % |\n| Rojo | Desviación superior al 15 %, o un hito crítico en peligro |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Hay **7 historias** que no cumplen la definición de preparado. Todas necesitan al menos dos criterios de aceptación.\n\n| Historia | Tema | Incumplimientos adicionales |\n|---|---|---|\n| FARO-133 | Hora estimada de llegada para organizar la descarga | — |\n| FARO-138 | Informe mensual de puntualidad de Nortia | Formato del título |\n| FARO-141 | Ocultar la matrícula y el nombre del conductor en el portal | Formato del título |\n| FARO-142 | Aviso a la tienda cuando el camión esté a 30 minutos | Formato del título |\n| FARO-145 | Inicio de sesión de tiendas | Formato del título y estimación fuera de la serie permitida |\n| FARO-146 | Inicio de sesión con usuario corporativo | Formato del título |\n| FARO-148 | Diseño de las pantallas de error del portal | Formato del título |\n\nLa metodología exige el formato «Como \\<rol> quiero \\<objetivo> para \\<beneficio>», al menos dos criterios de aceptación en Gherkin, una estimación de 1, 2, 3, 5, 8 o 13 puntos y dependencias identificadas. Fuente normativa — `09_metodologia_proyectos.md`, sección 2 «Historias de usuario»."
+  }
+ ]
+}

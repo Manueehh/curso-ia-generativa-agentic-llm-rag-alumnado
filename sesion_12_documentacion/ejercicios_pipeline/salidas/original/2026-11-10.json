@@ -1,0 +1,39 @@
+{
+  "acta": {
+    "fecha": "2026-11-10",
+    "asistentes": [
+      "Lucía Prieto",
+      "Andrés Couto",
+      "Iván Seoane",
+      "Marcos Rial"
+    ],
+    "decisiones": [],
+    "acciones": [
+      {
+        "descripcion": "Escalar el tema de las credenciales de telemetría al director comercial",
+        "responsable": "Lucía Prieto",
+        "fecha": null
+      },
+      {
+        "descripcion": "Estudiar una caché de posiciones para evitar superar el límite de 100.000 peticiones al mes del servicio de mapas",
+        "responsable": "Iván Seoane",
+        "fecha": "2026-11-17"
+      },
+      {
+        "descripcion": "Completar los criterios de aceptación del informe mensual de puntualidad",
+        "responsable": "Andrés Couto",
+        "fecha": "12"
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Superar el límite de 100.000 peticiones al mes del servicio de mapas",
+        "probabilidad": 4,
+        "impacto": 3
+      }
+    ]
+  },
+  "avisos": [],
+  "segundos": 22.95,
+  "modelo": "granite4:micro"
+}

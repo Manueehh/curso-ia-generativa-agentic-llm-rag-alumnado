@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Detector de duplicados por comparación de tokens normalizados",
+    "justificacion": "Usa el código del repositorio sin requerir ejemplos etiquetados. El coste principal es analizar y comparar fragmentos. Los resultados pueden revisarse antes de modificar el código.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Puede marcar como duplicados fragmentos similares que cumplen funciones distintas.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje generador de código",
+    "justificacion": "Usa la función y su contexto disponible. El coste incluye generar, ejecutar y revisar las pruebas. La revisión comprueba que las aserciones reflejen el comportamiento esperado.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una prueba puede pasar con aserciones incorrectas o dejar sin cubrir casos límite.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador binario",
+    "justificacion": "Requiere vincular cada merge request histórica con el resultado de su pipeline. El coste incluye preparar esos datos, entrenar el clasificador y validarlo con datos posteriores. La predicción sirve para priorizar revisiones.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Un falso negativo puede dejar sin revisión prioritaria un cambio que rompa el pipeline.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje multilingüe",
+    "justificacion": "Usa los comentarios en inglés y el código cercano como contexto. El coste incluye generar la traducción y revisar la terminología técnica. Los errores afectan a la interpretación del código.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Una traducción imprecisa puede alterar el sentido técnico de un comentario.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Agrupamiento de mensajes de error por similitud",
+    "justificacion": "Usa los registros de Faro sin requerir causas etiquetadas. El coste incluye normalizar los mensajes, agruparlos y revisar los grupos. La similitud orienta el diagnóstico, que requiere confirmar la causa.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Mensajes parecidos pueden proceder de causas distintas y desviar el diagnóstico.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje con generación aumentada por recuperación (RAG)",
+    "justificacion": "Usa la guía de estilo como fuente documental. El coste incluye indexarla, recuperar pasajes y generar respuestas. Las citas permiten comprobar si la guía respalda cada respuesta.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una cita impertinente o mal interpretada puede llevar a aplicar una regla de estilo incorrecta.",
+    "supervision_humana": true
+  }
+]

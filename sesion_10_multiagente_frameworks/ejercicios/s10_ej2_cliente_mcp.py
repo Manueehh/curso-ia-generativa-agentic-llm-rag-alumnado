@@ -1,4 +1,4 @@
-"""Sesión 10 - Ejercicio 2: cliente MCP y agente que usa las herramientas del servidor.
+"""Sesión 10 - Ejercicio 2: cliente MCP y agente que usa las herramientas del servidor. Solución del profesor.
 
     python sesion_10_multiagente_frameworks/ejercicios/s10_ej2_cliente_mcp.py
 """
@@ -28,13 +28,17 @@ def parametros_servidor(ruta: Path | str = SERVIDOR) -> StdioServerParameters:
 def mcp_a_openai(herramienta: Any) -> dict:
     """Convierte una herramienta MCP (``name``, ``description``, ``input_schema``) al formato de herramienta
     de la API de OpenAI. Al esquema se le quita la clave ``title`` (también la de cada propiedad)."""
-    raise NotImplementedError("Completa este bloque")
+    esquema = {k: v for k, v in (herramienta.input_schema or {}).items() if k != "title"}
+    esquema["properties"] = {n: {k: v for k, v in p.items() if k != "title"} for n, p in esquema.get("properties", {}).items()}
+    return {"type": "function", "function": {"name": herramienta.name, "description": herramienta.description or "",
+                                             "parameters": esquema}}
 
 
 def texto_resultado(resultado: Any) -> str:
     """Texto de un ``CallToolResult``: los ``text`` de su ``content`` unidos con saltos de línea.
     Si ``is_error`` es verdadero, el texto empieza por «ERROR: »."""
-    raise NotImplementedError("Completa este bloque")
+    texto = "\n".join(getattr(c, "text", "") for c in resultado.content if getattr(c, "text", None))
+    return f"ERROR: {texto}" if getattr(resultado, "is_error", False) else texto
 
 
 async def listar_herramientas(ruta: Path | str = SERVIDOR) -> list[str]:
@@ -52,7 +56,26 @@ async def agente_mcp(objetivo: str, ruta: Path | str = SERVIDOR, max_pasos: int 
     se resuelve con ``await sesion.call_tool(nombre, argumentos)`` y ``texto_resultado``.
     Devuelve ``{"respuesta", "pasos": [{"herramienta", "argumentos", "resultado"}], "terminado"}``.
     """
-    raise NotImplementedError("Completa este bloque")
+    async with stdio_client(parametros_servidor(ruta)) as (lectura, escritura):
+        async with ClientSession(lectura, escritura) as sesion:
+            await sesion.initialize()
+            herramientas = [mcp_a_openai(h) for h in (await sesion.list_tools()).tools]
+            mensajes = llm.como_mensajes(objetivo, sistema)
+            pasos: list[dict] = []
+            for _ in range(max_pasos):
+                mensaje = llm.chat_completo(mensajes, herramientas=herramientas, temperatura=0).choices[0].message
+                if not mensaje.tool_calls:
+                    return {"respuesta": (mensaje.content or "").strip(), "pasos": pasos, "terminado": True}
+                mensajes.append(mensaje.model_dump(exclude_none=True))
+                for llamada in mensaje.tool_calls:
+                    try:
+                        argumentos = json.loads(llamada.function.arguments or "{}")
+                        salida = texto_resultado(await sesion.call_tool(llamada.function.name, argumentos))
+                    except Exception as error:
+                        salida = f"ERROR: {error}"
+                    mensajes.append({"role": "tool", "tool_call_id": llamada.id, "content": salida})
+                    pasos.append({"herramienta": llamada.function.name, "argumentos": llamada.function.arguments, "resultado": salida})
+            return {"respuesta": "No he podido completar la tarea en el número máximo de pasos.", "pasos": pasos, "terminado": False}
 
 
 if __name__ == "__main__":

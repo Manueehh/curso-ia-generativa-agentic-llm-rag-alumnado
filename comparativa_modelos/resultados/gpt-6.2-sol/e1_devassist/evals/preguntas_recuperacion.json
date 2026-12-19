@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la longitud de línea del formato automático con black?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "100 caracteres."
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la cobertura mínima en los módulos nuevos o modificados?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "80 %."
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué debe exponer todo servicio según el principio de observabilidad desde el inicio?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "Métricas, trazas y registros estructurados."
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Cuándo se reúne el Comité de Cambios?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Los jueves a las 10:00."
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el plazo máximo para documentar la revisión posterior de un cambio de emergencia?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "48 horas."
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Dónde van los ensayos automatizados de un componente Python y con qué biblioteca se preparan?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Se escriben con pytest en la carpeta tests/ del paquete."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se exige para incorporar una herramienta que no forma parte del conjunto oficial?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "Un registro de decisión de arquitectura (ADR) aprobado por la Oficina de Arquitectura."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Por qué intermediario deben pasar las aplicaciones cuando consultan un modelo que genera texto?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "Deben acceder a los modelos de lenguaje exclusivamente a través de la pasarela de Faro-IA."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué ocurre con una petición de puesta en producción que omite cómo volver al estado anterior?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "La solicitud se rechaza sin evaluarla."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Quién lleva a efecto la infraestructura preparada por un asistente automatizado y qué visto bueno debe constar antes?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "El pipeline aplica el plan de Terraform tras la aprobación humana registrada en la solicitud."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "Según ATL-DES-004, ¿qué modo de redondeo se usa para los importes y en qué momento?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "ROUND_HALF_UP a dos decimales, solo al final del cálculo."
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué peso pasa tabla a calc para cada distancia?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "500 kg."
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Qué valor devuelve descuento_cliente(\"NORTIA\")?",
+    "fuente": "codigo/tarifas/descuentos.py",
+    "respuesta": "0.12."
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es la latencia objetivo del percentil 95 para la pasarela de Faro-IA?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuántas solicitudes de cambio normal aprobó el CAB en noviembre de 2026?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

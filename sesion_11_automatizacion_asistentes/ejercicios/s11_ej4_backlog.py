@@ -1,4 +1,4 @@
-"""Sesión 11 - Ejercicio 4: priorizar el backlog del asistente y planificar sprints."""
+"""Sesión 11 - Ejercicio 4: priorizar el backlog del asistente y planificar sprints. Solución del profesor."""
 
 from __future__ import annotations
 
@@ -19,12 +19,12 @@ class Historia:
 
 def puntuacion(h: Historia) -> float:
     """Valor / esfuerzo con 2 decimales."""
-    raise NotImplementedError("Completa este bloque")
+    return round(h.valor / h.esfuerzo, 2)
 
 
 def priorizar(historias: list[Historia]) -> list[Historia]:
     """Orden: MoSCoW (M, S, C, W), después mayor puntuación y, a igualdad, id ascendente."""
-    raise NotImplementedError("Completa este bloque")
+    return sorted(historias, key=lambda h: (ORDEN_MOSCOW[h.moscow], -puntuacion(h), h.id))
 
 
 def planificar_sprints(historias: list[Historia], capacidad: int, max_sprints: int = 3) -> list[list[str]]:
@@ -34,9 +34,22 @@ def planificar_sprints(historias: list[Historia], capacidad: int, max_sprints: i
     (creando uno nuevo si hace falta, hasta ``max_sprints``). Una historia más grande que la
     capacidad o que no cabe en ningún sprint se queda fuera. Devuelve listas de ids.
     """
-    raise NotImplementedError("Completa este bloque")
+    sprints: list[list[Historia]] = []
+    for h in priorizar([h for h in historias if h.moscow != "W"]):
+        if h.esfuerzo > capacidad:
+            continue
+        destino = next((s for s in sprints if sum(x.esfuerzo for x in s) + h.esfuerzo <= capacidad), None)
+        if destino is None and len(sprints) < max_sprints:
+            destino = []
+            sprints.append(destino)
+        if destino is not None:
+            destino.append(h)
+    return [[h.id for h in s] for s in sprints]
 
 
 def a_markdown(historias: list[Historia]) -> str:
     """Tabla priorizada: | Prioridad | Id | Historia | MoSCoW | Valor | Esfuerzo | Valor/esfuerzo |"""
-    raise NotImplementedError("Completa este bloque")
+    filas = ["| Prioridad | Id | Historia | MoSCoW | Valor | Esfuerzo | Valor/esfuerzo |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for i, h in enumerate(priorizar(historias), 1):
+        filas.append(f"| {i} | {h.id} | {h.titulo} | {h.moscow} | {h.valor} | {h.esfuerzo} | {puntuacion(h):.2f} |")
+    return "\n".join(filas)

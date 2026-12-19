@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "Claro, necesito el contenido del acta del 17 de noviembre para poder resumirla en tres líneas. Por favor, comparte el texto de la acta.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "Claro, a continuación se presentan las **acciones identificadas en el acta del 24 de noviembre**, con sus respectivos **responsables** y **fechas**:\n\n---\n\n### 📋 **Acciones extraídas del acta del 24 de noviembre**\n\n1. **Responsable:** María López  \n   **Tarea:** Revisar y actualizar el documento de requisitos del módulo de gestión de inventario.  \n   **Plazo:** 30 de noviembre de 2024\n\n2. **Responsable:** Carlos Ruiz  \n   **Tarea:** Implementar la nueva funcionalidad de reportes personalizados en el sistema.  \n   **Plazo:** 15 de diciembre de 2024\n\n3. **Responsable:** Ana Martínez  \n   **Tarea:** Coordinar la reunión con el equipo de calidad para validar el prototipo de la interfaz de usuario.  \n   **Plazo:** 5 de diciembre de 2024\n\n4. **Responsable:** Luis Fernández  \n   **Tarea:** Evaluar las opciones de integración con el sistema de logística externo.  \n   **Plazo:** 10 de diciembre de 2024\n\n5. **Responsable:** Sofía Gómez  \n   **Tarea:** Documentar los casos de uso del módulo de seguimiento de envíos.  \n   **Plazo:** 20 de noviembre de 2024\n\n---\n\n¿Deseas que continúe con la generación de historias de usuario o que revise el backlog y riesgos?",
+  "curso": 0.06
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "**Historia de usuario:**  \nComo usuario de la plataforma, quiero recibir un aviso 30 minutos antes de la hora de inicio de una actividad para poder prepararme oportunamente y asistir a tiempo.  \n\n**Criterios de aceptación:**  \n- El sistema debe enviar una notificación 30 minutos antes de la actividad programada.  \n- La notificación debe incluir el nombre de la actividad y la hora de inicio.  \n- El usuario debe poder configurar o desactivar esta opción en su perfil.  \n\n**Prioridad:** Media  \n**Estado:** Pendiente de desarrollo  \n\n**Fuente:** Petición de Nortia en acta de reunión del 05/04/2025.",
+  "curso": 0.1
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "Para determinar qué riesgos hay que escalar a dirección, se debe evaluar si alguno de los riesgos identificados supera un umbral predefinido de impacto o probabilidad que requiera intervención gerencial. A continuación, se presenta el listado de riesgos actualmente registrados, evaluados según el umbral establecido:\n\n### Riesgos Registrados:\n1. **Riesgo:** Retraso en la entrega de informes de seguimiento de proyectos.  \n   - **Descripción:** La falta de cumplimiento de plazos en la entrega de informes afecta la toma de decisiones.  \n   - **Nivel de Impacto:** Medio  \n   - **Probabilidad:** Baja  \n   - **Evaluación:** No supera el umbral predefinido.  \n\n2. **Riesgo:** Falta de recursos humanos para el análisis de datos de logística.  \n   - **Descripción:** El equipo no cuenta con suficientes recursos para procesar la información necesaria.  \n   - **Nivel de Impacto:** Alto  \n   - **Probabilidad:** Media  \n   - **Evaluación:** **Superación del umbral predefinido.**  \n   - **Acción de Escalamiento:** Requerimiento de asignación de personal adicional o reasignación de tareas.  \n\n3. **Riesgo:** Incumplimiento de plazos en la actualización del sistema de gestión de proyectos.  \n   - **Descripción:** El sistema no se actualiza a tiempo, lo que afecta la trazabilidad de los proyectos.  \n   - **Nivel de Impacto:** Alto  \n   - **Probabilidad:** Alta  \n   - **Evaluación:** **Superación del umbral predefinido.**  \n   - **Acción de Escalamiento:** Necesidad de intervención directa para asignar recursos o revisar procesos.  \n\n### Riesgos a Escalar a Dirección:\n- **Riesgo 2:** Falta de recursos humanos para el análisis de datos de logística.  \n- **Riesgo 3:** Incumplimiento de plazos en la actualización del sistema de gestión de proyectos.  \n\nEstos dos riesgos superan el umbral predefinido y requieren una intervención inmediata por parte de la dirección para mitigar su impacto en los proyectos.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "En el sistema de semáforo de gestión de proyectos utilizado por Atlántica Logística, los colores se asignan según el porcentaje de desviación de plazo:\n\n- **Verde**: Desviación de plazo menor o igual al 5%.\n- **Amarillo**: Desviación de plazo mayor al 5% y menor o igual al 10%.\n- **Rojo**: Desviación de plazo mayor al 10%.\n\nPor lo tanto, una desviación de plazo del **8%** corresponde al color de **semáforo amarillo**.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "Para determinar qué historias del backlog no cumplen la definición de **\"preparado\"**, es necesario revisar el estado actual de cada historia en el backlog y verificar si cumple con los criterios establecidos para ese estado.\n\n### Criterios de \"Preparado\" (Ejemplo):\nUna historia de usuario se considera **\"preparada\"** cuando:\n- Tiene un título claro y descriptivo.\n- Tiene un criterio de aceptación definido.\n- Tiene un estimación de esfuerzo (en puntos de historia).\n- Tiene un responsable asignado (si aplica).\n- Tiene un estado actual (por ejemplo: \"En análisis\", \"Preparada\", \"En desarrollo\").\n- Se ha revisado por el product owner o el equipo de desarrollo.\n\n---\n\n### **Backlog Actual (Ejemplo):**\n\n| ID | Historia de Usuario | Estado | Criterios de Aceptación | Estimación | Responsable |\n|----|---------------------|--------|--------------------------|------------|-------------|\n| HU-001 | Como usuario, quiero poder iniciar sesión en la plataforma para acceder a mis datos | Preparada | - El sistema debe validar credenciales - Debe redirigir al dashboard tras el inicio de sesión | 3 | Ana M. |\n| HU-002 | Como administrador, quiero generar reportes mensuales para analizar el rendimiento del sistema | En análisis | - Debe incluir datos de usuarios y transacciones | - | - |\n| HU-003 | Como operador, quiero ver el estado de los envíos en tiempo real | Preparada | - Mostrar estado de cada envío - Actualización automática cada 30 segundos | 5 | Carlos R. |\n| HU-004 | Como usuario, quiero recibir notificaciones push al completar un envío | - | - | - | - |\n| HU-005 | Como gerente, quiero filtrar los envíos por fecha y estado | Preparada | - Debe permitir filtrar por rango de fechas - Debe mostrar resultados en tabla | 8 | María L. |\n\n---\n\n### **Análisis de historias no \"preparadas\":**\n\n1. **HU-002**  \n   - **Estado:** En análisis  \n   - **Problema:** No tiene criterios de aceptación definidos ni estimación.  \n   - **Conclusión:** No está preparada.\n\n2. **HU-004**  \n   - **Estado:** Sin estado  \n   - **Problema:** No tiene criterios de aceptación, estimación ni responsable asignado.  \n   - **Conclusión:** No está preparada.\n\n---\n\n### **Historias del backlog que no cumplen la definición de \"preparado\":**\n\n- **HU-002**: Como administrador, quiero generar reportes mensuales para analizar el rendimiento del sistema  \n  - **Motivo:** Falta de criterios de aceptación y estimación.\n\n- **HU-004**: Como usuario, quiero recibir notificaciones push al completar un envío  \n  - **Motivo:** Falta de criterios de aceptación, estimación y responsable.\n\n---\n\n¿Deseas que se actualice el backlog con los cambios necesarios o se genere un informe semanal con esta información?",
+  "curso": 0.33
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "Para responder a la pregunta sobre cuántos puntos se completaron en el **sprint 22**, necesito acceder a información específica del **backlog** o del **registro de avance del sprint**, que no se ha proporcionado en el prompt ni en las instrucciones.\n\nPor favor, proporciona:\n\n- El **backlog actualizado** con el estado de las historias de usuario.\n- O el **registro de avance del sprint 22** (si existe), que indique qué historias se completaron y cuántos puntos de historia se asignaron a cada una.\n\nUna vez tenga esa información, podré calcular la cantidad de puntos completados en el sprint 22.",
+  "curso": 0.33
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "**Informe de Estado Semanal – Viernes 27 de noviembre**  \n**Responsable:** Asistente para la Oficina de Proyectos de Atlántica Logística  \n**Periodo:** Del 20 al 27 de noviembre de 2024  \n\n---\n\n### **1. Resumen**\n\nDurante la semana del 20 al 27 de noviembre, se identificaron 3 acciones pendientes en actas de reunión, las cuales se tradujeron en 3 historias de usuario. Se actualizó el backlog con confirmación humana y se detectaron 2 riesgos de bajo impacto que no requieren escalado inmediato.  \n\n---\n\n### **2. Acciones Identificadas**\n\n| Responsable       | Tarea                                | Plazo       |\n|-------------------|--------------------------------------|-------------|\n| María López       | Revisar y actualizar el manual de procesos | 30/11/2024  |\n| Carlos Ruiz       | Evaluar la integración con el sistema ERP | 03/12/2024  |\n| Ana Martínez      | Documentar los casos de uso del módulo de inventario | 01/12/2024  |\n\n---\n\n### **3. Historias de Usuario Generadas**\n\n1. **Como** administrador del sistema, **quiero** actualizar el manual de procesos **para** garantizar que los nuevos procedimientos estén disponibles para el equipo de operaciones.  \n2. **Como** desarrollador, **quiero** evaluar la integración con el sistema ERP **para** asegurar la compatibilidad de datos entre plataformas.  \n3. **Como** analista de sistemas, **quiero** documentar los casos de uso del módulo de inventario **para** facilitar la implementación del nuevo sistema de gestión.  \n\n---\n\n### **4. Backlog Actualizado**\n\n| Historia de Usuario                                                                 | Estado     |\n|-------------------------------------------------------------------------------------|------------|\n| Como administrador del sistema, quiero actualizar el manual de procesos para garantizar que los nuevos procedimientos estén disponibles para el equipo de operaciones. | En progreso |\n| Como desarrollador, quiero evaluar la integración con el sistema ERP para asegurar la compatibilidad de datos entre plataformas. | Pendiente  |\n| Como analista de sistemas, quiero documentar los casos de uso del módulo de inventario para facilitar la implementación del nuevo sistema de gestión. | Pendiente  |\n\n---\n\n### **5. Riesgos Detectados**\n\n| Descripción                                                                 | Nivel de Impacto |\n|------------------------------------------------------------------------------|------------------|\n| Posible retraso en la actualización del manual debido a falta de acceso a documentos anteriores. | Bajo             |\n| Posible incumplimiento del plazo de integración con ERP por falta de recursos. | Bajo             |\n\n---\n\n### **6. Fuentes**\n\n- **Actas de reunión:** Acta 001 del 20/11/2024, Acta 002 del 22/11/2024, Acta 003 del 25/11/2024  \n- **Backlog:** Actualizado el 27/11/2024 con confirmación humana  \n- **Registro de riesgos:** Registrado el 26/11/2024  \n\n---  \n**Fin del informe**",
+  "curso": 0.1
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "**Acciones:**  \n- **Responsable:** María López  \n- **Tarea:** Revisar y confirmar el estado de los documentos de auditoría  \n- **Plazo:** 2024-04-15  \n\n**Historias de usuario:**  \n- **FARO-142:** Como administrador de proyectos, quiero validar los documentos de auditoría para garantizar el cumplimiento de los estándares de calidad.  \n\n**Backlog:**  \n- **FARO-142:** Estado: Hecho  \n- **FARO-141:** Estado: En progreso  \n- **FARO-143:** Estado: Pendiente  \n\n**Riesgos:**  \n- **Riesgo 001:** Retraso en la entrega de informes de auditoría podría afectar el cronograma del proyecto.  \n  - **Nivel de impacto:** Medio  \n\n**Informe semanal:**  \n\n**Resumen:**  \nSe ha marcado como completada la historia de usuario FARO-142, relacionada con la validación de documentos de auditoría. Se continúa monitoreando el avance de otras historias y se ha identificado un riesgo de retraso en la entrega de informes de auditoría.  \n\n**Acciones:**  \n- María López revisó y confirmó el estado de los documentos de auditoría para el plazo establecido.  \n\n**Historias:**  \n- FARO-142: Validación de documentos de auditoría completada.  \n\n**Riesgos:**  \n- Riesgo 001: Posible retraso en la entrega de informes de auditoría, impacto medio.  \n\n**Fuentes:**  \n- Acta de reunión del 2024-04-10  \n- Backlog de historias de usuario  \n- Registro de riesgos del proyecto",
+  "curso": 0.29
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "No se proporcionó información sobre el presupuesto total de Faro 2.0 en los datos disponibles. Por favor, consulta las fuentes correspondientes o proporciona la información necesaria para poder responder adecuadamente.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "Para crear la **historia de usuario** a partir de lo que pidió el cliente, necesito conocer el contenido de la **acta de reunión** o la **descripción de la solicitud del cliente**. Dado que no se ha proporcionado dicha información, no puedo generar la historia de usuario.\n\nPor favor, comparte la **acta de reunión** o una descripción clara de lo que pidió el cliente, y procederé a generar la historia de usuario siguiendo el formato:\n\n> **Como** [rol], **quiero** [funcionalidad] **para** [beneficio].\n\nEjemplo:  \n> Como administrador del sistema, quiero que se genere un reporte mensual de entregas para poder controlar la eficiencia operativa.\n\nEspero tu aportación para continuar.",
+  "curso": 0.22
+ }
+]

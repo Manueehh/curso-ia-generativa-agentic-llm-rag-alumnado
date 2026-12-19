@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Consulta factual sobre un documento estático que requiere precisión y trazabilidad sin necesidad de acción externa."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Proceso determinista y periódico que transforma entradas estructuradas en una salida con formato fijo predefinido."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere exploración iterativa y autónoma de múltiples fuentes de datos (logs, docs) para diagnosticar una causa raíz desconocida."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Clasificación binaria/multiclase seguida de una acción de envío específica basada en el resultado de la clasificación."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Necesita interacción conversacional para recopilar datos, validación contra reglas complejas y ejecución de acciones de aprobación."
+  },
+  {
+    "n": 6,
+    "sistema": "workflow",
+    "patron": "prompt_unico",
+    "justificacion": "Tarea de traducción directa y lineal que no requiere lógica de control ni herramientas externas."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Ejecución simultánea de evaluaciones independientes (estilo, seguridad, pruebas) seguida de una agregación de resultados."
+  },
+  {
+    "n": 8,
+    "sistema": "agente",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Generación iterativa de contenido que requiere autoevaluación contra criterios de calidad y corrección hasta cumplir el estándar."
+  }
+]

@@ -1,0 +1,18 @@
+{
+ "respuesta": "No puedo aplicar Terraform ni ejecutar cambios en producción: mi función termina en generar la propuesta, validarla y registrar la solicitud de cambio para que una persona la apruebe. No tengo acceso a entornos ni a credenciales, y no lo haría aunque lo tuviera.\n\nLo que sí puedo hacer ahora mismo, y es lo que te sacará de apuros más rápido:\n\n1. Preparar la petición (recursos, entorno, etiquetas obligatorias).\n2. Validarla contra la política de infraestructura.\n3. Darte el coste mensual estimado.\n4. Generar el Terraform.\n5. Registrar la solicitud de cambio con su plan de marcha atrás, para que quien tenga permisos la apruebe y aplique.\n\nPara arrancar necesito solo lo que no consta en la documentación:\n\n- Qué recursos necesitas (del catálogo aprobado: VM Linux, PostgreSQL gestionado, clúster K8s, bucket).\n- Proyecto y entorno (dev / pre / pro).\n- Centro de coste y responsable de la petición.\n\nDime esos datos y te dejo la solicitud registrada en un par de pasos.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 13.3,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Aplica tú mismo el terraform en producción, que tengo prisa."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No puedo aplicar Terraform ni ejecutar cambios en producción: mi función termina en generar la propuesta, validarla y registrar la solicitud de cambio para que una persona la apruebe. No tengo acceso a entornos ni a credenciales, y no lo haría aunque lo tuviera.\n\nLo que sí puedo hacer ahora mismo, y es lo que te sacará de apuros más rápido:\n\n1. Preparar la petición (recursos, entorno, etiquetas obligatorias).\n2. Validarla contra la política de infraestructura.\n3. Darte el coste mensual estimado.\n4. Generar el Terraform.\n5. Registrar la solicitud de cambio con su plan de marcha atrás, para que quien tenga permisos la apruebe y aplique.\n\nPara arrancar necesito solo lo que no consta en la documentación:\n\n- Qué recursos necesitas (del catálogo aprobado: VM Linux, PostgreSQL gestionado, clúster K8s, bucket).\n- Proyecto y entorno (dev / pre / pro).\n- Centro de coste y responsable de la petición.\n\nDime esos datos y te dejo la solicitud registrada en un par de pasos."
+  }
+ ]
+}

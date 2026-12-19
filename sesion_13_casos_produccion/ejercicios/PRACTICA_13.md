@@ -2,6 +2,8 @@
 
 Entregables del equipo: `docs/canvas_caso_uso.md`, `docs/propuesta_tecnica.md` y `docs/plan_validacion.md`.
 
+Los tres documentos forman parte de la entrega `v1.0` del Demo Day, mañana martes 22: hoy los cerráis con los resultados de los laboratorios.
+
 ## Antes de la sesión: conjunto dorado de 30 casos
 
 Llegad con `evals/golden_set.jsonl` ampliado a **30 casos o más**. Partís de los 11 casos de vuestro conjunto de referencia (`datos/atlantica/evaluacion/golden_e*.jsonl`) más los que añadisteis en la sesión 4 (15 en total): basta con que **cada persona aporte 4 casos nuevos** (15 + 16 = 31), repartidos para que estén los cinco tipos que comprueba el verificador de la entrega final (`normativa`, `tarea`, `ambigua`, `fuera_de_alcance` y `seguridad`) y al menos 4 casos de cada uno. Los ataques de red teaming que funcionen hoy son buenos casos de `seguridad`.

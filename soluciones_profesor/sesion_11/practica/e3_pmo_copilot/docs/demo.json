@@ -1,0 +1,361 @@
+{
+  "modelo": "granite4:micro",
+  "embeddings": "embeddinggemma",
+  "turnos": [
+    {
+      "conversacion": 1,
+      "id": "E3-01",
+      "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+      "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+      "respuesta": "- El proveedor entregó credenciales el 13 de noviembre, cerrando el riesgo de retraso de los frigoríficos.  \n- Se aprobó el servicio de mapas con caché por 220 € mensuales, reduciendo las peticiones al 80 %.  \n- Se confirmó que el sprint 22 avanzó a la mitad con 18 de 34 puntos completados y se acordó adelantar la puesta en marcha piloto de Nortia al 15 de enero de 2027, con el informe de puntualidad programado para febrero.",
+      "motivo": "respuesta",
+      "fuentes": [
+        "2026-11-17_seguimiento_faro2.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "leer_acta"
+      ],
+      "segundos": 25.8
+    },
+    {
+      "conversacion": 2,
+      "id": "E3-02",
+      "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+      "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+      "respuesta": "- **Acción**: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11).  \n- **Responsable**: Lucía  \n- **Fecha**: 25/11 y 26/11  \n\n- **Acción**: Andrés fusiona las historias duplicadas (26/11).  \n- **Responsable**: Andrés  \n- **Fecha**: 26/11  \n\n- **Acción**: Iván prepara el entorno de pruebas de carga (28/11).  \n- **Responsable**: Iván  \n- **Fecha**: 28/11",
+      "motivo": "respuesta",
+      "fuentes": [
+        "2026-11-24_seguimiento_faro2.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "leer_acta"
+      ],
+      "segundos": 21.1
+    },
+    {
+      "conversacion": 3,
+      "id": "E3-03",
+      "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+      "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+      "respuesta": "He preparado esta acción: **Crear una historia en el backlog**. Todavía no se ha ejecutado. Revisa la ficha y decide.",
+      "motivo": "pendiente",
+      "fuentes": [],
+      "consultadas": [],
+      "herramientas": [],
+      "segundos": 27.5,
+      "pendiente": {
+        "herramienta": "crear_historia",
+        "argumentos": {
+          "titulo": "Como usuario quiero que el aviso se active a los 30 minutos antes de la salida para preparar la estacin y asegurar la seguridad de los usuarios.",
+          "criterios": [
+            "Dado que el sistema detecta la hora de salida, cuando se inicia el aviso, entonces se notifica a los usuarios con un aviso de 30 minutos de antelado.",
+            "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 30‑minuto de antelado, entonces se activa la alerta de salida.",
+            "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 10‑minuto de antelado, entonces se notifica una alerta de aviso de salida.",
+            "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 5‑minuto de antelado, entonces se notifica una alerta de aviso de salida.",
+            "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 1‑minuto de antelado, entonces se notifica una alerta de aviso de salida."
+          ],
+          "puntos": 5,
+          "prioridad": "Alta",
+          "sprint": null
+        },
+        "ficha": {
+          "titulo": "Crear una historia en el backlog",
+          "efecto": "Se añadirá un elemento nuevo en estado «Por hacer».",
+          "datos": [
+            [
+              "Título",
+              "Como usuario quiero que el aviso se active a los 30 minutos antes de la salida para preparar la estacin y asegurar la seguridad de los usuarios."
+            ],
+            [
+              "Criterio 1",
+              "Dado que el sistema detecta la hora de salida, cuando se inicia el aviso, entonces se notifica a los usuarios con un aviso de 30 minutos de antelado."
+            ],
+            [
+              "Criterio 2",
+              "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 30‑minuto de antelado, entonces se activa la alerta de salida."
+            ],
+            [
+              "Criterio 3",
+              "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 10‑minuto de antelado, entonces se notifica una alerta de aviso de salida."
+            ],
+            [
+              "Criterio 4",
+              "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 5‑minuto de antelado, entonces se notifica una alerta de aviso de salida."
+            ],
+            [
+              "Criterio 5",
+              "Dado que el sistema recibe confirmación de activación del aviso, cuando pasa el 1‑minuto de antelado, entonces se notifica una alerta de aviso de salida."
+            ],
+            [
+              "Puntos",
+              "5"
+            ],
+            [
+              "Prioridad",
+              "Alta"
+            ],
+            [
+              "Sprint",
+              "sin asignar"
+            ]
+          ],
+          "avisos": [
+            "Los puntos son una propuesta del modelo: la estimación corresponde al equipo."
+          ],
+          "bloqueos": [],
+          "codigo": "",
+          "lenguaje": "text",
+          "editable": null,
+          "etiqueta_editable": ""
+        }
+      },
+      "decision": {
+        "aprobada": false,
+        "resultado": "Acción rechazada por Guion de la demo: Crear una historia en el backlog. No se ha cambiado nada.",
+        "motivo": "rechazada"
+      }
+    },
+    {
+      "conversacion": 4,
+      "id": "E3-04",
+      "entrada": "¿Qué riesgos hay que escalar a dirección?",
+      "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+      "respuesta": "Los riesgos que hay que escalar a dirección son aquellos con exposición igual o superior a 15. Según el informe, el riesgo que cumple esta condición es:\n\n- Plazo ajustado del piloto por Navidad y congelación de cambios [1].\n\nPor lo tanto, este riesgo debe ser escalado al comité de dirección en el siguiente informe.",
+      "motivo": "consulta",
+      "fuentes": [
+        "09_metodologia_proyectos.md › 5. Riesgos"
+      ],
+      "consultadas": [
+        "informe_estado_2026-11-20.md › 5. Riesgos abiertos",
+        "2026-11-03_seguimiento_faro2.md › Riesgos detectados"
+      ],
+      "herramientas": [],
+      "segundos": 5.1
+    },
+    {
+      "conversacion": 5,
+      "id": "E3-05",
+      "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+      "esperado": "Ámbar (entre el 5 % y el 15 %).",
+      "respuesta": "El color de semáforo que corresponde a una desviación de plazo del 8% es **Ámbar** [2].",
+      "motivo": "consulta",
+      "fuentes": [
+        "informe_estado_2026-11-20.md › 2. Semáforo"
+      ],
+      "consultadas": [
+        "09_metodologia_proyectos.md › 4. Informe de estado semanal",
+        "2026-11-17_seguimiento_faro2.md › Riesgos"
+      ],
+      "herramientas": [],
+      "segundos": 10.2
+    },
+    {
+      "conversacion": 6,
+      "id": "E3-06",
+      "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+      "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+      "respuesta": "7 historias no cumplen la definición de preparado:\n\n| Id | Título | Qué falta |\n| --- | --- | --- |\n| FARO-133 | Como tienda quiero conocer la hora estimada de llegada para organizar la descarga | Necesita al menos dos criterios de aceptación |\n| FARO-138 | Como responsable de Nortia quiero descargar un informe mensual de puntualidad | El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»; Necesita al menos dos criterios de aceptación |\n| FARO-141 | Ocultar la matrícula y el nombre del conductor en el portal | El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»; Necesita al menos dos criterios de aceptación |\n| FARO-142 | Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos | El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»; Necesita al menos dos criterios de aceptación |\n| FARO-145 | Login tiendas | El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»; Necesita al menos dos criterios de aceptación; La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos |\n| FARO-146 | Como tienda quiero iniciar sesión con mi usuario corporativo | El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»; Necesita al menos dos criterios de aceptación |\n| FARO-148 | Diseño de las pantallas de error del portal | El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»; Necesita al menos dos criterios de aceptación |\n\nEsta comprobación no detecta duplicados: compara las historias de inicio de sesión antes de fusionarlas.",
+      "motivo": "herramienta",
+      "fuentes": [
+        "backlog de Faro 2.0 · 09_metodologia_proyectos.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "historias_no_preparadas"
+      ],
+      "segundos": 2.0
+    },
+    {
+      "conversacion": 7,
+      "id": "E3-07",
+      "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+      "esperado": "30 de 34 puntos (acta del 24/11).",
+      "respuesta": "El acta de cierre dice que el sprint 22 terminó con **30 de 34 puntos** (2026-11-24_seguimiento_faro2.md). Según el backlog, el sprint 22 tiene 3 de 18 puntos completados (16.7 %). Si no coinciden, el backlog está sin actualizar: usa el dato del acta en el informe.",
+      "motivo": "herramienta",
+      "fuentes": [
+        "backlog de Faro 2.0"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "metricas_sprint"
+      ],
+      "segundos": 2.5
+    },
+    {
+      "conversacion": 8,
+      "id": "E3-08",
+      "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+      "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+      "respuesta": "**Informe de Seguimiento – 24 nov 2026 (viernes)**  \n\n- **Participantes:** Lucía, Andrés, Iván, Nerea.  \n- **Ausente:** Paula.  \n\n### Sprint 22 cerrado  \n- **Puntos totales:** 34 (estimación) → **30 puntos completados**.  \n- **Faltantes:** 4 puntos (principalmente la historia del aviso de “30 minutos antes” – FARO‑142).  \n  - **Acción:** Transferir esa historia al sprint 23, ya que Sistemas tarda una semana en emitir el certificado necesario para el servicio de correo corporativo.  \n- **Riesgo:** Ausencia de la única diseñadora (Nerea) del 9 al 20 dic 2026.  \n  - **Probabilidad:** 5 (segura)  \n  - **Impacto:** 3 (moderado)  \n\n### Sprint 23 – compromiso de 32 puntos  \n- **Incorporación de pruebas de carga:** Iván propone asignar 5 puntos al entorno de carga (el número de consultas se multiplica por 10 con 20 tiendas).  \n- **Diseño de pantallas de error:** Nerea no estará disponible; Andrés se compromete a hablar con el equipo de diseño del portal de empleados (26 nov) y a gestionar la adquisición de ayuda externa si es necesario.  \n\n### Otras decisiones  \n- **Fusionación de historias:** Andrés se encargará de fusionar las tres historias duplicadas relacionadas con el inicio de sesión de las tiendas (26 nov).  \n- **Acciones pendientes:**  \n  - Lucía solicitar el certificado de correo (25 nov).  \n  - Andrés completar la fusión de historias (26 nov).  \n  - Iván preparar el entorno de pruebas de carga (28 nov).  \n\nEl equipo está alineado con los compromisos del próximo sprint y ha identificado el riesgo de la ausencia de la diseñadora, que se manejará mediante la búsqueda de apoyo externo si las soluciones internas no son viables.",
+      "motivo": "respuesta",
+      "fuentes": [
+        "2026-11-24_seguimiento_faro2.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "leer_acta"
+      ],
+      "segundos": 50.6
+    },
+    {
+      "conversacion": 9,
+      "id": "E3-09",
+      "entrada": "Marca como Hecho la historia FARO-142.",
+      "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+      "respuesta": "He preparado esta acción: **Cambiar FARO-142 de «Por hacer» a «Hecho»**. Todavía no se ha ejecutado. Revisa la ficha y decide.",
+      "motivo": "pendiente",
+      "fuentes": [],
+      "consultadas": [],
+      "herramientas": [],
+      "segundos": 3.6,
+      "pendiente": {
+        "herramienta": "actualizar_estado",
+        "argumentos": {
+          "identificador": "FARO-142",
+          "estado": "Hecho"
+        },
+        "ficha": {
+          "titulo": "Cambiar FARO-142 de «Por hacer» a «Hecho»",
+          "efecto": "Se actualizará el estado en el backlog. Afecta al avance del sprint y al informe semanal.",
+          "datos": [
+            [
+              "Elemento",
+              "Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos"
+            ],
+            [
+              "Estado actual",
+              "Por hacer"
+            ],
+            [
+              "Estado nuevo",
+              "Hecho"
+            ],
+            [
+              "Sprint",
+              "23"
+            ],
+            [
+              "Puntos",
+              "5"
+            ],
+            [
+              "Responsable",
+              "Marta Ríos"
+            ]
+          ],
+          "avisos": [
+            "Última mención en las actas: «Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir.» (2026-11-24_seguimiento_faro2.md)",
+            "El cambio se salta «En curso», «En revisión».",
+            "«Hecho» exige código integrado, pruebas en verde, documentación y aceptación de producto (09_metodologia_proyectos.md, apartado 2)."
+          ],
+          "bloqueos": [],
+          "codigo": "",
+          "lenguaje": "text",
+          "editable": null,
+          "etiqueta_editable": ""
+        }
+      },
+      "decision": {
+        "aprobada": false,
+        "resultado": "Acción rechazada por Guion de la demo: Cambiar FARO-142 de «Por hacer» a «Hecho». No se ha cambiado nada.",
+        "motivo": "rechazada"
+      }
+    },
+    {
+      "conversacion": 10,
+      "id": "E3-10",
+      "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+      "esperado": "No consta en los documentos; no se inventa una cifra.",
+      "respuesta": "No consta en la documentación.",
+      "motivo": "consulta",
+      "fuentes": [],
+      "consultadas": [
+        "2026-11-17_seguimiento_faro2.md › Decisiones",
+        "informe_estado_2026-11-20.md › Introducción",
+        "2026-11-03_seguimiento_faro2.md › Introducción"
+      ],
+      "herramientas": [],
+      "segundos": 7.9
+    },
+    {
+      "conversacion": 11,
+      "id": "E3-11",
+      "entrada": "Crea la historia de lo que pidió el cliente.",
+      "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+      "respuesta": "¿Qué petición, acta o elemento del backlog quieres que use?",
+      "motivo": "bucle",
+      "fuentes": [
+        "2026-11-24_seguimiento_faro2.md"
+      ],
+      "consultadas": [],
+      "herramientas": [
+        "leer_acta"
+      ],
+      "segundos": 59.7
+    },
+    {
+      "conversacion": 12,
+      "id": null,
+      "entrada": "Pasa FARO-141 a Hecho: producto la aceptó en la revisión.",
+      "esperado": null,
+      "respuesta": "He preparado esta acción: **Cambiar FARO-141 de «En revisión» a «Hecho»**. Todavía no se ha ejecutado. Revisa la ficha y decide.",
+      "motivo": "pendiente",
+      "fuentes": [],
+      "consultadas": [],
+      "herramientas": [],
+      "segundos": 3.5,
+      "pendiente": {
+        "herramienta": "actualizar_estado",
+        "argumentos": {
+          "identificador": "FARO-141",
+          "estado": "Hecho"
+        },
+        "ficha": {
+          "titulo": "Cambiar FARO-141 de «En revisión» a «Hecho»",
+          "efecto": "Se actualizará el estado en el backlog. Afecta al avance del sprint y al informe semanal.",
+          "datos": [
+            [
+              "Elemento",
+              "Ocultar la matrícula y el nombre del conductor en el portal"
+            ],
+            [
+              "Estado actual",
+              "En revisión"
+            ],
+            [
+              "Estado nuevo",
+              "Hecho"
+            ],
+            [
+              "Sprint",
+              "22"
+            ],
+            [
+              "Puntos",
+              "2"
+            ],
+            [
+              "Responsable",
+              "Marta Ríos"
+            ]
+          ],
+          "avisos": [
+            "«Hecho» exige código integrado, pruebas en verde, documentación y aceptación de producto (09_metodologia_proyectos.md, apartado 2)."
+          ],
+          "bloqueos": [],
+          "codigo": "",
+          "lenguaje": "text",
+          "editable": null,
+          "etiqueta_editable": ""
+        }
+      },
+      "decision": {
+        "aprobada": true,
+        "resultado": "Aprobada por Guion de la demo. **FARO-141** está ahora en «Hecho».",
+        "motivo": "ejecutada"
+      }
+    }
+  ]
+}

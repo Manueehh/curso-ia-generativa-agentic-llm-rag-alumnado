@@ -1,0 +1,89 @@
+{
+ "respuesta": "",
+ "motivo": "max_pasos",
+ "errores": 0,
+ "s": 90.7,
+ "herramientas": [
+  "leer_fichero",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "comprobar_estilo",
+  "leer_fichero",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "listar_ficheros",
+  "leer_fichero"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Revisa la función calc de tarifas/calculo.py según la guía de estilo."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"guía de estilo Python convenciones nombres funciones constantes docstrings\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 2. Nombres\nGuía de estilo de Python — 2. Nombres\n\n- Funciones, variables y módulos en `snake_case`; clases en `PascalCase`; constantes en `MAYUSCULAS`.\n- Los conceptos del negocio se nombran en español y sin abreviaturas: `tarifa`, `ruta`, `envio`, `cliente`, `peso_kg`.\n- No se usan nombres de una letra salvo en comprensiones cortas.\n\n[2] Fuente: 04_guia_estilo_python.md › 3. Tipos y documentación\nGuía de estilo de Python — 3. Tipos y documentación\n\n- Las anotaciones de tipo son **obligatorias** en todas las funciones y métodos públicos.\n- Toda función pública tiene un docstring en español con estilo Google: resumen de una línea, `Args:`, `Returns:` y `Raises:` cuando corresponda.\n\n[3] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"gestión de errores excepciones print logging import *\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 5. Errores y registro\nGuía de estilo de Python — 5. Errores y registro\n\n- Las excepciones propias heredan de `AtlanticaError` (paquete `atlantica.errores`).\n- No se captura `Exception` de forma genérica salvo en el punto de entrada de un proceso, y siempre se registra.\n- **Prohibido usar `print` en código de producción.** Se usa el módulo `logging` con el registrador del módulo: `logger = logging.getLogger(__name__)`.\n- No se registran datos personales completos ni secretos.\n\n[2] Fuente: 10_procedimiento_incidencias.md › 1. Prioridades\nProcedimiento de gestión de incidencias — 1. Prioridades\n\n| Prioridad | Definición | Primera respuesta | Resolución objetivo |\n| --- | --- | --- | --- |\n| P1 | Servicio crítico caído para todos los usuarios (Faro, Puerto o portal de clientes) | 15 minutos | 4 horas |\n| P2 | Servicio degradado o caído para un centro o un cliente importante | 1 hora | 8 horas |\n| P3 | Fallo con alternativa disponible | 1 día laborable | 5 días laborables |\n| P4 | Consulta o mejora menor | 3 días laborables | Según planificación |\n\n[3] Fuente: 10_procedimiento_incidencias.md › 3. Flujo\nProcedimiento de gestión de incidencias — 3. Flujo\n\n1. Registro de la incidencia en la herramienta de servicio (manual o automático desde la monitorización).\n2. Clasificación de la prioridad.\n3. Diagnóstico y resolución, documentando cada acción en la incidencia.\n4. Comunicación a los usuarios afectados cada 30 minutos en las P1 y cada 2 horas en las P2.\n5. Cierre con la causa raíz identificada."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"importar módulos explícitos import estrella tests pytest\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 04_guia_estilo_python.md › Introducción\nGuía de estilo de Python — Introducción\n\nEsta guía se aplica a todo el código Python nuevo de Atlántica Logística (Faro, integraciones y herramientas internas). El código heredado se adapta cuando se modifica.\n\n[3] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "comprobar_estilo",
+   "argumentos": "{\"codigo\": \"from tarifas.descuentos import *\\n\\nPRECIOS_KM = {\\\"furgoneta\\\": 0.62, \\\"rigido\\\": 0.95, \\\"trailer\\\": 1.38, \\\"frigorifico\\\": 1.62}\\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\\n\\n\\ndef calc(tipo, km, kg, cliente=None, urgente=False):\\n    # calcula el precio de un envio\\n    if tipo not in PRECIOS_KM:\\n        print(\\\"tipo de vehiculo no valido: \\\" + tipo)\\n        return None\\n    if km <= 0:\\n        print(\\\"km incorrectos\\\")\\n        return None\\n    p = PRECIOS_KM[tipo] * km\\n    if kg > 1000:\\n        p = p + (kg - 1000) * 0.02 * km / 100\\n    if p < 45:\\n        p = 45\\n    p = p + p * RECARGO_COMBUSTIBLE / 100\\n    if urgente == True:\\n        p = p * 1.25\\n    if cliente != None:\\n        d = descuento_cliente(cliente)\\n        p = p - p * d\\n    return round(p, 2)\\n\"}",
+   "resultado": "[{\"linea\": 1, \"regla\": \"import_asterisco\", \"detalle\": \"from tarifas.descuentos import *\"}, {\"linea\": 3, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.62: revisa si es un importe (usa Decimal)\"}, {\"linea\": 3, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.95: revisa si es un importe (usa Decimal)\"}, {\"linea\": 3, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.38: revisa si es un importe (usa Decimal)\"}, {\"linea\": 3, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.62: revisa si es un importe (usa Decimal)\"}, {\"linea\": 4, \"regla\": \"float_importe\", \"detalle\": \"Literal float 7.5: revisa si es un importe (usa Decimal)\"}, {\"linea\": 7, \"regla\": \"docstring\", \"detalle\": \"calc sin docstring\"}, {\"linea\": 7, \"regla\": \"tipos\", \"detalle\": \"calc: faltan anotaciones de tipo\"}, {\"linea\": 10, \"regla\": \"print\", \"detalle\": \"Usa logging en lugar de print\"}, {\"linea\": 13, \"regla\": \"print\", \"detalle\": \"Usa logging en lugar de print\"}, {\"linea\": 17, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.02: revisa si es un importe (usa Decimal)\"}, {\"linea\": 21, \"regla\": \"comparacion_constante\", \"detalle\": \"Usa «is» / «is not» o la condición directa\"}, {\"linea\": 22, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.25: revisa si es un importe (usa Decimal)\"}, {\"linea\": 23, \"regla\": \"comparacion_constante\", \"detalle\": \"Usa «is» / «is not» o la condición directa\"}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/descuentos.py\"}",
+   "resultado": "# descuentos por cliente\nCLIENTES = {\n    \"nortia\": \"oro\",\n    \"frescamar\": \"plata\",\n    \"hogarplus\": \"bronce\",\n}\nDESCUENTOS = {\"oro\": 0.12, \"plata\": 0.08, \"bronce\": 0.04}\n\n\ndef descuento_cliente(c):\n    try:\n        nivel = CLIENTES[c.lower()]\n        return DESCUENTOS[nivel]\n    except:\n        return 0\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Decimal importes monetarios redondeo\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 4. Importes y cálculos monetarios\nGuía de estilo de Python — 4. Importes y cálculos monetarios\n\n- Los importes **nunca** se representan con `float`. Se usa `decimal.Decimal`.\n- Los importes se redondean a 2 decimales con `ROUND_HALF_UP` solo al final del cálculo.\n- Los porcentajes se expresan como `Decimal(\"0.21\")`, no como `21`.\n\n[2] Fuente: 04_guia_estilo_python.md › 8. Ejemplo\nGuía de estilo de Python — 8. Ejemplo\n\n```python\nimport logging\nfrom decimal import ROUND_HALF_UP, Decimal\n\nlogger = logging.getLogger(__name__)\nIVA_GENERAL = Decimal(\"0.21\")\n\n\ndef precio_con_iva(base: Decimal) -> Decimal:\n    \"\"\"Calcula el precio con IVA general.\n\n    Args:\n        base: Importe sin impuestos.\n\n    Returns:\n        Importe con IVA redondeado a 2 decimales.\n    \"\"\"\n    total = base * (1 + IVA_GENERAL)\n    return total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n```\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"arquitectura paquetes errores AtlanticaError excepciones validación parámetros\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 5. Errores y registro\nGuía de estilo de Python — 5. Errores y registro\n\n- Las excepciones propias heredan de `AtlanticaError` (paquete `atlantica.errores`).\n- No se captura `Exception` de forma genérica salvo en el punto de entrada de un proceso, y siempre se registra.\n- **Prohibido usar `print` en código de producción.** Se usa el módulo `logging` con el registrador del módulo: `logger = logging.getLogger(__name__)`.\n- No se registran datos personales completos ni secretos.\n\n[2] Fuente: 03_politica_uso_ia.md › 1. Objeto y alcance\nPolítica de uso responsable de la inteligencia artificial — 1. Objeto y alcance\n\nEsta política regula el uso de herramientas de inteligencia artificial (IA), en especial de IA generativa, por parte de la plantilla y de los proveedores de Atlántica Logística. Complementa la Política de seguridad de la información (ATL-SEG-002).\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 1. Alcance\nPolítica de infraestructura en la nube — 1. Alcance\n\nSe aplica a todos los recursos que Atlántica Logística despliega en su proveedor de nube pública (AWS). Toda la infraestructura se define como código con **Terraform** usando los módulos del catálogo aprobado (ATL-INF-007). No se crean recursos a mano desde la consola, salvo en emergencias registradas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/__init__.py\"}",
+   "resultado": "# paquete tarifas\n"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "max_pasos",
+   "respuesta": ""
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "reglas": {
+    "fuente": true,
+    "secciones": true,
+    "tres_lineas": true,
+    "resumen_fiel": true,
+    "semaforo": true,
+    "avance": true,
+    "acciones": true,
+    "hitos": true,
+    "riesgos": true,
+    "decisiones_y_fuente": true,
+    "version": true
+  },
+  "modelo": "granite4:micro",
+  "documento": "eef4e6f31f996ba81e6b509c8569378adca8c37f7086e7bf9cf8eef4dd05e87e",
+  "prompt": "2df6802601dbd32009d3838e5035f9141901f643b86ddd6c844b757237444848",
+  "juicio": {
+    "cifras": true,
+    "fidelidad": true,
+    "claridad": true,
+    "escalado": true,
+    "motivo": "Las cifras, puntos y porcentajes están correctamente calculados y los hechos descritos en el informe coinciden con los del acta. Además, el resumen ejecutivo es comprensible y el escalamiento solo se aplica para exposiciones mayores de 15 puntos, lo cual es válido incluso si falta evidencia."
+  },
+  "nota": 5,
+  "estado": "REVISIÓN HUMANA",
+  "causas": [
+    "Faltan desviaciones para calcular el semáforo."
+  ],
+  "segundos": 23.59
+}
