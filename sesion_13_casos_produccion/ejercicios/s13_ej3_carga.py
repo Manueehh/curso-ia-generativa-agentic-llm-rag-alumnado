@@ -21,13 +21,28 @@ PROMPT = "Explica en unas 120 palabras qué es la gestión de almacenes en una e
 
 async def una_peticion(cliente, modelo: str, prompt: str, max_tokens: int = 200) -> dict:
     """Una petición asíncrona. Devuelve ``{"ok", "segundos", "tokens"}``; si falla, ``ok`` False y tokens 0."""
-    raise NotImplementedError("Completa este bloque")
+    inicio = time.perf_counter()
+    try:
+        respuesta = await cliente.chat.completions.create(model=modelo, messages=[{"role": "user", "content": prompt}],
+                                                          max_tokens=max_tokens, temperature=0)
+        tokens = (respuesta.usage.completion_tokens if respuesta.usage else 0) or 0
+        ok = True
+    except Exception:  # noqa: BLE001 - en una prueba de carga el error se cuenta, no se propaga
+        tokens, ok = 0, False
+    return {"ok": ok, "segundos": time.perf_counter() - inicio, "tokens": tokens}
 
 
 async def prueba_carga(cliente, modelo: str, usuarios: int, peticiones_por_usuario: int, prompt: str = PROMPT) -> dict:
     """Lanza ``usuarios`` tareas concurrentes que hacen ``peticiones_por_usuario`` peticiones seguidas cada una.
     Devuelve ``resumen(resultados, duración total)`` más la clave ``"usuarios"``."""
-    raise NotImplementedError("Completa este bloque")
+    async def usuario() -> list[dict]:
+        return [await una_peticion(cliente, modelo, prompt) for _ in range(peticiones_por_usuario)]
+
+    inicio = time.perf_counter()
+    por_usuario = await asyncio.gather(*(usuario() for _ in range(usuarios)))
+    duracion = time.perf_counter() - inicio
+    resultados = [r for lista in por_usuario for r in lista]
+    return {"usuarios": usuarios, **resumen(resultados, duracion)}
 
 
 def resumen(resultados: list[dict], duracion: float) -> dict:
@@ -36,7 +51,17 @@ def resumen(resultados: list[dict], duracion: float) -> dict:
     Latencias solo de las peticiones correctas (percentil del ejercicio 1). El rendimiento es el total de
     tokens (o de peticiones correctas) dividido por la duración, con 1 decimal (2 para peticiones/s).
     """
-    raise NotImplementedError("Completa este bloque")
+    correctas = [r for r in resultados if r["ok"]]
+    latencias = [r["segundos"] for r in correctas]
+    tokens = sum(r["tokens"] for r in correctas)
+    return {
+        "peticiones": len(resultados),
+        "errores": len(resultados) - len(correctas),
+        "latencia_p50": percentil(latencias, 50),
+        "latencia_p95": percentil(latencias, 95),
+        "tokens_por_segundo": round(tokens / duracion, 1) if duracion else 0.0,
+        "peticiones_por_segundo": round(len(correctas) / duracion, 2) if duracion else 0.0,
+    }
 
 
 def tabla(filas: list[dict]) -> str:
