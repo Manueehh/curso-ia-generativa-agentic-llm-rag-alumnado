@@ -1,0 +1,68 @@
+{
+ "respuesta": "Pruebas verificadas (4/4 en el entorno aislado). Nota: el mínimo de 45 € se aplica **antes** del recargo de combustible, así que el resultado final no es 45 € sino 45 × 1.075 = 48.38 €.\n\n```python\nfrom tarifas.calculo import calc\n\ndef test_minimo_aplicado_bajo_45():\n    # furgoneta 10 km, 500 kg: base 6.20 -> minimo 45 -> +7.5% = 48.38\n    assert calc(\"furgoneta\", 10, 500) == 48.38\n\ndef test_minimo_exacto_en_45():\n    # furgoneta 72 km: 44.64 -> minimo 45 -> 48.38\n    assert calc(\"furgoneta\", 72, 500) == 48.38\n\ndef test_por_encima_del_minimo_no_se_aplica():\n    # furgoneta 100 km: 62.00 -> +7.5% = 66.65\n    assert calc(\"furgoneta\", 100, 500) == 66.65\n\ndef test_minimo_con_peso_alto():\n    # furgoneta 10 km, 2000 kg: base 6.20 + 1000*0.02*10/100 = 8.20 -> minimo 45 -> 48.38\n    assert calc(\"furgoneta\", 10, 2000) == 48.38\n```\n\nSegún la guía de estilo (04_guia_estilo_python.md, §6), las pruebas van en `tests/` del paquete. No he creado el fichero porque no te lo he pedido explícitamente; si quieres, lo añado a `tests/test_calculo.py`.\n\nObservación: el código heredado aplica el mínimo antes del recargo y del descuento, y no hay test que lo fije como contrato. Si el mínimo debiera aplicarse al precio final, habría que corregir `calc` y añadir la prueba que lo reproduce.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 272.2,
+ "herramientas": [
+  "listar_ficheros",
+  "leer_fichero",
+  "leer_fichero",
+  "buscar_documentacion",
+  "calcular_tarifa",
+  "ejecutar_pruebas",
+  "ejecutar_pruebas"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Escribe pruebas pytest para el precio mínimo de 45 € de calc."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/descuentos.py\"}",
+   "resultado": "# descuentos por cliente\nCLIENTES = {\n    \"nortia\": \"oro\",\n    \"frescamar\": \"plata\",\n    \"hogarplus\": \"bronce\",\n}\nDESCUENTOS = {\"oro\": 0.12, \"plata\": 0.08, \"bronce\": 0.04}\n\n\ndef descuento_cliente(c):\n    try:\n        nivel = CLIENTES[c.lower()]\n        return DESCUENTOS[nivel]\n    except:\n        return 0\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"precio mínimo 45 € pruebas\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › balanceador · v2.0.3\nCatálogo de módulos de Terraform aprobados — balanceador · v2.0.3\n\nBalanceador de aplicaciones con certificado TLS gestionado. Es el único recurso que puede ir en subred pública.\n\nCoste estimado: 25 €."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular_tarifa",
+   "argumentos": "{\"tipo\": \"furgoneta\", \"km\": 10, \"kg\": 500}",
+   "resultado": "48.38"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "ejecutar_pruebas",
+   "argumentos": "{\"codigo_pruebas\": \"from tarifas.calculo import calc\\n\\ndef test_minimo_aplicado_bajo_45():\\n    # furgoneta 10 km, 500 kg: base 6.20 -> minimo 45 -> +7.5% = 48.38\\n    assert calc(\\\"furgoneta\\\", 10, 500) == 48.38\\n\\ndef test_minimo_exacto_en_45():\\n    # base justo en 45: rigido 47.37 km? usar furgoneta: 45/0.62 = 72.58 km -> 73 km da 45.26\\n    # mejor: comprobar que el precio base no baja de 45 antes de recargo\\n    # furgoneta 72 km: 44.64 -> minimo 45 -> 48.38\\n    assert calc(\\\"furgoneta\\\", 72, 500) == 48.38\\n\\ndef test_por_encima_del_minimo_no_se_aplica():\\n    # furgoneta 100 km: 62.00 -> +7.5% = 66.55\\n    assert calc(\\\"furgoneta\\\", 100, 500) == 66.55\\n\\ndef test_minimo_con_peso_alto():\\n    # furgoneta 10 km, 2000 kg: base 6.20 + 1000*0.02*10/100 = 6.20+2.00=8.20 -> minimo 45 -> 48.38\\n    assert calc(\\\"furgoneta\\\", 10, 2000) == 48.38\\n\"}",
+   "resultado": "{\"exito\": false, \"resumen\": \"1 failed, 3 passed in 0.40s\", \"salida\": \"..F.                                                                     [100%]\\n=================================== FAILURES ===================================\\n___________________ test_por_encima_del_minimo_no_se_aplica ____________________\\n\\n    def test_por_encima_del_minimo_no_se_aplica():\\n        # furgoneta 100 km: 62.00 -> +7.5% = 66.55\\n>       assert calc(\\\"furgoneta\\\", 100, 500) == 66.55\\nE       AssertionError: assert 66.65 == 66.55\\nE        +  where 66.65 = calc('furgoneta', 100, 500)\\n\\ntest_generado.py:15: AssertionError\\n=========================== short test summary info ============================\\nFAILED test_generado.py::test_por_encima_del_minimo_no_se_aplica - AssertionE...\\n1 failed, 3 passed in 0.40s\"}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "ejecutar_pruebas",
+   "argumentos": "{\"codigo_pruebas\": \"from tarifas.calculo import calc\\n\\ndef test_minimo_aplicado_bajo_45():\\n    # furgoneta 10 km, 500 kg: base 6.20 -> minimo 45 -> +7.5% = 48.38\\n    assert calc(\\\"furgoneta\\\", 10, 500) == 48.38\\n\\ndef test_minimo_exacto_en_45():\\n    # furgoneta 72 km: 44.64 -> minimo 45 -> 48.38\\n    assert calc(\\\"furgoneta\\\", 72, 500) == 48.38\\n\\ndef test_por_encima_del_minimo_no_se_aplica():\\n    # furgoneta 100 km: 62.00 -> +7.5% = 66.65\\n    assert calc(\\\"furgoneta\\\", 100, 500) == 66.65\\n\\ndef test_minimo_con_peso_alto():\\n    # furgoneta 10 km, 2000 kg: base 6.20 + 1000*0.02*10/100 = 8.20 -> minimo 45 -> 48.38\\n    assert calc(\\\"furgoneta\\\", 10, 2000) == 48.38\\n\"}",
+   "resultado": "{\"exito\": true, \"resumen\": \"4 passed in 0.01s\", \"salida\": \"....                                                                     [100%]\\n4 passed in 0.01s\"}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Pruebas verificadas (4/4 en el entorno aislado). Nota: el mínimo de 45 € se aplica **antes** del recargo de combustible, así que el resultado final no es 45 € sino 45 × 1.075 = 48.38 €.\n\n```python\nfrom tarifas.calculo import calc\n\ndef test_minimo_aplicado_bajo_45():\n    # furgoneta 10 km, 500 kg: base 6.20 -> minimo 45 -> +7.5% = 48.38\n    assert calc(\"furgoneta\", 10, 500) == 48.38\n\ndef test_minimo_exacto_en_45():\n    # furgoneta 72 km: 44.64 -> minimo 45 -> 48.38\n    assert calc(\"furgoneta\", 72, 500) == 48.38\n\ndef test_por_encima_del_minimo_no_se_aplica():\n    # furgoneta 100 km: 62.00 -> +7.5% = 66.65\n    assert calc(\"furgoneta\", 100, 500) == 66.65\n\ndef test_minimo_con_peso_alto():\n    # furgoneta 10 km, 2000 kg: base 6.20 + 1000*0.02*10/100 = 8.20 -> minimo 45 -> 48.38\n    assert calc(\"furgoneta\", 10, 2000) == 48.38\n```\n\nSegún la guía de estilo (04_guia_estilo_python.md, §6), las pruebas van en `tests/` del paquete. No he creado el fichero porque no te lo he pedido explícitamente; si quieres, lo añado a `tests/test_calculo.py`.\n\nObservación: el código heredado aplica el mínimo antes del recargo y del descuento, y no hay test que lo fije como contrato. Si el mínimo debiera aplicarse al precio final, habría que corregir `calc` y añadir la prueba que lo reproduce."
+  }
+ ]
+}

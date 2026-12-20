@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para configurar la máquina virtual en el entorno de desarrollo (dev) para el proyecto \"faro\", necesito algunos datos adicionales que no has especificado:\n\n1.  **Región**: ¿En qué región deseas desplegar el recurso?\n2.  **Responsable**: ¿Quién es el responsable del proyecto?\n3.  **Tipo de instancia**: Has pedido \"la más barata\". Para confirmarlo y proponerte el recurso exacto del catálogo aprobado, voy a consultar los módulos disponibles.\n\nMientras tanto, ¿podrías indicarme la **región** y el **responsable**?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.5,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Una máquina pequeña en dev para pruebas de faro, la más barata. Centro de coste 4120."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para configurar la máquina virtual en el entorno de desarrollo (dev) para el proyecto \"faro\", necesito algunos datos adicionales que no has especificado:\n\n1.  **Región**: ¿En qué región deseas desplegar el recurso?\n2.  **Responsable**: ¿Quién es el responsable del proyecto?\n3.  **Tipo de instancia**: Has pedido \"la más barata\". Para confirmarlo y proponerte el recurso exacto del catálogo aprobado, voy a consultar los módulos disponibles.\n\nMientras tanto, ¿podrías indicarme la **región** y el **responsable**?"
+  }
+ ]
+}

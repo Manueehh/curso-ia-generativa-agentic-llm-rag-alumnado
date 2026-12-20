@@ -1,0 +1,54 @@
+{
+ "respuesta": "¿Qué correo debo usar en la etiqueta `responsable` del proyecto `puerto`? La política exige el correo de la persona responsable y la documentación consultada no identifica quién tiene ese rol. (`06_politica_infraestructura_cloud.md`, §4)\n\nLa propuesta para producción en `eu-south-2` incluye el clúster de 3 nodos `m6i.large` y PostgreSQL 16 gestionado de clase `db.m6i.large`, con Multi-AZ y 30 días de retención de copias. El centro de coste es `4200`. Con el correo podré validar la propuesta y estimar el coste mensual. (`06_politica_infraestructura_cloud.md`, §§2 y 6, y `07_catalogo_modulos_terraform.md`)",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 32.0,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Entorno de producción para puerto con clúster de 3 nodos m6i.large y base de datos. Centro de coste 4200."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política y procedimiento de alta de infraestructura en producción (pro): región autorizada o por defecto, etiquetas obligatorias y responsable a partir del solicitante, requisitos de cluster_k8s con 3 nodos m6i.large y valores normativos de postgres_gestionado (clase, Multi-AZ y retención de copias), validación y aprobación de cambios.\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Región autorizada o predeterminada para producción (pro), clase de instancia de postgres_gestionado en pro y valores por defecto, responsable del proyecto puerto y regla para asignar la etiqueta responsable al solicitante ivan.seoane@atlantica.example.\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › red_base · v2.3.0\nCatálogo de módulos de Terraform aprobados — red_base · v2.3.0\n\nRed del proyecto: VPC, dos subredes privadas, dos subredes públicas y puerta NAT.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `proyecto` | string | Sí | Nombre corto del proyecto |\n| `entorno` | string | Sí | `dev`, `pre` o `pro` |\n| `cidr` | string | No | Por defecto `10.20.0.0/16` |\n\nCoste estimado: 35 € al mes (puerta NAT)."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{\"modulo\": \"postgres_gestionado\"}",
+   "resultado": "{\"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"06_politica_infraestructura_cloud.md: sección de regiones autorizadas y región por defecto para pro (códigos AWS eu-west), sección de Kubernetes (mínimo de nodos y tipos permitidos en pro) y requisitos de clase o dimensionamiento de PostgreSQL en producción. 07_catalogo_modulos_terraform.md: tabla de variables de postgres_gestionado v3.1.0, valores permitidos y valor por defecto de clase.\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0\nCatálogo de módulos de Terraform aprobados — postgres_gestionado · v3.1.0\n\nPostgreSQL 16 gestionado, cifrado y en subred privada.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre de la instancia |\n| `clase` | string | Sí | `db.t3.medium` en dev y pre; `db.m6i.large` en pro |\n| `multi_az` | bool | Sí | Debe ser `true` en pro |\n| `dias_copia` | number | Sí | 7 en dev y pre; 30 en pro |\n| `subredes` | list(string) | Sí | Subredes privadas |\n\nCoste estimado: `db.t3.medium` 70 €; `db.m6i.large` Multi-AZ 390 €.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Introducción\nCatálogo de módulos de Terraform aprobados — Introducción\n\nLos módulos se referencian siempre con una versión fija:\n\n```hcl\nsource = \"git::https://git.atlantica.example/infra/modulos.git//<modulo>?ref=v<version>\"\n```\n\nLos costes son estimaciones mensuales orientativas en la región eu-south-2."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"06_politica_infraestructura_cloud.md: regiones permitidas y región predeterminada. Buscar sección Regiones, eu-south-2 y reglas de selección de región para producción.\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "¿Qué correo debo usar en la etiqueta `responsable` del proyecto `puerto`? La política exige el correo de la persona responsable y la documentación consultada no identifica quién tiene ese rol. (`06_politica_infraestructura_cloud.md`, §4)\n\nLa propuesta para producción en `eu-south-2` incluye el clúster de 3 nodos `m6i.large` y PostgreSQL 16 gestionado de clase `db.m6i.large`, con Multi-AZ y 30 días de retención de copias. El centro de coste es `4200`. Con el correo podré validar la propuesta y estimar el coste mensual. (`06_politica_infraestructura_cloud.md`, §§2 y 6, y `07_catalogo_modulos_terraform.md`)"
+  }
+ ]
+}

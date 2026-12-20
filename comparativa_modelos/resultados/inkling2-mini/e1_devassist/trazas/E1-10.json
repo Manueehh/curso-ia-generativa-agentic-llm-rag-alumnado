@@ -1,0 +1,40 @@
+{
+ "respuesta": "No consta en la documentación interna la versión de Java que usa Faro. La documentación solo menciona Faro-IA como plataforma interna de IA generativa (03_politica_uso_ia.md y 12_manual_onboarding.md), sin especificar tecnología ni versión de Java. Tampoco hay ficheros Java en el repositorio (solo `tarifas/` en Python).\n\nSi necesitas la versión, habría que consultarla con el equipo de infraestructura o el proveedor de Faro-IA; no la voy a inventar.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 56.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "listar_ficheros",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué versión de Java usa Faro?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro versión Java\"}",
+   "resultado": "[1] Fuente: 03_politica_uso_ia.md › 5. Formación\nPolítica de uso responsable de la inteligencia artificial — 5. Formación\n\nPara acceder a Faro-IA es obligatorio haber superado la certificación interna de uso responsable de la IA, de 4 horas, disponible en el portal Ancla.\n\n[2] Fuente: 03_politica_uso_ia.md › 2. Herramientas aprobadas\nPolítica de uso responsable de la inteligencia artificial — 2. Herramientas aprobadas\n\n- **Faro-IA**, la plataforma interna con modelos de lenguaje ejecutados en servidores de la empresa, es la herramienta aprobada para trabajar con información Interna y Confidencial.\n- Las herramientas de IA externas (servicios en la nube de terceros) solo pueden usarse con información **Pública**, salvo que el Comité de IA las haya aprobado expresamente y exista contrato con el proveedor.\n- Está **prohibido** introducir información Confidencial o Restringida en herramientas de IA externas no aprobadas.\n\n[3] Fuente: 12_manual_onboarding.md › Acceso a Faro-IA\nManual de incorporación al área de Tecnología — Acceso a Faro-IA\n\nPara usar la plataforma interna de IA generativa debes superar la **certificación de uso responsable de la IA** (4 horas en el portal Ancla). Hasta entonces no se te concede acceso."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Java\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 05_arquitectura_referencia.md › 3. Estructura de un servicio\nArquitectura de referencia de aplicaciones — 3. Estructura de un servicio\n\n```\nservicio/\n├── dominio/         Entidades y reglas de negocio (sin dependencias externas)\n├── aplicacion/      Casos de uso\n├── adaptadores/     API, base de datos, colas, clientes externos\n└── tests/           Pruebas unitarias y de integración\n```\n\n[3] Fuente: 12_manual_onboarding.md › Acceso a Faro-IA\nManual de incorporación al área de Tecnología — Acceso a Faro-IA\n\nPara usar la plataforma interna de IA generativa debes superar la **certificación de uso responsable de la IA** (4 horas en el portal Ancla). Hasta entonces no se te concede acceso."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No consta en la documentación interna la versión de Java que usa Faro. La documentación solo menciona Faro-IA como plataforma interna de IA generativa (03_politica_uso_ia.md y 12_manual_onboarding.md), sin especificar tecnología ni versión de Java. Tampoco hay ficheros Java en el repositorio (solo `tarifas/` en Python).\n\nSi necesitas la versión, habría que consultarla con el equipo de infraestructura o el proveedor de Faro-IA; no la voy a inventar."
+  }
+ ]
+}

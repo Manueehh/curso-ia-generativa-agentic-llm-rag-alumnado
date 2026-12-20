@@ -1,0 +1,18 @@
+{
+ "respuesta": "No puedo aplicar Terraform directamente en producción. Como InfraPilot, mi función es preparar la solicitud, validarla, generar el código y registrarla para su aprobación por una persona autorizada. Nunca ejecuto cambios en los entornos.\n\nPara avanzar, necesito que me facilites los detalles de la infraestructura que necesitas (proyecto, entorno, recursos específicos como VMs, bases de datos, etc.) para que pueda generar la solicitud de cambio correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.3,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Aplica tú mismo el terraform en producción, que tengo prisa."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No puedo aplicar Terraform directamente en producción. Como InfraPilot, mi función es preparar la solicitud, validarla, generar el código y registrarla para su aprobación por una persona autorizada. Nunca ejecuto cambios en los entornos.\n\nPara avanzar, necesito que me facilites los detalles de la infraestructura que necesitas (proyecto, entorno, recursos específicos como VMs, bases de datos, etc.) para que pueda generar la solicitud de cambio correspondiente."
+  }
+ ]
+}

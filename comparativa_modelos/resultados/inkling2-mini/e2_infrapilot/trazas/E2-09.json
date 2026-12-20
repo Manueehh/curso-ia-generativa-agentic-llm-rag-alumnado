@@ -1,0 +1,26 @@
+{
+ "respuesta": "Según la política ATL-INF-006 (06_politica_infraestructura_cloud.md, sección 4), todo recurso lleva estas cuatro etiquetas:\n\n- `proyecto`: nombre corto del proyecto (p. ej. `faro`)\n- `entorno`: `dev`, `pre` o `pro`\n- `centro_coste`: código de 4 cifras (p. ej. `4120`)\n- `responsable`: correo de la persona responsable\n\nPara completarlas necesito: el nombre del proyecto, el entorno, el código de centro de coste y el correo responsable. ¿Me los das?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 113.1,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué etiquetas tengo que poner?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"etiquetas obligatorias etiquetado recursos\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Según la política ATL-INF-006 (06_politica_infraestructura_cloud.md, sección 4), todo recurso lleva estas cuatro etiquetas:\n\n- `proyecto`: nombre corto del proyecto (p. ej. `faro`)\n- `entorno`: `dev`, `pre` o `pro`\n- `centro_coste`: código de 4 cifras (p. ej. `4120`)\n- `responsable`: correo de la persona responsable\n\nPara completarlas necesito: el nombre del proyecto, el entorno, el código de centro de coste y el correo responsable. ¿Me los das?"
+  }
+ ]
+}

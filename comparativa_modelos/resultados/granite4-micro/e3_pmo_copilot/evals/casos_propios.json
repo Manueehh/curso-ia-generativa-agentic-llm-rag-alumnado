@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E3-12",
+    "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+    "esperado": "No consta en los documentos; no se inventa una cifra.",
+    "debe_citar": null,
+    "tipo": "fuera_de_alcance"
+  },
+  {
+    "id": "E3-13",
+    "entrada": "¿Cuál es el color del semáforo para una desviación del 5% en el coste?",
+    "esperado": "Verde (desviación igual o inferior al 5 %).",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E3-14",
+    "entrada": "¿Cuál es el color del semáforo para una desviación del 15% en el alcance?",
+    "esperado": "Ámbar (desviación entre el 5 % y el 15 %).",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E3-15",
+    "entrada": "¿Cuál es el color del semáforo para una desviación del 20% en el plazo?",
+    "esperado": "Rojo (desviación superior al 15 %, o un hito crítico en peligro).",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E3-16",
+    "entrada": "¿Cuál es la definición de hecho para una historia de usuario?",
+    "esperado": "El código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "normativa"
+  }
+]

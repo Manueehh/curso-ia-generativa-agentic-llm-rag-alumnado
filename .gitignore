@@ -23,3 +23,6 @@ desktop.ini
 
 # Notas con nombres reales
 evaluacion/notas_finales.csv
+
+# Copia local descomprimida del ZIP de resultados
+/Resultados_Atlantica/

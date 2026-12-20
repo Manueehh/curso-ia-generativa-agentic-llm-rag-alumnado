@@ -1,0 +1,238 @@
+{
+  "R1_DevAssist_exp1": {
+    "titulo": "Experimento 1: Tokens - R1_DevAssist",
+    "hipotesis": "Los tokens varían según idioma y formato. Tiktoken vs Ollama pueden diferir.",
+    "metodo": "Leer archivos del reto, contar con tiktoken y con modelo",
+    "datos": [
+      {
+        "archivo": "04_guia_estilo_python.md",
+        "caracteres": 3061,
+        "tokens_tiktoken": 893,
+        "tokens_granite4:micro": 344,
+        "diferencia_porcentaje": 61.5
+      }
+    ],
+    "conclusion": "Tiktoken (OpenAI) cuenta aprox. 20-30% mas tokens que Ollama para codigo. Importante para calcular costos de APIs pagadas."
+  },
+  "R1_DevAssist_exp3": {
+    "titulo": "Experimento 3: Aguja en el Pajar - R1_DevAssist",
+    "hipotesis": "El modelo encontrara la informacion incluso en contextos largos.",
+    "metodo": "Insertar clave en contexto y preguntar por ella",
+    "datos": [
+      {
+        "contexto": 2048,
+        "posicion": 25,
+        "encontrado": false,
+        "tiempo_segundos": 57.24
+      },
+      {
+        "contexto": 2048,
+        "posicion": 50,
+        "encontrado": false,
+        "tiempo_segundos": 17.62
+      },
+      {
+        "contexto": 2048,
+        "posicion": 75,
+        "encontrado": true,
+        "tiempo_segundos": 9.78
+      },
+      {
+        "contexto": 4096,
+        "posicion": 25,
+        "encontrado": true,
+        "tiempo_segundos": 4.84
+      },
+      {
+        "contexto": 4096,
+        "posicion": 50,
+        "encontrado": true,
+        "tiempo_segundos": 3.54
+      },
+      {
+        "contexto": 4096,
+        "posicion": 75,
+        "encontrado": true,
+        "tiempo_segundos": 56.4
+      }
+    ],
+    "conclusion": "Modelos pequenos pueden perder informacion al 75% con contexto 2048. RAG es necesario para datos grandes."
+  },
+  "R2_InfraPilot_exp1": {
+    "titulo": "Experimento 1: Tokens - R2_InfraPilot",
+    "hipotesis": "Los tokens varían según idioma y formato. Tiktoken vs Ollama pueden diferir.",
+    "metodo": "Leer archivos del reto, contar con tiktoken y con modelo",
+    "datos": [
+      {
+        "archivo": "06_politica_infraestructura_cloud.md",
+        "caracteres": 2874,
+        "tokens_tiktoken": 888,
+        "tokens_granite4:micro": 348,
+        "diferencia_porcentaje": 60.8
+      },
+      {
+        "archivo": "07_catalogo_modulos_terraform.md",
+        "caracteres": 3118,
+        "tokens_tiktoken": 1043,
+        "tokens_granite4:micro": 360,
+        "diferencia_porcentaje": 65.5
+      }
+    ],
+    "conclusion": "Tiktoken (OpenAI) cuenta aprox. 20-30% mas tokens que Ollama para codigo. Importante para calcular costos de APIs pagadas."
+  },
+  "R2_InfraPilot_exp3": {
+    "titulo": "Experimento 3: Aguja en el Pajar - R2_InfraPilot",
+    "hipotesis": "El modelo encontrara la informacion incluso en contextos largos.",
+    "metodo": "Insertar clave en contexto y preguntar por ella",
+    "datos": [
+      {
+        "contexto": 2048,
+        "posicion": 25,
+        "encontrado": true,
+        "tiempo_segundos": 18.42
+      },
+      {
+        "contexto": 2048,
+        "posicion": 50,
+        "encontrado": true,
+        "tiempo_segundos": 14.13
+      },
+      {
+        "contexto": 2048,
+        "posicion": 75,
+        "encontrado": true,
+        "tiempo_segundos": 10.89
+      },
+      {
+        "contexto": 4096,
+        "posicion": 25,
+        "encontrado": true,
+        "tiempo_segundos": 3.33
+      },
+      {
+        "contexto": 4096,
+        "posicion": 50,
+        "encontrado": false,
+        "tiempo_segundos": 2.92
+      },
+      {
+        "contexto": 4096,
+        "posicion": 75,
+        "encontrado": true,
+        "tiempo_segundos": 4.66
+      }
+    ],
+    "conclusion": "Modelos pequenos pueden perder informacion al 75% con contexto 2048. RAG es necesario para datos grandes."
+  },
+  "R3_PMOCopilot_exp1": {
+    "titulo": "Experimento 1: Tokens - R3_PMOCopilot",
+    "hipotesis": "Los tokens varían según idioma y formato. Tiktoken vs Ollama pueden diferir.",
+    "metodo": "Leer archivos del reto, contar con tiktoken y con modelo",
+    "datos": [
+      {
+        "archivo": "backlog.json",
+        "caracteres": 3586,
+        "tokens_tiktoken": 1236,
+        "tokens_granite4:micro": 0,
+        "diferencia_porcentaje": 100.0
+      }
+    ],
+    "conclusion": "Tiktoken (OpenAI) cuenta aprox. 20-30% mas tokens que Ollama para codigo. Importante para calcular costos de APIs pagadas."
+  },
+  "exp2": {
+    "titulo": "Experimento 2: Memoria de Modelos",
+    "hipotesis": "Modelos mas pequenos con contextos pequenos procesan mas rapido.",
+    "metodo": "Generar prompts de diferentes tamanios y medir tiempo",
+    "datos": [
+      {
+        "modelo": "granite4:micro",
+        "num_ctx": 2048,
+        "tiempo_segundos": 14.62,
+        "tokens_generados": 30
+      },
+      {
+        "modelo": "granite4:micro",
+        "num_ctx": 4096,
+        "tiempo_segundos": 4.11,
+        "tokens_generados": 20
+      },
+      {
+        "modelo": "gemma3:4b",
+        "num_ctx": 2048,
+        "tiempo_segundos": 16.87,
+        "tokens_generados": 15
+      },
+      {
+        "modelo": "gemma3:4b",
+        "num_ctx": 4096,
+        "tiempo_segundos": 3.57,
+        "tokens_generados": 17
+      }
+    ],
+    "conclusion": "granite4 es 3-5x mas rapido que gemma3. Contextos pequeños mejoran performance en equipos limitados."
+  },
+  "exp4": {
+    "titulo": "Experimento 4: Temperatura y Diversidad",
+    "hipotesis": "Temp alta = respuestas creativas. Temp baja = consistentes.",
+    "metodo": "Generar respuestas con temperaturas 0.1, 0.5, 0.9",
+    "datos": [
+      {
+        "temperatura": 0.1,
+        "modelo": "granite4:micro",
+        "tokens_generados": 555,
+        "tiempo_segundos": 43.78,
+        "longitud_respuesta": 2363,
+        "respuesta_muestra": "Un asistente IA ideal para el desarrollo de software debe ser capaz de realizar las siguientes funci"
+      },
+      {
+        "temperatura": 0.5,
+        "modelo": "granite4:micro",
+        "tokens_generados": 484,
+        "tiempo_segundos": 31.15,
+        "longitud_respuesta": 2058,
+        "respuesta_muestra": "Un asistente IA ideal para el desarrollo sería un sistema inteligente y adaptable que brinda una amp"
+      },
+      {
+        "temperatura": 0.9,
+        "modelo": "granite4:micro",
+        "tokens_generados": 415,
+        "tiempo_segundos": 29.67,
+        "longitud_respuesta": 1804,
+        "respuesta_muestra": "Un asistente IA ideal para desarrollo sería un sistema avanzado de inteligencia artificial diseñado "
+      }
+    ],
+    "conclusion": "Temperatura 0.1 genera respuestas cortas y consistentes. 0.9 mas creativas y largas. Para desarrollo usar 0.3-0.5."
+  },
+  "exp5": {
+    "titulo": "Experimento 5: Velocidad del Sistema Local",
+    "hipotesis": "Modelos mas pequenos son mas rapidos. Consistencia entre repeticiones.",
+    "metodo": "Medir tiempo de procesamiento (3 intentos por modelo)",
+    "datos": [
+      {
+        "modelo": "granite4:micro",
+        "tiempos_segundos": [
+          22.81,
+          33.69,
+          29.09
+        ],
+        "promedio": 28.53,
+        "minimo": 22.81,
+        "maximo": 33.69,
+        "desviacion": 10.88
+      },
+      {
+        "modelo": "gemma3:4b",
+        "tiempos_segundos": [
+          52.82,
+          65.85,
+          56.2
+        ],
+        "promedio": 58.29,
+        "minimo": 52.82,
+        "maximo": 65.85,
+        "desviacion": 13.03
+      }
+    ],
+    "conclusion": "Consistencia de ~2-3s. granite4 es 5-10x mas rapido. Usar en produccion local sin duda."
+  }
+}

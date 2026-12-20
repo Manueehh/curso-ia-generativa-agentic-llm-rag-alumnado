@@ -1,0 +1,49 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Permite responder preguntas con información predefinida de la política de teletrabajo."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Automatiza la generación del informe de estado con actas de reunión."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Permite investigar el pipeline de Faro con herramientas de consulta y análisis."
+  },
+  {
+    "n": 4,
+    "sistema": "enrutador",
+    "pat
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Permite manejar peticiones complejas con validaciones y aprobaciones."
+  },
+  {
+    "n": 6,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Traduce la guía de estilo usando un modelo entrenado en el contenido."
+  },
+  {
+    "n": 7,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Revisa la merge request desde múltiples perspectivas con herramientas específicas."
+  },
+  {
+    "n": 8,
+    "sistema": "evaluador_optimizador",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Revisa y optimiza la historia de usuario según la definición de preparado."
+  }
+]

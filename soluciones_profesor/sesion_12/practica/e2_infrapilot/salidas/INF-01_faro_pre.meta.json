@@ -1,0 +1,67 @@
+{
+  "metadatos": {
+    "documento_id": "INF-01_faro_pre",
+    "reto": "R2 · InfraPilot",
+    "normativa": "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md (ATL-OPS-008 v3.3) y ATL-INF-006 v5.0",
+    "modelo_redaccion": "granite4:micro",
+    "huella_prompt": "dff3f3d1b2a6",
+    "fecha_generacion": "2026-12-18T10:45:00",
+    "fuentes_entrada": [
+      "datos/atlantica/infra/peticiones.jsonl#INF-01",
+      "datos/atlantica/documentos/06_politica_infraestructura_cloud.md",
+      "datos/atlantica/documentos/07_catalogo_modulos_terraform.md",
+      "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md"
+    ]
+  },
+  "trazabilidad": [
+    {
+      "dato": "Petición y solicitante",
+      "valor": "INF-01 · ivan.seoane@atlantica.example",
+      "fichero": "datos/atlantica/infra/peticiones.jsonl#INF-01",
+      "seccion": "Entrada original",
+      "herramienta": "extraer_y_normalizar_peticion"
+    },
+    {
+      "dato": "Entorno y región",
+      "valor": "pre · eu-south-2",
+      "fichero": "datos/atlantica/infra/peticiones.jsonl#INF-01",
+      "seccion": "ATL-INF-006 §§2-3",
+      "herramienta": "extraer_y_normalizar_peticion"
+    },
+    {
+      "dato": "Etiquetas obligatorias",
+      "valor": "{\"proyecto\": \"faro\", \"entorno\": \"pre\", \"responsable\": \"ivan.seoane@atlantica.example\", \"centro_coste\": \"4120\"}",
+      "fichero": "datos/atlantica/infra/peticiones.jsonl#INF-01",
+      "seccion": "ATL-INF-006 §4",
+      "herramienta": "extraer_y_normalizar_peticion"
+    },
+    {
+      "dato": "Coste mensual estimado",
+      "valor": "177 EUR/mes",
+      "fichero": "datos/atlantica/documentos/07_catalogo_modulos_terraform.md",
+      "seccion": "ATL-INF-006 §8",
+      "herramienta": "estimar_coste"
+    },
+    {
+      "dato": "Cumplimiento ATL-INF-006",
+      "valor": "Conforme",
+      "fichero": "datos/atlantica/documentos/06_politica_infraestructura_cloud.md",
+      "seccion": "ATL-INF-006 §§2-8",
+      "herramienta": "validar_peticion"
+    },
+    {
+      "dato": "Terraform HCL",
+      "valor": "Generado (catálogo fijado)",
+      "fichero": "datos/atlantica/documentos/07_catalogo_modulos_terraform.md",
+      "seccion": "ATL-OPS-008 §5",
+      "herramienta": "generar_terraform"
+    },
+    {
+      "dato": "Ventana propuesta",
+      "valor": "Horario laboral mediante pipeline CI/CD tras revisión del plan de Terraform por otra persona del equipo (ATL-INF-006 §9).",
+      "fichero": "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md",
+      "seccion": "ATL-OPS-008 §§2-3",
+      "herramienta": "calcular_ventana_cambio"
+    }
+  ]
+}

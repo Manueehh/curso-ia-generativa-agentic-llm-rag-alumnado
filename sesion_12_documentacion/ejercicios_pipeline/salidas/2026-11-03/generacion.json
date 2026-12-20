@@ -1,0 +1,11 @@
+{
+  "modelo": "granite4:micro",
+  "prompt": "Elige y copia literalmente una sola línea, incluida su referencia, que explique el principal bloqueo o avance del sprint. Sin comentarios.\nSi el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. [L29]\nEstado del sprint 21. Se cierran 26 de los 31 puntos comprometidos. [L8]\nQueda pendiente la integración con el GPS de los camiones frigoríficos, bloqueada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas. [L8]",
+  "huella": "56f862f2dfdf1af8aea2342dc55992c6b46400ceb47046d0c4711a0ed0f289c8",
+  "respuesta": "El principal bloqueo del sprint es la falta de credenciales del proveedor de telemetría, lo que retrasa la estimación de llegada de los frigoríficos. [L29]",
+  "frase": "Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. [L29]",
+  "sustitucion": true,
+  "documento": "eef4e6f31f996ba81e6b509c8569378adca8c37f7086e7bf9cf8eef4dd05e87e",
+  "segundos_extraccion": 0.014,
+  "segundos_generacion": 14.846
+}

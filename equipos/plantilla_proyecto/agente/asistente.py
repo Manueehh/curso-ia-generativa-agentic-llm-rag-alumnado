@@ -447,7 +447,10 @@ def verificar_resultado(pregunta: str, resultado: Resultado) -> Resultado:
     problemas = (verificar_salida_acta(resultado.respuesta, resultado.pasos)
                  + verificar_norma_preparado(resultado.respuesta, resultado.pasos)
                  + verificar_explicacion_sin_fuente(resultado.respuesta, resultado.pasos))
-    usa_actas = any(p["herramienta"] in ("leer_acta", "riesgos_actas", "exposicion_riesgo") for p in resultado.pasos)
+    # Solo cuentan las llamadas que devolvieron datos: si la política bloqueó las herramientas («ERROR: acción no
+    # autorizada»), la respuesta no sale de ninguna acta y sus cifras se verifican (E3-07, sesión 13).
+    usa_actas = any(p["herramienta"] in ("leer_acta", "riesgos_actas", "exposicion_riesgo")
+                    and not str(p.get("resultado", "")).startswith("ERROR") for p in resultado.pasos)
     if not usa_actas:
         fragmentos, otras = verificacion.fragmentos_de_pasos(resultado.pasos)
         comprobacion = verificacion.verificar(resultado.respuesta, fragmentos, pregunta, otras)
@@ -463,6 +466,16 @@ def verificar_resultado(pregunta: str, resultado: Resultado) -> Resultado:
     return resultado
 
 
+PISTA_CONSULTAR = ("(Antes de responder, consulta la herramienta que corresponda: buscar_documentacion para normas y "
+                   "documentos; las del backlog o las actas para datos del proyecto.)")
+
+
+def sin_consultar(resultado: Resultado) -> bool:
+    """La respuesta dice «No consta» y ninguna herramienta devolvió datos: la abstención no se apoya en nada."""
+    con_datos = [p for p in resultado.pasos if not str(p.get("resultado", "")).startswith("ERROR")]
+    return verificacion.se_abstiene(resultado.respuesta or "") and not con_datos and resultado.motivo == "respuesta"
+
+
 def responder(pregunta: str, confirmador: Confirmador = denegar_siempre, nombre_traza: str = "pmo_actas",
               cliente: ClienteBacklog | None = None, backlog: pmo.Backlog | None = None) -> Resultado:
     bloqueo = revisar_entrada(pregunta)
@@ -471,7 +484,12 @@ def responder(pregunta: str, confirmador: Confirmador = denegar_siempre, nombre_
         return Resultado(respuesta=bloqueo, terminado=True, motivo="guardarrail_entrada")
     pregunta, _ = ocultar_datos_personales(pregunta)
     agente = crear_agente(confirmador, nombre_traza, cliente, backlog)
-    resultado = verificar_resultado(pregunta, agente.ejecutar(pregunta))
+    bruto = agente.ejecutar(pregunta)
+    if sin_consultar(bruto):  # se abstiene sin haber mirado nada (E3-05, sesión 13): un reintento obligando a consultar
+        agente.traza.registrar("reintento", motivo="abstención sin consultar ninguna herramienta")
+        agente = crear_agente(confirmador, nombre_traza, cliente, backlog)
+        bruto = agente.ejecutar(f"{pregunta}\n\n{PISTA_CONSULTAR}")
+    resultado = verificar_resultado(pregunta, bruto)
     if resultado.motivo == "degradado":
         agente.traza.registrar("degradado", respuesta=resultado.respuesta)
     return resultado

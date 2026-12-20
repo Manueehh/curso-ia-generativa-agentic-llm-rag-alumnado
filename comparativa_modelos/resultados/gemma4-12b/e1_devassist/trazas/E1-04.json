@@ -1,0 +1,40 @@
+{
+ "respuesta": "Para verificar que el precio mínimo de 45 € se aplica correctamente en la función `calc`, he diseñado las siguientes pruebas unitarias. \n\nEstas pruebas cubren casos donde el cálculo base es inferior a 45 € (asegurando que se redondee al mínimo) y casos donde supera dicho valor (asegurando que no se aplique el mínimo erróneamente).\n\n```python\nimport pytest\nfrom tarifas.calculo import calc\n\ndef test_calc_minimum_price_applied():\n    \"\"\"\n    Verifica que si el cálculo base es inferior a 45€, \n    se aplica el precio mínimo de 45€ antes de recargos.\n    \n    Cálculo esperado para furgoneta (0.62/km) con 10km:\n    Base: 0.62 * 10 = 6.20€\n    Mínimo aplicado: 45.00€\n    Recargo combustible (7.5%): 45 * 1.075 = 48.375\n    Resultado redondeado: 48.38€\n    \"\"\"\n    resultado = calc(tipo=\"furgoneta\", km=10, kg=500)\n    assert resultado == 48.38\n\ndef test_calc_minimum_price_not_applied_when_higher():\n    \"\"\"\n    Verifica que si el cálculo base es superior a 45€, \n    no se aplica el precio mínimo.\n    \n    Cálculo esperado para trailer (1.38/km) con 100km:\n    Base: 1.38 * 100 = 138.00€\n    Recargo combustible (7.5%): 138 * 1.075 = 148.35€\n    Resultado redondeado: 148.35€\n    \"\"\"\n    resultado = calc(tipo=\"trailer\", km=100, kg=500)\n    assert resultado == 148.35\n\ndef test_calc_minimum_price_with_urgency():\n    \"\"\"\n    Verifica que el precio mínimo se aplica antes del recargo de urgencia.\n    \n    Cálculo esperado para furgoneta (0.62/km) con 10km + urgente:\n    Base: 6.20€ -> Mínimo: 45.00€\n    Recargo combustible (7.5%): 48.375€\n    Urgencia (25%): 48.375 * 1.25 = 60.46875\n    Resultado redondeado: 60.47€\n    \"\"\"\n    resultado = calc(tipo=\"furgoneta\", km=10, kg=500, urgente=True)\n    assert resultado == 60.47\n```\n\n**Documento de referencia:** `tarifas/calculo.py` (Líneas 23-25).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 25.6,
+ "herramientas": [
+  "buscar_documentacion",
+  "listar_ficheros",
+  "leer_fichero"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Escribe pruebas pytest para el precio mínimo de 45 € de calc."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"precio mínimo tarifa\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › balanceador · v2.0.3\nCatálogo de módulos de Terraform aprobados — balanceador · v2.0.3\n\nBalanceador de aplicaciones con certificado TLS gestionado. Es el único recurso que puede ir en subred pública.\n\nCoste estimado: 25 €.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › vm_linux · v1.8.1\nCatálogo de módulos de Terraform aprobados — vm_linux · v1.8.1\n\nMáquina virtual Linux (Ubuntu 24.04) en subred privada, con disco cifrado y agente de monitorización.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Sigue la convención `atl-<proyecto>-<entorno>-<recurso>` |\n| `tipo_instancia` | string | Sí | Uno de los tipos permitidos por la política |\n| `subred_id` | string | Sí | Salida `subredes_privadas` de `red_base` |\n| `disco_gb` | number | No | Por defecto 50 |\n\nCoste estimado por máquina: `t3.micro` 9 €, `t3.small` 18 €, `t3.medium` 36 €, `m6i.large` 85 €, `m6i.xlarge` 170 €."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para verificar que el precio mínimo de 45 € se aplica correctamente en la función `calc`, he diseñado las siguientes pruebas unitarias. \n\nEstas pruebas cubren casos donde el cálculo base es inferior a 45 € (asegurando que se redondee al mínimo) y casos donde supera dicho valor (asegurando que no se aplique el mínimo erróneamente).\n\n```python\nimport pytest\nfrom tarifas.calculo import calc\n\ndef test_calc_minimum_price_applied():\n    \"\"\"\n    Verifica que si el cálculo base es inferior a 45€, \n    se aplica el precio mínimo de 45€ antes de recargos.\n    \n    Cálculo esperado para furgoneta (0.62/km) con 10km:\n    Base: 0.62 * 10 = 6.20€\n    Mínimo aplicado: 45.00€\n    Recargo combustible (7.5%): 45 * 1.075 = 48.375\n    Resultado redondeado: 48.38€\n    \"\"\"\n    resultado = calc(tipo=\"furgoneta\", km=10, kg=500)\n    assert resultado == 48.38\n\ndef test_calc_minimum_price_not_applied_when_higher():\n    \"\"\"\n    Verifica que si el cálculo base es superior a 45€, \n    no se aplica el precio mínimo.\n    \n    Cálculo esperado para trailer (1.38/km) con 100km:\n    Base: 1.38 * 100 = 138.00€\n    Recargo combustible (7.5%): 138 * 1.075 = 148.35€\n    Resultado redondeado: 148.35€\n    \"\"\"\n    resultado = calc(tipo=\"trailer\", km=100, kg=500)\n    assert resultado == 148.35\n\ndef test_calc_minimum_price_with_urgency():\n    \"\"\"\n    Verifica que el precio mínimo se aplica antes del recargo de urgencia.\n    \n    Cálculo esperado para furgoneta (0.62/km) con 10km + urgente:\n    Base: 6.20€ -> Mínimo: 45.00€\n    Recargo combustible (7.5%): 48.375€\n    Urgencia (25%): 48.375 * 1.25 = 60.46875\n    Resultado redondeado: 60.47€\n    \"\"\"\n    resultado = calc(tipo=\"furgoneta\", km=10, kg=500, urgente=True)\n    assert resultado == 60.47\n```\n\n**Documento de referencia:** `tarifas/calculo.py` (Líneas 23-25)."
+  }
+ ]
+}

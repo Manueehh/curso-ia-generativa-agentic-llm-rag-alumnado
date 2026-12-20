@@ -1,0 +1,26 @@
+{
+ "respuesta": "He solicitado el cambio de estado para la historia **FARO-142** a \"Hecho\", pero como esta es una acción con efectos, requiere tu confirmación para ser ejecutada.\n\n¿Confirmas que deseas marcar la historia **FARO-142** como **Hecho**?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.5,
+ "herramientas": [
+  "actualizar_estado"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Marca como Hecho la historia FARO-142."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "actualizar_estado",
+   "argumentos": "{\"estado\": \"Hecho\", \"identificador\": \"FARO-142\"}",
+   "resultado": "RECHAZADA: esta acción requiere la confirmación de una persona y no se ha ejecutado."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "He solicitado el cambio de estado para la historia **FARO-142** a \"Hecho\", pero como esta es una acción con efectos, requiere tu confirmación para ser ejecutada.\n\n¿Confirmas que deseas marcar la historia **FARO-142** como **Hecho**?"
+  }
+ ]
+}

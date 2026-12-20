@@ -363,8 +363,9 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </div>
 </aside>
 <main>
-<h1 id="sesion-11-laboratorio-guiado">Sesión 11. Laboratorio guiado</h1><div class="ficha"><span>Sesión 11</span><span>Viernes 18 de diciembre de 2026</span><span>09:00-15:00</span><span>Remoto</span><span>M5 (2 h) + M6 (4 h)</span></div>
-<p>Completa cada fichero sustituyendo los <code>raise NotImplementedError</code> por tu código. Comprueba tu trabajo con:</p>
+<h1 id="sesion-11-laboratorio-guiado">Sesión 11. Laboratorio guiado</h1><div class="ficha"><span>Sesión 11</span><span>Jueves 17 de diciembre de 2026</span><span>08:00-14:30</span><span>Remoto</span><span>M5 (2 h) + M6 (4 h)</span></div>
+<p>Los cuatro ejercicios incluyen la solución del profesor. Si tienes una versión propia, guárdala antes de actualizar el repositorio. Puedes seguir lo que hace cada ejercicio y lo que ocurre al ejecutarlo en el <a href="https://github.com/yustech/curso-ia-generativa-agentic-llm-rag-alumnado/blob/main/sesion_11_automatizacion_asistentes/Analisis_sesion_11.md" target="_blank" rel="noopener">análisis de la sesión</a>.</p>
+<p>Desde la raíz del repositorio, ejecuta las 15 pruebas con el siguiente comando:</p>
 <div class="codehilite"><pre><span></span><code>pytest<span class="w"> </span>sesion_11_automatizacion_asistentes<span class="w"> </span>-v
 </code></pre></div>
 
@@ -393,9 +394,10 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li><code>dibujar_mensaje(mensaje)</code>.</li>
 </ol>
 <p>Lanza la aplicación:</p>
-<div class="codehilite"><pre><span></span><code>streamlit<span class="w"> </span>run<span class="w"> </span>sesion_11_automatizacion_asistentes/ejercicios/s11_ej3_app.py
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>streamlit<span class="w"> </span>run<span class="w"> </span>sesion_11_automatizacion_asistentes/ejercicios/s11_ej3_app.py
 </code></pre></div>
 
+<p><em>(Si en tu equipo <code>streamlit run</code> funciona directamente puedes usarlo; <code>python -m streamlit run</code> evita bloqueos de Control de aplicaciones en Windows.)</em></p>
 <p>Haz tres preguntas, una de ellas sin respuesta en la documentación, y pide «hablar con una persona». Pulsa «Nueva conversación».</p>
 <h2 id="ejercicio-4-priorizar-el-backlog-del-asistente-reto-10-min">Ejercicio 4. Priorizar el backlog del asistente (reto, 10 min)</h2>
 <p>Fichero: <code>s11_ej4_backlog.py</code></p>

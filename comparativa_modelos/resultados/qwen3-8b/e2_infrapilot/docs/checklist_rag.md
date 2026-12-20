@@ -1,0 +1,6 @@
+| Criterio | Valor | Umbral | ¿Cumple? | Justificación | Causa | Acción prevista |
+|---------|-------|--------|----------|----------------|--------|------------------|
+| Recuperación | 100.0% | ≥ 85% | Sí | La recuperación es el porcentaje de preguntas donde se encuentra la fuente. | - | - |
+| Respuesta correcta | 78.6% | ≥ 80% | No | La respuesta correcta es el porcentaje de preguntas donde la respuesta obtenida coincide con la esperada. | La respuesta obtenida no coincide con la esperada en el 1.4% de las preguntas. | Revisar la documentación y asegurar que las respuestas se generen correctamente. |
+| Cita correcta | 57.1% | ≥ 80% | No | La cita correcta es el porcentaje de preguntas donde la cita obtenida coincide con la esperada. | La cita obtenida no coincide con la esperada en el 42.9% de las preguntas. | Revisar la documentación y asegurar que las citas se generen correctamente. |
+| Abstención correcta | 100.0% | 100% | Sí | La abstención correcta es el porcentaje de preguntas donde se identifica que no hay información suficiente. | - | - |

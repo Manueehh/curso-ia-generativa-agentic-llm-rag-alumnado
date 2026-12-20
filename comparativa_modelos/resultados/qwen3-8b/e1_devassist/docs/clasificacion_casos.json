@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "análisis de código",
+    "justificacion": "Requiere análisis de código fuente para identificar patrones de duplicación, sin necesidad de datos etiquetados.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica toma de decisiones críticas ni manipulación de datos sensibles.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "generación de código",
+    "justificacion": "Generar pruebas unitarias a partir de una función implica crear código basado en la lógica existente, sin datos de entrenamiento etiquetados.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Puede haber errores en la lógica de las pruebas generadas, requiriendo revisión humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "clasificación de merge requests",
+    "justificacion": "Requiere datos históricos etiquetados para entrenar un modelo que clasifique los merge requests según su impacto en el pipeline.",
+    "riesgo": "alto",
+    "motivo_riesgo": "La precisión del modelo es crítica para evitar interrupciones en el pipeline, y los datos históricos pueden no ser representativos.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "traducción de texto",
+    "justificacion": "Traducir comentarios del inglés al español implica generar texto en un idioma distinto, sin necesidad de datos etiquetados.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica toma de decisiones críticas ni manipulación de datos sensibles.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "agrupación de errores",
+    "justificacion": "Requiere datos etiquetados para agrupar errores por causa, identificando patrones en los registros.",
+    "riesgo": "medio",
+    "motivo_riesgo": "La agrupación debe ser precisa para identificar causas reales, y los datos pueden no estar completamente etiquetados.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "respuesta a consultas",
+    "justificacion": "Responder dudas sobre la guía de estilo implica generar respuestas basadas en el contenido de la guía, sin necesidad de datos etiquetados.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No implica toma de decisiones críticas ni manipulación de datos sensibles.",
+    "supervision_humana": false
+  }
+]

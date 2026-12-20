@@ -1,0 +1,26 @@
+{
+ "respuesta": "Para determinar qué riesgos deben escalarse a dirección, la normativa establece que cualquier riesgo con una **exposición igual o superior a 15** debe ser escalado al comité de dirección en el siguiente informe (Fuente: `09_metodologia_proyectos.md`).\n\nLa exposición se calcula como: **Probabilidad (1-5) × Impacto (1-5)**.\n\nPara darte la respuesta exacta, necesito consultar el registro de riesgos actual. ¿Deseas que proceda a identificar los riesgos que cumplen con este criterio?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 6.1,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué riesgos hay que escalar a dirección?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de escalada de riesgos dirección\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 5. Riesgos\nMetodología de gestión de proyectos de Tecnología — 5. Riesgos\n\nCada riesgo tiene descripción, probabilidad (1 a 5), impacto (1 a 5), exposición (probabilidad × impacto), responsable y plan de respuesta. Los riesgos con exposición **igual o superior a 15** se escalan al comité de dirección en el siguiente informe.\n\n[2] Fuente: 03_politica_uso_ia.md › 4. Inventario y clasificación de riesgo\nPolítica de uso responsable de la inteligencia artificial — 4. Inventario y clasificación de riesgo\n\nTodo caso de uso de IA se registra en el **inventario de IA** antes de pasar a producción. El Comité de IA, que se reúne el primer martes de cada mes, clasifica el riesgo del caso de uso siguiendo el Reglamento Europeo de IA:\n\n| Nivel | Ejemplo en Atlántica | Requisitos |\n| --- | --- | --- |\n| Prohibido | Puntuación social de conductores | No se permite |\n| Alto riesgo | Selección automatizada de candidatos | No se implanta sin evaluación de conformidad |\n| Riesgo limitado | Chatbot de seguimiento de envíos para clientes | Transparencia: informar de que es IA |\n| Riesgo mínimo | Asistente interno para redactar documentación técnica | Buenas prácticas de esta política |\n\n[3] Fuente: 02_politica_seguridad_informacion.md › 8. Incumplimientos\nPolítica de seguridad de la información — 8. Incumplimientos\n\nEl incumplimiento de esta política puede dar lugar a medidas disciplinarias y, en su caso, a responsabilidades legales."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para determinar qué riesgos deben escalarse a dirección, la normativa establece que cualquier riesgo con una **exposición igual o superior a 15** debe ser escalado al comité de dirección en el siguiente informe (Fuente: `09_metodologia_proyectos.md`).\n\nLa exposición se calcula como: **Probabilidad (1-5) × Impacto (1-5)**.\n\nPara darte la respuesta exacta, necesito consultar el registro de riesgos actual. ¿Deseas que proceda a identificar los riesgos que cumplen con este criterio?"
+  }
+ ]
+}

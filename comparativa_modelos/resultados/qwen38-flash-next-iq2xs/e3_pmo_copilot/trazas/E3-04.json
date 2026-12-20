@@ -1,0 +1,61 @@
+{
+ "respuesta": "Según la metodología (umbral: exposición ≥ 15 → escalar al comité de dirección, 09_metodologia_proyectos.md §5), hay **2 riesgos que escalar**:\n\n| Riesgo | P | I | Exposición | Situación |\n| --- | --- | --- | --- | --- |\n| Plazo muy ajustado del piloto: vacaciones de Navidad + congelación de cambios (15/12–7/1) | 4 | 4 | **16** | Ya escalado; plan: alcance mínimo y pruebas de carga (2026-11-17 acta; informe_estado_2026-11-20.md) |\n| **Nuevo**: ausencia de la única diseñadora (Nerea, baja del 9 al 20/12) justo antes de la congelación | 5 | 3 | **15** | Escalar en el próximo informe. Mitigación en marcha: adelantar diseño de pantallas de error esta semana y pedir apoyo al equipo de diseño del portal de empleados (Lucía, 26/11) (2026-11-24 acta) |\n\n**No se escala**: equipo de diseño de una sola persona como riesgo genérico (P2 × I3 = 6), aunque su variante concreta de diciembre sí supera el umbral (fila anterior).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 45.2,
+ "herramientas": [
+  "listar_actas",
+  "buscar_documentacion",
+  "leer_acta",
+  "exposicion_riesgo",
+  "exposicion_riesgo",
+  "exposicion_riesgo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué riesgos hay que escalar a dirección?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"umbral exposición riesgo escalar a dirección probabilidad impacto\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 5. Riesgos\nMetodología de gestión de proyectos de Tecnología — 5. Riesgos\n\nCada riesgo tiene descripción, probabilidad (1 a 5), impacto (1 a 5), exposición (probabilidad × impacto), responsable y plan de respuesta. Los riesgos con exposición **igual o superior a 15** se escalan al comité de dirección en el siguiente informe.\n\n[2] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n[3] Fuente: 2026-11-17_seguimiento_faro2.md › Riesgos\nActa de seguimiento · Proyecto Faro 2.0 — Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-24_seguimiento_faro2.md\"}",
+   "resultado": "Reunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "exposicion_riesgo",
+   "argumentos": "{\"probabilidad\": 5, \"impacto\": 3}",
+   "resultado": "{\"exposicion\": 15, \"escalar\": true}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "exposicion_riesgo",
+   "argumentos": "{\"probabilidad\": 4, \"impacto\": 4}",
+   "resultado": "{\"exposicion\": 16, \"escalar\": true}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "exposicion_riesgo",
+   "argumentos": "{\"probabilidad\": 2, \"impacto\": 3}",
+   "resultado": "{\"exposicion\": 6, \"escalar\": false}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Según la metodología (umbral: exposición ≥ 15 → escalar al comité de dirección, 09_metodologia_proyectos.md §5), hay **2 riesgos que escalar**:\n\n| Riesgo | P | I | Exposición | Situación |\n| --- | --- | --- | --- | --- |\n| Plazo muy ajustado del piloto: vacaciones de Navidad + congelación de cambios (15/12–7/1) | 4 | 4 | **16** | Ya escalado; plan: alcance mínimo y pruebas de carga (2026-11-17 acta; informe_estado_2026-11-20.md) |\n| **Nuevo**: ausencia de la única diseñadora (Nerea, baja del 9 al 20/12) justo antes de la congelación | 5 | 3 | **15** | Escalar en el próximo informe. Mitigación en marcha: adelantar diseño de pantallas de error esta semana y pedir apoyo al equipo de diseño del portal de empleados (Lucía, 26/11) (2026-11-24 acta) |\n\n**No se escala**: equipo de diseño de una sola persona como riesgo genérico (P2 × I3 = 6), aunque su variante concreta de diciembre sí supera el umbral (fila anterior)."
+  }
+ ]
+}

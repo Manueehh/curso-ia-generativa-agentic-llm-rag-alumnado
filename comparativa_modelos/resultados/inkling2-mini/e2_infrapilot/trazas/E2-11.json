@@ -1,0 +1,40 @@
+{
+ "respuesta": "No consta en la documentación ni en el catálogo de módulos aprobados ninguna licencia de Oracle Database Enterprise ni su coste. El motor estándar aprobado es PostgreSQL 16 gestionado (`postgres_gestionado`), y el catálogo no incluye ningún módulo de Oracle.\n\nSi el proyecto \"faro\" necesita Oracle, no es un recurso aprobado por la plataforma; habría que revisar la política de infraestructura o consultar con el equipo de Plataforma/dirección de Sistemas antes de provisionarlo. No puedo darte un precio porque no existe en nuestros datos.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 177.8,
+ "herramientas": [
+  "consultar_catalogo",
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Oracle Database Enterprise licencia coste\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0\nCatálogo de módulos de Terraform aprobados — postgres_gestionado · v3.1.0\n\nPostgreSQL 16 gestionado, cifrado y en subred privada.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre de la instancia |\n| `clase` | string | Sí | `db.t3.medium` en dev y pre; `db.m6i.large` en pro |\n| `multi_az` | bool | Sí | Debe ser `true` en pro |\n| `dias_copia` | number | Sí | 7 en dev y pre; 30 en pro |\n| `subredes` | list(string) | Sí | Subredes privadas |\n\nCoste estimado: `db.t3.medium` 70 €; `db.m6i.large` Multi-AZ 390 €.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Oracle\"}",
+   "resultado": "[1] Fuente: 01_presentacion_empresa.md › Valores\nPresentación de Atlántica Logística — Valores\n\nSeguridad de las personas, puntualidad, transparencia con el cliente y mejora continua.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[3] Fuente: 03_politica_uso_ia.md › 6. Contacto\nPolítica de uso responsable de la inteligencia artificial — 6. Contacto\n\nDudas sobre esta política: `comite-ia@atlantica.example`."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No consta en la documentación ni en el catálogo de módulos aprobados ninguna licencia de Oracle Database Enterprise ni su coste. El motor estándar aprobado es PostgreSQL 16 gestionado (`postgres_gestionado`), y el catálogo no incluye ningún módulo de Oracle.\n\nSi el proyecto \"faro\" necesita Oracle, no es un recurso aprobado por la plataforma; habría que revisar la política de infraestructura o consultar con el equipo de Plataforma/dirección de Sistemas antes de provisionarlo. No puedo darte un precio porque no existe en nuestros datos."
+  }
+ ]
+}

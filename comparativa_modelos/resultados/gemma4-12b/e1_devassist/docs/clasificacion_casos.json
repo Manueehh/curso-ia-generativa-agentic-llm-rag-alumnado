@@ -1,0 +1,58 @@
+```json
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Algoritmo de detección de duplicados",
+    "justificacion": "Basado en comparación de cadenas de texto. Bajo coste computacional y riesgo mínimo al no requerir inferencia probabilística.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Resultados deterministas basados en coincidencia exacta o parcial.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM",
+    "justificacion": "Generación de código basado en contexto. Coste medio por token, riesgo de alucinaciones en la lógica de las pruebas.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Posibilidad de generar pruebas que no cubren casos de borde o fallan por lógica incorrecta.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador binario",
+    "justificacion": "Entrenamiento con datos históricos de éxito/fallo. Coste de entrenamiento inicial, riesgo de falsos negativos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Un falso negativo permite que un error llegue a producción.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM",
+    "justificacion": "Traducción de lenguaje natural. Coste por volumen de texto, riesgo de pérdida de contexto técnico.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Errores de traducción menores que no afectan la ejecución del código.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering",
+    "justificacion": "Agrupación de logs sin etiquetas previas. Bajo coste de etiquetado, riesgo de agrupaciones irrelevantes.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La clasificación es informativa, no ejecuta acciones críticas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "LLM con RAG",
+    "justificacion": "Consulta de documentos específicos con recuperación de contexto. Coste por consulta, riesgo de cita incorrecta.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "El asistente debe citar la guía, el riesgo es de precisión informativa.",
+    "supervision_humana": true
+  }
+]
+```

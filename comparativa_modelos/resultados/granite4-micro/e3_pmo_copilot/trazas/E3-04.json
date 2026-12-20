@@ -1,0 +1,26 @@
+{
+ "respuesta": "**Riesgos que deben ser escalados a la dirección**\n\n| # | Riesgo | Probabilidad (1‑5) | Impacto (1‑5) | Exposición (P × I) | Plan de respuesta |\n|---|--------|-------------------|--------------|-------------------|-------------------|\n| 1 | Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | **16** | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| 2 | Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n**¿Por qué escalar?**  \nSegún la metodología de Atlántica Logística (ver **09_metodologia_proyectos.md → 5. Riesgos**), cualquier riesgo con **exposición ≥ 15** debe ser reportado y escalado al comité de dirección en el siguiente informe de estado.\n\n**Fuente:**  \n- 09_metodologia_proyectos.md (5. Riesgos)  \n- informe_estado_2026-11-20.md (5. Riesgos abiertos)  \n\nLos otros riesgos enumerados en el informe (exposición < 15) no requieren escalado a nivel de dirección.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.4,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué riesgos hay que escalar a dirección?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"riesgos escalables a dirección\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 5. Riesgos\nMetodología de gestión de proyectos de Tecnología — 5. Riesgos\n\nCada riesgo tiene descripción, probabilidad (1 a 5), impacto (1 a 5), exposición (probabilidad × impacto), responsable y plan de respuesta. Los riesgos con exposición **igual o superior a 15** se escalan al comité de dirección en el siguiente informe.\n\n[2] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n[3] Fuente: 03_politica_uso_ia.md › 4. Inventario y clasificación de riesgo\nPolítica de uso responsable de la inteligencia artificial — 4. Inventario y clasificación de riesgo\n\nTodo caso de uso de IA se registra en el **inventario de IA** antes de pasar a producción. El Comité de IA, que se reúne el primer martes de cada mes, clasifica el riesgo del caso de uso siguiendo el Reglamento Europeo de IA:\n\n| Nivel | Ejemplo en Atlántica | Requisitos |\n| --- | --- | --- |\n| Prohibido | Puntuación social de conductores | No se permite |\n| Alto riesgo | Selección automatizada de candidatos | No se implanta sin evaluación de conformidad |\n| Riesgo limitado | Chatbot de seguimiento de envíos para clientes | Transparencia: informar de que es IA |\n| Riesgo mínimo | Asistente interno para redactar documentación técnica | Buenas prácticas de esta política |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "**Riesgos que deben ser escalados a la dirección**\n\n| # | Riesgo | Probabilidad (1‑5) | Impacto (1‑5) | Exposición (P × I) | Plan de respuesta |\n|---|--------|-------------------|--------------|-------------------|-------------------|\n| 1 | Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | **16** | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| 2 | Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |\n\n**¿Por qué escalar?**  \nSegún la metodología de Atlántica Logística (ver **09_metodologia_proyectos.md → 5. Riesgos**), cualquier riesgo con **exposición ≥ 15** debe ser reportado y escalado al comité de dirección en el siguiente informe de estado.\n\n**Fuente:**  \n- 09_metodologia_proyectos.md (5. Riesgos)  \n- informe_estado_2026-11-20.md (5. Riesgos abiertos)  \n\nLos otros riesgos enumerados en el informe (exposición < 15) no requieren escalado a nivel de dirección."
+  }
+ ]
+}

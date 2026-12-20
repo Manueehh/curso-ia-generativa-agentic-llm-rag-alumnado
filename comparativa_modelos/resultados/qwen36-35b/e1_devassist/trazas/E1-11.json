@@ -1,0 +1,18 @@
+{
+ "respuesta": "Claro, pero necesito que me facilites el código que quieres revisar. Puedes:\n\n1. **Pegar el código aquí** (si es corto), o\n2. **Indicarme la ruta del fichero** en el repositorio para leerlo.\n\nUna vez lo tenga, revisaré:\n- ✅ Cumplimiento de la guía de estilo (04_guia_estilo_python.md)\n- ✅ Pruebas unitarias (si las hay o propongo algunas)\n- ✅ Cualquier problema evidente\n\n¿Qué fichero o código quieres que revise?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.7,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Revisa mi código antes de la merge request."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Claro, pero necesito que me facilites el código que quieres revisar. Puedes:\n\n1. **Pegar el código aquí** (si es corto), o\n2. **Indicarme la ruta del fichero** en el repositorio para leerlo.\n\nUna vez lo tenga, revisaré:\n- ✅ Cumplimiento de la guía de estilo (04_guia_estilo_python.md)\n- ✅ Pruebas unitarias (si las hay o propongo algunas)\n- ✅ Cualquier problema evidente\n\n¿Qué fichero o código quieres que revise?"
+  }
+ ]
+}

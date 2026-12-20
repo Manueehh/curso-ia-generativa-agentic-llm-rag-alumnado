@@ -1,0 +1,33 @@
+{
+ "respuesta": "La función `calc` de `tarifas/calculo.py` presenta varios problemas según la guía de estilo:\n\n1. **Docstring**: Falta un docstring para la función `calc`, `calc_iva` y `tabla`.\n2. **Tipos**: Falta anotación de tipo para las funciones `calc`, `calc_iva` y `tabla`.\n3. **Print**: Se usan `print` en lugar de `logging` en líneas 4, 7, 19 y 17.\n4. **Float importe**: Se usan literales float para valores como `0.02`, `1.25` y `1.21`, que podrían ser importes y deberían usarse `Decimal` según la guía.\n5. **Comparación constante**: Se recomienda usar `is`/`is not` o la condición directa en lugar de comparaciones con constantes.\n\nPara corregir estos problemas, se deben:\n- Añadir docstrings a las funciones.\n- Añadir anotaciones de tipo.\n- Reemplazar `print` por `logging`.\n- Usar `Decimal` para valores que representen importes.\n- Revisar las comparaciones con constantes.\n\nEstos cambios mejorarán la calidad y la legibilidad del código según la guía de estilo de Atlántica Logística.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 12.3,
+ "herramientas": [
+  "leer_fichero",
+  "comprobar_estilo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Revisa la función calc de tarifas/calculo.py según la guía de estilo."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "comprobar_estilo",
+   "argumentos": "{\"codigo\": \"def calc(tipo, km, kg, cliente=None, urgente=False):\\n    # calcula el precio de un envio\\n    if tipo not in PRECIOS_KM:\\n        print(\\\"tipo de vehiculo no valido: \\\" + tipo)\\n        return None\\n    if km <= 0:\\n        print(\\\"km incorrectos\\\")\\n        return None\\n    p = PRECIOS_KM[tipo] * km\\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\\n    if kg > 1000:\\n        p = p + (kg - 1000) * 0.02 * km / 100\\n    # minimo por servicio\\n    if p < 45:\\n        p = 45\\n    p = p + p * RECARGO_COMBUSTIBLE / 100\\n    if urgente == True:\\n        p = p * 1.25\\n    if cliente != None:\\n        d = descuento_cliente(cliente)\\n        p = p - p * d\\n    return round(p, 2)\\n\\n\\ndef calc_iva(precio):\\n    return round(precio * 1.21, 2)\\n\\n\\ndef tabla(tipo, kms):\\n    res = []\\n    for k in kms:\\n        res.append((k, calc(tipo, k, 500)))\\n    return res\"}",
+   "resultado": "[{\"linea\": 1, \"regla\": \"docstring\", \"detalle\": \"calc sin docstring\"}, {\"linea\": 1, \"regla\": \"tipos\", \"detalle\": \"calc: faltan anotaciones de tipo\"}, {\"linea\": 4, \"regla\": \"print\", \"detalle\": \"Usa logging en lugar de print\"}, {\"linea\": 7, \"regla\": \"print\", \"detalle\": \"Usa logging en lugar de print\"}, {\"linea\": 12, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.02: revisa si es un importe (usa Decimal)\"}, {\"linea\": 17, \"regla\": \"comparacion_constante\", \"detalle\": \"Usa «is» / «is not» o la condición directa\"}, {\"linea\": 18, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.25: revisa si es un importe (usa Decimal)\"}, {\"linea\": 19, \"regla\": \"comparacion_constante\", \"detalle\": \"Usa «is» / «is not» o la condición directa\"}, {\"linea\": 25, \"regla\": \"docstring\", \"detalle\": \"calc_iva sin docstring\"}, {\"linea\": 25, \"regla\": \"tipos\", \"detalle\": \"calc_iva: faltan anotaciones de tipo\"}, {\"linea\": 26, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.21: revisa si es un importe (usa Decimal)\"}, {\"linea\": 29, \"regla\": \"docstring\", \"detalle\": \"tabla sin docstring\"}, {\"linea\": 29, \"regla\": \"tipos\", \"detalle\": \"tabla: faltan anotaciones de tipo\"}]"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La función `calc` de `tarifas/calculo.py` presenta varios problemas según la guía de estilo:\n\n1. **Docstring**: Falta un docstring para la función `calc`, `calc_iva` y `tabla`.\n2. **Tipos**: Falta anotación de tipo para las funciones `calc`, `calc_iva` y `tabla`.\n3. **Print**: Se usan `print` en lugar de `logging` en líneas 4, 7, 19 y 17.\n4. **Float importe**: Se usan literales float para valores como `0.02`, `1.25` y `1.21`, que podrían ser importes y deberían usarse `Decimal` según la guía.\n5. **Comparación constante**: Se recomienda usar `is`/`is not` o la condición directa en lugar de comparaciones con constantes.\n\nPara corregir estos problemas, se deben:\n- Añadir docstrings a las funciones.\n- Añadir anotaciones de tipo.\n- Reemplazar `print` por `logging`.\n- Usar `Decimal` para valores que representen importes.\n- Revisar las comparaciones con constantes.\n\nEstos cambios mejorarán la calidad y la legibilidad del código según la guía de estilo de Atlántica Logística."
+  }
+ ]
+}

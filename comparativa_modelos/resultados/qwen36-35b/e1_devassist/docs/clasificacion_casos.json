@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Algoritmo de detección de similitud de código (ej. hashing perceptual o análisis de AST)",
+    "justificacion": "Los datos son el código fuente existente. El coste es bajo al usar herramientas estáticas deterministas. El riesgo es bajo porque la detección de duplicados es objetiva y no requiere inferencia probabilística compleja.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "El resultado es determinista y verificable mediante comparación directa de bloques de código.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje grande (LLM) entrenado para generación de código",
+    "justificacion": "Se requiere generación de texto nuevo basado en patrones aprendidos. El coste es moderado por el uso de inferencia de LLM. El riesgo es medio debido a la posible generación de código funcional pero incorrecto o inseguro.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Los modelos generativos pueden alucinar lógica o APIs inexistentes, requiriendo validación posterior.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador binario (ej. Random Forest o XGBoost)",
+    "justificacion": "Se dispone de histórico etiquetado (MRs que pasaron/fallaron). El coste es bajo tras el entrenamiento. El riesgo es medio porque la predicción depende de la calidad y representatividad del histórico.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Puede haber falsos positivos o negativos si los cambios futuros difieren significativamente del patrón histórico.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de traducción automática basado en transformers",
+    "justificacion": "Tarea de transformación de texto de un idioma a otro. El coste es bajo. El riesgo es bajo ya que la traducción de comentarios no afecta a la lógica de negocio crítica.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "El error en la traducción de comentarios tiene impacto mínimo en la funcionalidad del sistema.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Algoritmo de clustering (ej. K-Means o DBSCAN)",
+    "justificacion": "No hay etiquetas previas de causas de error. Se busca estructura en los datos de logs. El coste es bajo. El riesgo es medio porque la interpretación de los clusters requiere validación humana para asignar causas reales.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Los grupos generados pueden no corresponder con causas raíz reales sin validación experta.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "Agente basado en RAG (Retrieval-Augmented Generation) con herramientas de búsqueda",
+    "justificacion": "Requiere razonamiento, búsqueda en documentos específicos y citación precisa. El coste es moderado por la infraestructura de RAG. El riesgo es bajo si el sistema está bien restringido al corpus de la guía.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "El riesgo se mitiga al limitar las respuestas estrictamente a la guía de estilo citada, reduciendo alucinaciones.",
+    "supervision_humana": false
+  }
+]

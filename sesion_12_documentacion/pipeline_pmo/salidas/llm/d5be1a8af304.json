@@ -1,0 +1,47 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Evalúa por separado estos cuatro criterios (true si cumple, false si falla): cifras fieles al acta, resumen claro y fiel sin invenciones, escalado correcto desde 15, propuestas derivadas de acciones. Los datos del backlog pueden diferir del acta si se advierte. Justifica en una frase en español.\nACTA\nReunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n\nDOCUMENTO\n# Faro 2.0 · 2026-11-23 a 2026-11-27\n\n## 1. Resumen\n\nSprint 22 concluido con 30/34, 4 puntos pendientes por certificado de correo corporativo. [A5]  \nSprint 22 · 30 de 34 puntos (88 %) [A5]  \nPropuestas de trabajo · 4. Riesgos identificados · 3 [§5].\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nÚltimo estado conocido [P §2], pendiente de actualización.\n\n## 3. Avance del sprint\n\n**Sprint 22** · 30 de 34 puntos (88 %) [A5].\n\nBacklog disponible [B, sprint 22] · 3 de 18 puntos en estado Hecho. Corte sin fecha.\n\n### Propuestas para revisar con producto\n\n**Lucía · 2026-11-25** · pide el certificado de correo [A13]  \nComo equipo de proyecto quiero solicitar el certificado para habilitar los avisos.  \nReferencia y estimación provisional [B FARO-142] · 5 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces Sistemas confirma la solicitud.\n- Dado que falta evidencia de que Sistemas confirma la solicitud, cuando se revisa la entrega, entonces se devuelve a Lucía.\n\n**Lucía · 2026-11-26** · habla con diseño del portal de empleados [A13]  \nComo equipo de proyecto quiero pedir apoyo de diseño para cubrir la ausencia.  \nReferencia y estimación provisional [B FARO-148] · 3 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces se registra la disponibilidad del equipo.\n- Dado que falta evidencia de que se registra la disponibilidad del equipo, cuando se revisa la entrega, entonces se devuelve a Lucía.\n\n**Andrés · 2026-11-26** · fusiona las historias duplicadas [A13]  \nComo equipo de proyecto quiero unificar las historias de acceso para evitar duplicados.  \nReferencia y estimación provisional [B FARO-145] · Sin estimar · Preparación técnica · La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces queda una historia con enlaces a las anteriores.\n- Dado que falta evidencia de que queda una historia con enlaces a las anteriores, cuando se revisa la entrega, entonces se devuelve a Andrés.\n\n**Iván · 2026-11-28** · prepara el entorno de pruebas de carga [A13]  \nComo equipo de proyecto quiero preparar el entorno de carga para ensayar el piloto.  \nReferencia y estimación provisional [B FARO-147] · 5 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces el entorno admite el escenario acordado.\n- Dado que falta evidencia de que el entorno admite el escenario acordado, cuando se revisa la entrega, entonces se devuelve a Iván.\n\n## 4. Hitos próximos\n\n| Hito | Fecha | Estado |\n| --- | --- | --- |\n| Congelación de alcance del piloto | 11/12/2026 | En plazo |\n| Piloto con 20 tiendas de Nortia | 15/01/2027 | En riesgo |\n\n[P §4]\n\n## 5. Riesgos y problemas abiertos\n\n| Riesgo | P | I | Exposición | Escalar | Responsable | Plan |\n| --- | --- | --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios [P §5] | 4 | 4 | 16 | Sí | Pendiente | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación [A15] | 5 | 3 | 15 | Sí | Pendiente | Pendiente |\n| Equipo de diseño de una sola persona [P §5] | 2 | 3 | 6 | No | Pendiente | Identificar apoyo en otro equipo |\n\n## 6. Decisiones que se necesitan de dirección\n\nSin solicitud explícita en el acta.\n\n### Revisión pendiente\n\n- Conciliar el corte del backlog con el acta.\n- Confirmar responsable y plan del riesgo.\n- FARO-145 · La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos\n- Revalidar los estados del informe anterior.\n- Confirmar dependencias y estimaciones antes de incorporar propuestas.\n\n### Fuentes y generación\n\n- A · 2026-11-24_seguimiento_faro2.md (número de línea). B · backlog.json (ID o sprint).\n- P · informe_estado_2026-11-20.md.\n- Modelo · granite4:micro. SHA-256 de la solicitud · `3cee73cf416c2bcd612a471bb989f772603667e2a8ffa7f6f4e395ad28db1af2`.\n",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "cifras": {
+          "title": "Cifras",
+          "type": "boolean"
+        },
+        "resumen": {
+          "title": "Resumen",
+          "type": "boolean"
+        },
+        "escalado": {
+          "title": "Escalado",
+          "type": "boolean"
+        },
+        "propuestas": {
+          "title": "Propuestas",
+          "type": "boolean"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cifras",
+        "resumen",
+        "escalado",
+        "propuestas",
+        "motivo"
+      ],
+      "title": "Juicio",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "cifras": true,
+    "resumen": true,
+    "escalado": true,
+    "propuestas": true,
+    "motivo": "Los datos del backlog pueden diferir del acta si se advierte."
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Series temporales / Regresión",
+    "justificacion": "Requiere datos históricos estructurados (facturas) para entrenar un modelo predictivo. El coste de entrenamiento es moderado, pero el riesgo de sobreajuste puede llevar a desviaciones financieras significativas si no se valida correctamente.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Impacto financiero directo basado en predicciones que pueden ser inexactas si los patrones de consumo cambian drásticamente.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Detección de anomalías",
+    "justificacion": "No requiere etiquetas previas de 'anomalía', identificando patrones desviados en los datos de telemetría. Bajo coste de implementación inicial, pero el riesgo de falsos positivos puede generar fatiga de alertas.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Falsos positivos que no afectan la estabilidad del sistema, solo la carga operativa del equipo de guardia.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje grande (LLM)",
+    "justificacion": "Transforma lenguaje natural en código estructurado (Terraform). Alto valor de productividad, pero riesgo medio-alto de generar infraestructura incorrecta o insegura que requiere revisión exhaustiva antes de la aplicación.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Generación de código de infraestructura que, si se aplica sin validación, puede romper entornos o crear vulnerabilidades de seguridad.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Algoritmo de planificación / Programación lineal",
+    "justificacion": "Asignación basada en restricciones definidas (recursos disponibles, requisitos de carga). Coste computacional bajo, riesgo bajo ya que las reglas son deterministas y auditable.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Las decisiones son deterministas y reversibles; el fallo resulta en ineficiencia temporal, no en daño sistémico.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificación de texto",
+    "justificacion": "Clasifica alertas usando datos etiquetados previamente. Bajo coste de inferencia, riesgo bajo ya que la clasificación es informativa y no ejecuta acciones automáticas sobre la infraestructura.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Error de clasificación solo retrasa la respuesta humana, no causa impacto técnico directo.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "Agente autónomo con herramientas",
+    "justificacion": "Coordina múltiples pasos (recoger datos, proponer, validar, estimar) para generar una solicitud de cambio. Riesgo medio-alto porque orquesta acciones que afectan el ciclo de vida de la infraestructura, requiriendo supervisión humana final para la aprobación.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Orquestación de procesos críticos de cambio; un error en la recopilación de datos o validación de política puede llevar a una solicitud de cambio incorrecta que, si se aprueba, impacta la producción.",
+    "supervision_humana": true
+  }
+]

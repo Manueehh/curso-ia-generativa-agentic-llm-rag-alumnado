@@ -1,0 +1,1 @@
+I'll start by exploring the repository to understand the context of the challenge.

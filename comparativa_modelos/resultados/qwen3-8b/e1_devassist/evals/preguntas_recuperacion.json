@@ -1,0 +1,107 @@
+[
+    {
+        "id": 1,
+        "tipo": "literal",
+        "pregunta": "¿Cuál es la versión actual de Python utilizada en la guía de estilo?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "3.12"
+    },
+    {
+        "id": 2,
+        "tipo": "literal",
+        "pregunta": "¿Qué herramienta se utiliza para el formato automático de código en la guía de estilo?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "black"
+    },
+    {
+        "id": 3,
+        "tipo": "literal",
+        "pregunta": "¿Cuál es el nombre del paquete que contiene las excepciones propias de Atlántica Logística?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "atlantica.errores"
+    },
+    {
+        "id": 4,
+        "tipo": "literal",
+        "pregunta": "¿Cuál es el nombre del directorio donde se encuentran las pruebas en la arquitectura de referencia?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "tests/"
+    },
+    {
+        "id": 5,
+        "tipo": "literal",
+        "pregunta": "¿Cuál es el nombre del procedimiento de gestión de cambios?",
+        "fuente": "08_procedimiento_gestion_cambios.md",
+        "respuesta": "Procedimiento de gestión de cambios"
+    },
+    {
+        "id": 6,
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué herramienta se usa para asegurar que el código cumple con las normas de estilo?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "ruff"
+    },
+    {
+        "id": 7,
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué se utiliza para representar los importes en lugar de usar el tipo float?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "decimal.Decimal"
+    },
+    {
+        "id": 8,
+        "tipo": "parafraseada",
+        "pregunta": "¿Cuál es el nombre del módulo que contiene la lógica de cálculo de tarifas?",
+        "fuente": "codigo/tarifas/calculo.py",
+        "respuesta": "calculo"
+    },
+    {
+        "id": 9,
+        "tipo": "parafraseada",
+        "pregunta": "¿Qué se utiliza para registrar información en lugar de usar la función print en producción?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "módulo logging"
+    },
+    {
+        "id": 10,
+        "tipo": "parafraseada",
+        "pregunta": "¿Cuál es el nombre del directorio donde se guardan los registros de decisión de arquitectura?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "docs/adr/"
+    },
+    {
+        "id": 11,
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el código de la guía de estilo de Python?",
+        "fuente": "04_guia_estilo_python.md",
+        "respuesta": "ATL-DES-004"
+    },
+    {
+        "id": 12,
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el código del procedimiento de gestión de cambios?",
+        "fuente": "08_procedimiento_gestion_cambios.md",
+        "respuesta": "ATL-OPS-008"
+    },
+    {
+        "id": 13,
+        "tipo": "codigo",
+        "pregunta": "¿Cuál es el código de la arquitectura de referencia de aplicaciones?",
+        "fuente": "05_arquitectura_referencia.md",
+        "respuesta": "ATL-ARQ-005"
+    },
+    {
+        "id": 14,
+        "tipo": "sin_fuente",
+        "pregunta": "¿Cuál es el límite máximo de líneas de código permitidas en una merge request?",
+        "fuente": null,
+        "respuesta": null
+    },
+    {
+        "id": 15,
+        "tipo": "sin_fuente",
+        "pregunta": "¿Cuál es el nombre del módulo que contiene la lógica de descuentos por cliente?",
+        "fuente": null,
+        "respuesta": null
+    }
+]

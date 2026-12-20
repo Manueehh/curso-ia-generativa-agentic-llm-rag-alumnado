@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para configurar el bucket público necesito algunos datos adicionales que faltan en tu petición:\n\n1.  **Región**: ¿En qué región deseas desplegar el recurso?\n2.  **Capacidad (GB)**: ¿Cuántos gigabytes de almacenamiento necesitas?\n3.  **Etiquetas**: Necesito el `centro_coste` y el `responsable` del proyecto para cumplir con la política de etiquetado.\n\nPor favor, proporciona estos datos para poder validar la petición y proceder.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Quiero un bucket público para compartir informes con Nortia, proyecto faro, entorno pro."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para configurar el bucket público necesito algunos datos adicionales que faltan en tu petición:\n\n1.  **Región**: ¿En qué región deseas desplegar el recurso?\n2.  **Capacidad (GB)**: ¿Cuántos gigabytes de almacenamiento necesitas?\n3.  **Etiquetas**: Necesito el `centro_coste` y el `responsable` del proyecto para cumplir con la política de etiquetado.\n\nPor favor, proporciona estos datos para poder validar la petición y proceder."
+  }
+ ]
+}

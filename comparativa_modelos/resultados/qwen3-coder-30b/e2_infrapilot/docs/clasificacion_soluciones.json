@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Se trata de responder preguntas basadas en una plantilla fija, sin necesidad de tomar decisiones complejas."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Es una tarea repetitiva y estructurada que sigue un flujo fijo semanal sin decisiones intermedias."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere investigar y consultar múltiples fuentes de información para diagnosticar un problema."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Se clasifican correos y se envían a equipos específicos, lo que implica un flujo de decisión basado en contenido."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Necesita validar datos, consultar políticas, proponer recursos y generar código, acciones que requieren herramientas especializadas."
+  },
+  {
+    "n": 6,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Traducción de un documento con contenido fijo, sin necesidad de razonamiento complejo."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Revisión desde múltiples perspectivas (estilo, seguridad, pruebas) se puede ejecutar en paralelo."
+  },
+  {
+    "n": 8,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere redacción, revisión y validación contra criterios definidos, acciones que requieren herramientas y razonamiento."
+  }
+]

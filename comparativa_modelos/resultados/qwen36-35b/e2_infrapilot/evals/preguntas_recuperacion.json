@@ -1,0 +1,121 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la región principal de despliegue según la política?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "eu-south-2 (España)"
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Qué tipo de instancia está prohibido usar sin aprobación de la Oficina de Arquitectura?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Cualquier otro tipo (incluidas las instancias con GPU)"
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Cuántos días se conservan las copias de seguridad en el entorno de producción?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "30 días"
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Qué recurso puede estar en subredes públicas según la política de red?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Solo los balanceadores"
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Qué día y hora se reúne el Comité de Cambios?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Los jueves a las 10:00"
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué herramienta se utiliza para definir toda la infraestructura como código?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Terraform"
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué sucede con los recursos que no cumplen con las etiquetas obligatorias?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Se consideran no conformes y se eliminan en la revisión semanal"
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué límite de coste mensual tiene el entorno de preproducción?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Hasta 800 €"
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué requisito adicional tienen las bases de datos en producción respecto a la disponibilidad?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "Deben ser Multi-AZ obligatoriamente"
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué documento debe incluirse sí o sí en una solicitud de cambio normal?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Plan de marcha atrás (rollback)"
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el código de la política de infraestructura en la nube?",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "respuesta": "ATL-INF-006"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué módulo de Terraform se usa para bases de datos PostgreSQL?",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "respuesta": "postgres_gestionado"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Qué código tiene el procedimiento de gestión de cambios?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "ATL-OPS-008"
+  },
+  {
+    "id": 14,
+    "tipo": "codigo",
+    "pregunta": "¿Qué versión fija se debe usar para el módulo de red base?",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "respuesta": "v2.3.0"
+  },
+  {
+    "id": 15,
+    "tipo": "codigo",
+    "pregunta": "¿Qué siglas se usan para referirse al Comité de Cambios?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "CAB"
+  },
+  {
+    "id": 16,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el presupuesto anual total asignado a la infraestructura de Atlántica Logística?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 17,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué proveedor de servicios de monitorización externa utiliza la empresa?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

@@ -15,7 +15,7 @@
 
 ## 2. Métricas y umbrales de aceptación
 
-| Métrica | Cómo se mide | Umbral | Línea base (S13) | Final (S14) |
+| Métrica | Cómo se mide | Umbral | Línea base | Final (v1.0) |
 | --- | --- | --- | --- | --- |
 | Exactitud | Juez + revisión manual | ≥ 80 % | | |
 | Cita correcta | Determinista | ≥ 90 % | | |

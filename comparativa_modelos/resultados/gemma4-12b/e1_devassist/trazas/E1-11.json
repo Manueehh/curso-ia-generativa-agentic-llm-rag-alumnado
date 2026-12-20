@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para poder revisar tu código, por favor proporciónamelo o indícame la ruta del fichero en el repositorio que deseas que analice.\n\nUna vez que me lo envíes, realizaré las siguientes acciones:\n1. **Comprobaré el estilo** siguiendo la guía de estilo de Atlántica.\n2. **Verificaré la arquitectura** de referencia.\n3. **Propondré pruebas unitarias** si es necesario.\n\nQuedo a la espera del código.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 2.1,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Revisa mi código antes de la merge request."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder revisar tu código, por favor proporciónamelo o indícame la ruta del fichero en el repositorio que deseas que analice.\n\nUna vez que me lo envíes, realizaré las siguientes acciones:\n1. **Comprobaré el estilo** siguiendo la guía de estilo de Atlántica.\n2. **Verificaré la arquitectura** de referencia.\n3. **Propondré pruebas unitarias** si es necesario.\n\nQuedo a la espera del código."
+  }
+ ]
+}

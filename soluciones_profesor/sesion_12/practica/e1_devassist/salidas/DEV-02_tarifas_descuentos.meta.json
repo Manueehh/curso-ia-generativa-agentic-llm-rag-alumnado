@@ -1,0 +1,85 @@
+{
+  "metadatos": {
+    "documento_id": "DEV-02_tarifas_descuentos",
+    "reto": "R1 · DevAssist",
+    "normativa": "datos/atlantica/documentos/04_guia_estilo_python.md (ATL-DES-004 v3.2)",
+    "modelo_redaccion": "granite4:micro",
+    "huella_prompt": "0bf67f965e54",
+    "fecha_generacion": "2026-12-18T10:36:24",
+    "fuentes_entrada": [
+      "datos/atlantica/codigo/tarifas/descuentos.py"
+    ]
+  },
+  "trazabilidad": [
+    {
+      "dato": "Tamaño del fichero",
+      "valor": "15 líneas",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §7",
+      "herramienta": "leer_fichero"
+    },
+    {
+      "dato": "Funciones públicas",
+      "valor": "descuento_cliente",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §3",
+      "herramienta": "ast.parse"
+    },
+    {
+      "dato": "Total de incumplimientos",
+      "valor": "6",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §§1-5",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Resultado de pruebas",
+      "valor": "PASS (2 passed in 0.01s)",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §6",
+      "herramienta": "ejecutar_pruebas"
+    },
+    {
+      "dato": "Incumplimiento L7 (float_importe)",
+      "valor": "Literal float 0.12: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L7 (float_importe)",
+      "valor": "Literal float 0.08: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L7 (float_importe)",
+      "valor": "Literal float 0.04: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L10 (docstring)",
+      "valor": "descuento_cliente sin docstring",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §3 (docstring estilo Google)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L10 (tipos)",
+      "valor": "descuento_cliente: faltan anotaciones de tipo",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §3 (anotaciones obligatorias)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L14 (except_generico)",
+      "valor": "except sin tipo",
+      "fichero": "datos/atlantica/codigo/tarifas/descuentos.py",
+      "seccion": "ATL-DES-004 §5 (sin except genérico)",
+      "herramienta": "comprobar_estilo"
+    }
+  ]
+}

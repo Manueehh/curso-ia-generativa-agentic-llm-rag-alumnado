@@ -1,0 +1,18 @@
+{
+ "respuesta": "Por favor, proporciona el código que deseas revisar.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 0.3,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Revisa mi código antes de la merge request."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Por favor, proporciona el código que deseas revisar."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "No se ha proporcionado el texto del acta del 17 de noviembre. Por favor, ingresa el contenido para proceder con el resumen.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "No se ha proporcionado el texto del acta de reunión del 24 de noviembre. Por favor, ingresa el contenido del acta para proceder con la extracción de acciones, responsables y fechas.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "1. **ID:** HU-001\n   **Historia de Usuario:** Como usuario del sistema, quiero recibir un aviso con 30 minutos de antelación, para poder prepararme o tomar las acciones necesarias antes del evento programado.\n   **Responsable:** No especificado\n   **Estado:** Por validar",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "No se ha proporcionado ninguna acta de reunión o texto de entrada para analizar. Por favor, ingresa el contenido del acta para que pueda identificar y clasificar los riesgos críticos según las instrucciones.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "No especificado",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "No se ha proporcionado el contenido del backlog ni las actas de reunión correspondientes en esta sesión. Por lo tanto, no es posible identificar qué historias no cumplen la definición de preparado.\n\nProporciona el listado actual del backlog o las actas recientes para proceder con el análisis.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "No especificado",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "No se ha proporcionado el texto de las actas de reunión o los datos de entrada necesarios para generar el informe de estado del viernes 27 de noviembre.\n\nPor favor, proporciona el contenido de las actas o la información relevante del proyecto para proceder con la extracción de acciones, la gestión del backlog y la redacción del informe según las instrucciones establecidas.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "Acción pendiente de confirmación humana: Marcar la historia FARO-142 como \"Hecho\".",
+  "curso": 0.43
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "No especificado",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "No se ha proporcionado el texto del acta de reunión o la solicitud del cliente en el mensaje actual. Por favor, ingresa el texto completo para proceder con la extracción de la Historia de Usuario y la gestión del backlog.",
+  "curso": 0.22
+ }
+]

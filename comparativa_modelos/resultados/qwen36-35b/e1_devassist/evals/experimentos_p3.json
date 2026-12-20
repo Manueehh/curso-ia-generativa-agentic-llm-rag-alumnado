@@ -1,0 +1,179 @@
+{
+ "modelo": "Qwen3.6-35B-A3B",
+ "motor": "colibri",
+ "equipo": "RTX 3060 12 GB, 64 GB de RAM",
+ "num_ctx": 16384,
+ "tokens": [
+  {
+   "texto": "Español",
+   "caracteres": 62,
+   "palabras": 10,
+   "tokens": 15
+  },
+  {
+   "texto": "Inglés",
+   "caracteres": 61,
+   "palabras": 9,
+   "tokens": 12
+  },
+  {
+   "texto": "Código",
+   "caracteres": 307,
+   "palabras": 33,
+   "tokens": 115
+  },
+  {
+   "texto": "04_guia_estilo_python.md",
+   "caracteres": 3061,
+   "palabras": 456,
+   "tokens": 860
+  },
+  {
+   "texto": "05_arquitectura_referencia.md",
+   "caracteres": 2325,
+   "palabras": 352,
+   "tokens": 584
+  },
+  {
+   "texto": "08_procedimiento_gestion_cambios.md",
+   "caracteres": 1891,
+   "palabras": 320,
+   "tokens": 499
+  }
+ ],
+ "aguja": [
+  {
+   "tokens_entrada": 3497,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 5.47
+  },
+  {
+   "tokens_entrada": 3497,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 5.29
+  },
+  {
+   "tokens_entrada": 3497,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 5.2
+  },
+  {
+   "tokens_entrada": 12187,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 12.62
+  },
+  {
+   "tokens_entrada": 12187,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 12.59
+  },
+  {
+   "tokens_entrada": 12187,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 12.54
+  }
+ ],
+ "temperatura": [
+  {
+   "temperatura": 0.0,
+   "respuestas": [
+    "Atlántica",
+    "Atlántica",
+    "Atlántica",
+    "Atlántica",
+    "Atlántica"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 0.7,
+   "respuestas": [
+    "Atlántica",
+    "Atlas",
+    "Atlántica",
+    "Atlas",
+    "Atlas"
+   ],
+   "distintas": 2
+  },
+  {
+   "temperatura": 1.2,
+   "respuestas": [
+    "Atlas",
+    "Nexo",
+    "LogiAI",
+    "Atlas",
+    "AtlánticaIA"
+   ],
+   "distintas": 4
+  }
+ ],
+ "velocidad_local": {
+  "tokens_salida": 257,
+  "segundos": 7.8,
+  "tokens_s": 32.9
+ },
+ "servidor_compartido": "sin medir",
+ "memoria": [
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.51,
+   "en_gpu_gb": 2.51
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 8192,
+   "memoria_total_gb": 2.93,
+   "en_gpu_gb": 2.93
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.61,
+   "en_gpu_gb": 3.61
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.88,
+   "en_gpu_gb": 2.88
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.04,
+   "en_gpu_gb": 3.04
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.06,
+   "en_gpu_gb": 3.06
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 3.19,
+   "en_gpu_gb": 3.19
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.89,
+   "en_gpu_gb": 3.89
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 5.11,
+   "en_gpu_gb": 5.11
+  }
+ ]
+}

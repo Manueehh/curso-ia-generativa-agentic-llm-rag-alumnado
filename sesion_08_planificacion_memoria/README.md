@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Martes 15 de diciembre de 2026 | 09:00-15:00 | Remoto | M5 · Agentic AI y herramientas avanzadas (6 h) | H3 · Sistema agéntico |
+| Martes 15 de diciembre de 2026 | 09:00-15:30 | Presencial | M5 · Agentic AI y herramientas avanzadas (6 h) | H3 · Sistema agéntico |
 
 **Objetivo:** Diseñar un agente con plan, memoria mínima y límites operativos claros.
 <!-- cabecera:fin -->
@@ -24,6 +24,7 @@ Al terminar esta sesión sabrás diseñar un agente con un plan, una memoria mí
 | 13:30 | 10 | Pausa | Pausa |
 | 13:40 | 56 | Práctica | Reto 2: guardarraíles y registro de errores |
 | 14:36 | 24 | Teoría | Cierre: lectura de trazas en grupo |
+| 15:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

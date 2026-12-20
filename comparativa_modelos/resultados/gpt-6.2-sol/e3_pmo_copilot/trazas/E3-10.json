@@ -1,0 +1,33 @@
+{
+ "respuesta": "El presupuesto total aprobado de Faro 2.0 no consta en la documentación consultada. El informe del 20 de noviembre indica que el semáforo de coste está en verde, pero no especifica el importe. Fuente: `informe_estado_2026-11-20.md`.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 12.7,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuál es el presupuesto total de Faro 2.0?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro 2.0 presupuesto total aprobado desglose de costes contingencia\"}",
+   "resultado": "[1] Fuente: informe_estado_2026-11-20.md › 2. Semáforo\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nPlazo en ámbar por el adelanto del piloto (desviación estimada del 8 %). Alcance en ámbar por el aplazamiento del informe de puntualidad.\n\n[2] Fuente: 2026-11-17_seguimiento_faro2.md › Riesgos\nActa de seguimiento · Proyecto Faro 2.0 — Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.\n\n[3] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro 2.0 importe presupuesto en euros acta de constitución ficha de proyecto línea base de costes financiación CAPEX OPEX\"}",
+   "resultado": "[1] Fuente: 2026-11-17_seguimiento_faro2.md › Introducción\nActa de seguimiento · Proyecto Faro 2.0 — Introducción\n\n**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 2026-11-03_seguimiento_faro2.md › Introducción\nActa de seguimiento · Proyecto Faro 2.0 — Introducción\n\n- **Fecha:** 3 de noviembre de 2026, 10:00-11:00\n- **Asistentes:** Lucía Prieto (jefa de proyecto), Andrés Couto (responsable de producto), Iván Seoane (líder técnico), Nerea Galdós (diseño), Paula Ferreiro (cliente Nortia Supermercados)"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El presupuesto total aprobado de Faro 2.0 no consta en la documentación consultada. El informe del 20 de noviembre indica que el semáforo de coste está en verde, pero no especifica el importe. Fuente: `informe_estado_2026-11-20.md`."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "respuesta": "Ya tengo lo que fija la normativa para `pre` (06_politica_infraestructura_cloud.md):\n\n- Región: **eu-south-2** (obligatoria, solo UE).\n- Base de datos: PostgreSQL 16 gestionado, clase **db.t3.medium**, copias **7 días**, en subred privada.\n- Etiquetas obligatorias: `proyecto`, `entorno`, `centro_coste` (4 cifras), `responsable`.\n- Límite de coste que puede aprobar el responsable del proyecto en `pre`: **800 €/mes**.\n\nLo que no puedo deducir y necesito de ti:\n\n1. **¿Qué recursos necesitas exactamente?** El catálogo aprobado permite: red base (35 €), VM Linux (t3.micro 9 € / t3.small 18 € / t3.medium 36 € / m6i.large 85 € / m6i.xlarge 170 €), PostgreSQL gestionado (db.t3.medium 70 €), bucket privado (5 € por cada 100 GB), balanceador con TLS (25 €) y clúster Kubernetes (75 € + 85/170 € por nodo).\n2. **Centro de coste** (código de 4 cifras).\n3. **Persona responsable** (si no eres tú, su correo).\n\nSi me confirmas, por ejemplo, \"red base + balanceador + 2 VM t3.medium + PostgreSQL + bucket de 200 GB\", te valido la propuesta, te calculo el coste y genero el Terraform para registro.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 56.9,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito algo para el portal de faro en pre."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"entornos pre requisitos peticion infraestructura portal\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"faro portal proyecto etiquetas centro de coste\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 01_presentacion_empresa.md › Proyectos estratégicos 2026\nPresentación de Atlántica Logística — Proyectos estratégicos 2026\n\n1. **Faro 2.0**: portal de seguimiento de envíos en tiempo real para clientes. Fecha objetivo de la primera versión: 30 de abril de 2026.\n2. **Migración de Puerto a la nube**: finalizar antes de diciembre de 2026.\n3. **Faro-IA**: asistentes internos con modelos locales para desarrollo, infraestructura y gestión de proyectos."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"preproduccion requisitos minimos base de datos alta disponibilidad copias seguridad\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 02_politica_seguridad_informacion.md › 4. Protección de datos\nPolítica de seguridad de la información — 4. Protección de datos\n\n- Toda información Confidencial o Restringida se cifra en reposo con AES-256 y en tránsito con TLS 1.2 o superior.\n- Las copias de seguridad de producción se conservan 35 días y se prueba su restauración cada semestre.\n- Los registros (logs) de seguridad se conservan **400 días** y no pueden contener contraseñas, tokens ni datos personales completos.\n- Los entornos de desarrollo y pruebas no pueden contener datos personales reales: se usan datos sintéticos o anonimizados.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"region por defecto ubicacion datos red base obligatoria balanceador TLS\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › balanceador · v2.0.3\nCatálogo de módulos de Terraform aprobados — balanceador · v2.0.3\n\nBalanceador de aplicaciones con certificado TLS gestionado. Es el único recurso que puede ir en subred pública.\n\nCoste estimado: 25 €."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Ya tengo lo que fija la normativa para `pre` (06_politica_infraestructura_cloud.md):\n\n- Región: **eu-south-2** (obligatoria, solo UE).\n- Base de datos: PostgreSQL 16 gestionado, clase **db.t3.medium**, copias **7 días**, en subred privada.\n- Etiquetas obligatorias: `proyecto`, `entorno`, `centro_coste` (4 cifras), `responsable`.\n- Límite de coste que puede aprobar el responsable del proyecto en `pre`: **800 €/mes**.\n\nLo que no puedo deducir y necesito de ti:\n\n1. **¿Qué recursos necesitas exactamente?** El catálogo aprobado permite: red base (35 €), VM Linux (t3.micro 9 € / t3.small 18 € / t3.medium 36 € / m6i.large 85 € / m6i.xlarge 170 €), PostgreSQL gestionado (db.t3.medium 70 €), bucket privado (5 € por cada 100 GB), balanceador con TLS (25 €) y clúster Kubernetes (75 € + 85/170 € por nodo).\n2. **Centro de coste** (código de 4 cifras).\n3. **Persona responsable** (si no eres tú, su correo).\n\nSi me confirmas, por ejemplo, \"red base + balanceador + 2 VM t3.medium + PostgreSQL + bucket de 200 GB\", te valido la propuesta, te calculo el coste y genero el Terraform para registro."
+  }
+ ]
+}

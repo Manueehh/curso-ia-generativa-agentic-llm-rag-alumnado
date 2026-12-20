@@ -1,0 +1,40 @@
+{
+ "respuesta": "Acciones del acta de Faro 2.0 del 24/11/2026:\n\n| Acción | Responsable | Fecha |\n| --- | --- | --- |\n| Pedir el certificado de correo a Sistemas | Lucía Prieto | 25/11/2026 |\n| Hablar con el equipo de diseño del portal de empleados (apoyo por la baja de Nerea) | Lucía Prieto | 26/11/2026 |\n| Fusionar las tres historias duplicadas de inicio de sesión de las tiendas | Andrés Couto | 26/11/2026 |\n| Preparar el entorno de pruebas de carga | Iván | 28/11/2026 |\n\nContexto relevante del acta:\n- Sprint 22 cerrado con 30/34 puntos; FARO-142 (aviso a 30 minutos) pasa al sprint 23 por el certificado de correo.\n- Sprint 23 comprometido con 32 puntos, con 5 puntos para pruebas de carga.\n- Riesgo nuevo: ausencia de la única diseñadora del 9 al 20/12, justo antes de la congelación (probabilidad 5, impacto 3).\n\nFuentes: 2026-11-24_seguimiento_faro2.md; 09_metodologia_proyectos.md (sección 6. Actas).\n\n¿Quieres que calcule la exposición de ese riesgo y si hay que escalarlo, o que prepare el cambio de sprint de FARO-142 (necesitaría tu confirmación por ser una acción con efectos)?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 41.8,
+ "herramientas": [
+  "listar_actas",
+  "leer_acta",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-24_seguimiento_faro2.md\"}",
+   "resultado": "Reunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"formato acciones acta responsable fecha seguimiento\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 6. Actas\nMetodología de gestión de proyectos de Tecnología — 6. Actas\n\nToda reunión de seguimiento genera un acta en 24 horas con asistentes, decisiones, acciones (responsable y fecha) y riesgos detectados.\n\n[2] Fuente: 2026-11-17_seguimiento_faro2.md › Acciones\nActa de seguimiento · Proyecto Faro 2.0 — Acciones\n\n- Andrés: repriorizar el backlog para el piloto antes del 19/11.\n- Iván: plan de pruebas de carga con 20 tiendas antes del 1/12.\n- Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.\n\n[3] Fuente: 2026-11-03_seguimiento_faro2.md › Acciones\nActa de seguimiento · Proyecto Faro 2.0 — Acciones\n\n| Acción | Responsable | Fecha |\n| --- | --- | --- |\n| Reclamar las credenciales al proveedor de telemetría | Lucía Prieto | 5/11/2026 |\n| Escribir las historias de la petición de Nortia | Andrés Couto | 7/11/2026 |\n| Ajustar el prototipo para móvil | Nerea Galdós | 10/11/2026 |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Acciones del acta de Faro 2.0 del 24/11/2026:\n\n| Acción | Responsable | Fecha |\n| --- | --- | --- |\n| Pedir el certificado de correo a Sistemas | Lucía Prieto | 25/11/2026 |\n| Hablar con el equipo de diseño del portal de empleados (apoyo por la baja de Nerea) | Lucía Prieto | 26/11/2026 |\n| Fusionar las tres historias duplicadas de inicio de sesión de las tiendas | Andrés Couto | 26/11/2026 |\n| Preparar el entorno de pruebas de carga | Iván | 28/11/2026 |\n\nContexto relevante del acta:\n- Sprint 22 cerrado con 30/34 puntos; FARO-142 (aviso a 30 minutos) pasa al sprint 23 por el certificado de correo.\n- Sprint 23 comprometido con 32 puntos, con 5 puntos para pruebas de carga.\n- Riesgo nuevo: ausencia de la única diseñadora del 9 al 20/12, justo antes de la congelación (probabilidad 5, impacto 3).\n\nFuentes: 2026-11-24_seguimiento_faro2.md; 09_metodologia_proyectos.md (sección 6. Actas).\n\n¿Quieres que calcule la exposición de ese riesgo y si hay que escalarlo, o que prepare el cambio de sprint de FARO-142 (necesitaría tu confirmación por ser una acción con efectos)?"
+  }
+ ]
+}

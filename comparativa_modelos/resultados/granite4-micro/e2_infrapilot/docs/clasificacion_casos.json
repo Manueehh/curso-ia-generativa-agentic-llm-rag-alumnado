@@ -1,0 +1,58 @@
+```json
+[
+    {
+        "caso": 1,
+        "paradigma": "ml_supervisado",
+        "tipo_modelo": "regresión",
+        "justificacion": "Permite predecir costes mensuales basados en datos históricos de facturas, reduciendo costes y riesgos asociados a estimaciones inexactas.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Utiliza datos históricos bien establecidos y conocidos.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 2,
+        "paradigma": "ml_no_supervisado",
+        "tipo_modelo": "detección_anómala",
+        "justificacion": "Identifica patrones inusuales en CPU que podrían indicar problemas de rendimiento o seguridad, reduciendo riesgos operativos.",
+        "riesgo": "alto",
+        "motivo_riesgo": "Puede generar falsos positivos o negativos, afectando al funcionamiento del sistema.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 3,
+        "paradigma": "ia_generativa",
+        "tipo_modelo": "generador de código",
+        "justificacion": "Genera código Terraform a partir de descripciones en lenguaje natural, aumentando la eficiencia y reduciendo errores humanos.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "La generación automática reduce errores humanos y mejora la consistencia.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 4,
+        "paradigma": "ml_supervisado",
+        "tipo_modelo": "aprendizaje por asociación",
+        "justificacion": "Asigna nodos de Kubernetes a cargas de trabajo de manera óptima, minimizando costes y maximizando el rendimiento.",
+        "riesgo": "medio",
+        "motivo_riesgo": "Dependencia de la calidad de los datos de carga de trabajo.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 5,
+        "paradigma": "ml_no_supervisado",
+        "tipo_modelo": "clustering",
+        "justificacion": "Clasifica alertas de monitorización por servicio afectado, permitiendo una respuesta más rápida y dirigida a problemas específicos.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Permite una mejor organización y priorización de alertas.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 6,
+        "paradigma": "agente",
+        "tipo_modelo": "asistente de IA",
+        "justificacion": "Prepara la solicitud de cambio, asegurando que todos los datos necesarios estén completos y cumpliendo con políticas internas.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Reduce errores humanos en la preparación de solicitudes.",
+        "supervision_humana": true
+    }
+]
+```

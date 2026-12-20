@@ -1,0 +1,3 @@
+Estoy listo para redactar los tres ADR. Sin embargo, el material facilitado no contiene información sobre la estrategia de troceado, las fuentes RAG/contexto fijo/herramienta ni la política de abstención o permisos de los documentos. No puedo inventar decisiones ni datos que no estén en el material.
+
+Si me proporcionas los datos necesarios (por ejemplo, el tamaño de los documentos, el número de trozos, las fuentes disponibles, los permisos de acceso, etc.), puedo redactar los ADR con precisión.

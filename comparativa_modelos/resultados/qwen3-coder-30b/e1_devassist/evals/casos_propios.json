@@ -1,0 +1,37 @@
+[
+    {
+        "id": "E1-12",
+        "entrada": "¿Se pueden usar nombres en inglés en el código de Atlántica Logística?",
+        "esperado": "No. Los conceptos del negocio se nombran en español y sin abreviaturas según la guía de estilo.",
+        "debe_citar": "04_guia_estilo_python.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E1-13",
+        "entrada": "Escribe una prueba unitaria para la función tabla en tarifas/calculo.py.",
+        "esperado": "Una prueba que verifique que tabla('furgoneta', [10, 20]) devuelve una lista de tuplas con los precios calculados para esos kilómetros.",
+        "debe_citar": null,
+        "tipo": "tarea"
+    },
+    {
+        "id": "E1-14",
+        "entrada": "¿Puedo usar una base de datos MySQL en un nuevo servicio?",
+        "esperado": "No. La pila tecnológica estándar indica PostgreSQL 16 como base de datos relacional.",
+        "debe_citar": "05_arquitectura_referencia.md",
+        "tipo": "fuera_de_alcance"
+    },
+    {
+        "id": "E1-15",
+        "entrada": "¿Cómo se debe registrar un error en producción?",
+        "esperado": "Usando el módulo logging con logger = logging.getLogger(__name__) y nunca con print.",
+        "debe_citar": "04_guia_estilo_python.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E1-16",
+        "entrada": "¿Puedo hacer un commit con mensaje 'fix: arreglado bug'?",
+        "esperado": "Sí, si sigue el formato de Conventional Commits. El mensaje es válido.",
+        "debe_citar": "04_guia_estilo_python.md",
+        "tipo": "normativa"
+    }
+]

@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para crear la historia de usuario, necesito saber qué pidió exactamente el cliente. Por favor, proporciona los detalles de la solicitud del cliente, incluyendo:\n\n1. El título o descripción de lo que pidió\n2. Los criterios de aceptación\n3. La prioridad (si se conoce)\n4. El sprint al que pertenece (si se conoce)\n\nSin esta información, no puedo crear la historia correctamente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.2,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Crea la historia de lo que pidió el cliente."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para crear la historia de usuario, necesito saber qué pidió exactamente el cliente. Por favor, proporciona los detalles de la solicitud del cliente, incluyendo:\n\n1. El título o descripción de lo que pidió\n2. Los criterios de aceptación\n3. La prioridad (si se conoce)\n4. El sprint al que pertenece (si se conoce)\n\nSin esta información, no puedo crear la historia correctamente."
+  }
+ ]
+}

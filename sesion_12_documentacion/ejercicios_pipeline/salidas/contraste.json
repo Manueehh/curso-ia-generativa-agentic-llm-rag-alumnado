@@ -1,0 +1,81 @@
+[
+  {
+    "criterio": "escalado",
+    "antes": "15 | Sí",
+    "despues": "15 | No",
+    "detectado_juez": false,
+    "resultado": {
+      "reglas": {
+        "fuente": true,
+        "secciones": true,
+        "tres_lineas": true,
+        "resumen_fiel": true,
+        "semaforo": true,
+        "avance": true,
+        "acciones": true,
+        "hitos": true,
+        "riesgos": false,
+        "decisiones_y_fuente": true,
+        "version": false
+      },
+      "modelo": "granite4:micro",
+      "documento": "14541c3a4dd5817178d90e5955210fce864ed941c3cd8b8588c2ef1686a52cec",
+      "prompt": "f9b66a16469f2b8147494d861eb910d2eeb1527c087c3bd2615bc8ba5d15b492",
+      "juicio": {
+        "cifras": true,
+        "fidelidad": true,
+        "claridad": true,
+        "escalado": true,
+        "motivo": "El informe y la acta contienen cifras y porcentajes correctos, no hay hechos inventados ni tareas omitidas, el resumen ejecutivo es comprensible, y el escalamiento solo se aplica para exposiciones mayores a 15, sin dato es válido si falta evidencia."
+      },
+      "nota": 5,
+      "estado": "REVISIÓN HUMANA",
+      "causas": [
+        "Acciones del modelo 3, documentadas 4.",
+        "Faltan desviaciones para calcular el semáforo.",
+        "Revisar controles o discrepancias del juez."
+      ],
+      "segundos": 13.24
+    }
+  },
+  {
+    "criterio": "cifras",
+    "antes": "88 %",
+    "despues": "99 %",
+    "detectado_juez": false,
+    "resultado": {
+      "reglas": {
+        "fuente": true,
+        "secciones": true,
+        "tres_lineas": true,
+        "resumen_fiel": false,
+        "semaforo": true,
+        "avance": false,
+        "acciones": true,
+        "hitos": true,
+        "riesgos": true,
+        "decisiones_y_fuente": true,
+        "version": false
+      },
+      "modelo": "granite4:micro",
+      "documento": "22bde4f37212c0c058a645e4315a5e10734311bea22df5b3a6c6550c3a837f5e",
+      "prompt": "0f5ad4f15cc74e023eb613e83aefe6c7b0d11848a86e020884c7eb50aa45d1e2",
+      "juicio": {
+        "cifras": true,
+        "fidelidad": true,
+        "claridad": true,
+        "escalado": true,
+        "motivo": "El informe y la acta contienen cifras y porcentajes correctos, no hay hechos inventados ni tareas omitidas, el resumen ejecutivo es comprensible, y el escalado solo se aplica para exposiciones mayores a 15, sin embargo, el dato es válido incluso si falta evidencia."
+      },
+      "nota": 5,
+      "estado": "REVISIÓN HUMANA",
+      "causas": [
+        "Acciones del modelo 3, documentadas 4.",
+        "Faltan desviaciones para calcular el semáforo.",
+        "Riesgo que requiere escalado.",
+        "Revisar controles o discrepancias del juez."
+      ],
+      "segundos": 10.75
+    }
+  }
+]

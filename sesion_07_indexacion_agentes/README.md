@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Lunes 14 de diciembre de 2026 | 09:00-15:00 | Presencial | M4 · RAG (Retrieval-Augmented Generation) (2 h) + M5 · Agentic AI y herramientas avanzadas (4 h) | H2 · Sistema RAG |
+| Lunes 14 de diciembre de 2026 | No hay clase | Sin clase | M4 · RAG (Retrieval-Augmented Generation) (2 h) + M5 · Agentic AI y herramientas avanzadas (4 h) | H2 · Sistema RAG |
 
 **Objetivo:** Construir un índice básico, evaluar su recuperación y diferenciar chatbot, workflow y agente.
 <!-- cabecera:fin -->
@@ -14,6 +14,8 @@ Es la sesión presencial de mitad de curso: termina con la **revisión intermedi
 
 <!-- agenda:inicio -->
 ### Agenda de la sesión
+
+> **El lunes 14/12 no hay clase: sus 6 horas se recuperan con media hora más al final de las sesiones 2 a 6 y 8 a 14.** La agenda es la prevista para este contenido.
 
 | Hora | Min | Tipo | Módulo | Bloque |
 | --- | --- | --- | --- | --- |

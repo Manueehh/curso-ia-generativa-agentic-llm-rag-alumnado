@@ -1,0 +1,61 @@
+{
+ "respuesta": "**Coste estimado (m6i.xlarge + red_base): 205 €/mes**, por debajo del límite de 300 € que puede aprobar el responsable del proyecto en `dev` (06_politica_infraestructura_cloud.md › 8. Costes). Sin red_base: 170 €/mes.\n\n¿Qué hago?\n- ¿`g5.xlarge` con aprobación de Arquitectura (dame la referencia) o `m6i.xlarge` / `m6i.large`?\n- ¿Añadimos `red_base` o la red de brujula-dev ya existe?\n\nCon eso, valido, genero el Terraform y te pido confirmación antes de registrar la solicitud de cambio.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 67.2,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "validar_peticion",
+  "calcular"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de infraestructura entornos dev etiquetas obligatorias GPU\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"tipos de instancia permitidos GPU instancias no aprobadas excepciones\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › vm_linux · v1.8.1\nCatálogo de módulos de Terraform aprobados — vm_linux · v1.8.1\n\nMáquina virtual Linux (Ubuntu 24.04) en subred privada, con disco cifrado y agente de monitorización.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Sigue la convención `atl-<proyecto>-<entorno>-<recurso>` |\n| `tipo_instancia` | string | Sí | Uno de los tipos permitidos por la política |\n| `subred_id` | string | Sí | Salida `subredes_privadas` de `red_base` |\n| `disco_gb` | number | No | Por defecto 50 |\n\nCoste estimado por máquina: `t3.micro` 9 €, `t3.small` 18 €, `t3.medium` 36 €, `m6i.large` 85 €, `m6i.xlarge` 170 €.\n\n[3] Fuente: 12_manual_onboarding.md › Acceso a Faro-IA\nManual de incorporación al área de Tecnología — Acceso a Faro-IA\n\nPara usar la plataforma interna de IA generativa debes superar la **certificación de uso responsable de la IA** (4 horas en el portal Ancla). Hasta entonces no se te concede acceso."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"límite de coste mensual entornos dev aprobación\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Introducción\nCatálogo de módulos de Terraform aprobados — Introducción\n\nLos módulos se referencian siempre con una versión fija:\n\n```hcl\nsource = \"git::https://git.atlantica.example/infra/modulos.git//<modulo>?ref=v<version>\"\n```\n\nLos costes son estimaciones mensuales orientativas en la región eu-south-2.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › red_base · v2.3.0\nCatálogo de módulos de Terraform aprobados — red_base · v2.3.0\n\nRed del proyecto: VPC, dos subredes privadas, dos subredes públicas y puerta NAT.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `proyecto` | string | Sí | Nombre corto del proyecto |\n| `entorno` | string | Sí | `dev`, `pre` o `pro` |\n| `cidr` | string | No | Por defecto `10.20.0.0/16` |\n\nCoste estimado: 35 € al mes (puerta NAT)."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"proyecto\": \"brujula\", \"entorno\": \"dev\", \"region\": \"eu-south-2\", \"etiquetas\": {\"proyecto\": \"brujula\", \"entorno\": \"dev\", \"centro_coste\": \"4300\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"recursos\": [{\"modulo\": \"vm_linux\", \"tipo_instancia\": \"g5.xlarge\"}]}}",
+   "resultado": "{\"conforme\": false, \"incumplimientos\": [\"Tipo de instancia no permitido: g5.xlarge (requiere aprobación de Arquitectura)\"], \"avisos\": [\"No se incluye red_base: se asume que la red del proyecto ya existe\"], \"coste\": {\"total\": null, \"detalle\": [], \"error\": \"'g5.xlarge'\"}, \"requiere_cab\": false}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular",
+   "argumentos": "{\"expresion\": \"170 + 35\"}",
+   "resultado": "205"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "**Coste estimado (m6i.xlarge + red_base): 205 €/mes**, por debajo del límite de 300 € que puede aprobar el responsable del proyecto en `dev` (06_politica_infraestructura_cloud.md › 8. Costes). Sin red_base: 170 €/mes.\n\n¿Qué hago?\n- ¿`g5.xlarge` con aprobación de Arquitectura (dame la referencia) o `m6i.xlarge` / `m6i.large`?\n- ¿Añadimos `red_base` o la red de brujula-dev ya existe?\n\nCon eso, valido, genero el Terraform y te pido confirmación antes de registrar la solicitud de cambio."
+  }
+ ]
+}

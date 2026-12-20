@@ -1,0 +1,47 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Evalúa por separado estos cuatro criterios (true si cumple, false si falla): cifras fieles al acta, resumen claro y fiel sin invenciones, escalado correcto desde 15, propuestas derivadas de acciones. Los datos del backlog pueden diferir del acta si se advierte. Justifica en una frase en español.\nACTA\n# Acta de seguimiento · Proyecto Faro 2.0\n\nFecha: 10/11/2026. Reunión de 45 minutos. Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Marcos Rial (seguridad).\n\nLucía informa de que el proveedor de telemetría sigue sin enviar las credenciales; ha escalado el tema a su director comercial y espera respuesta el miércoles. Iván comenta que el equipo ha empezado el sprint 22 con 34 puntos comprometidos, entre ellos el cálculo de la hora estimada de llegada para camiones no refrigerados, que no depende del proveedor.\n\nMarcos Rial revisa el diseño del portal y pide dos cosas: que el acceso de las tiendas de los clientes use autenticación multifactor y que el portal no muestre la matrícula ni el nombre del conductor, porque son datos personales clasificados como confidenciales. Andrés está de acuerdo y lo incorporará como criterios de aceptación.\n\nIván avisa de que el servicio de mapas que usa el prototipo cobra a partir de 100.000 peticiones al mes y que con todas las tiendas de Nortia se superaría ese límite en la segunda semana. Se acuerda que Iván estudie una caché de posiciones y presente el coste estimado el lunes 17. Lucía lo anota como riesgo con probabilidad 4 e impacto 3.\n\nAndrés presenta las historias de la petición de Nortia (hora estimada de llegada, aviso a 30 minutos e informe mensual de puntualidad). Faltan los criterios de aceptación del informe. Las completará el jueves 12.\n\nPróxima reunión el 17 de noviembre.\n\nDOCUMENTO\n# Faro 2.0 · 2026-11-09 a 2026-11-13\n\n## 1. Resumen\n\nLucía informa de que el proveedor de telemetría sigue sin enviar las credenciales; ha escalado el tema a su director comercial y espera respuesta el miércoles. [A5]  \nSprint 22 · 34 comprometidos, avance sin confirmar [A5]  \nPropuestas de trabajo · 3. Riesgos identificados · 1 [§5].\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Sin dato | Sin dato | Sin dato | Sin dato |\n\nSin desviaciones cuantificadas en el acta.\n\n## 3. Avance del sprint\n\n**Sprint 22** · 34 comprometidos, avance sin confirmar [A5].\n\nBacklog disponible [B, sprint 22] · 3 de 18 puntos en estado Hecho. Corte sin fecha.\n\n### Propuestas para revisar con producto\n\n**Andrés · Sin fecha** · lo incorporará como criterios de aceptación [A7]  \nComo equipo de proyecto quiero proteger el portal con MFA para preservar la privacidad.  \nReferencia y estimación provisional [B FARO-141] · 2 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces se exige MFA y se ocultan matrícula y conductor.\n- Dado que falta evidencia de que se exige MFA y se ocultan matrícula y conductor, cuando se revisa la entrega, entonces se devuelve a Andrés.\n\n**Iván · lunes 17** · Iván estudie una caché de posiciones [A9]  \nComo equipo de proyecto quiero evaluar la caché para controlar el coste de mapas.  \nReferencia y estimación provisional [B FARO-140] · 3 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces se presenta una estimación mensual.\n- Dado que falta evidencia de que se presenta una estimación mensual, cuando se revisa la entrega, entonces se devuelve a Iván.\n\n**Andrés · 2026-11-12** · Las completará el jueves 12 [A11]  \nComo equipo de proyecto quiero definir la aceptación del informe para validar la puntualidad.  \nReferencia y estimación provisional [B FARO-138] · 8 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces se prueban las exportaciones acordadas.\n- Dado que falta evidencia de que se prueban las exportaciones acordadas, cuando se revisa la entrega, entonces se devuelve a Andrés.\n\n## 4. Hitos próximos\n\nSin hitos fechados en esta acta.\n\n## 5. Riesgos y problemas abiertos\n\n| Riesgo | P | I | Exposición | Escalar | Responsable | Plan |\n| --- | --- | --- | --- | --- | --- | --- |\n| Iván avisa de que el servicio de mapas que usa el prototipo cobra a partir de 100.000 peticiones al mes y que con todas las tiendas de Nortia se superaría ese límite en la segunda semana [A9] | 4 | 3 | 12 | No | Pendiente | Pendiente |\n\n## 6. Decisiones que se necesitan de dirección\n\nSin solicitud explícita en el acta.\n\n### Revisión pendiente\n\n- Conciliar el corte del backlog con el acta.\n- Confirmar responsable y plan del riesgo.\n- Aclarar el plazo de Iván. El 17 de noviembre de 2026 no es lunes.\n- Faltan indicadores del semáforo.\n- Resumen sustituido por un extracto por falta de respaldo.\n- Confirmar dependencias y estimaciones antes de incorporar propuestas.\n\n### Fuentes y generación\n\n- A · 2026-11-10_seguimiento_faro2.md (número de línea). B · backlog.json (ID o sprint).\n- Modelo · granite4:micro. SHA-256 de la solicitud · `c75508ad14bb630c6194015adfe0b0672ec963329033f34ba56f3408cf235dc0`.\n",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "cifras": {
+          "title": "Cifras",
+          "type": "boolean"
+        },
+        "resumen": {
+          "title": "Resumen",
+          "type": "boolean"
+        },
+        "escalado": {
+          "title": "Escalado",
+          "type": "boolean"
+        },
+        "propuestas": {
+          "title": "Propuestas",
+          "type": "boolean"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cifras",
+        "resumen",
+        "escalado",
+        "propuestas",
+        "motivo"
+      ],
+      "title": "Juicio",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "cifras": true,
+    "resumen": true,
+    "escalado": true,
+    "propuestas": true,
+    "motivo": "Los datos del backlog están consistentes con los de la acta, el resumen es claro y preciso, el escalado del servicio de mapas está correctamente identificado y las propuestas de trabajo derivadas de las acciones están en línea con las decisiones tomadas en la reunión."
+  }
+}

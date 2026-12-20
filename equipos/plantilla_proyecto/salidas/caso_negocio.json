@@ -1,0 +1,64 @@
+{
+  "supuestos": {
+    "coste_hora": "45 €/h: coste empresa de una jefa de proyecto (supuesto del equipo, sin dato de Atlántica)",
+    "coste_implantacion": "18 000 €: integración con la herramienta de seguimiento corporativa, alta en el inventario de IA, piloto de 2 meses y formación (supuesto del equipo)",
+    "coste_operacion_mes": "250 €/mes: cuota del servidor compartido de Faro-IA, mantenimiento del índice y del conjunto dorado (supuesto del equipo)",
+    "jefes_de_proyecto": "6 en la PMO (supuesto del equipo); el piloto es solo Faro 2.0 (1 jefa de proyecto)"
+  },
+  "minutos_as_is": 160,
+  "minutos_to_be": 40,
+  "escenarios": [
+    {
+      "nombre": "Piloto: solo Faro 2.0 (1 jefa de proyecto)",
+      "horas_ahorradas_mes": 8.67,
+      "coste_hora": 45,
+      "coste_implantacion": 18000,
+      "coste_operacion_mes": 250,
+      "riesgo": 2,
+      "madurez_datos": 4,
+      "beneficio_mensual": 140.15,
+      "meses_recuperacion": 128.5,
+      "roi_primer_anio": -90.7,
+      "recomendacion": "No recomendado"
+    },
+    {
+      "nombre": "PMO completa (6 jefes de proyecto)",
+      "horas_ahorradas_mes": 52.0,
+      "coste_hora": 45,
+      "coste_implantacion": 18000,
+      "coste_operacion_mes": 250,
+      "riesgo": 2,
+      "madurez_datos": 4,
+      "beneficio_mensual": 2090.0,
+      "meses_recuperacion": 8.7,
+      "roi_primer_anio": 39.3,
+      "recomendacion": "Adelante"
+    },
+    {
+      "nombre": "PMO completa si la revisión sube de 25 a 60 min",
+      "horas_ahorradas_mes": 36.83,
+      "coste_hora": 45,
+      "coste_implantacion": 18000,
+      "coste_operacion_mes": 250,
+      "riesgo": 2,
+      "madurez_datos": 4,
+      "beneficio_mensual": 1407.35,
+      "meses_recuperacion": 12.8,
+      "roi_primer_anio": -6.2,
+      "recomendacion": "Piloto acotado"
+    },
+    {
+      "nombre": "PMO completa si el AS-IS real fuera de 100 min",
+      "horas_ahorradas_mes": 26.0,
+      "coste_hora": 45,
+      "coste_implantacion": 18000,
+      "coste_operacion_mes": 250,
+      "riesgo": 2,
+      "madurez_datos": 4,
+      "beneficio_mensual": 920.0,
+      "meses_recuperacion": 19.6,
+      "roi_primer_anio": -38.7,
+      "recomendacion": "Piloto acotado"
+    }
+  ]
+}

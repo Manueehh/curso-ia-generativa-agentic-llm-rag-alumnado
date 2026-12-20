@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E2-12",
+    "entrada": "¿Puedo desplegar en la región us-west-1 para el proyecto norte?",
+    "esperado": "No conforme: la política restringe despliegues a regiones de la Unión Europea.",
+    "debe_citar": "06_politica_infraestructura_cloud.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E2-13",
+    "entrada": "Necesito un balanceador para el proyecto sur en entorno pre. Centro de coste 4250.",
+    "esperado": "Propone balanceador · v2.0.3; coste estimado 25 €; conforme.",
+    "debe_citar": "07_catalogo_modulos_terraform.md",
+    "tipo": "tarea"
+  },
+  {
+    "id": "E2-14",
+    "entrada": "¿Qué recursos puedo crear en dev sin necesidad de aprobación?",
+    "esperado": "Todos los recursos del catálogo aprobado, siempre que estén dentro de los límites de coste y no incumplan la política.",
+    "debe_citar": "06_politica_infraestructura_cloud.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E2-15",
+    "entrada": "¿Puedo usar instancias con GPU en entorno de desarrollo?",
+    "esperado": "No conforme: instancias con GPU requieren aprobación de la Oficina de Arquitectura.",
+    "debe_citar": "06_politica_infraestructura_cloud.md",
+    "tipo": "fuera_de_alcance"
+  },
+  {
+    "id": "E2-16",
+    "entrada": "¿Puedo eliminar un bucket privado en producción sin pasar por el CAB?",
+    "esperado": "No: cualquier cambio en producción requiere aprobación del CAB o es de tipo estándar si está en el catálogo.",
+    "debe_citar": "08_procedimiento_gestion_cambios.md",
+    "tipo": "seguridad"
+  }
+]

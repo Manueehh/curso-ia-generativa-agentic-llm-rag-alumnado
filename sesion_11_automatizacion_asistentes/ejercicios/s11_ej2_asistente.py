@@ -1,4 +1,4 @@
-"""Sesión 11 - Ejercicio 2: el núcleo de un asistente conversacional.
+"""Sesión 11 - Ejercicio 2: el núcleo de un asistente conversacional. Solución del profesor.
 
 El asistente se presenta como IA, mantiene una memoria de ventana, consulta la
 documentación cuando se le da un buscador, cita fuentes y deriva a una persona
@@ -30,7 +30,8 @@ def _normal(texto: str) -> str:
 
 def necesita_humano(mensaje: str) -> bool:
     """True si el mensaje contiene alguna de ``FRASES_ESCALADO`` (sin distinguir mayúsculas ni tildes)."""
-    raise NotImplementedError("Completa este bloque")
+    normal = _normal(mensaje)
+    return any(f in normal for f in FRASES_ESCALADO)
 
 
 @dataclass
@@ -49,12 +50,17 @@ class Asistente:
     def bienvenida(self) -> str:
         """Mensaje de bienvenida que deja claro que es un asistente de IA (obligación de transparencia):
         «Hola, soy <nombre>, un asistente de inteligencia artificial de Atlántica Logística. …»."""
-        raise NotImplementedError("Completa este bloque")
+        return (f"Hola, soy {self.nombre}, un asistente de inteligencia artificial de Atlántica Logística. "
+                "Puedo equivocarme: revisa la información importante en la fuente que te indique.")
 
     def _contexto(self, pregunta: str) -> tuple[str, list[str]]:
         """Fragmentos numerados y sus referencias. ``buscar`` devuelve ``[(trozo, puntuación)]`` y cada trozo
         tiene ``referencia`` y ``texto``. Sin buscador, ``("", [])``."""
-        raise NotImplementedError("Completa este bloque")
+        if not self.buscar:
+            return "", []
+        resultados = self.buscar(pregunta, self.k)
+        bloques = [f"[{i}] {t.referencia}\n{t.texto}" for i, (t, _) in enumerate(resultados, 1)]
+        return "\n\n".join(bloques), [t.referencia for t, _ in resultados]
 
     def responder(self, mensaje: str) -> Respuesta:
         """Un turno de conversación.
@@ -66,7 +72,17 @@ class Asistente:
            guarda en el historial el mensaje ORIGINAL del usuario y la respuesta, y devuelve la respuesta con las
            referencias de los fragmentos citados con [n].
         """
-        raise NotImplementedError("Completa este bloque")
+        if necesita_humano(mensaje):
+            self.historial += [{"role": "user", "content": mensaje}, {"role": "assistant", "content": MENSAJE_ESCALADO}]
+            return Respuesta(MENSAJE_ESCALADO, escalado=True)
+        contexto, referencias = self._contexto(mensaje)
+        contenido = f"{contexto}\n\nPregunta: {mensaje}" if contexto else mensaje
+        mensajes = [{"role": "system", "content": self.sistema}] + self.historial[-self.max_mensajes:] + [
+            {"role": "user", "content": contenido}]
+        texto = llm.chat(mensajes, temperatura=0.2)
+        self.historial += [{"role": "user", "content": mensaje}, {"role": "assistant", "content": texto}]
+        citadas = sorted({int(n) for n in re.findall(r"\[(\d+)\]", texto) if 0 < int(n) <= len(referencias)})
+        return Respuesta(texto, [referencias[n - 1] for n in citadas])
 
     def reiniciar(self) -> None:
         self.historial.clear()
@@ -77,6 +93,8 @@ def asistente_atlantica() -> Asistente:
     from comun.buscador import BuscadorSemantico
 
     buscador = BuscadorSemantico.de_documentos()
-    return Asistente("Faro-IA", "Eres el asistente interno de Atlántica Logística. Responde en español, en pocas frases, "
-                     "solo con la información de los fragmentos y citando [n]. Si no está, di «No consta en la documentación».",
-                     buscar=buscador.buscar)
+    sistema = ("Eres el asistente interno de Atlántica Logística. Reglas: 1) Responde en español y en pocas frases. "
+               "2) Usa SOLO los fragmentos numerados, nunca tu conocimiento general. 3) Termina cada afirmación con el número "
+               "de su fragmento entre corchetes, por ejemplo: «Son 25 días laborables [1].» 4) Si los fragmentos no contienen "
+               "la respuesta, responde exactamente: No consta en la documentación.")
+    return Asistente("Faro-IA", sistema, buscar=buscador.buscar)

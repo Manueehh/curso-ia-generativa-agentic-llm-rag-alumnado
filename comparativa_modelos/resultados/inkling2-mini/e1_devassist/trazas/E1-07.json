@@ -1,0 +1,26 @@
+{
+ "respuesta": "Una aprobación de otra persona del equipo, además de que el pipeline esté en verde. Así lo indica la guía de estilo (04_guia_estilo_python.md, sección 7).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 27.4,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuántas aprobaciones necesita una merge request?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"aprobaciones merge request\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 11_politica_vacaciones_teletrabajo.md › 4. Permisos retribuidos\nPolítica de vacaciones, permisos y teletrabajo — 4. Permisos retribuidos\n\nSe aplican los permisos del convenio colectivo y del Estatuto de los Trabajadores. Las solicitudes se registran en Ancla con la documentación justificativa."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Una aprobación de otra persona del equipo, además de que el pipeline esté en verde. Así lo indica la guía de estilo (04_guia_estilo_python.md, sección 7)."
+  }
+ ]
+}

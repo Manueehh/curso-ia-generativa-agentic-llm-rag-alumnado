@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Detección de duplicados por similitud de código (p. ej., hashing/comparación de bloques)",
+    "justificacion": "No requiere datos etiquetados ni entrenamiento; usa reglas y comparación estructural. Coste bajo y predecible. Riesgo bajo: puede producir falsos positivos/negativos por variaciones de formato, pero no inventa contenido.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Falsos positivos/negativos por cambios de estilo o refactorización; no genera contenido nuevo.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo generativo de código",
+    "justificacion": "Genera pruebas a partir de una función; requiere contexto de la función y produce artefactos nuevos. Coste moderado; riesgo medio por pruebas incorrectas o incompletas que podrían dar falsa confianza.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Pruebas generadas pueden ser incorrectas o insuficientes; deben validarse antes de confiar en ellas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador binario/multiclase sobre histórico de merge requests",
+    "justificacion": "Requiere histórico etiquetado (MR que rompen o no el pipeline). Coste de datos y entrenamiento moderado; riesgo medio-alto por dependencia de calidad del histórico y deriva.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Predicción probabilística; puede fallar con cambios de pipeline o datos sesgados.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de traducción/generación de texto",
+    "justificacion": "Traduce texto existente; requiere datos de entrada y produce texto nuevo. Coste bajo-moderado; riesgo bajo-medio por errores de traducción o pérdida de matices.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Errores de traducción o pérdida de contexto; no afecta a lógica de negocio directamente.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering de errores por causa",
+    "justificacion": "Agrupa errores sin etiquetas previas; requiere datos de logs y produce agrupaciones. Coste moderado; riesgo medio por agrupaciones ambiguas o mal interpretadas.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Agrupaciones pueden no reflejar causas reales; interpretación humana necesaria.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "Asistente conversacional con acceso a documentación",
+    "justificacion": "Responde dudas citando la guía; requiere acceso a fuentes y razonamiento. Coste moderado; riesgo medio por respuestas incorrectas o citas imprecisas.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Respuestas pueden citar mal o inventar; requiere verificación contra la fuente.",
+    "supervision_humana": true
+  }
+]

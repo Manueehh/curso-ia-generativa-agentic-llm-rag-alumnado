@@ -1,0 +1,67 @@
+{
+  "metadatos": {
+    "documento_id": "INF-02_faro_pro",
+    "reto": "R2 · InfraPilot",
+    "normativa": "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md (ATL-OPS-008 v3.3) y ATL-INF-006 v5.0",
+    "modelo_redaccion": "granite4:micro",
+    "huella_prompt": "dff3f3d1b2a6",
+    "fecha_generacion": "2026-12-18T10:46:04",
+    "fuentes_entrada": [
+      "datos/atlantica/infra/peticiones.jsonl#INF-02",
+      "datos/atlantica/documentos/06_politica_infraestructura_cloud.md",
+      "datos/atlantica/documentos/07_catalogo_modulos_terraform.md",
+      "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md"
+    ]
+  },
+  "trazabilidad": [
+    {
+      "dato": "Petición y solicitante",
+      "valor": "INF-02 · lucia.prieto@atlantica.example",
+      "fichero": "datos/atlantica/infra/peticiones.jsonl#INF-02",
+      "seccion": "Entrada original",
+      "herramienta": "extraer_y_normalizar_peticion"
+    },
+    {
+      "dato": "Entorno y región",
+      "valor": "pro · eu-south-2",
+      "fichero": "datos/atlantica/infra/peticiones.jsonl#INF-02",
+      "seccion": "ATL-INF-006 §§2-3",
+      "herramienta": "extraer_y_normalizar_peticion"
+    },
+    {
+      "dato": "Etiquetas obligatorias",
+      "valor": "{\"proyecto\": \"faro\", \"entorno\": \"pro\", \"responsable\": \"lucia.prieto@atlantica.example\"}",
+      "fichero": "datos/atlantica/infra/peticiones.jsonl#INF-02",
+      "seccion": "ATL-INF-006 §4",
+      "herramienta": "extraer_y_normalizar_peticion"
+    },
+    {
+      "dato": "Coste mensual estimado",
+      "valor": "40 EUR/mes",
+      "fichero": "datos/atlantica/documentos/07_catalogo_modulos_terraform.md",
+      "seccion": "ATL-INF-006 §8",
+      "herramienta": "estimar_coste"
+    },
+    {
+      "dato": "Cumplimiento ATL-INF-006",
+      "valor": "No conforme",
+      "fichero": "datos/atlantica/documentos/06_politica_infraestructura_cloud.md",
+      "seccion": "ATL-INF-006 §§2-8",
+      "herramienta": "validar_peticion"
+    },
+    {
+      "dato": "Terraform HCL",
+      "valor": "Bloqueado por incumplimiento",
+      "fichero": "datos/atlantica/documentos/07_catalogo_modulos_terraform.md",
+      "seccion": "ATL-OPS-008 §5",
+      "herramienta": "generar_terraform"
+    },
+    {
+      "dato": "Ventana propuesta",
+      "valor": "Bloqueada hasta subsanar los incumplimientos de política; no procede asignar ventana ni elevar al CAB.",
+      "fichero": "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md",
+      "seccion": "ATL-OPS-008 §§2-3",
+      "herramienta": "calcular_ventana_cambio"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "Q1",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la duración de los sprints según la metodología de gestión de proyectos de Tecnología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Sprints de 2 semanas."
+  },
+  {
+    "id": "Q2",
+    "tipo": "literal",
+    "pregunta": "¿Qué es la definición de hecho (DoD) según la metodología de gestión de proyectos de Tecnología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint."
+  },
+  {
+    "id": "Q3",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el formato del título de una historia de usuario según la metodología de gestión de proyectos de Tecnología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "«Como <rol> quiero <objetivo> para <beneficio>»."
+  },
+  {
+    "id": "Q4",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el criterio de desviación para el semáforo de plazo según el informe de estado semanal?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Desviación igual o inferior al 5 %."
+  },
+  {
+    "id": "Q5",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el identificador de la historia de usuario que permite a las tiendas conocer la hora estimada de llegada de los camiones?",
+    "fuente": "backlog.json",
+    "respuesta": "FARO-133"
+  },
+  {
+    "id": "Q6",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se requiere para que una historia de usuario esté lista para un sprint según la metodología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Que tenga título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas."
+  },
+  {
+    "id": "Q7",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se entiende por «definición de hecho» en el contexto de gestión de proyectos?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Que una historia esté completada cuando el código esté revisado e integrado, las pruebas automáticas pasen, la documentación esté actualizada y el responsable de producto la haya aceptado."
+  },
+  {
+    "id": "Q8",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se requiere para que una historia de usuario sea aceptada en un sprint?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Que tenga un título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas."
+  },
+  {
+    "id": "Q9",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se entiende por «semáforo general» en el informe de estado semanal?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Un indicador que refleja el estado general del proyecto en términos de plazo, coste, alcance y riesgos."
+  },
+  {
+    "id": "Q10",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se entiende por «riesgo escalado» en la metodología de gestión de proyectos?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Un riesgo que tiene una exposición igual o superior a 15, lo cual lo hace necesario para que se analice en el comité de dirección."
+  },
+  {
+    "id": "Q11",
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de la historia de usuario que permite a las tiendas ocultar la matrícula y el nombre del conductor?",
+    "fuente": "backlog.json",
+    "respuesta": "FARO-141"
+  },
+  {
+    "id": "Q12",
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de la tarea relacionada con la integración de la telemetría de los camiones frigoríficos?",
+    "fuente": "backlog.json",
+    "respuesta": "FARO-134"
+  },
+  {
+    "id": "Q13",
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de la historia de usuario que permite a las tiendas recibir un aviso cuando el camión esté a 30 minutos de llegar?",
+    "fuente": "backlog.json",
+    "respuesta": "FARO-142"
+  },
+  {
+    "id": "Q14",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el costo estimado del servicio de mapas con caché?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": "Q15",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el nombre del responsable de producto del proyecto Faro 2.0?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

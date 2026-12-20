@@ -1,0 +1,52 @@
+```json
+[
+    {
+        "n": 1,
+        "sistema": "chatbot_rag",
+        "patron": "recuperar_y_responder",
+        "justificacion": "Una plantilla de dudas sobre la política de teletrabajo se puede responder con información recuperada de la base de conocimientos."
+    },
+    {
+        "n": 2,
+        "sistema": "workflow",
+        "patron": "enrutador",
+        "justificacion": "Generar un informe de estado con una estructura fija requiere una serie de pasos secuenciales."
+    },
+    {
+        "n": 3,
+        "sistema": "agente",
+        "patron": "encadenamiento",
+        "justificacion": "Investigar un pipeline fallido requiere acción en varios pasos y decisiones basadas en datos."
+    },
+    {
+        "n": 4,
+        "sistema": "chatbot_rag",
+        "patron": "enrutador",
+        "justificación": "Clasificar correos y enviarlos requiere una lógica de enrutamiento basada en patrones."
+    },
+    {
+        "n": 5,
+        "sistema": "agente",
+        "patron": "evaluador_optimizador",
+        "justificación": "Atender una petición de entorno requiere evaluación y posible optimización de la solicitud."
+    },
+    {
+        "n": 6,
+        "sistema": "chatbot_rag",
+        "patron": "recuperar_y_responder",
+        "justificación": "Traducir una guía de estilo se puede hacer recuperando la información y respondiendo en la otra lengua."
+    },
+    {
+        "n": 7,
+        "sistema": "agente",
+        "patron": "encadenamiento",
+        "justificación": "Revisar una merge request desde tres puntos de vista requiere una serie de acciones y decisiones."
+    },
+    {
+        "n": 8,
+        "sistema": "workflow",
+        "patron": "enrutador",
+        "justificación": "Redactar y revisar una historia de usuario requiere una serie de pasos secuenciales."
+    }
+]
+```

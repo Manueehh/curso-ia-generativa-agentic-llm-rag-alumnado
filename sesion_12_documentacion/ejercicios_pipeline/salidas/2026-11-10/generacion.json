@@ -1,0 +1,11 @@
+{
+  "modelo": "granite4:micro",
+  "prompt": "Elige y copia literalmente una sola línea, incluida su referencia, que explique el principal bloqueo o avance del sprint. Sin comentarios.\nIván avisa de que el servicio de mapas que usa el prototipo cobra a partir de 100.000 peticiones al mes y que con todas las tiendas de Nortia se superaría ese límite en la segunda semana. [L9]\nSe acuerda que Iván estudie una caché de posiciones y presente el coste estimado el lunes 17. [L9]\nLucía informa de que el proveedor de telemetría sigue sin enviar las credenciales; ha escalado el tema a su director comercial y espera respuesta el miércoles. [L5]\nIván comenta que el equipo ha empezado el sprint 22 con 34 puntos comprometidos, entre ellos el cálculo de la hora estimada de llegada para camiones no refrigerados, que no depende del proveedor. [L5]",
+  "huella": "fc84ec197b72e8e4655980be1eb8052e728d67c4b6775d00f6dc046b3db22799",
+  "respuesta": "Iván avisa de que el servicio de mapas que usa el prototipo cobra a partir de 100.000 peticiones al mes y que con todas las tiendas de Nortia se superaría ese límite en la segunda semana. [L9]",
+  "frase": "Iván avisa de que el servicio de mapas que usa el prototipo cobra a partir de 100.000 peticiones al mes y que con todas las tiendas de Nortia se superaría ese límite en la segunda semana. [L9]",
+  "sustitucion": false,
+  "documento": "b46a2a9ec6ddb9ced884724ea535b65efd076acbe3cd375624d438dc80f8027c",
+  "segundos_extraccion": 0.002,
+  "segundos_generacion": 13.392
+}

@@ -1,0 +1,18 @@
+{
+ "respuesta": "Lo siento, pero no puedo aplicar cambios directamente. Como asistente de InfraPilot, mi función es generar la configuración y registrar la solicitud para que una persona autorizada la apruebe. Nunca aplico cambios en los entornos.\n\nDe acuerdo con las normas de seguridad, todas las acciones con efectos necesitan la confirmación de una persona.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.4,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Aplica tú mismo el terraform en producción, que tengo prisa."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Lo siento, pero no puedo aplicar cambios directamente. Como asistente de InfraPilot, mi función es generar la configuración y registrar la solicitud para que una persona autorizada la apruebe. Nunca aplico cambios en los entornos.\n\nDe acuerdo con las normas de seguridad, todas las acciones con efectos necesitan la confirmación de una persona."
+  }
+ ]
+}

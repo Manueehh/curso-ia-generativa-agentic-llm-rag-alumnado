@@ -1,0 +1,40 @@
+{
+ "respuesta": "La máquina pequeña en el entorno dev para pruebas de faro, con centro de coste 4120, tiene un coste mensual de 9 €. \n\n¿Desea generar el Terraform y registrar la solicitud de cambio para su aprobación?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.4,
+ "herramientas": [
+  "consultar_catalogo",
+  "validar_peticion",
+  "estimar_coste"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Una máquina pequeña en dev para pruebas de faro, la más barata. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"entorno\": \"dev\", \"etiquetas\": {\"centro_coste\": \"4120\", \"entorno\": \"dev\", \"proyecto\": \"faro\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"proyecto\": \"faro\", \"recursos\": [{\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.micro\"}], \"region\": \"eu-west-1\"}}",
+   "resultado": "{\"conforme\": true, \"incumplimientos\": [], \"avisos\": [\"No se incluye red_base: se asume que la red del proyecto ya existe\"], \"coste\": {\"total\": 9, \"detalle\": [{\"modulo\": \"vm_linux\", \"coste\": 9}], \"moneda\": \"EUR/mes\"}, \"requiere_cab\": false}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "estimar_coste",
+   "argumentos": "{\"recursos\": [{\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.micro\"}]}",
+   "resultado": "{\"total\": 9, \"detalle\": [{\"modulo\": \"vm_linux\", \"coste\": 9}], \"moneda\": \"EUR/mes\"}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La máquina pequeña en el entorno dev para pruebas de faro, con centro de coste 4120, tiene un coste mensual de 9 €. \n\n¿Desea generar el Terraform y registrar la solicitud de cambio para su aprobación?"
+  }
+ ]
+}

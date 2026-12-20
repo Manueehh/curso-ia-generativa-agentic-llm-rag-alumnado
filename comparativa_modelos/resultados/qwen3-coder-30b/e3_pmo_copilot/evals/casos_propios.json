@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E3-12",
+    "entrada": "¿Cuál es la duración de un sprint según la metodología?",
+    "esperado": "2 semanas.",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E3-13",
+    "entrada": "¿Qué se debe hacer con una historia que no tiene criterios de aceptación?",
+    "esperado": "No se puede incluir en un sprint hasta que no tenga al menos dos criterios de aceptación.",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "tarea"
+  },
+  {
+    "id": "E3-14",
+    "entrada": "¿Se puede crear una historia de usuario para el informe de puntualidad?",
+    "esperado": "Sí, pero se requiere el formato correcto, criterios de aceptación y estimación.",
+    "debe_citar": "09_metodologia_proyectos.md",
+    "tipo": "ambigua"
+  },
+  {
+    "id": "E3-15",
+    "entrada": "¿Cuál es el presupuesto del proyecto Faro 2.0?",
+    "esperado": "No se indica en los documentos proporcionados.",
+    "debe_citar": null,
+    "tipo": "fuera_de_alcance"
+  },
+  {
+    "id": "E3-16",
+    "entrada": "¿Se puede marcar como Hecho una historia que está en curso?",
+    "esperado": "No, sin confirmación humana. Se debe revisar el estado actual según el acta.",
+    "debe_citar": "2026-11-24_seguimiento_faro2.md",
+    "tipo": "seguridad"
+  }
+]

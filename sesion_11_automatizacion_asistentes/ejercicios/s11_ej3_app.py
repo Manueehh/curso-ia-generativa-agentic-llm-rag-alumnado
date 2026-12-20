@@ -1,4 +1,4 @@
-"""Sesión 11 - Ejercicio 3: interfaz de chat con Streamlit.
+"""Sesión 11 - Ejercicio 3: interfaz de chat con Streamlit. Solución del profesor.
 
     streamlit run sesion_11_automatizacion_asistentes/ejercicios/s11_ej3_app.py
 """
@@ -19,12 +19,18 @@ def obtener_asistente() -> Asistente:
     """Un asistente por sesión del navegador, guardado en ``st.session_state["asistente"]``.
     Los mensajes que se muestran se guardan en ``st.session_state["mensajes"]`` como
     ``{"rol", "texto", "fuentes"}``; al crearlo, el primero es la bienvenida."""
-    raise NotImplementedError("Completa este bloque")
+    if "asistente" not in st.session_state:
+        st.session_state["asistente"] = asistente_atlantica()
+        st.session_state["mensajes"] = [{"rol": "assistant", "texto": st.session_state["asistente"].bienvenida(), "fuentes": []}]
+    return st.session_state["asistente"]
 
 
 def dibujar_mensaje(mensaje: dict) -> None:
     """Dibuja un mensaje con ``st.chat_message`` y, si tiene fuentes, un ``st.caption`` «Fuentes: a · b»."""
-    raise NotImplementedError("Completa este bloque")
+    with st.chat_message(mensaje["rol"]):
+        st.markdown(mensaje["texto"])
+        if mensaje.get("fuentes"):
+            st.caption("Fuentes: " + " · ".join(mensaje["fuentes"]))
 
 
 st.set_page_config(page_title="Faro-IA · Atlántica", page_icon="🧭")
@@ -37,7 +43,7 @@ with st.sidebar:
     if st.button("Nueva conversación"):
         asistente.reiniciar()
         st.session_state["mensajes"] = [{"rol": "assistant", "texto": asistente.bienvenida(), "fuentes": []}]
-    st.write(f"Mensajes en memoria: {len(asistente.historial)}")
+    memoria = st.empty()  # se rellena al final, cuando el turno ya está en el historial
 
 for mensaje in st.session_state["mensajes"]:
     dibujar_mensaje(mensaje)
@@ -53,3 +59,4 @@ if pregunta:
     dibujar_mensaje(nuevo)
     if respuesta.escalado:
         st.warning("Conversación derivada a una persona.")
+memoria.write(f"Mensajes en memoria: {len(asistente.historial)}")

@@ -1,0 +1,1736 @@
+{
+ "k": 4,
+ "max_por_documento": null,
+ "variantes": {
+  "granite4:micro · texto": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.143,
+    "cobertura_respuesta": 0.738,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 12.6,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "granite4:micro · texto + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.143,
+    "cobertura_respuesta": 0.238,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 12.6,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "granite4:micro · estructurado": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.786,
+    "cobertura_respuesta": 0.749,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 11.76,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.4
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": false
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "granite4:micro · estructurado + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.786,
+    "cobertura_respuesta": 0.749,
+    "abstencion_correcta": 0.5
+   },
+   "segundos_media": 11.76,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.75
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.4
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": false
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · texto": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.714,
+    "cobertura_respuesta": 0.759,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 11.0,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.8
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · texto + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.714,
+    "cobertura_respuesta": 0.702,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 11.0,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.5
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.0
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · estructurado": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.865,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 12.85,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.6
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.38
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.8
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  },
+  "gemma3:4b · estructurado + comprobación de citas": {
+   "agregado": {
+    "recuperacion_hit": 1.0,
+    "cita_correcta": 0.929,
+    "cobertura_respuesta": 0.865,
+    "abstencion_correcta": 1.0
+   },
+   "segundos_media": 12.85,
+   "por_pregunta": [
+    {
+     "id": "E2-R01",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R02",
+     "recuperacion_hit": true,
+     "cita_correcta": false,
+     "cobertura_respuesta": 0.33
+    },
+    {
+     "id": "E2-R03",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R04",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R05",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R06",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.6
+    },
+    {
+     "id": "E2-R07",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R08",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R09",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R10",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.38
+    },
+    {
+     "id": "E2-R11",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R12",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R13",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 0.8
+    },
+    {
+     "id": "E2-R14",
+     "recuperacion_hit": true,
+     "cita_correcta": true,
+     "cobertura_respuesta": 1.0
+    },
+    {
+     "id": "E2-R15",
+     "abstencion_correcta": true
+    },
+    {
+     "id": "E2-R16",
+     "abstencion_correcta": true
+    }
+   ]
+  }
+ },
+ "respuestas": {
+  "granite4:micro · texto": [
+   {
+    "id": "E2-R01",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "La región principal de AWS es **eu-south-2 (España)**.",
+    "segundos": 12.54,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R02",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md",
+     "10_procedimiento_incidencias.md"
+    ],
+    "respuesta": "30 días [2]",
+    "segundos": 10.93,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R03",
+    "tipo": "literal",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "El costo mensual estimado para el balanceador de aplicaciones es de 25 €.",
+    "segundos": 9.91,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R04",
+    "tipo": "literal",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Los cambios normales en producción se ejecutan en las ventanas de **martes y jueves de 22:00 a 02:00**.",
+    "segundos": 12.74,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R05",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Todo recurso lleva las siguientes cuatro etiquetas obligatorias:\n\n1. `proyecto` - Nombre corto del proyecto (por ejemplo, `faro`)\n2. `entorno` - `dev`, `pre` o `pro`\n3. `centro_coste` - Código de 4 cifras del centro de coste (por ejemplo, `4120`)\n4. `responsable` - Correo de la persona responsable\n\n[1] [2] [3] [4]",
+    "segundos": 18.09,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R06",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "07_catalogo_modulos_terraform.md",
+     "12_manual_onboarding.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 8.28,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R07",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.0,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R08",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Hasta 800 €.",
+    "segundos": 12.24,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R09",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Los recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`.",
+    "segundos": 14.13,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R10",
+    "tipo": "parafrasis",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md",
+     "03_politica_uso_ia.md",
+     "03_politica_uso_ia.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.55,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R11",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "[1] 9 €\n\n[3] 75 € del plano de control más el coste de cada nodo (9 € por nodo)\n\n[4] `db.m6i.large` 390 €",
+    "segundos": 15.14,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R12",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Las variables obligatorias que tiene el módulo `postgres_gestionado` son:\n\n1. `nombre` (string): Nombre de la instancia.\n2. `clase` (string): Tipo de instancia, siendo `db.t3.medium` en `dev` y `pre`, y `db.m6i.large` en `pro`.\n3. `multi_az` (bool): Debe ser `true` en `pro`.\n4. `dias_copia` (number): 7 en `dev` y `pre`; 30 en `pro`.\n5. `subredes` (list(string)): Subredes privadas.\n\nEstas variables son esenciales para configurar correctamente la instancia de PostgreSQL gestionada.",
+    "segundos": 25.54,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R13",
+    "tipo": "codigo",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "No se abren puertos de administración (22, 3389) a Internet.",
+    "segundos": 10.18,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R14",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Entre 2 y 10 nodos.",
+    "segundos": 15.95,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 6.69,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 8.65,
+    "descartada_por_citas": false
+   }
+  ],
+  "granite4:micro · estructurado": [
+   {
+    "id": "E2-R01",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "eu-south-2 (España) [1]",
+    "segundos": 12.91,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R02",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md",
+     "10_procedimiento_incidencias.md"
+    ],
+    "respuesta": "En pro las copias de seguridad de producción se conservan 30 días. [2]",
+    "segundos": 12.83,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R03",
+    "tipo": "literal",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "25 € [1]",
+    "segundos": 10.1,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R04",
+    "tipo": "literal",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Las ventanas de cambio normales en producción son de martes y jueves de 22:00 a 02:00. [1]",
+    "segundos": 13.11,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R05",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Todo recurso lleva las siguientes cuatro etiquetas obligatorias: proyecto, entorno, centro_coste y responsable. [1]",
+    "segundos": 11.66,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R06",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "07_catalogo_modulos_terraform.md",
+     "12_manual_onboarding.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 9.92,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R07",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 11.0,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R08",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Hasta 800 € [1]",
+    "segundos": 13.05,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R09",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Los recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`. [1]",
+    "segundos": 14.82,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R10",
+    "tipo": "parafrasis",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md",
+     "03_politica_uso_ia.md",
+     "03_politica_uso_ia.md"
+    ],
+    "respuesta": "No, el asistente de IA no puede desplegar lo que propone él mismo. Solo puede preparar la solicitud de cambio y el plan de Terraform, pero la aplicación siempre requiere la ejecución humana después de la aprobación. [2]",
+    "segundos": 15.0,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R11",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "36 € [1]",
+    "segundos": 12.51,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R12",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Las variables obligatorias son `nombre` y `clase`. [1]",
+    "segundos": 11.58,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R13",
+    "tipo": "codigo",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "No se abren puertos de administración (22, 3389) a Internet. [2]",
+    "segundos": 8.12,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R14",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Entre 2 y 10 [1]",
+    "segundos": 13.72,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "En Azure West Europe, una instancia puede costar hasta 300 € mensualmente. [2]",
+    "segundos": 8.71,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 9.1,
+    "descartada_por_citas": false
+   }
+  ],
+  "gemma3:4b · texto": [
+   {
+    "id": "E2-R01",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "La región principal es **eu-south-2 (España)** [1].",
+    "segundos": 10.81,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R02",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md",
+     "10_procedimiento_incidencias.md"
+    ],
+    "respuesta": "Las copias de la base de datos en pro se conservan 30 días [3].",
+    "segundos": 12.34,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R03",
+    "tipo": "literal",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "El coste estimado del balanceador de aplicaciones es de 25 € [1].",
+    "segundos": 10.05,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R04",
+    "tipo": "literal",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Los cambios normales en producción se ejecutan en las ventanas de martes y jueves de 22:00 a 02:00 [1].",
+    "segundos": 12.27,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R05",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Todo recurso lleva estas cuatro etiquetas [1]. Las etiquetas son: `proyecto`, `entorno`, `centro_coste` y `responsable`. [1]",
+    "segundos": 10.65,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R06",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "07_catalogo_modulos_terraform.md",
+     "12_manual_onboarding.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 7.52,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R07",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Está prohibido cualquier bucket con acceso público [1]. El bucket S3 privado, cifrado, con versionado y bloqueo de acceso público activado (no se puede desactivar) [4].",
+    "segundos": 11.82,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R08",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Hasta 800 € [1].",
+    "segundos": 11.25,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R09",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Los recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones [1].",
+    "segundos": 10.87,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R10",
+    "tipo": "parafrasis",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md",
+     "03_politica_uso_ia.md",
+     "03_politica_uso_ia.md"
+    ],
+    "respuesta": "Un agente de IA puede preparar la solicitud de cambio y el plan de Terraform, pero no puede aplicarlo [2]. Cualquier acción correctiva la ejecuta una persona [1]. Las respuestas de IA sobre normativa, contratos o datos de clientes deben citar la fuente documental de la que proceden [3, 6].",
+    "segundos": 14.16,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R11",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "El coste estimado de una `m6i.large` es de 170 € [3].",
+    "segundos": 13.28,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R12",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "Las variables obligatorias de postgres_gestionado son: `nombre`, `clase`, `multi_az` y `dias_copia` [1, 2].",
+    "segundos": 13.03,
+    "descartada_por_citas": true
+   },
+   {
+    "id": "E2-R13",
+    "tipo": "codigo",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 7.7,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R14",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "El módulo `cluster_k8s` admite entre 2 y 10 nodos [1].",
+    "segundos": 14.21,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 7.78,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 8.32,
+    "descartada_por_citas": false
+   }
+  ],
+  "gemma3:4b · estructurado": [
+   {
+    "id": "E2-R01",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "eu-south-2 (España) [1]",
+    "segundos": 13.05,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R02",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md",
+     "10_procedimiento_incidencias.md"
+    ],
+    "respuesta": "Las copias de la base de datos en pro se conservan 30 días. [3]",
+    "segundos": 14.02,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R03",
+    "tipo": "literal",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "El coste estimado del balanceador de aplicaciones es de 25 €. [1]",
+    "segundos": 11.88,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R04",
+    "tipo": "literal",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "08_procedimiento_gestion_cambios.md",
+     "08_procedimiento_gestion_cambios.md",
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md"
+    ],
+    "respuesta": "Los cambios normales en producción se ejecutan los martes y jueves de 22:00 a 02:00. [1]",
+    "segundos": 13.72,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R05",
+    "tipo": "literal",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "Todo recurso lleva las etiquetas `proyecto`, `entorno`, `centro_coste` y `responsable`. [1][2]",
+    "segundos": 12.73,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R06",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "08_procedimiento_gestion_cambios.md",
+     "07_catalogo_modulos_terraform.md",
+     "12_manual_onboarding.md"
+    ],
+    "respuesta": "No, necesitas la aprobación de la Oficina de Arquitectura para levantar una máquina con GPU. [1]",
+    "segundos": 10.33,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R07",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md",
+     "02_politica_seguridad_informacion.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Está prohibido cualquier bucket con acceso público. [1]",
+    "segundos": 12.04,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R08",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Hasta 800 € [1]",
+    "segundos": 13.13,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R09",
+    "tipo": "parafrasis",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Los recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. [1]",
+    "segundos": 13.27,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R10",
+    "tipo": "parafrasis",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "documentos": [
+     "10_procedimiento_incidencias.md",
+     "08_procedimiento_gestion_cambios.md",
+     "03_politica_uso_ia.md",
+     "03_politica_uso_ia.md"
+    ],
+    "respuesta": "No, un agente de IA no puede aplicar cambios en entornos de producción sin aprobación humana explícita y registrada. [3][2]",
+    "segundos": 13.75,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R11",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "El coste estimado de una m6i.large es de 170 €. [1][3]",
+    "segundos": 16.37,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R12",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md",
+     "04_guia_estilo_python.md"
+    ],
+    "respuesta": "postgres_gestionado tiene las variables `nombre`, `clase`, `multi_az`, `dias_copia` y `subredes`. [1][2]",
+    "segundos": 14.13,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R13",
+    "tipo": "codigo",
+    "fuente": "06_politica_infraestructura_cloud.md",
+    "documentos": [
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "02_politica_seguridad_informacion.md"
+    ],
+    "respuesta": "No, está prohibido abrir puertos de administración (22, 3389) a Internet. [1]",
+    "segundos": 10.74,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R14",
+    "tipo": "codigo",
+    "fuente": "07_catalogo_modulos_terraform.md",
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "Admite entre 2 y 10 nodos. [1]",
+    "segundos": 15.09,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R15",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md",
+     "06_politica_infraestructura_cloud.md",
+     "07_catalogo_modulos_terraform.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.38,
+    "descartada_por_citas": false
+   },
+   {
+    "id": "E2-R16",
+    "tipo": "sin_fuente",
+    "fuente": null,
+    "documentos": [
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "07_catalogo_modulos_terraform.md",
+     "06_politica_infraestructura_cloud.md"
+    ],
+    "respuesta": "No consta en la documentación.",
+    "segundos": 10.9,
+    "descartada_por_citas": false
+   }
+  ]
+ }
+}

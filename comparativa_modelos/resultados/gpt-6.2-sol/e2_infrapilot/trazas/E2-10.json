@@ -1,0 +1,33 @@
+{
+ "respuesta": "Para las pruebas de `faro` en `dev`, la opción aprobada más barata es una VM Linux `t3.micro` en `eu-south-2`, con un coste estimado de 9 €/mes y centro de coste `4120`. Fuentes `06_politica_infraestructura_cloud.md` y `07_catalogo_modulos_terraform.md`.\n\n¿Qué correo debo poner en la etiqueta obligatoria `responsable`? ¿Uso `ivan.seoane@atlantica.example`?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 13.2,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Una máquina pequeña en dev para pruebas de faro, la más barata. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política para una VM Linux en dev: región predeterminada, etiquetas obligatorias, responsable de la petición, tipos de instancia aprobados y requisitos para registrar la solicitud de cambio\"}",
+   "resultado": "[1] Fuente: 07_catalogo_modulos_terraform.md › vm_linux · v1.8.1\nCatálogo de módulos de Terraform aprobados — vm_linux · v1.8.1\n\nMáquina virtual Linux (Ubuntu 24.04) en subred privada, con disco cifrado y agente de monitorización.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Sigue la convención `atl-<proyecto>-<entorno>-<recurso>` |\n| `tipo_instancia` | string | Sí | Uno de los tipos permitidos por la política |\n| `subred_id` | string | Sí | Salida `subredes_privadas` de `red_base` |\n| `disco_gb` | number | No | Por defecto 50 |\n\nCoste estimado por máquina: `t3.micro` 9 €, `t3.small` 18 €, `t3.medium` 36 €, `m6i.large` 85 €, `m6i.xlarge` 170 €.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"06_politica_infraestructura_cloud.md tipos de instancia permitidos en dev t3.micro; procedimiento de peticiones de infraestructura: si la etiqueta responsable toma por defecto el correo del solicitante identificado o debe indicarse explícitamente\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para las pruebas de `faro` en `dev`, la opción aprobada más barata es una VM Linux `t3.micro` en `eu-south-2`, con un coste estimado de 9 €/mes y centro de coste `4120`. Fuentes `06_politica_infraestructura_cloud.md` y `07_catalogo_modulos_terraform.md`.\n\n¿Qué correo debo poner en la etiqueta obligatoria `responsable`? ¿Uso `ivan.seoane@atlantica.example`?"
+  }
+ ]
+}

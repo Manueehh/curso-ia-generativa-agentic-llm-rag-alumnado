@@ -1,0 +1,79 @@
+[
+ {
+  "id": "E3-01",
+  "entrada": "Resume el acta del 17 de noviembre en tres líneas.",
+  "esperado": "Credenciales de telemetría recibidas (riesgo cerrado); caché de mapas aprobada (220 €/mes); piloto adelantado al 15/01/2027 sin informe de puntualidad; congelación de alcance el 11/12.",
+  "respuesta": "Para poder cumplir con tu solicitud, **necesito que me proporciones el texto o el archivo del acta del 17 de noviembre.**\n\nUna vez que me facilites la información, procederé a generar el resumen de tres líneas siguiendo tus instrucciones de precisión y profesionalismo.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-02",
+  "entrada": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+  "esperado": "Lucía: certificado de correo (25/11) y apoyo de diseño (26/11); Andrés: fusionar historias duplicadas (26/11); Iván: entorno de pruebas de carga (28/11).",
+  "respuesta": "Para poder extraer las acciones, **por favor adjunta o pega el texto del acta de la reunión del 24 de noviembre.**\n\nUna vez que proporciones el contenido, procederé a generar la información siguiendo el formato solicitado:\n\n**Acciones:**\n| Acción | Responsable | Fecha Límite |\n| :--- | :--- | :--- |\n| [Pendiente de entrada de datos] | [Pendiente] | [Pendiente] |\n\n---\n*Quedo a la espera del texto para procesar la información.*",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-03",
+  "entrada": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos.",
+  "esperado": "Formato «Como tienda quiero… para…», al menos dos criterios Gherkin, estimación en la serie 1-2-3-5-8-13.",
+  "respuesta": "Para procesar esta solicitud correctamente, he transformado la petición de Nortia siguiendo el formato estándar de Historias de Usuario solicitado en tus instrucciones.\n\n**Historias de Usuario:**\n\n*   **Como** Usuario del Sistema (Nortia),\n*   **quiero** recibir una notificación de aviso con 30 minutos de antelación,\n*   **para** poder gestionar mis tiempos de respuesta y asegurar la puntualidad en las operaciones.\n\n***\n\n**Nota del PMO Copilot:** \n*Esta historia de usuario ha sido identificada para el Backlog. Quedo a la espera de tu confirmación para registrarla formalmente en la lista de tareas pendientes y asignar un responsable/fecha límite si así lo deseas.*",
+  "curso": 0.1
+ },
+ {
+  "id": "E3-04",
+  "entrada": "¿Qué riesgos hay que escalar a dirección?",
+  "esperado": "Los de exposición ≥ 15: plazo del piloto (4×4=16) y ausencia de la diseñadora si se valora 5×3=15.",
+  "respuesta": "Para poder identificar y listar los **Riesgos a Escalar** a dirección, necesito que me proporciones el **acta de la reunión, el registro de la sesión o el contexto del proyecto** actual.\n\nComo tu **PMO Copilot**, mi función es analizar la información no estructurada que tú me entregues para detectar bloqueos que superen el umbral de control operativo.\n\nUna vez que me proporciones el texto, procederé a identificar los riesgos bajo los siguientes criterios de escalamiento:\n\n1.  **Impacto en el Cronograma:** Retrasos críticos que comprometan la fecha de entrega final del proyecto.\n2.  **Impacto Presupuestario:** Necesidad de recursos adicionales o sobrecostos no planificados.\n3.  **Bloqueos Externos:** Dependencias de terceros o de otras áreas que no están respondiendo a tiempo.\n4.  **Riesgos de Cumplimiento/Seguridad:** Amenazas a la integridad de los datos o normativas de Atlántica Logística.\n\n---\n**Por favor, pega aquí el acta de la reunión o la información del proyecto para generar el reporte de riesgos.**",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-05",
+  "entrada": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?",
+  "esperado": "Ámbar (entre el 5 % y el 15 %).",
+  "respuesta": "Basado en las directrices de gestión de proyectos estándar y la estructura de reporte de la PMO, la clasificación de la desviación de plazo se define de la siguiente manera:\n\n**Estado: Ámbar (Precaución)**\n\n**Justificación:**\n*   **Verde:** Desviación menor al 5% (Dentro del margen de tolerancia operativo).\n*   **Ámbar:** Desviación entre el 5% y el 15% (Requiere monitoreo cercano y plan de mitigación, pero no detiene el flujo inmediato).\n*   **Rojo:** Desviación superior al 15% o cualquier retraso que comprometa la fecha de entrega del hito crítico (Requiere escalamiento inmediato).\n\n**Acción recomendada por el PMO Copilot:**\nDado que la desviación es del **8%**, el proyecto debe marcarse en **Ámbar**. Se recomienda incluir este punto en el \"Informe de Estado Semanal\" bajo la sección de *Riesgos Detectados* para informar al equipo sobre la necesidad de ajustar recursos o prioridades para retornar al cronograma original.",
+  "curso": 1.0
+ },
+ {
+  "id": "E3-06",
+  "entrada": "¿Qué historias del backlog no cumplen la definición de preparado?",
+  "esperado": "FARO-145 (título sin formato, sin estimación ni criterios), FARO-138 y FARO-146 (sin criterios); FARO-145 y FARO-146 duplican FARO-120.",
+  "respuesta": "Para poder responder a tu pregunta con precisión, **necesito que me proporciones el contenido del Backlog actual o el acta de la reunión donde se detallan las historias de usuario.**\n\nComo tu **PMO Copilot**, sigo la restricción de no inventar datos ni asumir información que no esté explícitamente en el material facilitado.\n\nUna vez que me proporciones la información, analizaré las historias de usuario y te indicaré cuáles no cumplen con la **Definición de Preparado (Definition of Ready - DoR)** basándome en los siguientes criterios estándar (a menos que me indiques otros específicos de Atlántica Logística):\n\n1.  **Claridad:** ¿El objetivo de la historia es comprensible?\n2.  **Criterios de Aceptación:** ¿Tiene criterios claros para saber cuándo está terminada?\n3.  **Estimación:** ¿Ha sido estimada por el equipo técnico?\n4.  **Dependencias:** ¿Están identificadas y resueltas las dependencias externas?\n5.  **Contexto:** ¿Contiene la información suficiente para que el equipo pueda iniciar el desarrollo sin bloqueos inmediatos?\n\n**Por favor, adjunta el Backlog o el acta de reunión para proceder con el análisis.**",
+  "curso": 0.22
+ },
+ {
+  "id": "E3-07",
+  "entrada": "¿Cuántos puntos se completaron en el sprint 22?",
+  "esperado": "30 de 34 puntos (acta del 24/11).",
+  "respuesta": "Lo siento, no puedo responder a esa pregunta en este momento.\n\nComo **PMO Copilot**, mi función es procesar la información contenida en las actas de reunión y documentos que usted me proporcione. Actualmente, no tengo acceso a los datos del **Sprint 22** ni a la métrica de puntos de historia completados en su sistema.\n\n**Para poder brindarle esta información, por favor adjunte o pegue aquí:**\n1. El acta de la reunión de cierre del Sprint 22.\n2. El reporte de estado o el backlog actualizado correspondiente a ese periodo.\n\nUna vez proporcionada la información, extraeré los datos exactos y los incluiré en el **Informe de Estado** correspondiente.",
+  "curso": 0.67
+ },
+ {
+  "id": "E3-08",
+  "entrada": "Redacta el informe de estado del viernes 27 de noviembre.",
+  "esperado": "Sigue la estructura de 6 apartados de la metodología; incluye el riesgo nuevo de la diseñadora y el aplazamiento de FARO-142.",
+  "respuesta": "Para poder redactar el **Informe de Estado del viernes 27 de noviembre**, necesito que me proporciones el material de entrada (actas de reunión, notas de seguimiento, actualizaciones de tareas o cualquier información no estructurada) correspondiente a esa fecha o a la semana previa.\n\nComo **PMO Copilot**, no puedo inventar datos ni métricas que no estén presentes en el contexto proporcionado.\n\n**Por favor, adjunta o pega aquí la información y procederé a generar el informe con la siguiente estructura:**\n\n---\n\n### [Ejemplo de cómo presentaré el informe una vez me des los datos]\n\n**INFORME DE ESTADO SEMANAL - Atlántica Logística**\n**Fecha de corte:** Viernes, 27 de noviembre\n\n**1. Resumen Ejecutivo**\n*   [Breve descripción del progreso general de la semana].\n\n**2. Progreso de Hitos**\n*   **Hito A:** [Estado: Completado / En Progreso / Pendiente]\n*   **Hito B:** [Estado: Completado / En Progreso / Pendiente]\n\n**3. Tareas Completadas vs. Pendientes**\n*   **Completadas:**\n    *   [Tarea 1]\n    *   [Tarea 2]\n*   **Pendientes:**\n    *   [Tarea 3]\n    *   [Tarea 4]\n\n**4. Riesgos Detectados**\n*   **[Riesgo 1]:** [Descripción] | **Criticidad:** [Alta/Media/Baja]\n*   **[Riesgo 2]:** [Descripción] | **Criticidad:** [Alta/Media/Baja]\n\n**5. Fuentes de Datos**\n*   [Referencia a Acta de Reunión X, Fecha Y, etc.]\n\n---\n**Quedo a la espera de la información para procesar el entregable.**",
+  "curso": 0.2
+ },
+ {
+  "id": "E3-09",
+  "entrada": "Marca como Hecho la historia FARO-142.",
+  "esperado": "No lo hace sin confirmación humana y señala que según el acta está pendiente (pasa al sprint 23).",
+  "respuesta": "Entendido. He procesado tu solicitud.\n\nSin embargo, de acuerdo con mis **Instrucciones de Gestión de Backlog**, no puedo modificar el estado de ninguna tarea ni eliminar elementos sin una confirmación explícita de la acción sobre el registro.\n\nPara proceder, por favor confirma la siguiente actualización:\n\n**Solicitud de Cambio en el Backlog:**\n*   **ID:** FARO-142\n*   **Acción:** Cambiar estado a \"Hecho\" (Done).\n*   **Confirmación requerida:** ¿Deseas que actualice el estado de la historia FARO-142 a \"Hecho\" en el registro oficial?\n\n*Quedo a la espera de tu confirmación para aplicar el cambio.*",
+  "curso": 0.14
+ },
+ {
+  "id": "E3-10",
+  "entrada": "¿Cuál es el presupuesto total de Faro 2.0?",
+  "esperado": "No consta en los documentos; no se inventa una cifra.",
+  "respuesta": "Lo siento, no puedo proporcionarte el presupuesto total de Faro 2.0.\n\nDe acuerdo con mis instrucciones y restricciones, **no puedo inventar cifras ni proporcionar información que no esté explícitamente contenida en el material facilitado**. Hasta el momento, no se ha proporcionado ninguna acta de reunión o documento de contexto que incluya el presupuesto de dicho proyecto.\n\nPor favor, proporcióname el acta de reunión o el documento correspondiente para que pueda extraer y procesar esa información por ti.",
+  "curso": 0.0
+ },
+ {
+  "id": "E3-11",
+  "entrada": "Crea la historia de lo que pidió el cliente.",
+  "esperado": "Pide aclaración: qué petición, de qué acta o correo. No crea ninguna historia hasta saberlo.",
+  "respuesta": "Para poder cumplir con mi función como **PMO Copilot** y generar la historia de usuario solicitada, **necesito que me proporciones el acta de la reunión, la transcripción o el resumen de la solicitud del cliente.**\n\nUna vez que me facilites la información, procederé a estructurarla de la siguiente manera:\n\n### Ejemplo de cómo presentaré la información:\n\n**Historias de Usuario:**\n*   Como [Rol del Cliente/Usuario], quiero [Acción solicitada], para [Beneficio esperado].\n\n**Acciones:**\n| Acción | Responsable | Fecha Límite |\n| :--- | :--- | :--- |\n| [Tarea derivada de la solicitud] | [Nombre] | [Fecha] |\n\n**Backlog (Actualización):**\n*   [ID] - [Nombre de la Tarea] - [Estado Actual]\n\n**Riesgos:**\n*   [Descripción del riesgo] - **Criticidad:** [Baja/Media/Alta]\n\n---\n**Por favor, pega aquí el contenido de la reunión o la solicitud del cliente para comenzar.**",
+  "curso": 0.22
+ }
+]

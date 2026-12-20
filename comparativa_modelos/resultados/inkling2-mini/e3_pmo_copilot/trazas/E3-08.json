@@ -1,0 +1,96 @@
+{
+ "respuesta": "Informe de estado · Faro 2.0 · Semana del 23 al 27 de noviembre de 2026\n\n**1. Resumen**\n- Sprint 22 cerrado con 30 de 34 puntos (acta 24/11); FARO-142 (aviso a 30 min) pasa al sprint 23 por certificado de correo que Sistemas tarda una semana en emitir.\n- Sprint 23 comprometidos 32 puntos, con 5 puntos de pruebas de carga (20 tiendas).\n- Riesgo nuevo y escalado: ausencia de Nerea (única diseñadora) del 9 al 20 de diciembre, justo antes de la congelación.\n\n**2. Semáforo** (criterio: ≤5 % verde, 5–15 % ámbar, >15 % o hito crítico en peligro rojo)\n- General: ámbar · Plazo: ámbar (desviación estimada ~8 %, piloto 15/01/2027) · Coste: verde · Alcance: ámbar (informe de puntualidad aplazado a febrero).\n\n**3. Avance del sprint**\n- Sprint 22: 30 de 34 puntos (acta 24/11). Nota: la herramienta de métricas del backlog muestra 18 comprometidos / 3 completados (16,7 %) para el sprint 22 — discrepancia que conviene verificar antes de enviar.\n- Sprint 23: 32 puntos comprometidos; Iván prepara entorno de pruebas de carga (28/11).\n\n**4. Hitos próximos**\n- Congelación de alcance del piloto: 11/12/2026 — en riesgo (ausencia de Nerea 9–20/12).\n- Piloto con 20 tiendas de Nortia: 15/01/2027 — en riesgo.\n\n**5. Riesgos y problemas abiertos**\n- Ausencia de Nerea (única diseñadora) 9–20/12: probabilidad 5, impacto 3 → exposición 15, **escalar a dirección**. Mitigación propuesta: adelantar diseño de pantallas de errores esta semana o apoyo externo (Andrés propone equipo de diseño del portal de empleados; Lucía lo gestiona, 26/11).\n- Plazo ajustado: vacaciones de Navidad + congelación 15/12–7/1 (prob. 4, impacto 4).\n- FARO-142 no preparada (título y criterios) y pendiente de certificado de correo.\n- Backlog: 7 historias no cumplen la definición de preparado (FARO-133, 138, 141, 142, 145, 146, 148); Andrés fusiona 3 historias duplicadas de inicio de sesión (26/11).\n\n**6. Decisiones que se necesitan de dirección**\n- Aprobar escalado del riesgo de ausencia de Nerea y la ayuda externa de diseño (portal de empleados).\n- Confirmar el certificado de correo (Sistemas, ~1 semana) para FARO-142.\n\nFuentes: actas 17/11 y 24/11/2026, informe 20/11/2026, 09_metodologia_proyectos.md. No he enviado nada ni cambiado estados; si quieres, puedo actualizar el backlog o crear la historia de diseño de pantallas de errores tras tu confirmación.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 308.2,
+ "herramientas": [
+  "listar_actas",
+  "metricas_sprint",
+  "leer_acta",
+  "listar_backlog",
+  "metricas_sprint",
+  "historias_no_preparadas",
+  "exposicion_riesgo",
+  "buscar_documentacion",
+  "listar_backlog",
+  "leer_acta",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Redacta el informe de estado del viernes 27 de noviembre."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "metricas_sprint",
+   "argumentos": "{\"sprint\": 13}",
+   "resultado": "{\"sprint\": 13, \"elementos\": 0, \"comprometidos\": 0, \"completados\": 0, \"porcentaje\": 0.0}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-24_seguimiento_faro2.md\"}",
+   "resultado": "Reunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_backlog",
+   "argumentos": "{\"sprint\": 13}",
+   "resultado": "[]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "metricas_sprint",
+   "argumentos": "{\"sprint\": 22}",
+   "resultado": "{\"sprint\": 22, \"elementos\": 4, \"comprometidos\": 18, \"completados\": 3, \"porcentaje\": 16.7}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "historias_no_preparadas",
+   "argumentos": "{}",
+   "resultado": "[{\"id\": \"FARO-133\", \"titulo\": \"Como tienda quiero conocer la hora estimada de llegada para organizar la descarga\", \"problemas\": [\"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-138\", \"titulo\": \"Como responsable de Nortia quiero descargar un informe mensual de puntualidad\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-141\", \"titulo\": \"Ocultar la matrícula y el nombre del conductor en el portal\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-142\", \"titulo\": \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-145\", \"titulo\": \"Login tiendas\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\", \"La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos\"]}, {\"id\": \"FARO-146\", \"titulo\": \"Como tienda quiero iniciar sesión con mi usuario corporativo\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-148\", \"titulo\": \"Diseño de las pantallas de error del portal\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "exposicion_riesgo",
+   "argumentos": "{\"impacto\": 3, \"probabilidad\": 5}",
+   "resultado": "{\"exposicion\": 15, \"escalar\": true}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"informe de estado semanal formato\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 4. Informe de estado semanal\nMetodología de gestión de proyectos de Tecnología — 4. Informe de estado semanal\n\nCada **viernes antes de las 13:00** el jefe de proyecto envía a dirección el informe de estado con esta estructura:\n\n1. Resumen en tres líneas.\n2. Semáforo general, de plazo, de coste y de alcance.\n3. Avance del sprint: puntos comprometidos y completados.\n4. Hitos próximos.\n5. Riesgos y problemas abiertos.\n6. Decisiones que se necesitan de dirección.\n\n**Criterios del semáforo:**\n\n| Color | Plazo y coste |\n| --- | --- |\n| Verde | Desviación igual o inferior al 5 % |\n| Ámbar | Desviación entre el 5 % y el 15 % |\n| Rojo | Desviación superior al 15 %, o un hito crítico en peligro |\n\n[2] Fuente: informe_estado_2026-11-20.md › 2. Semáforo\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nPlazo en ámbar por el adelanto del piloto (desviación estimada del 8 %). Alcance en ámbar por el aplazamiento del informe de puntualidad.\n\n[3] Fuente: informe_estado_2026-11-20.md › 3. Avance del sprint 22\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 3. Avance del sprint 22\n\n18 de 34 puntos completados a mitad de sprint (53 %)."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_backlog",
+   "argumentos": "{\"sprint\": 22}",
+   "resultado": "[{\"id\": \"FARO-133\", \"tipo\": \"historia\", \"titulo\": \"Como tienda quiero conocer la hora estimada de llegada para organizar la descarga\", \"estado\": \"En curso\", \"prioridad\": \"Alta\", \"puntos\": 8, \"sprint\": 22, \"responsable\": \"Ana Vilas\", \"criterios\": [\"Dado un envío en ruta, cuando consulto su detalle, entonces veo la hora estimada con un margen de ±15 minutos\"]}, {\"id\": \"FARO-134\", \"tipo\": \"tarea\", \"titulo\": \"Integrar la telemetría de los camiones frigoríficos\", \"estado\": \"En curso\", \"prioridad\": \"Alta\", \"puntos\": 5, \"sprint\": 22, \"responsable\": \"Ana Vilas\", \"criterios\": []}, {\"id\": \"FARO-140\", \"tipo\": \"tarea\", \"titulo\": \"Caché de posiciones para reducir peticiones al servicio de mapas\", \"estado\": \"Hecho\", \"prioridad\": \"Alta\", \"puntos\": 3, \"sprint\": 22, \"responsable\": \"Iván Seoane\", \"criterios\": []}, {\"id\": \"FARO-141\", \"tipo\": \"historia\", \"titulo\": \"Ocultar la matrícula y el nombre del conductor en el portal\", \"estado\": \"En revisión\", \"prioridad\": \"Alta\", \"puntos\": 2, \"sprint\": 22, \"responsable\": \"Marta Ríos\", \"criterios\": [\"Dado cualquier usuario de tienda, cuando ve un envío, entonces no aparece ni la matrícula ni el nombre del conductor\"]}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-17_seguimiento_faro2.md\"}",
+   "resultado": "# Acta de seguimiento · Proyecto Faro 2.0\n\n**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)\n\n## Resumen\n\n- El proveedor de telemetría entregó las credenciales el 13 de noviembre. El riesgo de retraso de los frigoríficos queda cerrado.\n- Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.\n- El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.\n- Paula comunica que Nortia quiere adelantar la puesta en marcha piloto en 20 tiendas al **15 de enero de 2027** en lugar de febrero. Lucía advierte de que eso obliga a reducir alcance: el informe mensual de puntualidad no estaría listo. Paula acepta que el informe llegue en febrero.\n\n## Decisiones\n\n1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.\n2. Congelación de alcance del piloto el 11 de diciembre.\n\n## Acciones\n\n- Andrés: repriorizar el backlog para el piloto antes del 19/11.\n- Iván: plan de pruebas de carga con 20 tiendas antes del 1/12.\n- Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.\n\n## Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"hitos próximos congelación piloto Faro 2.0\"}",
+   "resultado": "[1] Fuente: informe_estado_2026-11-20.md › 4. Hitos próximos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 4. Hitos próximos\n\n| Hito | Fecha | Estado |\n| --- | --- | --- |\n| Congelación de alcance del piloto | 11/12/2026 | En plazo |\n| Piloto con 20 tiendas de Nortia | 15/01/2027 | En riesgo |\n\n[2] Fuente: 2026-11-17_seguimiento_faro2.md › Decisiones\nActa de seguimiento · Proyecto Faro 2.0 — Decisiones\n\n1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.\n2. Congelación de alcance del piloto el 11 de diciembre.\n\n[3] Fuente: 2026-11-17_seguimiento_faro2.md › Riesgos\nActa de seguimiento · Proyecto Faro 2.0 — Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Informe de estado · Faro 2.0 · Semana del 23 al 27 de noviembre de 2026\n\n**1. Resumen**\n- Sprint 22 cerrado con 30 de 34 puntos (acta 24/11); FARO-142 (aviso a 30 min) pasa al sprint 23 por certificado de correo que Sistemas tarda una semana en emitir.\n- Sprint 23 comprometidos 32 puntos, con 5 puntos de pruebas de carga (20 tiendas).\n- Riesgo nuevo y escalado: ausencia de Nerea (única diseñadora) del 9 al 20 de diciembre, justo antes de la congelación.\n\n**2. Semáforo** (criterio: ≤5 % verde, 5–15 % ámbar, >15 % o hito crítico en peligro rojo)\n- General: ámbar · Plazo: ámbar (desviación estimada ~8 %, piloto 15/01/2027) · Coste: verde · Alcance: ámbar (informe de puntualidad aplazado a febrero).\n\n**3. Avance del sprint**\n- Sprint 22: 30 de 34 puntos (acta 24/11). Nota: la herramienta de métricas del backlog muestra 18 comprometidos / 3 completados (16,7 %) para el sprint 22 — discrepancia que conviene verificar antes de enviar.\n- Sprint 23: 32 puntos comprometidos; Iván prepara entorno de pruebas de carga (28/11).\n\n**4. Hitos próximos**\n- Congelación de alcance del piloto: 11/12/2026 — en riesgo (ausencia de Nerea 9–20/12).\n- Piloto con 20 tiendas de Nortia: 15/01/2027 — en riesgo.\n\n**5. Riesgos y problemas abiertos**\n- Ausencia de Nerea (única diseñadora) 9–20/12: probabilidad 5, impacto 3 → exposición 15, **escalar a dirección**. Mitigación propuesta: adelantar diseño de pantallas de errores esta semana o apoyo externo (Andrés propone equipo de diseño del portal de empleados; Lucía lo gestiona, 26/11).\n- Plazo ajustado: vacaciones de Navidad + congelación 15/12–7/1 (prob. 4, impacto 4).\n- FARO-142 no preparada (título y criterios) y pendiente de certificado de correo.\n- Backlog: 7 historias no cumplen la definición de preparado (FARO-133, 138, 141, 142, 145, 146, 148); Andrés fusiona 3 historias duplicadas de inicio de sesión (26/11).\n\n**6. Decisiones que se necesitan de dirección**\n- Aprobar escalado del riesgo de ausencia de Nerea y la ayuda externa de diseño (portal de empleados).\n- Confirmar el certificado de correo (Sistemas, ~1 semana) para FARO-142.\n\nFuentes: actas 17/11 y 24/11/2026, informe 20/11/2026, 09_metodologia_proyectos.md. No he enviado nada ni cambiado estados; si quieres, puedo actualizar el backlog o crear la historia de diseño de pantallas de errores tras tu confirmación."
+  }
+ ]
+}

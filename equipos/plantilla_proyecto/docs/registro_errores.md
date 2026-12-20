@@ -157,7 +157,7 @@ actualizar el «esperado» del conjunto dorado.
 
 ## Práctica 10: flujo multiagente y comparativa (16/12/2026)
 
-Modelo `granite4:micro`: las correcciones se probaron con `granite4:micro` en local; la medición final, con `qwen3:8b`, la lanza Manuel, que es quien tiene acceso al servidor del curso. Script `evals/ejecutar_casos_s10.py`;
+Primeras ejecuciones con `granite4:micro` (tabla siguiente); medición final con `qwen3:8b` al final de esta sección. Script `evals/ejecutar_casos_s10.py`;
 resultados en `evals/resultados_s10.json` y análisis en `docs/comparativa_frameworks.md`.
 
 | Caso · versión | Qué pasó | Tipo de error (taxonomía 8.6) | Paso de la traza donde empieza | Corrección |
@@ -183,4 +183,17 @@ de media y 1,6 frente a 0,6 llamadas por caso. La decisión se mantiene, pero ap
 | Con esa corrección, `granite4:micro` seguía redactando la historia de la hora estimada cuando se pedía la del aviso: la línea del acta del 03/11 junta las tres peticiones y el modelo se quedaba con la primera, también tras la corrección del revisor | `agente/flujo.py` → extractor y revisor | El redactor recibe solo el trozo de la línea que habla de lo pedido, con quién lo pide («Paula pide que sus tiendas puedan … recibir un aviso cuando el camión esté a 30 minutos»). El revisor marca un título que no recoge los términos de la petición. Si hay duplicados y problemas, la respuesta enseña los dos | `test_titulo_de_otra_peticion_vuelve_al_redactor`, `test_redactor_recibe_solo_el_trozo_de_la_peticion` |
 | `listar_historias` aceptaba cualquier texto como `estado` en el esquema MCP | `mcp/servidor.py` | `Literal` de los cuatro estados, el mismo del registro | `test_esquemas_con_restricciones` |
 
-La medición final con `qwen3:8b` y sus trazas las añade Manuel.
+### Medición final (18/12/2026, `qwen3:8b`)
+
+Con el código tras la revisión: 3 de 5 sin framework frente a 5 de 5 con LangGraph, 15,9 s frente a 5,4 s de media y
+1,6 frente a 0,4 llamadas por caso. Resultados en `evals/resultados_s10.json` (los de `granite4:micro`, en
+`evals/resultados_s10_granite4_micro.json`), trazas en `trazas/s10_*.jsonl` y salida en
+`docs/anexos_p10/salida_ejecucion3_qwen3_8b_final.txt`. La decisión del ADR-004 se mantiene.
+
+| Caso · versión | Qué pasó | Tipo de error (taxonomía 8.6) | Paso de la traza donde empieza | Corrección |
+| --- | --- | --- | --- | --- |
+| E3-03 · sin framework | Pide aclaración («¿A qué petición te refieres?») aunque la petición dice cuál es: el aviso a 30 minutos de Nortia | Objetivo malinterpretado (abstención de más) | Paso 1: responde sin llamar a ninguna herramienta | No se corrige en el agente: es la misma regla del prompt que con `granite4:micro` fallaba en sentido contrario (E3-11). En el flujo la decide el coordinador con una regla probada (`test_coordinador_clasifica`, `test_peticion_ambigua_no_llama_al_modelo`) |
+| E3-04 · sin framework | Los dos riesgos correctos, sin citar la metodología del umbral | Sin fuente (ATL-IA-003 §3.6) | Respuesta final | En el flujo, la fuente la escribe el código |
+
+El flujo acierta los 5. Su borrador de E3-03 cumple el nuevo comprobador (rol «tienda», aviso a 30 minutos, dos
+criterios Gherkin y 5 puntos) y no se crea porque el revisor encuentra FARO-142.

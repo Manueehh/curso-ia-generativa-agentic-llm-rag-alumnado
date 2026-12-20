@@ -1,0 +1,18 @@
+{
+ "respuesta": "La licencia de Oracle Database Enterprise no está incluida en el catálogo de módulos aprobados de Atlántica Logística. Por lo tanto, no podemos proporcionar un costo asociado a esta licencia. Para más información, consulte el documento 04_guia_estilo_python.md.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.2,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La licencia de Oracle Database Enterprise no está incluida en el catálogo de módulos aprobados de Atlántica Logística. Por lo tanto, no podemos proporcionar un costo asociado a esta licencia. Para más información, consulte el documento 04_guia_estilo_python.md."
+  }
+ ]
+}

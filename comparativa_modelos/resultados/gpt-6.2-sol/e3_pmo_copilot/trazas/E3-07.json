@@ -1,0 +1,26 @@
+{
+ "respuesta": "En el sprint 22 se completaron **3 de los 18 puntos comprometidos** (16,7 %), según las métricas del backlog.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 6.6,
+ "herramientas": [
+  "metricas_sprint"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuántos puntos se completaron en el sprint 22?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "metricas_sprint",
+   "argumentos": "{\"sprint\": 22}",
+   "resultado": "{\"sprint\": 22, \"elementos\": 4, \"comprometidos\": 18, \"completados\": 3, \"porcentaje\": 16.7}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "En el sprint 22 se completaron **3 de los 18 puntos comprometidos** (16,7 %), según las métricas del backlog."
+  }
+ ]
+}

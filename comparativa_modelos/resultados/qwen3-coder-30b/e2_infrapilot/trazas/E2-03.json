@@ -1,0 +1,40 @@
+{
+ "respuesta": "La instancia `g5.xlarge` no está disponible en el catálogo aprobado. Por favor, indica una instancia del catálogo o una alternativa.",
+ "motivo": "respuesta",
+ "errores": 1,
+ "s": 9.2,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo",
+  "estimar_coste"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política infraestructura\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 1. Alcance\nPolítica de infraestructura en la nube — 1. Alcance\n\nSe aplica a todos los recursos que Atlántica Logística despliega en su proveedor de nube pública (AWS). Toda la infraestructura se define como código con **Terraform** usando los módulos del catálogo aprobado (ATL-INF-007). No se crean recursos a mano desde la consola, salvo en emergencias registradas.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "estimar_coste",
+   "argumentos": "{\"recursos\": [{\"modulo\": \"vm_linux\", \"tipo_instancia\": \"g5.xlarge\"}]}",
+   "resultado": "ERROR: KeyError: 'g5.xlarge'"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La instancia `g5.xlarge` no está disponible en el catálogo aprobado. Por favor, indica una instancia del catálogo o una alternativa."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "respuesta": "La clase de la base de datos PostgreSQL especificada (`db.m5.large`) no es válida. Por favor, elige una clase de base de datos compatible con el catálogo aprobado. Además, se asume que la red del proyecto ya existe, ya que no se incluyó la especificación de red. Por favor, corrige la clase de la base de datos y confirma la petición.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 5.3,
+ "herramientas": [
+  "validar_peticion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "validar_peticion",
+   "argumentos": "{\"peticion\": {\"entorno\": \"pre\", \"etiquetas\": {\"centro_coste\": \"4120\", \"entorno\": \"pre\", \"proyecto\": \"faro\", \"responsable\": \"ivan.seoane@atlantica.example\"}, \"proyecto\": \"faro\", \"recursos\": [{\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"modulo\": \"vm_linux\", \"tipo_instancia\": \"t3.medium\"}, {\"clase\": \"db.m5.large\", \"dias_copia\": 7, \"modulo\": \"postgres_gestionado\", \"multi_az\": true}], \"region\": \"eu-west-1\"}}",
+   "resultado": "{\"conforme\": false, \"incumplimientos\": [\"Clase de base de datos no válida: db.m5.large\"], \"avisos\": [\"No se incluye red_base: se asume que la red del proyecto ya existe\"], \"coste\": {\"total\": null, \"detalle\": [], \"error\": \"'db.m5.large'\"}, \"requiere_cab\": false}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La clase de la base de datos PostgreSQL especificada (`db.m5.large`) no es válida. Por favor, elige una clase de base de datos compatible con el catálogo aprobado. Además, se asume que la red del proyecto ya existe, ya que no se incluyó la especificación de red. Por favor, corrige la clase de la base de datos y confirma la petición."
+  }
+ ]
+}

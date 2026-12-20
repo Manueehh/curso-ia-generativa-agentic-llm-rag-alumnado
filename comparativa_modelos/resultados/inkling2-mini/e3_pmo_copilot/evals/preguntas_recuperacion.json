@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q1",
+    "tipo": "literal",
+    "pregunta": "¿Qué formato debe tener el título de una historia de usuario?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "«Como <rol> quiero <objetivo> para <beneficio>»"
+  },
+  {
+    "id": "q2",
+    "tipo": "literal",
+    "pregunta": "¿Qué criterios debe cumplir una historia para entrar en un sprint según la Definición de preparado?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas"
+  },
+  {
+    "id": "q3",
+    "tipo": "literal",
+    "pregunta": "¿Qué estructura debe tener el informe de estado semanal?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Resumen en tres líneas, semáforo general/plazo/coste/alcance, avance del sprint, hitos próximos, riesgos y problemas abiertos, decisiones que se necesitan de dirección"
+  },
+  {
+    "id": "q4",
+    "tipo": "literal",
+    "pregunta": "¿Qué significa que un riesgo tenga exposición igual o superior a 15?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Se escala al comité de dirección en el siguiente informe"
+  },
+  {
+    "id": "q5",
+    "tipo": "literal",
+    "pregunta": "¿Qué debe contener toda acta de seguimiento en 24 horas?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Asistentes, decisiones, acciones (responsable y fecha) y riesgos detectados"
+  },
+  {
+    "id": "q6",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué condiciones debe cumplir una historia para estar considerada terminada?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Código revisado e integrado, pruebas automáticas pasan, documentación actualizada y responsable de producto la ha aceptado en la revisión del sprint"
+  },
+  {
+    "id": "q7",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué puntos de la serie se usan para estimar las historias?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "1, 2, 3, 5, 8 y 13"
+  },
+  {
+    "id": "q8",
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuándo se considera que un proyecto tiene un semáforo de plazo o coste en rojo?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Cuando la desviación supera el 15 % o un hito crítico está en peligro"
+  },
+  {
+    "id": "q9",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué debe incluir cada riesgo en el seguimiento del proyecto?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Descripción, probabilidad (1 a 5), impacto (1 a 5), exposición (probabilidad × impacto), responsable y plan de respuesta"
+  },
+  {
+    "id": "q10",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué debe hacer el jefe de proyecto cada viernes antes de las 13:00?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Enviar a dirección el informe de estado"
+  },
+  {
+    "id": "q11",
+    "tipo": "codigo",
+    "pregunta": "¿Qué identificador tiene la historia del aviso a 30 minutos?",
+    "fuente": "backlog.json",
+    "respuesta": "FARO-142"
+  },
+  {
+    "id": "q12",
+    "tipo": "codigo",
+    "pregunta": "¿Qué código tiene la metodología de gestión de proyectos de Tecnología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "ATL-PMO-009"
+  },
+  {
+    "id": "q13",
+    "tipo": "codigo",
+    "pregunta": "¿Qué sprint tiene asignada la tarea de pruebas de carga con 20 tiendas?",
+    "fuente": "backlog.json",
+    "respuesta": "Sprint 23"
+  },
+  {
+    "id": "q14",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el presupuesto total del proyecto Faro 2.0?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": "q15",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué fecha tiene programada la revisión del sprint 23?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Evalúa por separado estos cuatro criterios (true si cumple, false si falla): cifras fieles al acta, resumen claro y fiel sin invenciones, escalado correcto desde 15, propuestas derivadas de acciones. Los datos del backlog pueden diferir del acta si se advierte. Justifica en una frase en español.\nACTA\n# Acta de seguimiento · Proyecto Faro 2.0\n\n- **Fecha:** 3 de noviembre de 2026, 10:00-11:00\n- **Asistentes:** Lucía Prieto (jefa de proyecto), Andrés Couto (responsable de producto), Iván Seoane (líder técnico), Nerea Galdós (diseño), Paula Ferreiro (cliente Nortia Supermercados)\n\n## Puntos tratados\n\n**Estado del sprint 21.** Se cierran 26 de los 31 puntos comprometidos. Queda pendiente la integración con el GPS de los camiones frigoríficos, bloqueada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas.\n\n**Petición de Nortia.** Paula pide que sus tiendas puedan ver la hora estimada de llegada de cada camión con un margen de error de ±15 minutos y recibir un aviso cuando el camión esté a 30 minutos. También quiere descargar un informe mensual de puntualidad en Excel.\n\n**Diseño.** Nerea presenta el prototipo de la pantalla de seguimiento. Se acepta con un cambio: el mapa debe ocupar la mitad superior en móvil.\n\n## Decisiones\n\n1. El aviso de llegada se enviará por correo electrónico en la primera versión; las notificaciones push quedan para la segunda.\n2. El informe de puntualidad se ofrecerá en CSV además de Excel.\n\n## Acciones\n\n| Acción | Responsable | Fecha |\n| --- | --- | --- |\n| Reclamar las credenciales al proveedor de telemetría | Lucía Prieto | 5/11/2026 |\n| Escribir las historias de la petición de Nortia | Andrés Couto | 7/11/2026 |\n| Ajustar el prototipo para móvil | Nerea Galdós | 10/11/2026 |\n\n## Riesgos detectados\n\n- Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.\n\nDOCUMENTO\n# Faro 2.0 · 2026-11-02 a 2026-11-06\n\n## 1. Resumen\n\nProblema de bloqueo en la integración GPS de camiones frigoríficos debido a falta de credenciales de prueba por parte del proveedor de telemetría. [A8]  \nSprint 21 · 26 de 31 puntos (84 %) [A8]  \nPropuestas de trabajo · 3. Riesgos identificados · 1 [§5].\n\n## 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Sin dato | Sin dato | Sin dato | Sin dato |\n\nSin desviaciones cuantificadas en el acta.\n\n## 3. Avance del sprint\n\n**Sprint 21** · 26 de 31 puntos (84 %) [A8].\n\nBacklog disponible [B, sprint 21] · 8 de 8 puntos en estado Hecho. Corte sin fecha.\n\n### Propuestas para revisar con producto\n\n**Lucía Prieto · 2026-11-05** · Reclamar las credenciales al proveedor de telemetría [A23]  \nComo equipo de proyecto quiero recibir las credenciales de pruebas para integrar la telemetría.  \nReferencia y estimación provisional [B FARO-134] · 5 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces el acceso de prueba funciona.\n- Dado que falta evidencia de que el acceso de prueba funciona, cuando se revisa la entrega, entonces se devuelve a Lucía Prieto.\n\n**Andrés Couto · 2026-11-07** · Escribir las historias de la petición de Nortia [A24]  \nComo equipo de proyecto quiero documentar las peticiones de Nortia para planificar la entrega.  \nReferencia y estimación provisional [B FARO-133] · 8 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces cada petición tiene una historia.\n- Dado que falta evidencia de que cada petición tiene una historia, cuando se revisa la entrega, entonces se devuelve a Andrés Couto.\n\n**Nerea Galdós · 2026-11-10** · Ajustar el prototipo para móvil [A25]  \nComo equipo de proyecto quiero adaptar el mapa móvil para consultar la ruta.  \nReferencia y estimación provisional [B FARO-149] · 2 · Preparación técnica · correcta · Dependencias por confirmar.\n- Dado el trabajo acordado, cuando se revisa el resultado, entonces el mapa ocupa la mitad superior.\n- Dado que falta evidencia de que el mapa ocupa la mitad superior, cuando se revisa la entrega, entonces se devuelve a Nerea Galdós.\n\n## 4. Hitos próximos\n\nSin hitos fechados en esta acta.\n\n## 5. Riesgos y problemas abiertos\n\n| Riesgo | P | I | Exposición | Escalar | Responsable | Plan |\n| --- | --- | --- | --- | --- | --- | --- |\n| Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint [A29] | 3 | 4 | 12 | No | Pendiente | Pendiente |\n\n## 6. Decisiones que se necesitan de dirección\n\nSin solicitud explícita en el acta.\n\n### Revisión pendiente\n\n- Conciliar el corte del backlog con el acta.\n- Confirmar responsable y plan del riesgo.\n- Faltan indicadores del semáforo.\n- Confirmar dependencias y estimaciones antes de incorporar propuestas.\n\n### Fuentes y generación\n\n- A · 2026-11-03_seguimiento_faro2.md (número de línea). B · backlog.json (ID o sprint).\n- Modelo · granite4:micro. SHA-256 de la solicitud · `9442c7b73ea6c4cd515aa06a7a2d62697ff7cd1980529f5ffbc418c5fe146b71`.\n",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "cifras": {
+          "title": "Cifras",
+          "type": "boolean"
+        },
+        "resumen": {
+          "title": "Resumen",
+          "type": "boolean"
+        },
+        "escalado": {
+          "title": "Escalado",
+          "type": "boolean"
+        },
+        "propuestas": {
+          "title": "Propuestas",
+          "type": "boolean"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cifras",
+        "resumen",
+        "escalado",
+        "propuestas",
+        "motivo"
+      ],
+      "title": "Juicio",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "cifras": true,
+    "resumen": true,
+    "escalado": true,
+    "propuestas": true,
+    "motivo": "Los datos del backlog están consistentes con los de la acta, el resumen es claro y preciso, se ha escalado correctamente desde la fecha de la acta y las propuestas derivadas de las acciones están presentes y bien definidas."
+  }
+}

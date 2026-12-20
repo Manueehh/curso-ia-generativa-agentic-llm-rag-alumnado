@@ -125,7 +125,8 @@ def main() -> None:
         servidor = ServidorAPI(("127.0.0.1", args.puerto), manejador)
     except OSError as error:
         sys.exit(f"No se puede abrir el puerto {args.puerto}: {error}\n"
-                 "¿Hay otra API arrancada? Párala con Ctrl+C en su terminal o usa --puerto 8800 (y API_BACKLOG_URL en .env).")
+                 "¿Hay otra API arrancada? Párala con Ctrl+C en su terminal o usa --puerto 8800 "
+                 "(y en la terminal de los ejercicios: $env:API_BACKLOG_URL=\"http://127.0.0.1:8800\").")
     print(f"API del backlog en http://127.0.0.1:{args.puerto} (fallos={args.fallos}, latencia={args.latencia}s). Ctrl+C para parar.")
     try:
         servidor.serve_forever()

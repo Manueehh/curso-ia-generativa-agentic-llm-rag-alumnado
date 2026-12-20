@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q1",
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la longitud de línea de `black` según la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "100"
+  },
+  {
+    "id": "q2",
+    "tipo": "literal",
+    "pregunta": "¿Qué porcentaje de cobertura mínima exige la guía para los módulos nuevos o modificados?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "80 %"
+  },
+  {
+    "id": "q3",
+    "tipo": "literal",
+    "pregunta": "¿Qué formato de mensajes de commit exige la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Conventional Commits"
+  },
+  {
+    "id": "q4",
+    "tipo": "literal",
+    "pregunta": "¿Qué tecnología se usa para la base de datos relacional en la arquitectura de referencia?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "PostgreSQL 16"
+  },
+  {
+    "id": "q5",
+    "tipo": "literal",
+    "pregunta": "¿Qué tipo de cambio requiere aprobación del Comité de Cambios (CAB)?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Normal"
+  },
+  {
+    "id": "q6",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué herramienta de formato automático y con qué ancho de línea se aplica al código Python?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "black, 100"
+  },
+  {
+    "id": "q7",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de arquitectura debe seguir la lógica de negocio según la referencia?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "Hexagonal"
+  },
+  {
+    "id": "q8",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué ventana horaria se reserva para los cambios normales en producción?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "martes y jueves de 22:00 a 02:00"
+  },
+  {
+    "id": "q9",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de datos se prohíbe usar para representar importes monetarios?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "float"
+  },
+    {
+    "id": "q10",
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué componentes de IA generativa deben usar los servicios que acceden a modelos de lenguaje?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "La pasarela de Faro-IA"
+  },
+  {
+    "id": "q11",
+    "tipo": "codigo",
+    "pregunta": "¿Qué reglas de `ruff` exige la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "E, F, I, B, UP"
+  },
+  {
+    "id": "q12",
+    "tipo": "codigo",
+    "pregunta": "¿Qué extensión de PostgreSQL se usa para la base vectorial corporativa en RAG?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "pgvector"
+  },
+  {
+    "id": "q13",
+    "tipo": "codigo",
+    "pregunta": "¿Qué identificador de código tiene la guía de estilo de Python?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "ATL-DES-004"
+  },
+  {
+    "id": "q14",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el nombre del equipo de desarrollo responsable de la guía de estilo?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": "q15",
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué versión de Python usa el código heredado de tarifas?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

@@ -3,12 +3,12 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Miércoles 23 de diciembre de 2026 | 09:00-15:00 | Presencial | M7 · Proyecto final y evaluación (6 h) | H4 · Aplicación y proyecto |
+| Martes 22 de diciembre de 2026 | 09:00-15:30 | Presencial | M7 · Proyecto final y evaluación (6 h) | H4 · Aplicación y proyecto |
 
 **Objetivo:** Demostrar una solución funcional, argumentar decisiones y valorar calidad, riesgos y mejoras.
 <!-- cabecera:fin -->
 
-Último día del curso, presencial. Por la mañana terminas y pruebas el asistente de tu equipo y lo presentas ante un comité como si fuera un cliente. Por la tarde haces la prueba individual y una defensa breve de las decisiones técnicas. Cerramos con una retrospectiva del curso.
+Demo Day, presencial. Por la mañana terminas y pruebas el asistente de tu equipo y lo presentas ante un comité como si fuera un cliente. Por la tarde haces la prueba individual y una defensa breve de las decisiones técnicas. Cerramos con una retrospectiva del curso.
 
 <!-- agenda:inicio -->
 ### Agenda de la sesión
@@ -22,7 +22,8 @@
 | 12:35 | 16 | Práctica | Evaluación entre pares |
 | 12:51 | 60 | Teoría | Prueba individual teórico-práctica |
 | 13:51 | 45 | Teoría | Defensa individual de decisiones |
-| 14:36 | 24 | Teoría | Retrospectiva y cierre del curso |
+| 14:36 | 24 | Teoría | Retrospectiva del curso |
+| 15:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->
@@ -52,7 +53,8 @@ El enunciado completo y la rúbrica del proyecto están en [`proyecto_final/READ
 | 12:35 | Evaluación entre pares | Cada persona valora a los otros dos equipos y a su propio equipo |
 | 12:51 | Prueba individual | 60 minutos |
 | 13:51 | Defensa individual | Por equipos (15 min cada uno): 3 minutos por persona con una pregunta sobre una decisión del proyecto |
-| 14:36 | Retrospectiva y cierre | Qué te llevas, qué harías distinto, próximos pasos |
+| 14:36 | Retrospectiva | Qué te llevas, qué harías distinto, próximos pasos |
+| 15:00 | Recuperación | Media hora del contenido de la sesión 7 (el lunes 14/12 no hay clase) |
 
 ## 14.2 Checklist final del MVP (antes de las 10:45)
 

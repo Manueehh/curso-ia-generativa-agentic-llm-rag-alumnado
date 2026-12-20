@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Recupera los apartados pertinentes de la política de teletrabajo y responde con base en ellos."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Cada viernes recopila las actas de la semana, extrae la información relevante y redacta el informe con la estructura fija."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Elige qué registros, cambios recientes y documentos consultar a medida que contrasta hipótesis sobre el fallo intermitente."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Clasifica cada correo y lo envía al equipo que corresponde a su categoría."
+  },
+  {
+    "n": 5,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Pide los datos que faltan, propone recursos del catálogo y valida la política. Si la propuesta es válida, estima el coste, genera el Terraform y registra el cambio para aprobación humana, con derivación al CAB cuando corresponda."
+  },
+  {
+    "n": 6,
+    "sistema": "workflow",
+    "patron": "prompt_unico",
+    "justificacion": "Traduce la guía al inglés en una sola llamada que recibe el texto y las instrucciones de traducción."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Revisa estilo, seguridad y pruebas de forma independiente y combina las observaciones."
+  },
+  {
+    "n": 8,
+    "sistema": "workflow",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Redacta la historia, la evalúa contra la definición de preparado y corrige los incumplimientos hasta satisfacer los criterios."
+  }
+]

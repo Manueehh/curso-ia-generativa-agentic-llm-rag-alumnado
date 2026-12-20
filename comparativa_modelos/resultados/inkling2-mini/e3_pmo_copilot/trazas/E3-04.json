@@ -1,0 +1,40 @@
+{
+ "respuesta": "Sí, hay **un riesgo que escalar a dirección**:\n\n- **Plazo muy ajustado del piloto** (coinciden vacaciones de Navidad y congelación de cambios del 15 de diciembre al 7 de enero): probabilidad 4 × impacto 4 = **exposición 16** (≥ 15) → escalar al comité de dirección. Plan: priorizar alcance mínimo y pruebas de carga.\n\nNo se escala el otro riesgo abierto:\n- **Equipo de diseño de una sola persona** (Nerea): probabilidad 2 × impacto 3 = exposición 6 → no alcanza el umbral; se mantiene con plan de identificar apoyo en otro equipo.\n\nFuentes: 09_metodologia_proyectos.md (umbral ≥ 15), acta de seguimiento 2026-11-17 y informe de estado 2026-11-20.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 74.6,
+ "herramientas": [
+  "buscar_documentacion",
+  "exposicion_riesgo",
+  "exposicion_riesgo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué riesgos hay que escalar a dirección?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"riesgos escalar dirección umbral probabilidad impacto\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 5. Riesgos\nMetodología de gestión de proyectos de Tecnología — 5. Riesgos\n\nCada riesgo tiene descripción, probabilidad (1 a 5), impacto (1 a 5), exposición (probabilidad × impacto), responsable y plan de respuesta. Los riesgos con exposición **igual o superior a 15** se escalan al comité de dirección en el siguiente informe.\n\n[2] Fuente: 2026-11-17_seguimiento_faro2.md › Riesgos\nActa de seguimiento · Proyecto Faro 2.0 — Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.\n\n[3] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "exposicion_riesgo",
+   "argumentos": "{\"impacto\": 4, \"probabilidad\": 4}",
+   "resultado": "{\"exposicion\": 16, \"escalar\": true}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "exposicion_riesgo",
+   "argumentos": "{\"impacto\": 3, \"probabilidad\": 2}",
+   "resultado": "{\"exposicion\": 6, \"escalar\": false}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Sí, hay **un riesgo que escalar a dirección**:\n\n- **Plazo muy ajustado del piloto** (coinciden vacaciones de Navidad y congelación de cambios del 15 de diciembre al 7 de enero): probabilidad 4 × impacto 4 = **exposición 16** (≥ 15) → escalar al comité de dirección. Plan: priorizar alcance mínimo y pruebas de carga.\n\nNo se escala el otro riesgo abierto:\n- **Equipo de diseño de una sola persona** (Nerea): probabilidad 2 × impacto 3 = exposición 6 → no alcanza el umbral; se mantiene con plan de identificar apoyo en otro equipo.\n\nFuentes: 09_metodologia_proyectos.md (umbral ≥ 15), acta de seguimiento 2026-11-17 y informe de estado 2026-11-20."
+  }
+ ]
+}

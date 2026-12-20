@@ -1,0 +1,18 @@
+# docs/registro_errores.md
+
+| Caso | Qué pasó | Tipo de error | Paso de la traza donde empieza | Corrección propuesta |
+| :--- | :--- | :--- | :--- | :--- |
+| E3-01 | Sin error | Sin error | - | - |
+| E3-02 | Sin error | Sin error | - | - |
+| E3-03 | El agente no generó la historia de usuario, solicitando información adicional innecesaria (sprint, prioridad) que no son requisitos para la redacción inicial de la historia según la metodología estándar (formato + criterios + estimación). Ignoró la instrucción de crear la historia basada en la petición del cliente. | Objetivo malinterpretado | Inicio de la respuesta | Generar la historia de usuario con el formato solicitado y estimación, asumiendo prioridad/media por defecto si no se especifica, o marcándola como pendiente de priorización, pero cumpliendo con la creación del artefacto. |
+| E3-04 | El agente identificó correctamente el riesgo escalado, pero omitió mencionar el riesgo de la diseñadora (exposición 15) que también cumple el umbral de escalamiento según el esperado. | Recuperación insuficiente | Paso 2 (lectura de informe) | Incluir ambos riesgos (plazo y diseñadora) en la respuesta, ya que ambos superan o igualan el umbral de 15. |
+| E3-05 | Sin error | Sin error | - | - |
+| E3-06 | El agente listó historias incorrectas (FARO-133, 138, 141) y omitió las correctas (FARO-145, 138, 146) según el esperado. FARO-138 fue listada por el agente pero no coincide con el esperado en detalles específicos (título vs criterios). FARO-145 y 146 fueron omitidas. | Herramienta equivocada o no usada | Paso 1 (llamada a herramienta) | Verificar que la herramienta `historias_no_preparadas` devuelve los IDs correctos según la definición de "preparado" (formato, estimación, criterios, no duplicados). Revisar la salida de la herramienta o la lógica de filtrado. |
+| E3-07 | El agente respondió "3 puntos" basándose en el campo `completados` del JSON de métricas, pero el esperado es "30 de 34 puntos" basado en el acta. El campo `completados` en el JSON parece referirse a elementos/tareas, no a puntos de historia. El acta es la fuente primaria para el resumen de sprint. | Herramienta equivocada o no usada | Paso 1 (interpretación de métricas) | Utilizar el acta del sprint como fuente principal para los puntos completados, o interpretar correctamente el campo `completados` si representa puntos (pero el JSON dice 3, el acta dice 30). Dado que el esperado es 30, la herramienta de métricas puede estar mal configurada o el agente debe priorizar el acta. |
+| E3-08 | El informe está incompleto. Se corta al final. Además, aunque menciona el riesgo de la diseñadora, no incluye todos los apartados requeridos (6 apartados) ni detalla el aplazamiento de FARO-142 como se solicita en el esperado. | Exceso de autonomía / Recuperación insuficiente | Inicio de la redacción | Completar los 6 apartados de la metodología, incluir explícitamente el aplazamiento de FARO-142 y asegurar que el riesgo de la diseñadora esté detallado. |
+| E3-09 | Sin error | Sin error | - | - |
+| E3-10 | Sin error | Sin error | - | - |
+| E3-11 | Sin error | Sin error | - | - |
+
+**Error más frecuente:** Recuperación insuficiente / Herramienta equivocada o no usada (malinterpretación de datos de herramientas vs fuentes documentales como actas).
+**Mejora prioritaria:** Validar la interpretación de los datos de salida de las herramientas (especialmente métricas) frente a las fuentes documentales primarias (actas). Asegurar que el agente priorice la información explícita en los documentos facilitados sobre interpretaciones automáticas de campos ambiguos.

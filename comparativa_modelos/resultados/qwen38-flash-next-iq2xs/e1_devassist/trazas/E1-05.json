@@ -1,0 +1,26 @@
+{
+ "respuesta": "Según la guía de estilo (04_guia_estilo_python.md › 6. Pruebas), un módulo nuevo necesita:\n\n- **Cobertura mínima del 80 %** en los módulos nuevos o modificados.\n- Pruebas con **pytest**, ubicadas en la carpeta `tests/` del paquete.\n- **Sin acceso a servicios externos**: se usan dobles de prueba (mocks/stubs).\n- Cada corrección de un error debe llevar su **prueba que lo reproduce**.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 16.3,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué cobertura de pruebas necesita un módulo nuevo?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cobertura de pruebas unitarias exigida módulo nuevo\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 07_catalogo_modulos_terraform.md › Introducción\nCatálogo de módulos de Terraform aprobados — Introducción\n\nLos módulos se referencian siempre con una versión fija:\n\n```hcl\nsource = \"git::https://git.atlantica.example/infra/modulos.git//<modulo>?ref=v<version>\"\n```\n\nLos costes son estimaciones mensuales orientativas en la región eu-south-2."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Según la guía de estilo (04_guia_estilo_python.md › 6. Pruebas), un módulo nuevo necesita:\n\n- **Cobertura mínima del 80 %** en los módulos nuevos o modificados.\n- Pruebas con **pytest**, ubicadas en la carpeta `tests/` del paquete.\n- **Sin acceso a servicios externos**: se usan dobles de prueba (mocks/stubs).\n- Cada corrección de un error debe llevar su **prueba que lo reproduce**."
+  }
+ ]
+}

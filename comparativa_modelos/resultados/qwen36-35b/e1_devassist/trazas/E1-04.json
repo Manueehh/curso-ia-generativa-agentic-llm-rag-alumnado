@@ -1,0 +1,33 @@
+{
+ "respuesta": "Las 5 pruebas pasan correctamente. Aquí está el resumen:\n\n| Prueba | Descripción |\n|---|---|\n| `test_precio_minimo_sin_recargos` | Cálculo base < 45 → se aplica mínimo de 45 € + recargo combustible |\n| `test_precio_minimo_con_urgente` | Cálculo base < 45 + urgente → mínimo + combustible + recargo urgente |\n| `test_precio_minimo_no_aplica` | Cálculo base ≥ 45 → no se toca el mínimo |\n| `test_precio_minimo_exactamente_45` | Cálculo base ligeramente superior a 45 → no se aplica mínimo |\n| `test_precio_minimo_con_peso_adicional` | Cálculo base con peso adicional aún < 45 → se aplica mínimo |\n\nLas pruebas cubren los casos clave: mínimo aplicado sin recargos, con urgente, sin aplicarse (base ≥ 45), y con recargo por peso. Todas validan que el precio mínimo de 45 € se aplica **antes** de los recargos de combustible y urgente, tal como indica la implementación en `tarifas/calculo.py`.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 39.3,
+ "herramientas": [
+  "leer_fichero",
+  "ejecutar_pruebas"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Escribe pruebas pytest para el precio mínimo de 45 € de calc."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "ejecutar_pruebas",
+   "argumentos": "{\"codigo_pruebas\": \"from tarifas.calculo import calc\\n\\ndef test_precio_minimo_sin_recargos():\\n    \\\"\\\"\\\"Si el cálculo base es menor que 45, se aplica el mínimo de 45 €.\\\"\\\"\\\"\\n    # furgoneta, 10 km, 500 kg -> 0.62 * 10 = 6.2 < 45\\n    resultado = calc(\\\"furgoneta\\\", 10, 500)\\n    # 45 + 45 * 7.5/100 = 45 + 3.375 = 48.375 -> redondeado 48.38\\n    esperado = 48.38\\n    assert resultado == esperado\\n\\ndef test_precio_minimo_con_urgente():\\n    \\\"\\\"\\\"Si el cálculo base es menor que 45 y es urgente, se aplica mínimo + recargo urgente.\\\"\\\"\\\"\\n    # furgoneta, 10 km, 500 kg, urgente\\n    resultado = calc(\\\"furgoneta\\\", 10, 500, urgente=True)\\n    # 45 * 1.075 * 1.25 = 48.375 * 1.25 = 60.46875 -> 60.47\\n    esperado = 60.47\\n    assert resultado == esperado\\n\\ndef test_precio_minimo_no_aplica():\\n    \\\"\\\"\\\"Si el cálculo base es >= 45, no se aplica el mínimo.\\\"\\\"\\\"\\n    # furgoneta, 100 km, 500 kg -> 0.62 * 100 = 62 > 45\\n    resultado = calc(\\\"furgoneta\\\", 100, 500)\\n    # 62 * 1.075 = 66.65\\n    esperado = 66.65\\n    assert resultado == esperado\\n\\ndef test_precio_minimo_exactamente_45():\\n    \\\"\\\"\\\"Si el cálculo base es exactamente 45, no se modifica por el mínimo.\\\"\\\"\\\"\\n    # Necesitamos que PRECIOS_KM[tipo] * km = 45\\n    # Para trailer: 1.38 * km = 45 -> km = 45 / 1.38 ≈ 32.608...\\n    # Probemos con furgoneta: 0.62 * km = 45 -> km = 45 / 0.62 ≈ 72.58...\\n    # No es exacto con valores enteros, probemos con rigido: 0.95 * km = 45 -> km = 47.36...\\n    # Probemos con un caso cercano: trailer, 33 km, 500 kg -> 1.38 * 33 = 45.54 > 45\\n    resultado = calc(\\\"trailer\\\", 33, 500)\\n    # 45.54 * 1.075 = 48.9555 -> 48.96\\n    esperado = 48.96\\n    assert resultado == esperado\\n\\ndef test_precio_minimo_con_peso_adicional():\\n    \\\"\\\"\\\"Si el cálculo base con peso adicional queda por debajo de 45, se aplica mínimo.\\\"\\\"\\\"\\n    # furgoneta, 10 km, 5000 kg -> 0.62*10 + (5000-1000)*0.02*10/100 = 6.2 + 4000*0.02*0.1 = 6.2 + 8 = 14.2 < 45\\n    resultado = calc(\\\"furgoneta\\\", 10, 5000)\\n    # 45 * 1.075 = 48.375 -> 48.38\\n    esperado = 48.38\\n    assert resultado == esperado\\n\"}",
+   "resultado": "{\"exito\": true, \"resumen\": \"5 passed in 0.01s\", \"salida\": \".....                                                                    [100%]\\n5 passed in 0.01s\"}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Las 5 pruebas pasan correctamente. Aquí está el resumen:\n\n| Prueba | Descripción |\n|---|---|\n| `test_precio_minimo_sin_recargos` | Cálculo base < 45 → se aplica mínimo de 45 € + recargo combustible |\n| `test_precio_minimo_con_urgente` | Cálculo base < 45 + urgente → mínimo + combustible + recargo urgente |\n| `test_precio_minimo_no_aplica` | Cálculo base ≥ 45 → no se toca el mínimo |\n| `test_precio_minimo_exactamente_45` | Cálculo base ligeramente superior a 45 → no se aplica mínimo |\n| `test_precio_minimo_con_peso_adicional` | Cálculo base con peso adicional aún < 45 → se aplica mínimo |\n\nLas pruebas cubren los casos clave: mínimo aplicado sin recargos, con urgente, sin aplicarse (base ≥ 45), y con recargo por peso. Todas validan que el precio mínimo de 45 € se aplica **antes** de los recargos de combustible y urgente, tal como indica la implementación en `tarifas/calculo.py`."
+  }
+ ]
+}

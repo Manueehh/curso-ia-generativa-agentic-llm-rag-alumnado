@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Escribe una frase ejecutiva muy breve en español sobre el avance o bloqueo. No añadas causas ni pronósticos. Fuente única: Lucía informa de que el proveedor de telemetría sigue sin enviar las credenciales; ha escalado el tema a su director comercial y espera respuesta el miércoles. Iván comenta que el equipo ha empezado el sprint 22 con 34 puntos comprometidos, entre ellos el cálculo de la hora estimada de llegada para camiones no refrigerados, que no depende del proveedor.",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "frase": {
+          "title": "Frase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frase"
+      ],
+      "title": "Resumen",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "frase": "Problemas de credenciales de telemetría afectan al inicio del sprint 22."
+  }
+}

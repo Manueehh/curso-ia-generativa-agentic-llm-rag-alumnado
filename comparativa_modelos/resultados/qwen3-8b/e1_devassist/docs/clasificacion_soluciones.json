@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Permite responder preguntas sobre la política de teletrabajo usando documentos existentes."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Automatiza la generación del informe de estado con una estructura fija a partir de actas."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Permite investigar el fallo del pipeline consultando registros, cambios y documentación."
+  },
+  {
+    "n": 4,
+    "sistema": "agente",
+    "patron": "enrutador",
+    "just,ificacion": "Clasifica correos y enruta según el equipo correspondiente."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "paralelizacion",
+    "justificacion": "Atiende una petición incompleta o que requiere aprobación con múltiples pasos."
+  },
+  {
+    "n": 6,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Traduce la guía de estilo usando un modelo de traducción y documentos de referencia."
+  },
+  {
+    "n": 7,
+    "sistema": "agente",
+    "patron": "paralelizacion",
+    "justificacion": "Revisa una merge request desde tres perspectivas en paralelo."
+  },
+  {
+    "n": 8,
+    "sistema": "agente",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Redacta y revisa una historia de usuario hasta cumplir la definición de preparado."
+  }
+]

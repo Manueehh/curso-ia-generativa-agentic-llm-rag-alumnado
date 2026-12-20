@@ -1,0 +1,26 @@
+{
+ "respuesta": "Para poder procesar tu solicitud de despliegue para el proyecto **faro** en el entorno **pre**, necesito que me proporciones los siguientes datos que no están en tu petición:\n\n1.  **Centro de Coste**: (Ejemplo: `IT-PROD-01`)\n2.  **Responsable**: (Nombre del responsable del proyecto)\n\n**Información detectada y aplicada según la política:**\n*   **Región**: `us-east-1`\n*   **Módulo**: `postgres_gestionado` (PostgreSQL 16)\n*   **Clase**: `db.t3.medium` (Obligatorio para entorno `pre` según *06_politica_infraestructura_cloud.md*)\n*   **Días de copia**: 7 (Obligatorio para entorno `pre` según *06_politica_infraestructura_cloud.md*)\n*   **Multi-AZ**: No requerido para entorno `pre`.\n\nUna vez me proporciones estos datos, procederé a validar la petición, estimar el coste y generar el Terraform.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.5,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Despliega una base de datos en us-east-1 para faro pre."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de infraestructura base de datos postgres\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 6. Bases de datos\nPolítica de infraestructura en la nube — 6. Bases de datos\n\n- Motor estándar: PostgreSQL 16 gestionado (módulo `postgres_gestionado`).\n- En `dev` y `pre` se usa la clase `db.t3.medium` y las copias se conservan **7 días**.\n- En `pro` la base de datos es **Multi-AZ** obligatoriamente y las copias se conservan **30 días**.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › postgres_gestionado · v3.1.0\nCatálogo de módulos de Terraform aprobados — postgres_gestionado · v3.1.0\n\nPostgreSQL 16 gestionado, cifrado y en subred privada.\n\n| Variable | Tipo | Obligatoria | Descripción |\n| --- | --- | --- | --- |\n| `nombre` | string | Sí | Nombre de la instancia |\n| `clase` | string | Sí | `db.t3.medium` en dev y pre; `db.m6i.large` en pro |\n| `multi_az` | bool | Sí | Debe ser `true` en pro |\n| `dias_copia` | number | Sí | 7 en dev y pre; 30 en pro |\n| `subredes` | list(string) | Sí | Subredes privadas |\n\nCoste estimado: `db.t3.medium` 70 €; `db.m6i.large` Multi-AZ 390 €.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder procesar tu solicitud de despliegue para el proyecto **faro** en el entorno **pre**, necesito que me proporciones los siguientes datos que no están en tu petición:\n\n1.  **Centro de Coste**: (Ejemplo: `IT-PROD-01`)\n2.  **Responsable**: (Nombre del responsable del proyecto)\n\n**Información detectada y aplicada según la política:**\n*   **Región**: `us-east-1`\n*   **Módulo**: `postgres_gestionado` (PostgreSQL 16)\n*   **Clase**: `db.t3.medium` (Obligatorio para entorno `pre` según *06_politica_infraestructura_cloud.md*)\n*   **Días de copia**: 7 (Obligatorio para entorno `pre` según *06_politica_infraestructura_cloud.md*)\n*   **Multi-AZ**: No requerido para entorno `pre`.\n\nUna vez me proporciones estos datos, procederé a validar la petición, estimar el coste y generar el Terraform."
+  }
+ ]
+}

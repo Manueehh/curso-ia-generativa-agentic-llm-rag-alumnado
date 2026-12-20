@@ -1,0 +1,114 @@
+{
+  "archivo": "2026-11-03_seguimiento_faro2.md",
+  "sha256": "c79977f049e218dfbc3fed669c535ca3a0c138fe5e957cfaa8af175aba528a14",
+  "fecha": "2026-11-03",
+  "linea_fecha": 3,
+  "asistentes": [
+    "Lucía Prieto",
+    "Andrés Couto",
+    "Iván Seoane",
+    "Nerea Galdós",
+    "Paula Ferreiro"
+  ],
+  "linea_asistentes": 4,
+  "decisiones": [
+    {
+      "texto": "El aviso de llegada se enviará por correo electrónico en la primera versión; las notificaciones push quedan para la segunda.",
+      "linea": 16
+    },
+    {
+      "texto": "El informe de puntualidad se ofrecerá en CSV además de Excel.",
+      "linea": 17
+    }
+  ],
+  "hitos": [],
+  "sprint": 21,
+  "linea_sprint": 8,
+  "comprometidos": 31,
+  "completados": 26,
+  "linea_puntos": 8,
+  "acciones": [
+    {
+      "responsable": "Lucía Prieto",
+      "tarea": "Reclamar las credenciales al proveedor de telemetría",
+      "plazo": "5/11/2026",
+      "fecha": "2026-11-05",
+      "linea": 23
+    },
+    {
+      "responsable": "Andrés Couto",
+      "tarea": "Escribir las historias de la petición de Nortia",
+      "plazo": "7/11/2026",
+      "fecha": "2026-11-07",
+      "linea": 24
+    },
+    {
+      "responsable": "Nerea Galdós",
+      "tarea": "Ajustar el prototipo para móvil",
+      "plazo": "10/11/2026",
+      "fecha": "2026-11-10",
+      "linea": 25
+    }
+  ],
+  "riesgos": [
+    {
+      "descripcion": "Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint",
+      "p": 3,
+      "i": 4,
+      "linea": 29
+    }
+  ],
+  "evidencias": {
+    "3": "- **Fecha:** 3 de noviembre de 2026, 10:00-11:00",
+    "4": "- **Asistentes:** Lucía Prieto (jefa de proyecto), Andrés Couto (responsable de producto), Iván Seoane (líder técnico), Nerea Galdós (diseño), Paula Ferreiro (cliente Nortia Supermercados)",
+    "23": "| Reclamar las credenciales al proveedor de telemetría | Lucía Prieto | 5/11/2026 |",
+    "24": "| Escribir las historias de la petición de Nortia | Andrés Couto | 7/11/2026 |",
+    "25": "| Ajustar el prototipo para móvil | Nerea Galdós | 10/11/2026 |",
+    "29": "- Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.",
+    "8": "**Estado del sprint 21.** Se cierran 26 de los 31 puntos comprometidos. Queda pendiente la integración con el GPS de los camiones frigoríficos, bloqueada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas.",
+    "16": "1. El aviso de llegada se enviará por correo electrónico en la primera versión; las notificaciones push quedan para la segunda.",
+    "17": "2. El informe de puntualidad se ofrecerá en CSV además de Excel."
+  },
+  "avisos": [],
+  "borrador": {
+    "fecha": "2026-11-03",
+    "asistentes": [
+      "Lucía Prieto (jefa de proyecto)",
+      "Andrés Couto (responsable de producto)",
+      "Iván Seoane (líder técnico)",
+      "Nerea Galdós (diseño)",
+      "Paula Ferreiro (cliente Nortia Supermercados)"
+    ],
+    "decisiones": [
+      "El aviso de llegada se enviará por correo electrónico en la primera versión; las notificaciones push quedan para la segunda.",
+      "El informe de puntualidad se ofrecerá en CSV además de Excel."
+    ],
+    "acciones": [
+      {
+        "descripcion": "Reclamar las credenciales al proveedor de telemetría",
+        "responsable": "Lucía Prieto",
+        "fecha": "2026-11-05"
+      },
+      {
+        "descripcion": "Escribir las historias de la petición de Nortia",
+        "responsable": "Andrés Couto",
+        "fecha": "2026-11-07"
+      },
+      {
+        "descripcion": "Ajustar el prototipo para móvil",
+        "responsable": "Nerea Galdós",
+        "fecha": "2026-11-10"
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint",
+        "probabilidad": 3,
+        "impacto": 4
+      }
+    ]
+  },
+  "modelo": "granite4:micro",
+  "prompt": "79dd4a56b5aa1fd920aa55fac01a70297aa994db638413c0b307d8f8b1017aed",
+  "modo": "borrador original normalizado"
+}

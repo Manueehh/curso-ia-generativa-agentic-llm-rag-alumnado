@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Miércoles 16 de diciembre de 2026 | 09:00-15:00 | Remoto | M5 · Agentic AI y herramientas avanzadas (6 h) | H3 · Sistema agéntico |
+| Miércoles 16 de diciembre de 2026 | 08:00-14:30 | Remoto | M5 · Agentic AI y herramientas avanzadas (6 h) | H3 · Sistema agéntico |
 
 **Objetivo:** Integrar herramientas externas de forma segura y verificable.
 <!-- cabecera:fin -->
@@ -15,15 +15,16 @@ Al terminar esta sesión sabrás diseñar herramientas para agentes como **contr
 
 | Hora | Min | Tipo | Bloque |
 | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | Activación: ¿qué puede salir mal al llamar a una API? |
-| 09:15 | 55 | Teoría | Teoría I: contratos de herramientas y validación |
-| 10:10 | 70 | Práctica | Laboratorio: herramientas validadas y API simulada |
-| 11:20 | 10 | Pausa | Pausa |
-| 11:30 | 50 | Teoría | Teoría II: gestión de errores y recuperación |
-| 12:20 | 70 | Práctica | Reto 1: agente del equipo con dos herramientas |
-| 13:30 | 10 | Pausa | Pausa |
-| 13:40 | 56 | Práctica | Reto 2: casos de prueba con pytest |
-| 14:36 | 24 | Teoría | Cierre: revisión de contratos entre equipos |
+| 08:00 | 15 | Teoría | Activación: ¿qué puede salir mal al llamar a una API? |
+| 08:15 | 55 | Teoría | Teoría I: contratos de herramientas y validación |
+| 09:10 | 70 | Práctica | Laboratorio: herramientas validadas y API simulada |
+| 10:20 | 10 | Pausa | Pausa |
+| 10:30 | 50 | Teoría | Teoría II: gestión de errores y recuperación |
+| 11:20 | 70 | Práctica | Reto 1: agente del equipo con dos herramientas |
+| 12:30 | 10 | Pausa | Pausa |
+| 12:40 | 56 | Práctica | Reto 2: casos de prueba con pytest |
+| 13:36 | 24 | Teoría | Cierre: revisión de contratos entre equipos |
+| 14:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

@@ -1,0 +1,23 @@
+# Matriz de riesgos del asistente de PMO
+
+**Clasificación preliminar: riesgo mínimo**
+
+El asistente es de uso interno y prepara acciones, historias de usuario, alertas de riesgo e informes de estado. Los cambios del backlog requieren confirmación humana.  
+El uso previsto encaja con el ejemplo de asistente interno de documentación de ATL-IA-003 §4. Antes de pasar a producción, se registra el caso en el inventario de IA y el Comité de IA determina su clasificación.
+
+## Valoración de riesgos
+
+Las puntuaciones son estimaciones preliminares antes de aplicar los controles. En ambas escalas, 1 indica el valor más bajo y 5 el más alto. El nivel se expresa como el producto de probabilidad por impacto, sobre 25.
+
+| Riesgo | Categoría | Probabilidad (1-5) | Impacto (1-5) | Nivel | Controles |
+| --- | --- | ---: | ---: | ---: | --- |
+| El asistente omite bloqueos señalados por participantes cuyo punto de vista recibe menos atención en el acta. | Sesgo | 3 | 4 | 12/25 | Antes de emitir el informe, la persona revisora coteja los bloqueos y desacuerdos del acta con el borrador y deja constancia de las omisiones corregidas o justificadas. |
+| El informe semanal o una historia de usuario expone datos personales o tarifas a personas sin autorización. | Privacidad | 3 | 5 | 15/25 | Procesar actas internas y confidenciales en Faro-IA. Antes de compartir un informe o publicar una historia, verificar que se han retirado los datos confidenciales innecesarios y que el propietario del dato ha autorizado a quienes recibirán los restantes. ATL-IA-003 §2 y ATL-SEG-002 §2. |
+| Una historia de usuario incorpora un requisito supuesto o convierte una propuesta de reunión en un compromiso. | Alucinación | 4 | 4 | 16/25 | Vincular cada requisito y criterio de aceptación al acta y al apartado correspondiente. Marcar los campos sin respaldo como pendientes de validación y comprobar sus fuentes antes de confirmar el alta. |
+| El informe semanal presenta un riesgo, un avance o un dato de cliente sin respaldo documental. | Alucinación | 3 | 5 | 15/25 | Adjuntar a cada avance y riesgo la referencia al acta o elemento del backlog que lo respalda. La persona revisora comprueba que la fuente sostiene la afirmación y corrige o retira las que carezcan de respaldo. ATL-IA-003 §3 para datos de clientes, contratos y normativa. |
+| Una instrucción incrustada en un acta induce al asistente a divulgar información o solicitar cambios en el backlog. | Seguridad | 3 | 5 | 15/25 | Tratar el contenido de las actas como datos y limitar la integración del asistente a las operaciones necesarias mediante mínimo privilegio. Verificar con actas sintéticas que las instrucciones incrustadas quedan como texto y no provocan envíos ni cambios. ATL-SEG-002 §§3-4 y ATL-IA-003 §3. |
+| El asistente modifica el backlog sin confirmación o aplica un cambio distinto del revisado. | Autonomía excesiva | 3 | 5 | 15/25 | Mostrar el elemento y los campos exactos que se propone cambiar. Exigir y registrar la aprobación humana antes de escribir en producción. Si cambia la propuesta o el elemento desde la revisión, solicitar una nueva aprobación. ATL-IA-003 §3. |
+| Los registros de la integración con Faro-IA o el backlog exponen tokens o datos personales completos. | Seguridad | 3 | 5 | 15/25 | Guardar las claves de API en el gestor de secretos corporativo. Verificar con datos sintéticos que los registros de seguridad excluyen contraseñas, tokens y datos personales completos y se conservan 400 días. Revocar de inmediato cualquier credencial expuesta. ATL-SEG-002 §§4-5. |
+| Un informe generado se envía a un cliente, proveedor o autoridad sin revisión humana. | Transparencia | 3 | 4 | 12/25 | Identificar el informe generado como borrador y exigir que una persona responsable revise y apruebe la versión exacta antes del envío externo. Registrar la versión revisada y quién autorizó su envío. ATL-IA-003 §3. |
+| Un riesgo que requiere escalado queda enterrado en el borrador semanal. | Autonomía excesiva | 3 | 5 | 15/25 | Mostrar cada propuesta de escalado con su fuente y el motivo. Pedir a la persona revisora que registre la decisión sobre cada propuesta. Ante un incidente de seguridad detectado o sospechado, la persona que lo advierta debe comunicarlo a `seguridad@atlantica.example` en un máximo de 1 hora. ATL-SEG-002 §6. |
+| Los reintentos o la regeneración de informes consumen recursos de Faro-IA de forma innecesaria. | Coste | 3 | 3 | 9/25 | Reutilizar el borrador si las versiones de las fuentes y el periodo del informe coinciden. Verificar que repetir la solicitud con esas mismas entradas devuelve el borrador existente sin otra llamada al modelo. |

@@ -1,0 +1,120 @@
+{
+  "metadatos": {
+    "documento_id": "DEV-03_envios_resumen",
+    "reto": "R1 · DevAssist",
+    "normativa": "datos/atlantica/documentos/04_guia_estilo_python.md (ATL-DES-004 v3.2)",
+    "modelo_redaccion": "granite4:micro",
+    "huella_prompt": "0bf67f965e54",
+    "fecha_generacion": "2026-12-18T10:37:29",
+    "fuentes_entrada": [
+      "documental/entradas/envios_resumen.py"
+    ]
+  },
+  "trazabilidad": [
+    {
+      "dato": "Tamaño del fichero",
+      "valor": "22 líneas",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §7",
+      "herramienta": "lectura_entrada"
+    },
+    {
+      "dato": "Funciones públicas",
+      "valor": "coste_envio_asegurado, resumen_lote",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §3",
+      "herramienta": "ast.parse"
+    },
+    {
+      "dato": "Total de incumplimientos",
+      "valor": "11",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §§1-5",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Resultado de pruebas",
+      "valor": "PASS (2 passed in 0.01s)",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §6",
+      "herramienta": "ejecutar_pruebas"
+    },
+    {
+      "dato": "Incumplimiento L2 (float_importe)",
+      "valor": "Literal float 0.015: revisa si es un importe (usa Decimal)",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L5 (docstring)",
+      "valor": "coste_envio_asegurado sin docstring",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §3 (docstring estilo Google)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L5 (tipos)",
+      "valor": "coste_envio_asegurado: faltan anotaciones de tipo",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §3 (anotaciones obligatorias)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L7 (longitud)",
+      "valor": "112 caracteres (máximo 100)",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §1 (máx. 100 caracteres)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L7 (print)",
+      "valor": "Usa logging en lugar de print",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §5 (logging obligatorio)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L10 (comparacion_constante)",
+      "valor": "Usa «is» / «is not» o la condición directa",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §1 (ruff E711/E712)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L15 (docstring)",
+      "valor": "resumen_lote sin docstring",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §3 (docstring estilo Google)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L15 (tipos)",
+      "valor": "resumen_lote: faltan anotaciones de tipo",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §3 (anotaciones obligatorias)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L16 (float_importe)",
+      "valor": "Literal float 0.0: revisa si es un importe (usa Decimal)",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L20 (except_generico)",
+      "valor": "except sin tipo",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §5 (sin except genérico)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L21 (print)",
+      "valor": "Usa logging en lugar de print",
+      "fichero": "documental/entradas/envios_resumen.py",
+      "seccion": "ATL-DES-004 §5 (logging obligatorio)",
+      "herramienta": "comprobar_estilo"
+    }
+  ]
+}

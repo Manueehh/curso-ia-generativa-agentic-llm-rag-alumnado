@@ -1,0 +1,39 @@
+```json
+[
+    {
+        "id": "E1-12",
+        "entrada": "¿Cómo se calcula el descuento por cliente?",
+        "esperado": "Debe usar la función descuento_cliente en descuentos.py y aplicar el descuento correspondiente según el nivel del cliente.",
+        "debe_citar": "codigo/descuentos.py",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E1-13",
+        "entrada": "¿Cuál es el precio mínimo de un envío?",
+        "esperado": "45 €, según la guía de estilo.",
+        "debe_citar": "04_guia_estilo_python.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E1-14",
+        "entrada": "¿Cuál es el tipo de datos que usamos para los importes?",
+        "esperado": "decimal.Decimal.",
+        "debe_citar": "04_guia_estilo_python.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E1-15",
+        "entrada": "¿Cómo se deben registrar los commits?",
+        "esperado": "Con Conventional Commits: feat:, fix:, refactor:, test:, docs:, chore:",
+        "debe_citar": "07_control_versiones_y_revisión.md",
+        "tipo": "normativa"
+    },
+    {
+        "id": "E1-16",
+        "entrada": "¿Qué ocurre si un cambio no tiene plan de marcha atrás?",
+        "esperado": "Se rechaza sin evaluarlo en el Comité de Cambios.",
+        "debe_citar": "08_procedimiento_gestion_cambios.md",
+        "tipo": "normativa"
+    }
+]
+```

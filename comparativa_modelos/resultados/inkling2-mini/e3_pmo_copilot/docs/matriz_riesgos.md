@@ -1,0 +1,1 @@
+Entiendo el encargo, pero no tengo el material específico del asistente (alcance, datos que procesa, usuarios, herramientas, decisiones que toma). Sin esos datos no puedo clasificar con rigor ni inventar riesgos. ¿Puedes aportar el alcance del asistente y los datos que maneja?

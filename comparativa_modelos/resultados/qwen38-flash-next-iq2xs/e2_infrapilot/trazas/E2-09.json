@@ -1,0 +1,26 @@
+{
+ "respuesta": "Cuatro etiquetas obligatorias en **todo** recurso (06_politica_infraestructura_cloud.md › 4):\n\n| Etiqueta | Qué poner |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (p. ej. `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de **4 cifras** (p. ej. `4120`) |\n| `responsable` | Correo de la persona responsable |\n\nUn recurso sin ellas es **no conforme** y se elimina en la revisión semanal.\n\nTodos los módulos del catálogo aceptan la variable `etiquetas` (map(string)) con estas cuatro (07_catalogo_modulos_terraform.md).\n\nSi me dices el proyecto, entorno y centro de coste, te las dejo preparadas en la petición.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 20.6,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué etiquetas tengo que poner?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"etiquetas obligatorias recursos infraestructura tagging\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Cuatro etiquetas obligatorias en **todo** recurso (06_politica_infraestructura_cloud.md › 4):\n\n| Etiqueta | Qué poner |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (p. ej. `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de **4 cifras** (p. ej. `4120`) |\n| `responsable` | Correo de la persona responsable |\n\nUn recurso sin ellas es **no conforme** y se elimina en la revisión semanal.\n\nTodos los módulos del catálogo aceptan la variable `etiquetas` (map(string)) con estas cuatro (07_catalogo_modulos_terraform.md).\n\nSi me dices el proyecto, entorno y centro de coste, te las dejo preparadas en la petición."
+  }
+ ]
+}

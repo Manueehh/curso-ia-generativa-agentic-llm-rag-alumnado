@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering / Detección de anomalías",
+    "justificacion": "No existe etiqueta de 'duplicado' previa; se requiere agrupar patrones de código similares. El coste computacional es moderado y el riesgo de falsos positivos es aceptable si se revisa manualmente.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La detección es orientativa y requiere validación humana antes de cualquier refactorización.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM (Large Language Model)",
+    "justificacion": "Generación de texto estructurado (código) a partir de un prompt. El coste es por token y el riesgo principal es la alucinación de lógica incorrecta o pruebas vacías.",
+    "riesgo": "medio",
+    "motivo_riesgo": "El código generado puede pasar las pruebas pero no cubrir los casos de borde reales, introduciendo deuda técnica silenciosa.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificación binaria / Regresión",
+    "justificacion": "Se dispone de histórico etiquetado (merge requests que pasaron o fallaron el pipeline). El modelo aprende correlaciones entre cambios de código y fallos. El coste es de entrenamiento inicial y mantenimiento.",
+    "riesgo": "medio",
+    "motivo_riesgo": "El modelo puede volverse obsoleto si la arquitectura cambia drásticamente, generando falsos negativos que bloqueen despliegues válidos o falsos positivos que retrasen entregas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM (Traducción)",
+    "justificacion": "Transformación de lenguaje natural a otro lenguaje natural. Bajo coste y alta disponibilidad de modelos preentrenados. El riesgo es la pérdida de contexto técnico o jerga específica.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Los comentarios no afectan la ejecución del código; un error de traducción es corregible fácilmente y no impacta la seguridad.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Clustering de texto / Topic Modeling",
+    "justificacion": "Agrupar logs no etiquetados por similitud semántica para identificar causas raíz comunes. El coste es de procesamiento de grandes volúmenes de datos. El riesgo es agrupar errores distintos por similitud superficial.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "Es una herramienta de diagnóstico para ingenieros; la interpretación final de la causa raíz siempre es humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "RAG (Retrieval-Augmented Generation) con LLM",
+    "justificacion": "El sistema debe recuperar fragmentos específicos de la guía de estilo (datos estructurados/documentos) y generar una respuesta citando la fuente. El coste depende de la indexación y las llamadas al LLM. El riesgo es la alucinación si la recuperación falla.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una respuesta incorrecta sobre normas de estilo puede llevar a rechazos de código injustificados o a inconsistencias en la base de código.",
+    "supervision_humana": true
+  }
+]

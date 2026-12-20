@@ -1,0 +1,26 @@
+{
+ "respuesta": "Las siguientes historias no cumplen la definición de preparado:\n\n| ID | Título | Problemas |\n|---|---|---|\n| FARO-133 | Como tienda quiero conocer la hora estimada de llegada para organizar la descarga | Necesita al menos dos criterios de aceptación |\n| FARO-138 | Como responsable de Nortia quiero descargar un informe mensual de puntualidad | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-141 | Ocultar la matrícula y el nombre del conductor en el portal | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-142 | Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-145 | Login tiendas | Título no sigue la estructura; necesita al menos dos criterios de aceptación; estimación no válida (debe ser 1, 2, 3, 5, 8 o 13 puntos) |\n| FARO-146 | Como tienda quiero iniciar sesión con mi usuario corporativo | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-148 | Diseño de las pantallas de error del portal | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n\n¿Quieres que prepare un plan de acción para corregir estas historias?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 12.7,
+ "herramientas": [
+  "historias_no_preparadas"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué historias del backlog no cumplen la definición de preparado?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "historias_no_preparadas",
+   "argumentos": "{}",
+   "resultado": "[{\"id\": \"FARO-133\", \"titulo\": \"Como tienda quiero conocer la hora estimada de llegada para organizar la descarga\", \"problemas\": [\"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-138\", \"titulo\": \"Como responsable de Nortia quiero descargar un informe mensual de puntualidad\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-141\", \"titulo\": \"Ocultar la matrícula y el nombre del conductor en el portal\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-142\", \"titulo\": \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-145\", \"titulo\": \"Login tiendas\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\", \"La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos\"]}, {\"id\": \"FARO-146\", \"titulo\": \"Como tienda quiero iniciar sesión con mi usuario corporativo\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}, {\"id\": \"FARO-148\", \"titulo\": \"Diseño de las pantallas de error del portal\", \"problemas\": [\"El título no sigue «Como <rol> quiero <objetivo> para <beneficio>»\", \"Necesita al menos dos criterios de aceptación\"]}]"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Las siguientes historias no cumplen la definición de preparado:\n\n| ID | Título | Problemas |\n|---|---|---|\n| FARO-133 | Como tienda quiero conocer la hora estimada de llegada para organizar la descarga | Necesita al menos dos criterios de aceptación |\n| FARO-138 | Como responsable de Nortia quiero descargar un informe mensual de puntualidad | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-141 | Ocultar la matrícula y el nombre del conductor en el portal | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-142 | Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-145 | Login tiendas | Título no sigue la estructura; necesita al menos dos criterios de aceptación; estimación no válida (debe ser 1, 2, 3, 5, 8 o 13 puntos) |\n| FARO-146 | Como tienda quiero iniciar sesión con mi usuario corporativo | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n| FARO-148 | Diseño de las pantallas de error del portal | Título no sigue la estructura; necesita al menos dos criterios de aceptación |\n\n¿Quieres que prepare un plan de acción para corregir estas historias?"
+  }
+ ]
+}

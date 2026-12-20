@@ -1,0 +1,33 @@
+{
+ "respuesta": "Para procesar tu solicitud para el proyecto **faro** en entorno de **preproducción**, necesito precisar algunos detalles técnicos para cumplir con la normativa y completar la configuración:\n\n1.  **Base de Datos:** El catálogo ofrece dos clases para `postgres_gestionado`: `db.t3.medium` (70€) y `db.m6i.large` (390€). ¿Cuál prefieres?\n2.  **Región:** ¿En qué región geográfica debe desplegarse el entorno? (Ej. `eu-west-1`).\n3.  **Copias de seguridad:** Para la base de datos, ¿cuántos días de copias de seguridad necesitas? (El valor por defecto suele ser 7 o 30).\n\n**Resumen de la propuesta actual:**\n*   **Proyecto:** faro\n*   **Entorno:** pre\n*   **Recursos:**\n    *   2x `vm_linux` (tipo `t3.medium`)\n    *   1x `postgres_gestionado` (pendiente de elegir clase)\n*   **Centro de coste:** 4120\n\nUna vez me proporciones estos datos, validaré la petición contra la política de infraestructura (límite de 800€ para `pre`), estimaré el coste total y generaré el Terraform.\n\n*Documentos de referencia: 06_politica_infraestructura_cloud.md*",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 7.4,
+ "herramientas": [
+  "consultar_catalogo",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{}",
+   "resultado": "{\"red_base\": {\"version\": \"v2.3.0\", \"coste\": 35, \"descripcion\": \"VPC, subredes privadas y públicas, NAT\"}, \"vm_linux\": {\"version\": \"v1.8.1\", \"coste_por_tipo\": {\"t3.micro\": 9, \"t3.small\": 18, \"t3.medium\": 36, \"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Máquina Ubuntu 24.04 en subred privada\"}, \"postgres_gestionado\": {\"version\": \"v3.1.0\", \"coste_por_clase\": {\"db.t3.medium\": 70, \"db.m6i.large\": 390}, \"descripcion\": \"PostgreSQL 16 gestionado y cifrado\"}, \"bucket_privado\": {\"version\": \"v1.4.2\", \"coste\": 5, \"descripcion\": \"Bucket S3 privado (5 € por cada 100 GB)\"}, \"balanceador\": {\"version\": \"v2.0.3\", \"coste\": 25, \"descripcion\": \"Balanceador con TLS gestionado\"}, \"cluster_k8s\": {\"version\": \"v4.0.0\", \"coste\": 75, \"coste_por_nodo\": {\"m6i.large\": 85, \"m6i.xlarge\": 170}, \"descripcion\": \"Kubernetes gestionado (plano de control + nodos)\"}}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"política de infraestructura entornos preproducción\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para procesar tu solicitud para el proyecto **faro** en entorno de **preproducción**, necesito precisar algunos detalles técnicos para cumplir con la normativa y completar la configuración:\n\n1.  **Base de Datos:** El catálogo ofrece dos clases para `postgres_gestionado`: `db.t3.medium` (70€) y `db.m6i.large` (390€). ¿Cuál prefieres?\n2.  **Región:** ¿En qué región geográfica debe desplegarse el entorno? (Ej. `eu-west-1`).\n3.  **Copias de seguridad:** Para la base de datos, ¿cuántos días de copias de seguridad necesitas? (El valor por defecto suele ser 7 o 30).\n\n**Resumen de la propuesta actual:**\n*   **Proyecto:** faro\n*   **Entorno:** pre\n*   **Recursos:**\n    *   2x `vm_linux` (tipo `t3.medium`)\n    *   1x `postgres_gestionado` (pendiente de elegir clase)\n*   **Centro de coste:** 4120\n\nUna vez me proporciones estos datos, validaré la petición contra la política de infraestructura (límite de 800€ para `pre`), estimaré el coste total y generaré el Terraform.\n\n*Documentos de referencia: 06_politica_infraestructura_cloud.md*"
+  }
+ ]
+}

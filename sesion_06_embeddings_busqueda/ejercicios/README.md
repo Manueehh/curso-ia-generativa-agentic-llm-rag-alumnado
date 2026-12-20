@@ -1,6 +1,13 @@
 # Sesión 6. Laboratorio guiado
 
-Completa cada fichero sustituyendo los `raise NotImplementedError` por tu código. Comprueba tu trabajo con:
+> **Ejercicios resueltos.** Esta sesión ya se ha trabajado: los cuatro ficheros `s06_*.py` traen la solución del profesor, para que las sesiones siguientes partan de una versión que funciona. Si quieres conservar tu versión, cópiala fuera de esta carpeta **antes de actualizar** y compárala después. Para actualizar:
+>
+> - si no hiciste commit de tus cambios: `git checkout HEAD -- sesion_06_embeddings_busqueda/ejercicios` y `git pull`;
+> - si hiciste commit, o `git pull` ya ha dado conflicto: `git fetch`, `git checkout origin/main -- sesion_06_embeddings_busqueda/ejercicios`, `git commit -m "Sesión 6 resuelta"` y `git pull --no-rebase`.
+>
+> El resto de las soluciones de la sesión está en `soluciones_profesor/sesion_06/`.
+
+Durante la sesión cada fichero se completaba sustituyendo los `raise NotImplementedError` por código; ahora traen la solución. Comprueba que pasan las pruebas con:
 
 ```bash
 pytest sesion_06_embeddings_busqueda -v

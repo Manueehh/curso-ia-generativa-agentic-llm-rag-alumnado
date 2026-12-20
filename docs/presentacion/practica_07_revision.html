@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión intermedia de la práctica 7</title>
+<link rel="stylesheet" href="recursos/reset.css">
+<link rel="stylesheet" href="recursos/reveal.css">
+<link rel="stylesheet" href="recursos/tema.css">
+<style>
+  .reveal .portada .navega a { color: #e7f2ff; text-decoration: underline; }
+  .reveal .portada .navega { font-size: 0.8em; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section class="especial inicio" id="portada" data-menu="Portada">
+  <div class="portada">
+    <p class="modulo">Práctica 7</p>
+    <h1>Revisión intermedia</h1>
+    <p class="objetivo">Demo del RAG, checklist de calidad y ficha de patrón</p>
+    <p class="navega"><a href="#/devassist">DevAssist</a> · <a href="#/infrapilot">InfraPilot</a> · <a href="#/pmo">PMO Copilot</a></p>
+  </div>
+</section>
+<section id="devassist" data-menu="DevAssist · Demostración">
+  <header class="cabecera"><p class="antetitulo">DevAssist · 4 min</p><h2>Dos consultas en directo</h2></header>
+  <div class="cuerpo">
+    <ol><li>¿Se redondea con ROUND_HALF_UP o con ROUND_HALF_EVEN? Abre la referencia citada y verifica el dato.</li>
+    <li>¿Qué versión de Kotlin exige la guía para los servicios Android? Comprueba si el asistente se abstiene.</li></ol>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/README.md#demostración">Comandos de la demostración</a></p>
+  </div>
+</section>
+<section id="devassist-calidad" data-menu="DevAssist · Calidad">
+  <header class="cabecera"><p class="antetitulo">DevAssist · 2 min</p><h2>Checklist de calidad</h2></header>
+  <div class="cuerpo">
+    <p>19 preguntas, 14 con fuente y 5 sin fuente. Se recuperan hasta cuatro fragmentos.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Criterio</th><th>Valor</th><th>Umbral</th><th>¿Cumple?</th></tr></thead>
+      <tbody>
+        <tr><td>Recuperación</td><td>100 %</td><td>≥ 85 %</td><td>Sí</td></tr>
+        <tr><td>Abstención</td><td>100 %</td><td>100 %</td><td>Sí</td></tr>
+        <tr><td>Cita correcta</td><td>92,9 %</td><td>≥ 80 %</td><td>Sí</td></tr>
+        <tr><td>Cobertura</td><td>59,5 %</td><td>≥ 50 %</td><td>Sí</td></tr>
+        <tr><td>Latencia p95</td><td>16,6 s</td><td>≤ 30 s</td><td>Sí</td></tr>
+      </tbody>
+    </table></div>
+    <p>E1-R08 recuperó la fuente esperada y se abstuvo.</p>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/e1_devassist/docs/checklist_rag.md">Checklist con métricas y acciones</a></p>
+  </div>
+</section>
+<section id="devassist-patron" data-menu="DevAssist · Patrón">
+  <header class="cabecera"><p class="antetitulo">DevAssist · 2 min</p><h2>Enrutador entre consulta documental y revisión de cambios</h2></header>
+  <div class="cuerpo">
+    <p>Enruta las dudas a la documentación y los cambios a una revisión del diff con Ruff y pytest.</p>
+    <p>Desarrollo elige el diff y confirma el borrador de pruebas antes de guardarlo.</p>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/e1_devassist/docs/ficha_patron_agente.md">Ficha completa con diagrama</a></p>
+    <p>Pedid al grupo un acierto y una mejora.</p>
+  </div>
+</section>
+<section id="infrapilot" data-menu="InfraPilot · Demostración">
+  <header class="cabecera"><p class="antetitulo">InfraPilot · 4 min</p><h2>Dos consultas en directo</h2></header>
+  <div class="cuerpo">
+    <ol><li>¿Cuántos nodos admite cluster_k8s? Abre la referencia citada y verifica el dato.</li>
+    <li>¿Qué módulo del catálogo crea una cola SQS? Comprueba si el asistente se abstiene.</li></ol>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/README.md#demostración">Comandos de la demostración</a></p>
+  </div>
+</section>
+<section id="infrapilot-calidad" data-menu="InfraPilot · Calidad">
+  <header class="cabecera"><p class="antetitulo">InfraPilot · 2 min</p><h2>Checklist de calidad</h2></header>
+  <div class="cuerpo">
+    <p>19 preguntas, 14 con fuente y 5 sin fuente. Se recuperan hasta cuatro fragmentos.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Criterio</th><th>Valor</th><th>Umbral</th><th>¿Cumple?</th></tr></thead>
+      <tbody>
+        <tr><td>Recuperación</td><td>100 %</td><td>≥ 85 %</td><td>Sí</td></tr>
+        <tr><td>Abstención</td><td>100 %</td><td>100 %</td><td>Sí</td></tr>
+        <tr><td>Cita correcta</td><td>92,9 %</td><td>≥ 80 %</td><td>Sí</td></tr>
+        <tr><td>Cobertura</td><td>86,5 %</td><td>≥ 50 %</td><td>Sí</td></tr>
+        <tr><td>Latencia p95</td><td>16,5 s</td><td>≤ 30 s</td><td>Sí</td></tr>
+      </tbody>
+    </table></div>
+    <p>E2-R02 citó el catálogo, que también respalda los 30 días.</p>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/e2_infrapilot/docs/checklist_rag.md">Checklist con métricas y acciones</a></p>
+  </div>
+</section>
+<section id="infrapilot-patron" data-menu="InfraPilot · Patrón">
+  <header class="cabecera"><p class="antetitulo">InfraPilot · 2 min</p><h2>Workflow de validación y aprobación</h2></header>
+  <div class="cuerpo">
+    <p>Pide los datos que faltan, valida el Terraform contra el catálogo y prepara el expediente con una estimación de coste.</p>
+    <p>Plataforma revisa el plan y autoriza el registro. El CAB decide cuando lo exige la política.</p>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/e2_infrapilot/docs/ficha_patron_agente.md">Ficha completa con diagrama</a></p>
+    <p>Pedid al grupo un acierto y una mejora.</p>
+  </div>
+</section>
+<section id="pmo" data-menu="PMO Copilot · Demostración">
+  <header class="cabecera"><p class="antetitulo">PMO Copilot · 4 min</p><h2>Dos consultas en directo</h2></header>
+  <div class="cuerpo">
+    <ol><li>¿Por qué FARO-142 pasa al sprint 23? Abre la referencia citada y verifica el dato.</li>
+    <li>¿Cuál es el presupuesto total aprobado de Faro 2.0? Comprueba si el asistente se abstiene.</li></ol>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/README.md#demostración">Comandos de la demostración</a></p>
+  </div>
+</section>
+<section id="pmo-calidad" data-menu="PMO Copilot · Calidad">
+  <header class="cabecera"><p class="antetitulo">PMO Copilot · 2 min</p><h2>Checklist de calidad</h2></header>
+  <div class="cuerpo">
+    <p>19 preguntas, 14 con fuente y 5 sin fuente. Se recuperan hasta cuatro fragmentos.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Criterio</th><th>Valor</th><th>Umbral</th><th>¿Cumple?</th></tr></thead>
+      <tbody>
+        <tr><td>Recuperación</td><td>100 %</td><td>≥ 85 %</td><td>Sí</td></tr>
+        <tr><td>Abstención</td><td>80 %</td><td>100 %</td><td>No</td></tr>
+        <tr><td>Cita correcta</td><td>100 %</td><td>≥ 80 %</td><td>Sí</td></tr>
+        <tr><td>Cobertura</td><td>73,0 %</td><td>≥ 50 %</td><td>Sí</td></tr>
+        <tr><td>Latencia p95</td><td>24,4 s</td><td>≤ 30 s</td><td>Sí</td></tr>
+      </tbody>
+    </table></div>
+    <p>E3-R16 atribuyó al 1 de diciembre decisiones del 17 de noviembre. El siguiente paso es filtrar por fecha de acta.</p>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/e3_pmo_copilot/docs/checklist_rag.md">Checklist con métricas y acciones</a></p>
+  </div>
+</section>
+<section id="pmo-patron" data-menu="PMO Copilot · Patrón">
+  <header class="cabecera"><p class="antetitulo">PMO Copilot · 2 min</p><h2>Workflow para el informe y el backlog</h2></header>
+  <div class="cuerpo">
+    <p>Extrae acciones de las actas, contrasta el estado del sprint y prepara el informe con referencias.</p>
+    <p>PMO confirma riesgos y responsables. Cada cambio del backlog requiere su aprobación.</p>
+    <p><a href="../../soluciones_profesor/sesion_07/practica/e3_pmo_copilot/docs/ficha_patron_agente.md">Ficha completa con diagrama</a></p>
+    <p>Pedid al grupo un acierto y una mejora.</p>
+  </div>
+</section>
+</div>
+<footer class="pie-curso"><span>Práctica 7</span><span class="donde"></span><button type="button" data-accion="menu">Índice</button></footer>
+<nav class="menu" aria-label="Índice de diapositivas"><ol></ol></nav>
+</div>
+<script src="recursos/reveal.js"></script>
+<script src="recursos/notes.js"></script>
+<script src="recursos/search.js"></script>
+<script src="recursos/zoom.js"></script>
+<script src="recursos/curso.js"></script>
+</body>
+</html>

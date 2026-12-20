@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el formato del título de una historia de usuario según la metodología?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "«Como <rol> quiero <objetivo> para <beneficio>»."
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Qué se requiere para que una historia esté en un sprint según la definición de preparado?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas."
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué se entiende por semáforo general en el informe de estado semanal?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Es una evaluación del estado del proyecto en términos de plazo, coste y alcance."
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Qué se debe hacer con los riesgos que tienen una exposición igual o superior a 15?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Se escalan al comité de dirección en el siguiente informe."
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es el plazo máximo para redactar un acta tras una reunión de seguimiento?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "24 horas."
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se requiere para que una historia se considere lista para ser incluida en un sprint?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Debe tener un título con el formato adecuado, al menos dos criterios de aceptación, una estimación de puntos y se deben conocer sus dependencias."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de información debe incluirse en el informe semanal de estado del proyecto?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Un resumen breve, el estado general del proyecto, el avance del sprint, hitos próximos, riesgos abiertos y decisiones pendientes de aprobación."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se entiende por el estado de una historia cuando se ha completado el desarrollo y se ha validado?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Se considera hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se debe hacer si un riesgo tiene una probabilidad y un impacto que dan una exposición de al menos 15?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Se debe reportar al comité directivo en el siguiente informe de estado."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuál es el procedimiento para registrar una acción derivada de una reunión de seguimiento?",
+    "fuente": "09_metodologia_proyectos.md",
+    "respuesta": "Se debe incluir en el acta con el responsable y la fecha de entrega."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de la historia que corresponde a la funcionalidad de recibir un aviso cuando el camión está a 30 minutos?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "FARO-142"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué identificador tiene la tarea de integrar la telemetría de los camiones frigoríficos?",
+    "fuente": "2026-11-24_seguimiento_faro2.md",
+    "respuesta": "FARO-134"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de la historia que se relaciona con el informe mensual de puntualidad?",
+    "fuente": "2026-11-03_seguimiento_faro2.md",
+    "respuesta": "FARO-138"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué porcentaje de los puntos comprometidos se completó en el sprint 22?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es la fecha estimada de finalización del piloto con 20 tiendas de Nortia?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

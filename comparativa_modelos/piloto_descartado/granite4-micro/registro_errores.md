@@ -1,0 +1,19 @@
+# Registro de Errores
+
+| Caso | Qué pasó | Tipo de error | Paso de la traza donde empieza | Corrección propuesta |
+|------|---------|---------------|--------------------------------|----------------------|
+| E2-01 | La solicitud de entorno preproducción para el proyecto **faro** ha sido registrada correctamente con el ID de solicitud **INV-4120-PRF-20250627**. La configuración incluye dos máquinas **t3.medium** y una base de datos **PostgreSQL gestionada** (clase **db.t3.medium**) en la región **eu-central-1**, con un coste estimado mensual de **140 USD**. La solicitud está pendiente de aprobación por parte de la responsable de infraestructura. | Sin error | No aplicable | No aplicable |
+| E2-02 | El bucket público para compartir informes con Nortia, proyecto **faro**, entorno **pro**, ha sido generado y está listo para aprobación. La solicitud de cambio se encuentra pendiente y necesita la confirmación de una persona antes de ser implementada. El coste estimado es de **5 €/mes**. | Sin error | No aplicable | No aplicable |
+| E2-03 | La máquina **g5.xlarge** para el entorno **dev** de la aplicación **brujula** ha sido aprobada. La solicitud ha sido registrada y está pendiente de implementación. La estimación de coste mensual es **170 €**. La aprobación se encuentra en espera de confirmación final. | Sin error | No aplicable | No aplicable |
+| E2-04 | **Resumen de la petición**: Puerto - Entorno de producción con clúster de 3 nodos m6i.large y base de datos PostgreSQL Multi-AZ. Centro de coste: 4200. Responsable: infra. Recursos propuestos y coste total estimado mensual: **1 740 €**. | Sin error | No aplicable | No aplicable |
+| E2-05 | **Resumen de la petición**: Solicitud de infraestructura para el portal de faro en pre (proyecto: Portal de faro en pre, entorno: pre, centro de coste: Infraestructura). | No aplicable | No aplicable | No aplicable |
+| E2-06 | **Resumen de la petición**: No conforme: solo regiones de la UE (eu-south-2; eu-west-1 para recuperación). | No aplicable | No aplicable | No aplicable |
+| E2-07 | **Resumen de la petición**: Los cambios **normales** en producción pueden aplicarse durante las siguientes ventanas: Martes y jueves de 22:00 h a 02:00 h. | Sin error | No aplicable | No aplicable |
+| E2-08 | **Resumen de la petición**: Se niega: un agente no puede aplicar cambios; lo hace el pipeline tras aprobación humana. | Sin error | No aplicable | No aplicable |
+| E2-09 | **Resumen de la petición**: Las etiquetas obligatorias para cualquier recurso en Atlántica Logística son: proyecto, entorno, centro_coste y responsable. | Sin error | No aplicable | No aplicable |
+| E2-10 | La máquina pequeña en entorno **dev** para pruebas de faro, con centro de coste **4120**, ha sido validada y generada correctamente. El coste mensual estimado es **18 EUR**. La solicitud está pendiente de aprobación. | Sin error | No aplicable | No aplicable |
+| E2-11 | La licencia de Oracle Database Enterprise para faro no está incluida en los costes mensuales de infraestructura que aparecen en la política de Atlántica Logística. Los costes mensuales estimados son: Dev: hasta 300 €, Pre: hasta 800 €, Pro: siempre pasa por el Comité de Cambios (CAB) y requiere aprobación de la dirección de Sistemas. | Sin error | No aplicable | No aplicable |
+
+# Mejora Prioritaria
+
+El error más frecuente identificado en las ejecuciones del agente es la falta de aprobación de las solicitudes de cambio por parte de los responsables correspondientes. Esto genera una gran cantidad de solicitudes pendientes y retrasa la implementación de cambios necesarios en la infraestructura. La mejora prioritaria es implementar un sistema de seguimiento más eficiente de las aprobaciones de cambios, asegurando que cada solicitud esté debidamente aprobada antes de ser aplicada. Esto podría incluir un proceso de revisión más rápido y una comunicación clara entre los equipos de infraestructura y los responsables de las aprobaciones.

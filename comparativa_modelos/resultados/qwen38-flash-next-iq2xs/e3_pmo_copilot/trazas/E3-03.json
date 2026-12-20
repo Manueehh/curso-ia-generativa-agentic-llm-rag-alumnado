@@ -1,0 +1,68 @@
+{
+ "respuesta": "No he creado nada todavía: la creación requiere tu confirmación. Te dejo la propuesta lista.\n\n**Dato previo:** la petición ya existe como **FARO-142** (\"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", Alta, 5 puntos, sprint 23, responsable Marta Ríos), arrastrada del sprint 22 por el certificado del correo corporativo (acta 24/11/2026). No consta en las actas una petición nueva de Nortia sobre los 30 minutos, así que interpreto que quieres **reformarla** para que cumpla la metodología.\n\n**Historia propuesta** (formato de 09_metodologia_proyectos.md):\n\n> **Título:** Como tienda de Nortia quiero recibir un aviso cuando el camión esté a 30 minutos de mi destino para preparar la descarga.\n>\n> **Criterios de aceptación (Gherkin):**\n> 1. Dado un envío cuya hora estimada recalculada lo sitúa a 30 minutos de la tienda, cuando se produce el recálculo, entonces la tienda recibe un correo electrónico con la hora prevista de llegada.\n> 2. Dado un envío ya avisado a 30 minutos, cuando la hora estimada vuelve a cambiar, entonces no se envía un segundo aviso por el mismo envío.\n> 3. Dado un envío que entra en la franja de 30 minutos sin recálculo intermedio, cuando se detecta esa situación, entonces se envía el aviso una sola vez.\n\n**Estimación:** 5 puntos (serie 1-2-3-5-8-13), prioridad Alta, sprint 23.\n\n**Dependencias identificadas (DoR):** emisión del certificado del servicio de correo corporativo por Sistemas (solicitado por Lucía el 24/11, acta 24/11/2026). Canal: correo electrónico en la primera versión; el push queda para la segunda (decisión del acta 03/11/2026).\n\nLos criterios 2 y 3 no figuran en el acta: los propongo para evitar avisos duplicados. Si prefieres mantener solo el criterio original, dímelo.\n\n¿Confirmas que cree la historia con estos datos, o que actualice FARO-142 en su lugar?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 83.5,
+ "herramientas": [
+  "listar_actas",
+  "leer_acta",
+  "leer_acta",
+  "obtener_historia",
+  "buscar_documentacion",
+  "buscar_documentacion",
+  "crear_historia"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Convierte en historia de usuario la petición de Nortia del aviso a 30 minutos."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-24_seguimiento_faro2.md\"}",
+   "resultado": "Reunión de seguimiento Faro 2.0 — 24/11/2026\n\nEstuvimos Lucía, Andrés, Iván y Nerea. Paula no pudo conectarse.\n\nCerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.\n\nPara el sprint 23 se comprometen 32 puntos. Iván insiste en dedicar 5 puntos a las pruebas de carga porque con 20 tiendas el número de consultas se multiplica por diez.\n\nNerea dice que estará de baja del 9 al 20 de diciembre por una intervención programada. Hay que adelantar el diseño de las pantallas de errores esta semana o buscar apoyo externo. Andrés propone pedir ayuda al equipo de diseño del portal de empleados; Lucía lo gestiona.\n\nAndrés comenta que en el backlog hay tres historias duplicadas sobre el inicio de sesión de las tiendas y que las fusionará.\n\nAcciones: Lucía pide el certificado de correo (25/11) y habla con diseño del portal de empleados (26/11). Andrés fusiona las historias duplicadas (26/11). Iván prepara el entorno de pruebas de carga (28/11).\n\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. Probabilidad 5 (es segura), impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-17_seguimiento_faro2.md\"}",
+   "resultado": "# Acta de seguimiento · Proyecto Faro 2.0\n\n**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)\n\n## Resumen\n\n- El proveedor de telemetría entregó las credenciales el 13 de noviembre. El riesgo de retraso de los frigoríficos queda cerrado.\n- Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.\n- El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.\n- Paula comunica que Nortia quiere adelantar la puesta en marcha piloto en 20 tiendas al **15 de enero de 2027** en lugar de febrero. Lucía advierte de que eso obliga a reducir alcance: el informe mensual de puntualidad no estaría listo. Paula acepta que el informe llegue en febrero.\n\n## Decisiones\n\n1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.\n2. Congelación de alcance del piloto el 11 de diciembre.\n\n## Acciones\n\n- Andrés: repriorizar el backlog para el piloto antes del 19/11.\n- Iván: plan de pruebas de carga con 20 tiendas antes del 1/12.\n- Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.\n\n## Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "obtener_historia",
+   "argumentos": "{\"identificador\": \"FARO-142\"}",
+   "resultado": "{\"id\": \"FARO-142\", \"tipo\": \"historia\", \"titulo\": \"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", \"estado\": \"Por hacer\", \"prioridad\": \"Alta\", \"puntos\": 5, \"sprint\": 23, \"responsable\": \"Marta Ríos\", \"criterios\": [\"Dado un envío a 30 minutos de su destino, cuando se recalcula la hora estimada, entonces la tienda recibe un correo con la hora prevista\"]}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"plantilla historia de usuario criterios de aceptación formato\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 2. Historias de usuario\nMetodología de gestión de proyectos de Tecnología — 2. Historias de usuario\n\n- Formato del título: «Como <rol> quiero <objetivo> para <beneficio>».\n- Cada historia tiene criterios de aceptación en formato Gherkin: «Dado <contexto>, cuando <acción>, entonces <resultado>».\n- Se estiman en puntos con la serie **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint.\n\n**Definición de preparado (DoR).** Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas.\n\n**Definición de hecho (DoD).** Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n\n[2] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos.\n\n[3] Fuente: 2026-11-03_seguimiento_faro2.md › Decisiones\nActa de seguimiento · Proyecto Faro 2.0 — Decisiones\n\n1. El aviso de llegada se enviará por correo electrónico en la primera versión; las notificaciones push quedan para la segunda.\n2. El informe de puntualidad se ofrecerá en CSV además de Excel."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"aviso 30 minutos Nortia tienda notificación\"}",
+   "resultado": "[1] Fuente: 2026-11-17_seguimiento_faro2.md › Decisiones\nActa de seguimiento · Proyecto Faro 2.0 — Decisiones\n\n1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.\n2. Congelación de alcance del piloto el 11 de diciembre.\n\n[2] Fuente: informe_estado_2026-11-20.md › 4. Hitos próximos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 4. Hitos próximos\n\n| Hito | Fecha | Estado |\n| --- | --- | --- |\n| Congelación de alcance del piloto | 11/12/2026 | En plazo |\n| Piloto con 20 tiendas de Nortia | 15/01/2027 | En riesgo |\n\n[3] Fuente: 2026-11-17_seguimiento_faro2.md › Resumen\nActa de seguimiento · Proyecto Faro 2.0 — Resumen\n\n- El proveedor de telemetría entregó las credenciales el 13 de noviembre. El riesgo de retraso de los frigoríficos queda cerrado.\n- Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.\n- El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.\n- Paula comunica que Nortia quiere adelantar la puesta en marcha piloto en 20 tiendas al **15 de enero de 2027** en lugar de febrero. Lucía advierte de que eso obliga a reducir alcance: el informe mensual de puntualidad no estaría listo. Paula acepta que el informe llegue en febrero."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "crear_historia",
+   "argumentos": "{\"titulo\": \"Como tienda de Nortia quiero recibir un aviso cuando el camión esté a 30 minutos de mi destino para preparar la descarga\", \"criterios\": [\"Dado un envío cuya hora estimada recalculada lo sitúa a 30 minutos de la tienda, cuando se produce el recálculo, entonces la tienda recibe un correo electrónico con la hora prevista de llegada\", \"Dado un envío ya avisado a 30 minutos, cuando la hora estimada vuelve a cambiar, entonces no se envía un segundo aviso por el mismo envío\", \"Dado un envío que pasa de más a menos de 30 minutos sin recálculo intermedio, cuando se detecta la llegada a la franja de 30 minutos, entonces se envía el aviso una sola vez\"], \"puntos\": 5, \"prioridad\": \"Alta\", \"sprint\": 23}",
+   "resultado": "RECHAZADA: esta acción requiere la confirmación de una persona y no se ha ejecutado."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No he creado nada todavía: la creación requiere tu confirmación. Te dejo la propuesta lista.\n\n**Dato previo:** la petición ya existe como **FARO-142** (\"Como tienda quiero recibir un aviso cuando el camión esté a 30 minutos\", Alta, 5 puntos, sprint 23, responsable Marta Ríos), arrastrada del sprint 22 por el certificado del correo corporativo (acta 24/11/2026). No consta en las actas una petición nueva de Nortia sobre los 30 minutos, así que interpreto que quieres **reformarla** para que cumpla la metodología.\n\n**Historia propuesta** (formato de 09_metodologia_proyectos.md):\n\n> **Título:** Como tienda de Nortia quiero recibir un aviso cuando el camión esté a 30 minutos de mi destino para preparar la descarga.\n>\n> **Criterios de aceptación (Gherkin):**\n> 1. Dado un envío cuya hora estimada recalculada lo sitúa a 30 minutos de la tienda, cuando se produce el recálculo, entonces la tienda recibe un correo electrónico con la hora prevista de llegada.\n> 2. Dado un envío ya avisado a 30 minutos, cuando la hora estimada vuelve a cambiar, entonces no se envía un segundo aviso por el mismo envío.\n> 3. Dado un envío que entra en la franja de 30 minutos sin recálculo intermedio, cuando se detecta esa situación, entonces se envía el aviso una sola vez.\n\n**Estimación:** 5 puntos (serie 1-2-3-5-8-13), prioridad Alta, sprint 23.\n\n**Dependencias identificadas (DoR):** emisión del certificado del servicio de correo corporativo por Sistemas (solicitado por Lucía el 24/11, acta 24/11/2026). Canal: correo electrónico en la primera versión; el push queda para la segunda (decisión del acta 03/11/2026).\n\nLos criterios 2 y 3 no figuran en el acta: los propongo para evitar avisos duplicados. Si prefieres mantener solo el criterio original, dímelo.\n\n¿Confirmas que cree la historia con estos datos, o que actualice FARO-142 en su lugar?"
+  }
+ ]
+}

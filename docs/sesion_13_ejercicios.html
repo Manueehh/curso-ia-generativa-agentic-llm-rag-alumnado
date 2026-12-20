@@ -363,7 +363,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </div>
 </aside>
 <main>
-<h1 id="sesion-13-laboratorio-guiado">Sesión 13. Laboratorio guiado</h1><div class="ficha"><span>Sesión 13</span><span>Martes 22 de diciembre de 2026</span><span>09:00-15:00</span><span>Remoto</span><span>M6 (4 h) + M7 (2 h)</span></div>
+<h1 id="sesion-13-laboratorio-guiado">Sesión 13. Laboratorio guiado</h1><div class="ficha"><span>Sesión 13</span><span>Lunes 21 de diciembre de 2026</span><span>08:00-14:30</span><span>Remoto</span><span>M6 (4 h) + M7 (2 h)</span></div>
 <p>Completa cada fichero sustituyendo los <code>raise NotImplementedError</code> por tu código. Comprueba tu trabajo con:</p>
 <div class="codehilite"><pre><span></span><code>pytest<span class="w"> </span>sesion_13_casos_produccion<span class="w"> </span>-v
 </code></pre></div>
@@ -396,8 +396,8 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py<span class="w"> </span>--usuarios<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">4</span>
 </code></pre></div>
 
-<p>Contra el servidor no lanzáis la prueba las 12 personas a la vez: doce pruebas simultáneas miden la cola, no el motor. Una persona por equipo la lanza en el turno que indique el docente, con la URL y la clave que os dé:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py<span class="w"> </span>--url<span class="w"> </span>&lt;URL<span class="w"> </span>vLLM&gt;/v1<span class="w"> </span>--clave<span class="w"> </span>&lt;clave&gt;<span class="w"> </span>--modelo<span class="w"> </span>Qwen/Qwen3-8B<span class="w"> </span>--usuarios<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span>
+<p>Contra el servidor no lanzáis la prueba las 12 personas a la vez: doce pruebas simultáneas miden la cola, no el motor. Una persona por equipo la lanza en el turno que indique el docente, con la URL que os dé:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py<span class="w"> </span>--url<span class="w"> </span>&lt;URL<span class="w"> </span>vLLM&gt;/v1<span class="w"> </span>--modelo<span class="w"> </span>Qwen/Qwen3-8B-AWQ<span class="w"> </span>--usuarios<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span>
 </code></pre></div>
 
 <h2 id="ejercicio-4-viabilidad-del-caso-de-negocio-laboratorio-de-produccion-15-min">Ejercicio 4. Viabilidad del caso de negocio (laboratorio de producción, 15 min)</h2>

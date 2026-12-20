@@ -1,0 +1,11 @@
+{
+  "modelo": "granite4:micro",
+  "prompt": "Elige y copia literalmente una sola línea, incluida su referencia, que explique el principal bloqueo o avance del sprint. Sin comentarios.\nPlazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. [L25]\nEl equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. [L26]\nEl sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint. [L9]",
+  "huella": "c0fbdd37547914e1fb8dd428c45186317b2cc269f086c632d9113a758dbf8b09",
+  "respuesta": "Sprint 22: 18 de 34 puntos completados a mitad de sprint.",
+  "frase": "Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. [L25]",
+  "sustitucion": true,
+  "documento": "629d80edd322a569c81997321031ee4d4306f8d732459d27135bb33a27a3bbfc",
+  "segundos_extraccion": 0.008,
+  "segundos_generacion": 35.438
+}

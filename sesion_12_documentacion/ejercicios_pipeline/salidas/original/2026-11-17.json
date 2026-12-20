@@ -1,0 +1,48 @@
+{
+  "acta": {
+    "fecha": "2026-11-17",
+    "asistentes": [
+      "Lucía Prieto",
+      "Andrés Couto",
+      "Iván Seoane",
+      "Nerea Galdós",
+      "Paula Ferreiro"
+    ],
+    "decisiones": [
+      "Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.",
+      "Congelación de alcance del piloto el 11 de diciembre."
+    ],
+    "acciones": [
+      {
+        "descripcion": "repriorizar el backlog para el piloto antes del 19/11",
+        "responsable": "Andrés Couto",
+        "fecha": null
+      },
+      {
+        "descripcion": "plan de pruebas de carga con 20 tiendas antes del 1/12",
+        "responsable": "Iván Seoane",
+        "fecha": null
+      },
+      {
+        "descripcion": "actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes",
+        "responsable": "Lucía Prieto",
+        "fecha": null
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero",
+        "probabilidad": 4,
+        "impacto": 4
+      },
+      {
+        "descripcion": "El equipo de diseño solo tiene una persona; si Nerea Galdós se ausenta no hay sustituta",
+        "probabilidad": 2,
+        "impacto": 3
+      }
+    ]
+  },
+  "avisos": [],
+  "segundos": 33.3,
+  "modelo": "granite4:micro"
+}

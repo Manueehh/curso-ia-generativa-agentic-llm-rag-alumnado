@@ -1,0 +1,58 @@
+```json
+[
+    {
+        "caso": 1,
+        "paradigma": "ml_no_supervisado",
+        "tipo_modelo": "algoritmo de agrupamiento",
+        "justificacion": "Los datos de Faro son suficientes para entrenar un modelo que identifique patrones de código similares sin necesidad de etiquetas predefinidas.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los algoritmos de agrupamiento son robustos y no requieren supervisión constante.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 2,
+        "paradigma": "ml_supervisado",
+        "tipo_modelo": "red neuronal",
+        "justificacion": "Las pruebas unitarias generadas a partir de funciones existentes requieren de un modelo entrenado con ejemplos de código y sus respectivas expectativas.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "El riesgo es mínimo ya que las pruebas se basan en ejemplos conocidos.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 3,
+        "paradigma": "ml_supervisado",
+        "tipo_modelo": "red neuronal",
+        "justificacion": "El modelo puede aprender de los historiales de merge requests y las pruebas de pipeline para predecir posibles fallas en futuras integraciones.",
+        "riesgo": "medio",
+        "motivo_riesgo": "La predicción de eventos futuros siempre conlleva un grado de incertidumbre.",
+        "supervision_humana": true
+    },
+    {
+        "caso": 4,
+        "paradigma": "ia_generativa",
+        "tipo_modelo": "modelo de lenguaje preentrenado",
+        "justificacion": "Un modelo de IA generativa puede producir traducciones precisas de comentarios del inglés al español sin necesidad de datos específicos de la empresa.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los modelos de lenguaje están entrenados con grandes cantidades de datos de uso general, lo que reduce el riesgo de errores.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 5,
+        "paradigma": "ml_no_supervisado",
+        "tipo_modelo": "algoritmo de agrupamiento",
+        "justificacion": "Los errores del registro de Faro pueden agruparse sin necesidad de etiquetas predefinidas para identificar patrones comunes.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los algoritmos de agrupamiento son robustos y no requieren supervisión constante.",
+        "supervision_humana": false
+    },
+    {
+        "caso": 6,
+        "paradigma": "agente",
+        "tipo_modelo": "chatbot basado en prompts",
+        "justificacion": "Un asistente que responde dudas sobre la guía de estilo puede utilizar prompts predefinidos para acceder a la información necesaria de manera automática.",
+        "riesgo": "bajo",
+        "motivo_riesgo": "Los prompts son estáticos y no requieren de aprendizaje continuo.",
+        "supervision_humana": false
+    }
+]
+```

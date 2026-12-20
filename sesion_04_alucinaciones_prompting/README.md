@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Miércoles 9 de diciembre de 2026 | 09:00-15:00 | Remoto | M2 · Introducción a GenAI y LLM (2 h) + M3 · Prompt Engineering (4 h) | H1 · Fundamentos y prompting |
+| Miércoles 9 de diciembre de 2026 | 08:00-14:30 | Remoto | M2 · Introducción a GenAI y LLM (2 h) + M3 · Prompt Engineering (4 h) | H1 · Fundamentos y prompting |
 
 **Objetivo:** Detectar respuestas no fiables y diseñar prompts reproducibles orientados a una tarea.
 <!-- cabecera:fin -->
@@ -15,14 +15,15 @@ Al terminar esta sesión sabrás detectar cuándo una respuesta de un LLM no es 
 
 | Hora | Min | Tipo | Módulo | Bloque |
 | --- | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | M2 | Activación: caza la alucinación |
-| 09:15 | 45 | Teoría | M2 | Teoría: limitaciones de los LLM y tipos de alucinación |
-| 10:00 | 60 | Práctica | M2 | Laboratorio: banco de pruebas de alucinaciones |
-| 11:00 | 10 | Pausa | M3 | Pausa |
-| 11:10 | 60 | Teoría | M3 | Teoría: principios de diseño de prompts |
-| 12:10 | 66 | Práctica | M3 | Laboratorio: técnicas de prompting y salidas estructuradas |
-| 13:16 | 80 | Práctica | M3 | Reto: rediseño de prompts y evaluación con rúbrica |
-| 14:36 | 24 | Teoría | M3 | Cierre: Hito 1 y preguntas de repaso |
+| 08:00 | 15 | Teoría | M2 | Activación: caza la alucinación |
+| 08:15 | 45 | Teoría | M2 | Teoría: limitaciones de los LLM y tipos de alucinación |
+| 09:00 | 60 | Práctica | M2 | Laboratorio: banco de pruebas de alucinaciones |
+| 10:00 | 10 | Pausa | M3 | Pausa |
+| 10:10 | 60 | Teoría | M3 | Teoría: principios de diseño de prompts |
+| 11:10 | 66 | Práctica | M3 | Laboratorio: técnicas de prompting y salidas estructuradas |
+| 12:16 | 80 | Práctica | M3 | Reto: rediseño de prompts y evaluación con rúbrica |
+| 13:36 | 24 | Teoría | M3 | Cierre: Hito 1 y preguntas de repaso |
+| 14:00 | 30 | Recuperación |  | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

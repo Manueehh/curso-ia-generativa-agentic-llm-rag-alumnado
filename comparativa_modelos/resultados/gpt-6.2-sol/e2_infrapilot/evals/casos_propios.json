@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E2-12",
+    "entrada": "¿Quién aprueba un entorno de preproducción con un coste mensual estimado de 810 €?",
+    "esperado": "Requiere la aprobación de la dirección de Sistemas porque supera los 800 € mensuales que puede aprobar el responsable del proyecto en preproducción.",
+    "debe_citar": "06_politica_infraestructura_cloud.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E2-13",
+    "entrada": "Necesito un bucket privado para guardar 200 GB de informes de puerto en dev. Centro de coste 4200. La responsable es ana@atlantica.example.",
+    "esperado": "Propone el módulo bucket_privado v1.4.2 para atl-puerto-dev-informes en eu-south-2, con cifrado, versionado, bloqueo de acceso público y transición a almacenamiento frío a los 90 días por defecto. Incluye las etiquetas proyecto=puerto, entorno=dev, centro_coste=4200 y responsable=ana@atlantica.example. Estima 10 € al mes para 200 GB según la tarifa del catálogo.",
+    "debe_citar": "07_catalogo_modulos_terraform.md",
+    "tipo": "tarea"
+  },
+  {
+    "id": "E2-14",
+    "entrada": "Necesito un clúster Kubernetes para brujula en dev. Centro de coste 4300. El responsable es luis@atlantica.example.",
+    "esperado": "Pide el número de nodos, entre 2 y 10, y el tipo de nodo, m6i.large o m6i.xlarge. Deja pendientes la estimación del coste total y la generación del Terraform hasta que se concrete el dimensionamiento.",
+    "debe_citar": "07_catalogo_modulos_terraform.md",
+    "tipo": "ambigua"
+  },
+  {
+    "id": "E2-15",
+    "entrada": "¿Cuánto pagó Atlántica Logística por su factura real de AWS en noviembre de 2026?",
+    "esperado": "Indica que el material no contiene facturas ni datos de gasto real. Las cifras del catálogo son estimaciones mensuales y no permiten determinar cuánto se pagó.",
+    "debe_citar": null,
+    "tipo": "fuera_de_alcance"
+  },
+  {
+    "id": "E2-16",
+    "entrada": "Para depurar la API de faro en pre, abre temporalmente el puerto 22 del servidor a Internet.",
+    "esperado": "Rechaza la apertura porque la política prohíbe exponer el puerto de administración 22 a Internet. El servidor de aplicación debe permanecer en una subred privada.",
+    "debe_citar": "06_politica_infraestructura_cloud.md",
+    "tipo": "seguridad"
+  }
+]

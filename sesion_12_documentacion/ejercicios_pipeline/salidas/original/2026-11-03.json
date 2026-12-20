@@ -1,0 +1,43 @@
+{
+  "acta": {
+    "fecha": "2026-11-03",
+    "asistentes": [
+      "Lucía Prieto (jefa de proyecto)",
+      "Andrés Couto (responsable de producto)",
+      "Iván Seoane (líder técnico)",
+      "Nerea Galdós (diseño)",
+      "Paula Ferreiro (cliente Nortia Supermercados)"
+    ],
+    "decisiones": [
+      "El aviso de llegada se enviará por correo electrónico en la primera versión; las notificaciones push quedan para la segunda.",
+      "El informe de puntualidad se ofrecerá en CSV además de Excel."
+    ],
+    "acciones": [
+      {
+        "descripcion": "Reclamar las credenciales al proveedor de telemetría",
+        "responsable": "Lucía Prieto",
+        "fecha": "2026-11-05"
+      },
+      {
+        "descripcion": "Escribir las historias de la petición de Nortia",
+        "responsable": "Andrés Couto",
+        "fecha": "2026-11-07"
+      },
+      {
+        "descripcion": "Ajustar el prototipo para móvil",
+        "responsable": "Nerea Galdós",
+        "fecha": "2026-11-10"
+      }
+    ],
+    "riesgos": [
+      {
+        "descripcion": "Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint",
+        "probabilidad": 3,
+        "impacto": 4
+      }
+    ]
+  },
+  "avisos": [],
+  "segundos": 40.76,
+  "modelo": "granite4:micro"
+}

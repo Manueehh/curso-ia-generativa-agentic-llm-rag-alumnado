@@ -1,0 +1,33 @@
+{
+ "respuesta": "**Ámbar.**\n\nUna desviación del 8 % cae en la banda de entre el 5 % y el 15 %, que corresponde al color ámbar según los criterios del semáforo (09_metodologia_proyectos.md, apartado 4).\n\nSolo sería **rojo** si la desviación superara el 15 % o si estuviera en peligro un hito crítico; en ese último caso el color subiría a rojo con independencia del porcentaje.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 23.4,
+ "herramientas": [
+  "semaforo",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "semaforo",
+   "argumentos": "{\"desviacion_porcentaje\": 8}",
+   "resultado": "Ámbar"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"semáforo desviación plazo umbrales verde ámbar rojo\"}",
+   "resultado": "[1] Fuente: informe_estado_2026-11-20.md › 2. Semáforo\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nPlazo en ámbar por el adelanto del piloto (desviación estimada del 8 %). Alcance en ámbar por el aplazamiento del informe de puntualidad.\n\n[2] Fuente: 09_metodologia_proyectos.md › 4. Informe de estado semanal\nMetodología de gestión de proyectos de Tecnología — 4. Informe de estado semanal\n\nCada **viernes antes de las 13:00** el jefe de proyecto envía a dirección el informe de estado con esta estructura:\n\n1. Resumen en tres líneas.\n2. Semáforo general, de plazo, de coste y de alcance.\n3. Avance del sprint: puntos comprometidos y completados.\n4. Hitos próximos.\n5. Riesgos y problemas abiertos.\n6. Decisiones que se necesitan de dirección.\n\n**Criterios del semáforo:**\n\n| Color | Plazo y coste |\n| --- | --- |\n| Verde | Desviación igual o inferior al 5 % |\n| Ámbar | Desviación entre el 5 % y el 15 % |\n| Rojo | Desviación superior al 15 %, o un hito crítico en peligro |\n\n[3] Fuente: informe_estado_2026-11-20.md › 5. Riesgos abiertos\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 5. Riesgos abiertos\n\n| Riesgo | P | I | Exposición | Plan |\n| --- | --- | --- | --- | --- |\n| Plazo ajustado del piloto por Navidad y congelación de cambios | 4 | 4 | 16 | Escalado a dirección. Priorizar alcance mínimo y pruebas de carga |\n| Equipo de diseño de una sola persona | 2 | 3 | 6 | Identificar apoyo en otro equipo |"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "**Ámbar.**\n\nUna desviación del 8 % cae en la banda de entre el 5 % y el 15 %, que corresponde al color ámbar según los criterios del semáforo (09_metodologia_proyectos.md, apartado 4).\n\nSolo sería **rojo** si la desviación superara el 15 % o si estuviera en peligro un hito crítico; en ese último caso el color subiría a rojo con independencia del porcentaje."
+  }
+ ]
+}

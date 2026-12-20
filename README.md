@@ -6,12 +6,16 @@ Durante el curso trabajarás en uno de tres equipos sobre un cliente ficticio, *
 
 > **Apuntes en HTML:** abre [`docs/index.html`](docs/index.html) en el navegador. Cada sesión tiene apuntes, ejercicios, práctica de equipo y presentación.
 
+**Repaso de las sesiones 1 a 8** · [Informe ilustrado de los tres equipos (PDF)](Informe_Atlantica_sesiones_01-08.pdf) · [Resultados de búsqueda y 30 trazas de los agentes (ZIP)](Resultados_Atlantica.zip)
+
+**¿Qué modelo elegimos?** · [Comparativa de ocho modelos en las prácticas 1 a 8](comparativa_modelos/README.md)
+
 <!-- resumen:inicio -->
 |  |  |
 | --- | --- |
-| Duración | 84 horas en 14 sesiones de 6 horas |
+| Duración | 84 horas en 14 sesiones de 6 horas. El lunes 14/12 no hay clase: sus 6 horas se recuperan con media hora más al final de las sesiones 2 a 6 y 8 a 14. |
 | Fechas | Del 2 al 23 de diciembre de 2026 |
-| Modalidad | Presencial: Mié 02/12, Lun 14/12, Mié 23/12. Resto en remoto (por confirmar: Jue 03/12) |
+| Modalidad | Presencial: Mié 02/12, Mar 15/12, Mar 22/12. Resto en remoto |
 | Participantes | 12 personas en 3 equipos de 4 |
 | Metodología | 60 % práctica y 40 % teoría: cada sesión de 6 horas combina 2 h 24 min de teoría aplicada y 3 h 36 min de práctica (las pausas computan dentro del bloque práctico). |
 | Cliente del curso | Atlántica Logística S.A. (ficticio) |
@@ -23,19 +27,20 @@ Durante el curso trabajarás en uno de tres equipos sobre un cliente ficticio, *
 | Sesión | Fecha | Horario | Modalidad | Módulos | Contenido |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Mié 02/12 | 09:00-15:00 | Presencial | M1 (6 h) | [Introducción a la IA: historia, paradigmas y tipos de modelos](sesion_01_introduccion_ia/README.md) |
-| 2 | Jue 03/12 | 08:00-14:00 | Por confirmar | M1 (2 h) + M2 (4 h) | [IA responsable, panorama de herramientas y fundamentos de la IA generativa](sesion_02_ia_responsable_genai/README.md) |
-| 3 | Vie 04/12 | 09:00-15:00 | Remoto | M2 (6 h) | [Qué es un LLM: tokens, contexto y modelos fundacionales](sesion_03_llm_tokens_contexto/README.md) |
-| 4 | Mié 09/12 | 09:00-15:00 | Remoto | M2 (2 h) + M3 (4 h) | [Limitaciones y alucinaciones · Prompt engineering](sesion_04_alucinaciones_prompting/README.md) |
-| 5 | Jue 10/12 | 09:00-15:00 | Remoto | M4 (6 h) | [RAG: concepto, arquitectura y criterios de adopción](sesion_05_rag_arquitectura/README.md) |
-| 6 | Vie 11/12 | 09:00-15:00 | Remoto | M4 (6 h) | [Embeddings, búsqueda semántica y bases de datos vectoriales](sesion_06_embeddings_busqueda/README.md) |
-| 7 | Lun 14/12 | 09:00-15:00 | Presencial | M4 (2 h) + M5 (4 h) | [Indexación y evaluación RAG · Introducción a los agentes](sesion_07_indexacion_agentes/README.md) |
-| 8 | Mar 15/12 | 09:00-15:00 | Remoto | M5 (6 h) | [Agentes: planificación, memoria, estado y guardarraíles](sesion_08_planificacion_memoria/README.md) |
-| 9 | Mié 16/12 | 09:00-15:00 | Remoto | M5 (6 h) | [Herramientas y APIs: tool calling seguro y verificable](sesion_09_herramientas_apis/README.md) |
-| 10 | Jue 17/12 | 09:00-15:00 | Remoto | M5 (6 h) | [Workflows multiagente y frameworks: LangChain, LlamaIndex y MCP](sesion_10_multiagente_frameworks/README.md) |
-| 11 | Vie 18/12 | 09:00-15:00 | Remoto | M5 (2 h) + M6 (4 h) | [Automatización con agentes · Asistentes inteligentes y chatbots](sesion_11_automatizacion_asistentes/README.md) |
-| 12 | Lun 21/12 | 09:00-15:00 | Remoto | M6 (6 h) | [Generación de documentación, análisis documental y automatización de procesos](sesion_12_documentacion/README.md) |
-| 13 | Mar 22/12 | 09:00-15:00 | Remoto | M6 (4 h) + M7 (2 h) | [Casos de negocio y desarrollo de software · Definición del proyecto final](sesion_13_casos_produccion/README.md) |
-| 14 | Mié 23/12 | 09:00-15:00 | Presencial | M7 (6 h) | [Proyecto final: demo, defensa y evaluación](sesion_14_proyecto_final/README.md) |
+| 2 | Jue 03/12 | 08:00-14:30 | Remoto | M1 (2 h) + M2 (4 h) | [IA responsable, panorama de herramientas y fundamentos de la IA generativa](sesion_02_ia_responsable_genai/README.md) |
+| 3 | Vie 04/12 | 08:00-14:30 | Remoto | M2 (6 h) | [Qué es un LLM: tokens, contexto y modelos fundacionales](sesion_03_llm_tokens_contexto/README.md) |
+| 4 | Mié 09/12 | 08:00-14:30 | Remoto | M2 (2 h) + M3 (4 h) | [Limitaciones y alucinaciones · Prompt engineering](sesion_04_alucinaciones_prompting/README.md) |
+| 5 | Jue 10/12 | 08:00-14:30 | Remoto | M4 (6 h) | [RAG: concepto, arquitectura y criterios de adopción](sesion_05_rag_arquitectura/README.md) |
+| 6 | Vie 11/12 | 08:00-14:30 | Remoto | M4 (6 h) | [Embeddings, búsqueda semántica y bases de datos vectoriales](sesion_06_embeddings_busqueda/README.md) |
+| 7 | Lun 14/12 | No hay clase | Sin clase | M4 (2 h) + M5 (4 h) | [Indexación y evaluación RAG · Introducción a los agentes](sesion_07_indexacion_agentes/README.md) |
+| 8 | Mar 15/12 | 09:00-15:30 | Presencial | M5 (6 h) | [Agentes: planificación, memoria, estado y guardarraíles](sesion_08_planificacion_memoria/README.md) |
+| 9 | Mié 16/12 | 08:00-14:30 | Remoto | M5 (6 h) | [Herramientas y APIs: tool calling seguro y verificable](sesion_09_herramientas_apis/README.md) |
+| 10 | Mié 16/12 | 08:00-14:30 | Remoto | M5 (6 h) | [Workflows multiagente y frameworks: LangChain, LlamaIndex y MCP](sesion_10_multiagente_frameworks/README.md) |
+| 11 | Jue 17/12 | 08:00-14:30 | Remoto | M5 (2 h) + M6 (4 h) | [Automatización con agentes · Asistentes inteligentes y chatbots](sesion_11_automatizacion_asistentes/README.md) |
+| 12 | Vie 18/12 | 08:00-14:30 | Remoto | M6 (6 h) | [Generación de documentación, análisis documental y automatización de procesos](sesion_12_documentacion/README.md) |
+| 13 | Lun 21/12 | 08:00-14:30 | Remoto | M6 (4 h) + M7 (2 h) | [Casos de negocio y desarrollo de software · Definición del proyecto final](sesion_13_casos_produccion/README.md) |
+| 14 | Mar 22/12 | 09:00-15:30 | Presencial | M7 (6 h) | [Proyecto final: demo, defensa y evaluación](sesion_14_proyecto_final/README.md) |
+| — | Mié 23/12 | 08:00-14:30 | Remoto | — | Otros temas (por concretar) |
 <!-- calendario:fin -->
 
 ## Módulos
@@ -119,7 +124,7 @@ curso-ia-generativa-agentic-llm-rag-alumnado/
 ## Cómo se trabaja en cada sesión
 
 1. **Teoría aplicada** con los apuntes (`README.md` de la sesión) y los ejemplos de `ejemplos/`, que se ejecutan en directo.
-2. **Laboratorio guiado** individual: completa los ficheros de `ejercicios/` sustituyendo cada `raise NotImplementedError` por tu código y comprueba con las pruebas:
+2. **Laboratorio guiado** individual: completa los ficheros de `ejercicios/` sustituyendo cada `raise NotImplementedError` por tu código y comprueba con las pruebas (cuando una sesión ya se ha trabajado, sus ejercicios se publican resueltos: lo avisa el README de sus ejercicios):
 
    ```bash
    pytest sesion_01_introduccion_ia -v

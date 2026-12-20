@@ -1,0 +1,18 @@
+{
+ "respuesta": "No consta información sobre el presupuesto total de Faro 2.0 en los documentos disponibles.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 0.4,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuál es el presupuesto total de Faro 2.0?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No consta información sobre el presupuesto total de Faro 2.0 en los documentos disponibles."
+  }
+ ]
+}

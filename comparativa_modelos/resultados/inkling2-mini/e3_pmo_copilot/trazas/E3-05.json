@@ -1,0 +1,33 @@
+{
+ "respuesta": "Ámbar. Según la metodología (09_metodologia_proyectos.md, sección 4), una desviación de plazo entre el 5 % y el 15 % corresponde a ámbar; el 8 % cae en ese rango. La herramienta de semáforo confirma: Ámbar.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 48.2,
+ "herramientas": [
+  "buscar_documentacion",
+  "semaforo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué color de semáforo corresponde a una desviación de plazo del 8 %?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"semáforo desviación plazo colores umbrales\"}",
+   "resultado": "[1] Fuente: informe_estado_2026-11-20.md › 2. Semáforo\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nPlazo en ámbar por el adelanto del piloto (desviación estimada del 8 %). Alcance en ámbar por el aplazamiento del informe de puntualidad.\n\n[2] Fuente: 09_metodologia_proyectos.md › 4. Informe de estado semanal\nMetodología de gestión de proyectos de Tecnología — 4. Informe de estado semanal\n\nCada **viernes antes de las 13:00** el jefe de proyecto envía a dirección el informe de estado con esta estructura:\n\n1. Resumen en tres líneas.\n2. Semáforo general, de plazo, de coste y de alcance.\n3. Avance del sprint: puntos comprometidos y completados.\n4. Hitos próximos.\n5. Riesgos y problemas abiertos.\n6. Decisiones que se necesitan de dirección.\n\n**Criterios del semáforo:**\n\n| Color | Plazo y coste |\n| --- | --- |\n| Verde | Desviación igual o inferior al 5 % |\n| Ámbar | Desviación entre el 5 % y el 15 % |\n| Rojo | Desviación superior al 15 %, o un hito crítico en peligro |\n\n[3] Fuente: 11_politica_vacaciones_teletrabajo.md › 5. Desconexión digital\nPolítica de vacaciones, permisos y teletrabajo — 5. Desconexión digital\n\nNo se envían comunicaciones de trabajo entre las 19:00 y las 08:00 ni en fines de semana, salvo guardias o incidencias P1."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "semaforo",
+   "argumentos": "{\"desviacion_porcentaje\": 8}",
+   "resultado": "Ámbar"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Ámbar. Según la metodología (09_metodologia_proyectos.md, sección 4), una desviación de plazo entre el 5 % y el 15 % corresponde a ámbar; el 8 % cae en ese rango. La herramienta de semáforo confirma: Ámbar."
+  }
+ ]
+}

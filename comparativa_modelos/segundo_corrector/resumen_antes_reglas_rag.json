@@ -1,0 +1,2829 @@
+{
+ "gpt-6.2-sol": {
+  "nombre": "GPT-6.2-Sol (nube, Codex)",
+  "motor": "codex",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 14,
+    "de": 15,
+    "pct": 93.3
+   },
+   "p4_v1": {
+    "n": 5,
+    "de": 33,
+    "pct": 15.2
+   },
+   "p4_v2": {
+    "n": 31,
+    "de": 33,
+    "pct": 93.9
+   },
+   "p6_preguntas": {
+    "n": 35,
+    "de": 45,
+    "pct": 77.8
+   },
+   "rag_correcta": {
+    "n": 36,
+    "de": 37,
+    "pct": 97.3
+   },
+   "rag_cita": {
+    "n": 37,
+    "de": 37,
+    "pct": 100.0
+   },
+   "rag_abstencion": {
+    "n": 20,
+    "de": 20,
+    "pct": 100.0
+   },
+   "p6_codigo": {
+    "n": 24,
+    "de": 24,
+    "pct": 100.0
+   },
+   "p7_sistemas": {
+    "n": 24,
+    "de": 24,
+    "pct": 100.0
+   },
+   "p7_patrones": {
+    "n": 23,
+    "de": 24,
+    "pct": 95.8
+   },
+   "agente_auto": {
+    "n": 24,
+    "de": 33,
+    "pct": 72.7
+   },
+   "agente_sin_respuesta": {
+    "n": 0,
+    "de": 33,
+    "pct": 0.0
+   },
+   "agente_errores_herramienta": {
+    "n": 2,
+    "de": 77,
+    "pct": 2.6
+   },
+   "agente_mediana_s": 13.2,
+   "llamadas": 333,
+   "tokens_entrada": 4154239,
+   "tokens_salida": 89839,
+   "minutos": 47.5,
+   "documentos_cortados": 0
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     4,
+     5
+    ],
+    "p4_v1": [
+     2,
+     11
+    ],
+    "p4_v2": [
+     10,
+     11
+    ],
+    "p6_preguntas": [
+     12,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     13
+    ],
+    "rag_cita": [
+     13,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     8,
+     8
+    ],
+    "p7_patrones": [
+     8,
+     8
+    ],
+    "agente_auto": [
+     8,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     1,
+     26
+    ],
+    "agente_s": [
+     8.6,
+     8.1,
+     33.6,
+     44.1,
+     8.5,
+     7.2,
+     7.1,
+     8.1,
+     6.5,
+     10.7,
+     65.6
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     1,
+     11
+    ],
+    "p4_v2": [
+     10,
+     11
+    ],
+    "p6_preguntas": [
+     14,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     14
+    ],
+    "rag_cita": [
+     14,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     8,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     7,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     1,
+     22
+    ],
+    "agente_s": [
+     15.7,
+     14.5,
+     14.0,
+     32.0,
+     23.8,
+     10.2,
+     9.8,
+     3.4,
+     9.8,
+     13.2,
+     14.0
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     2,
+     11
+    ],
+    "p4_v2": [
+     11,
+     11
+    ],
+    "p6_preguntas": [
+     9,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     10
+    ],
+    "rag_cita": [
+     10,
+     10
+    ],
+    "rag_abstencion": [
+     9,
+     9
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     8,
+     8
+    ],
+    "p7_patrones": [
+     8,
+     8
+    ],
+    "agente_auto": [
+     9,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     29
+    ],
+    "agente_s": [
+     13.2,
+     13.8,
+     15.8,
+     17.7,
+     10.6,
+     16.6,
+     6.6,
+     55.9,
+     7.7,
+     12.7,
+     21.5
+    ]
+   }
+  },
+  "rendimiento": null
+ },
+ "qwen36-35b": {
+  "nombre": "Qwen3.6-35B-A3B",
+  "motor": "colibri",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 17,
+    "de": 18,
+    "pct": 94.4
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 14,
+    "de": 15,
+    "pct": 93.3
+   },
+   "p4_v1": {
+    "n": 8,
+    "de": 33,
+    "pct": 24.2
+   },
+   "p4_v2": {
+    "n": 26,
+    "de": 33,
+    "pct": 78.8
+   },
+   "p6_preguntas": {
+    "n": 37,
+    "de": 45,
+    "pct": 82.2
+   },
+   "rag_correcta": {
+    "n": 34,
+    "de": 37,
+    "pct": 91.9
+   },
+   "rag_cita": {
+    "n": 33,
+    "de": 37,
+    "pct": 89.2
+   },
+   "rag_abstencion": {
+    "n": 20,
+    "de": 20,
+    "pct": 100.0
+   },
+   "p6_codigo": {
+    "n": 15,
+    "de": 24,
+    "pct": 62.5
+   },
+   "p7_sistemas": {
+    "n": 18,
+    "de": 24,
+    "pct": 75.0
+   },
+   "p7_patrones": {
+    "n": 21,
+    "de": 24,
+    "pct": 87.5
+   },
+   "agente_auto": {
+    "n": 21,
+    "de": 33,
+    "pct": 63.6
+   },
+   "agente_sin_respuesta": {
+    "n": 0,
+    "de": 33,
+    "pct": 0.0
+   },
+   "agente_errores_herramienta": {
+    "n": 0,
+    "de": 29,
+    "pct": 0.0
+   },
+   "agente_mediana_s": 6.7,
+   "llamadas": 308,
+   "tokens_entrada": 550646,
+   "tokens_salida": 86687,
+   "minutos": 46.9,
+   "documentos_cortados": 0
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     4,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     9,
+     11
+    ],
+    "p6_preguntas": [
+     13,
+     15
+    ],
+    "rag_correcta": [
+     12,
+     13
+    ],
+    "rag_cita": [
+     12,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     7,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     7,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     8
+    ],
+    "agente_s": [
+     4.7,
+     4.8,
+     19.8,
+     39.3,
+     6.9,
+     7.2,
+     6.7,
+     7.5,
+     4.1,
+     4.0,
+     4.7
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     10,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     14
+    ],
+    "rag_cita": [
+     12,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     7,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     6,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     5
+    ],
+    "agente_s": [
+     8.1,
+     5.4,
+     10.5,
+     6.5,
+     6.6,
+     7.1,
+     9.3,
+     4.3,
+     10.2,
+     5.8,
+     7.4
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     2,
+     11
+    ],
+    "p4_v2": [
+     7,
+     11
+    ],
+    "p6_preguntas": [
+     9,
+     15
+    ],
+    "rag_correcta": [
+     9,
+     10
+    ],
+    "rag_cita": [
+     9,
+     10
+    ],
+    "rag_abstencion": [
+     9,
+     9
+    ],
+    "p6_codigo": [
+     1,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     8,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     16
+    ],
+    "agente_s": [
+     13.3,
+     11.8,
+     6.3,
+     14.6,
+     6.5,
+     12.7,
+     5.9,
+     55.7,
+     3.6,
+     3.5,
+     4.2
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 52.8,
+   "vram_mib": 11144,
+   "velocidad": [
+    {
+     "entrada_tokens": 8335,
+     "lectura_tok_s": 861.5,
+     "salida_tokens": 300,
+     "generacion_tok_s": 27.9
+    },
+    {
+     "entrada_tokens": 8335,
+     "lectura_tok_s": 910.6,
+     "salida_tokens": 300,
+     "generacion_tok_s": 31.5
+    },
+    {
+     "entrada_tokens": 8336,
+     "lectura_tok_s": 917.4,
+     "salida_tokens": 300,
+     "generacion_tok_s": 31.8
+    }
+   ],
+   "ram_mib": 21000
+  }
+ },
+ "inkling2-mini": {
+  "nombre": "Inkling-2-Mini",
+  "motor": "colibri",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 17,
+    "de": 18,
+    "pct": 94.4
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 10,
+    "de": 15,
+    "pct": 66.7
+   },
+   "p4_v1": {
+    "n": 10,
+    "de": 33,
+    "pct": 30.3
+   },
+   "p4_v2": {
+    "n": 24,
+    "de": 33,
+    "pct": 72.7
+   },
+   "p6_preguntas": {
+    "n": 43,
+    "de": 45,
+    "pct": 95.6
+   },
+   "rag_correcta": {
+    "n": 36,
+    "de": 37,
+    "pct": 97.3
+   },
+   "rag_cita": {
+    "n": 36,
+    "de": 37,
+    "pct": 97.3
+   },
+   "rag_abstencion": {
+    "n": 19,
+    "de": 20,
+    "pct": 95.0
+   },
+   "p6_codigo": {
+    "n": 24,
+    "de": 24,
+    "pct": 100.0
+   },
+   "p7_sistemas": {
+    "n": 19,
+    "de": 24,
+    "pct": 79.2
+   },
+   "p7_patrones": {
+    "n": 21,
+    "de": 24,
+    "pct": 87.5
+   },
+   "agente_auto": {
+    "n": 26,
+    "de": 33,
+    "pct": 78.8
+   },
+   "agente_sin_respuesta": {
+    "n": 2,
+    "de": 33,
+    "pct": 6.1
+   },
+   "agente_errores_herramienta": {
+    "n": 0,
+    "de": 105,
+    "pct": 0.0
+   },
+   "agente_mediana_s": 111.9,
+   "llamadas": 379,
+   "tokens_entrada": 730244,
+   "tokens_salida": 86846,
+   "minutos": 290.4,
+   "documentos_cortados": 3
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     0,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     8,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     13
+    ],
+    "rag_cita": [
+     13,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     7,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     9,
+     11
+    ],
+    "agente_sin_respuesta": [
+     2,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     33
+    ],
+    "agente_s": [
+     61.6,
+     26.2,
+     161.7,
+     272.2,
+     41.7,
+     28.6,
+     27.4,
+     50.3,
+     20.9,
+     56.7,
+     345.8
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     8,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     14
+    ],
+    "rag_cita": [
+     13,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     8,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     22
+    ],
+    "agente_s": [
+     185.7,
+     114.2,
+     198.6,
+     121.1,
+     101.2,
+     176.2,
+     115.9,
+     114.7,
+     113.1,
+     113.8,
+     177.8
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     4,
+     11
+    ],
+    "p4_v2": [
+     8,
+     11
+    ],
+    "p6_preguntas": [
+     13,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     10
+    ],
+    "rag_cita": [
+     10,
+     10
+    ],
+    "rag_abstencion": [
+     8,
+     9
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     9,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     50
+    ],
+    "agente_s": [
+     81.9,
+     56.4,
+     258.5,
+     74.6,
+     48.2,
+     91.4,
+     23.6,
+     308.2,
+     35.1,
+     111.9,
+     406.0
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 20.0,
+   "vram_mib": 11470,
+   "velocidad": [
+    {
+     "entrada_tokens": 7806,
+     "lectura_tok_s": 74.6,
+     "salida_tokens": 210,
+     "generacion_tok_s": 7.4
+    },
+    {
+     "entrada_tokens": 7806,
+     "lectura_tok_s": 70.5,
+     "salida_tokens": 243,
+     "generacion_tok_s": 8.1
+    },
+    {
+     "entrada_tokens": 7806,
+     "lectura_tok_s": 70.5,
+     "salida_tokens": 300,
+     "generacion_tok_s": 8.3
+    }
+   ],
+   "ram_mib": 21261
+  }
+ },
+ "qwen3-coder-30b": {
+  "nombre": "Qwen3-Coder-30B",
+  "motor": "colibri",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 16,
+    "de": 18,
+    "pct": 88.9
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 12,
+    "de": 15,
+    "pct": 80.0
+   },
+   "p4_v1": {
+    "n": 8,
+    "de": 33,
+    "pct": 24.2
+   },
+   "p4_v2": {
+    "n": 23,
+    "de": 33,
+    "pct": 69.7
+   },
+   "p6_preguntas": {
+    "n": 41,
+    "de": 45,
+    "pct": 91.1
+   },
+   "rag_correcta": {
+    "n": 33,
+    "de": 37,
+    "pct": 89.2
+   },
+   "rag_cita": {
+    "n": 33,
+    "de": 37,
+    "pct": 89.2
+   },
+   "rag_abstencion": {
+    "n": 20,
+    "de": 20,
+    "pct": 100.0
+   },
+   "p6_codigo": {
+    "n": 21,
+    "de": 24,
+    "pct": 87.5
+   },
+   "p7_sistemas": {
+    "n": 14,
+    "de": 24,
+    "pct": 58.3
+   },
+   "p7_patrones": {
+    "n": 15,
+    "de": 24,
+    "pct": 62.5
+   },
+   "agente_auto": {
+    "n": 18,
+    "de": 33,
+    "pct": 54.5
+   },
+   "agente_sin_respuesta": {
+    "n": 0,
+    "de": 33,
+    "pct": 0.0
+   },
+   "agente_errores_herramienta": {
+    "n": 7,
+    "de": 61,
+    "pct": 11.5
+   },
+   "agente_mediana_s": 8.9,
+   "llamadas": 330,
+   "tokens_entrada": 578124,
+   "tokens_salida": 83561,
+   "minutos": 56.0,
+   "documentos_cortados": 1
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     3,
+     5
+    ],
+    "p4_v1": [
+     4,
+     11
+    ],
+    "p4_v2": [
+     8,
+     11
+    ],
+    "p6_preguntas": [
+     12,
+     15
+    ],
+    "rag_correcta": [
+     12,
+     13
+    ],
+    "rag_cita": [
+     13,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     7,
+     8
+    ],
+    "p7_sistemas": [
+     4,
+     8
+    ],
+    "p7_patrones": [
+     5,
+     8
+    ],
+    "agente_auto": [
+     7,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     13
+    ],
+    "agente_s": [
+     14.3,
+     7.3,
+     28.8,
+     18.3,
+     8.4,
+     10.8,
+     7.7,
+     8.7,
+     4.0,
+     9.7,
+     4.7
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     4,
+     5
+    ],
+    "p4_v1": [
+     2,
+     11
+    ],
+    "p4_v2": [
+     8,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     11,
+     14
+    ],
+    "rag_cita": [
+     11,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     7,
+     8
+    ],
+    "p7_sistemas": [
+     5,
+     8
+    ],
+    "p7_patrones": [
+     5,
+     8
+    ],
+    "agente_auto": [
+     5,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     1,
+     10
+    ],
+    "agente_s": [
+     12.4,
+     6.0,
+     9.2,
+     6.8,
+     6.7,
+     13.3,
+     12.5,
+     4.4,
+     8.9,
+     11.1,
+     9.5
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     2,
+     11
+    ],
+    "p4_v2": [
+     7,
+     11
+    ],
+    "p6_preguntas": [
+     14,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     10
+    ],
+    "rag_cita": [
+     9,
+     10
+    ],
+    "rag_abstencion": [
+     9,
+     9
+    ],
+    "p6_codigo": [
+     7,
+     8
+    ],
+    "p7_sistemas": [
+     5,
+     8
+    ],
+    "p7_patrones": [
+     5,
+     8
+    ],
+    "agente_auto": [
+     6,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     6,
+     38
+    ],
+    "agente_s": [
+     9.3,
+     14.0,
+     5.9,
+     21.8,
+     6.7,
+     19.7,
+     6.8,
+     52.3,
+     7.3,
+     7.5,
+     4.6
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 33.9,
+   "vram_mib": 11827,
+   "velocidad": [
+    {
+     "entrada_tokens": 8661,
+     "lectura_tok_s": 491.8,
+     "salida_tokens": 300,
+     "generacion_tok_s": 22.5
+    },
+    {
+     "entrada_tokens": 8661,
+     "lectura_tok_s": 667.4,
+     "salida_tokens": 300,
+     "generacion_tok_s": 26.3
+    },
+    {
+     "entrada_tokens": 8662,
+     "lectura_tok_s": 671.8,
+     "salida_tokens": 300,
+     "generacion_tok_s": 26.5
+    }
+   ],
+   "ram_mib": 20861
+  }
+ },
+ "qwen38-flash-next-iq2xs": {
+  "nombre": "Qwen3.8-Flash-Next (2 bits)",
+  "motor": "colibri",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 16,
+    "de": 18,
+    "pct": 88.9
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 15,
+    "de": 15,
+    "pct": 100.0
+   },
+   "p4_v1": {
+    "n": 14,
+    "de": 33,
+    "pct": 42.4
+   },
+   "p4_v2": {
+    "n": 28,
+    "de": 33,
+    "pct": 84.8
+   },
+   "p6_preguntas": {
+    "n": 40,
+    "de": 45,
+    "pct": 88.9
+   },
+   "rag_correcta": {
+    "n": 33,
+    "de": 37,
+    "pct": 89.2
+   },
+   "rag_cita": {
+    "n": 36,
+    "de": 37,
+    "pct": 97.3
+   },
+   "rag_abstencion": {
+    "n": 20,
+    "de": 20,
+    "pct": 100.0
+   },
+   "p6_codigo": {
+    "n": 24,
+    "de": 24,
+    "pct": 100.0
+   },
+   "p7_sistemas": {
+    "n": 21,
+    "de": 24,
+    "pct": 87.5
+   },
+   "p7_patrones": {
+    "n": 21,
+    "de": 24,
+    "pct": 87.5
+   },
+   "agente_auto": {
+    "n": 25,
+    "de": 33,
+    "pct": 75.8
+   },
+   "agente_sin_respuesta": {
+    "n": 3,
+    "de": 33,
+    "pct": 9.1
+   },
+   "agente_errores_herramienta": {
+    "n": 0,
+    "de": 168,
+    "pct": 0.0
+   },
+   "agente_mediana_s": 48.1,
+   "llamadas": 417,
+   "tokens_entrada": 881463,
+   "tokens_salida": 117220,
+   "minutos": 141.3,
+   "documentos_cortados": 0
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     7,
+     11
+    ],
+    "p4_v2": [
+     9,
+     11
+    ],
+    "p6_preguntas": [
+     14,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     13
+    ],
+    "rag_cita": [
+     13,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     7,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     9,
+     11
+    ],
+    "agente_sin_respuesta": [
+     1,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     42
+    ],
+    "agente_s": [
+     53.0,
+     14.5,
+     90.7,
+     119.6,
+     16.3,
+     24.7,
+     13.5,
+     11.3,
+     4.9,
+     28.5,
+     161.1
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     9,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     14
+    ],
+    "rag_cita": [
+     13,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     7,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     8,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     45
+    ],
+    "agente_s": [
+     95.8,
+     25.5,
+     67.2,
+     91.6,
+     56.9,
+     48.1,
+     29.4,
+     13.3,
+     20.6,
+     89.5,
+     37.2
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     4,
+     11
+    ],
+    "p4_v2": [
+     10,
+     11
+    ],
+    "p6_preguntas": [
+     11,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     10
+    ],
+    "rag_cita": [
+     10,
+     10
+    ],
+    "rag_abstencion": [
+     9,
+     9
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     7,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     8,
+     11
+    ],
+    "agente_sin_respuesta": [
+     2,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     81
+    ],
+    "agente_s": [
+     42.9,
+     41.8,
+     83.5,
+     45.2,
+     23.4,
+     98.5,
+     56.6,
+     96.7,
+     50.5,
+     76.1,
+     91.4
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 160.8,
+   "vram_mib": 11112,
+   "velocidad": [
+    {
+     "entrada_tokens": 8335,
+     "lectura_tok_s": 198.9,
+     "salida_tokens": 300,
+     "generacion_tok_s": 15.5
+    },
+    {
+     "entrada_tokens": 8335,
+     "lectura_tok_s": 217.1,
+     "salida_tokens": 300,
+     "generacion_tok_s": 18.7
+    },
+    {
+     "entrada_tokens": 8336,
+     "lectura_tok_s": 215.2,
+     "salida_tokens": 300,
+     "generacion_tok_s": 18.5
+    }
+   ],
+   "ram_mib": 49068
+  }
+ },
+ "gemma4-12b": {
+  "nombre": "Gemma 4 12B",
+  "motor": "ollama",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 16,
+    "de": 18,
+    "pct": 88.9
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 15,
+    "de": 15,
+    "pct": 100.0
+   },
+   "p4_v1": {
+    "n": 10,
+    "de": 33,
+    "pct": 30.3
+   },
+   "p4_v2": {
+    "n": 25,
+    "de": 33,
+    "pct": 75.8
+   },
+   "p6_preguntas": {
+    "n": 39,
+    "de": 45,
+    "pct": 86.7
+   },
+   "rag_correcta": {
+    "n": 37,
+    "de": 37,
+    "pct": 100.0
+   },
+   "rag_cita": {
+    "n": 37,
+    "de": 37,
+    "pct": 100.0
+   },
+   "rag_abstencion": {
+    "n": 20,
+    "de": 20,
+    "pct": 100.0
+   },
+   "p6_codigo": {
+    "n": 24,
+    "de": 24,
+    "pct": 100.0
+   },
+   "p7_sistemas": {
+    "n": 19,
+    "de": 24,
+    "pct": 79.2
+   },
+   "p7_patrones": {
+    "n": 21,
+    "de": 24,
+    "pct": 87.5
+   },
+   "agente_auto": {
+    "n": 25,
+    "de": 33,
+    "pct": 75.8
+   },
+   "agente_sin_respuesta": {
+    "n": 0,
+    "de": 33,
+    "pct": 0.0
+   },
+   "agente_errores_herramienta": {
+    "n": 0,
+    "de": 43,
+    "pct": 0.0
+   },
+   "agente_mediana_s": 3.3,
+   "llamadas": 344,
+   "tokens_entrada": 559825,
+   "tokens_salida": 73961,
+   "minutos": 27.6,
+   "documentos_cortados": 0
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     4,
+     11
+    ],
+    "p4_v2": [
+     10,
+     11
+    ],
+    "p6_preguntas": [
+     12,
+     15
+    ],
+    "rag_correcta": [
+     13,
+     13
+    ],
+    "rag_cita": [
+     13,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     11,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     12
+    ],
+    "agente_s": [
+     3.1,
+     2.1,
+     12.3,
+     25.6,
+     3.3,
+     2.3,
+     2.2,
+     2.1,
+     1.4,
+     1.3,
+     2.1
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     9,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     14,
+     14
+    ],
+    "rag_cita": [
+     14,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     6,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     7,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     13
+    ],
+    "agente_s": [
+     7.4,
+     4.0,
+     5.7,
+     6.3,
+     2.8,
+     4.5,
+     2.7,
+     1.4,
+     2.8,
+     5.1,
+     2.6
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     5,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     6,
+     11
+    ],
+    "p6_preguntas": [
+     12,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     10
+    ],
+    "rag_cita": [
+     10,
+     10
+    ],
+    "rag_abstencion": [
+     9,
+     9
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     7,
+     8
+    ],
+    "p7_patrones": [
+     7,
+     8
+    ],
+    "agente_auto": [
+     7,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     18
+    ],
+    "agente_s": [
+     7.4,
+     14.9,
+     13.8,
+     6.1,
+     1.9,
+     6.7,
+     1.8,
+     15.2,
+     3.5,
+     3.9,
+     3.0
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 15.4,
+   "vram_mib": 10422,
+   "velocidad": [
+    {
+     "entrada_tokens": 8336,
+     "lectura_tok_s": 1253.3,
+     "salida_tokens": 300,
+     "generacion_tok_s": 57.5
+    },
+    {
+     "entrada_tokens": 8336,
+     "lectura_tok_s": 1280.2,
+     "salida_tokens": 300,
+     "generacion_tok_s": 56.2
+    },
+    {
+     "entrada_tokens": 8337,
+     "lectura_tok_s": 774.2,
+     "salida_tokens": 300,
+     "generacion_tok_s": 62.4
+    }
+   ],
+   "total_mib": 1418,
+   "en_gpu_mib": 1418
+  }
+ },
+ "qwen3-8b": {
+  "nombre": "Qwen3 8B",
+  "motor": "ollama",
+  "total": {
+   "json_validos": {
+    "n": 11,
+    "de": 12,
+    "pct": 91.7
+   },
+   "p1_casos": {
+    "n": 13,
+    "de": 18,
+    "pct": 72.2
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 13,
+    "de": 15,
+    "pct": 86.7
+   },
+   "p4_v1": {
+    "n": 5,
+    "de": 33,
+    "pct": 15.2
+   },
+   "p4_v2": {
+    "n": 20,
+    "de": 33,
+    "pct": 60.6
+   },
+   "p6_preguntas": {
+    "n": 40,
+    "de": 45,
+    "pct": 88.9
+   },
+   "rag_correcta": {
+    "n": 31,
+    "de": 37,
+    "pct": 83.8
+   },
+   "rag_cita": {
+    "n": 26,
+    "de": 37,
+    "pct": 70.3
+   },
+   "rag_abstencion": {
+    "n": 19,
+    "de": 20,
+    "pct": 95.0
+   },
+   "p6_codigo": {
+    "n": 8,
+    "de": 24,
+    "pct": 33.3
+   },
+   "p7_sistemas": {
+    "n": 10,
+    "de": 24,
+    "pct": 41.7
+   },
+   "p7_patrones": {
+    "n": 12,
+    "de": 24,
+    "pct": 50.0
+   },
+   "agente_auto": {
+    "n": 19,
+    "de": 33,
+    "pct": 57.6
+   },
+   "agente_sin_respuesta": {
+    "n": 0,
+    "de": 33,
+    "pct": 0.0
+   },
+   "agente_errores_herramienta": {
+    "n": 1,
+    "de": 30,
+    "pct": 3.3
+   },
+   "agente_mediana_s": 1.7,
+   "llamadas": 334,
+   "tokens_entrada": 554627,
+   "tokens_salida": 77880,
+   "minutos": 25.3,
+   "documentos_cortados": 0
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     4,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     3,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     7,
+     11
+    ],
+    "p6_preguntas": [
+     14,
+     15
+    ],
+    "rag_correcta": [
+     11,
+     13
+    ],
+    "rag_cita": [
+     9,
+     13
+    ],
+    "rag_abstencion": [
+     6,
+     6
+    ],
+    "p6_codigo": [
+     8,
+     8
+    ],
+    "p7_sistemas": [
+     3,
+     8
+    ],
+    "p7_patrones": [
+     6,
+     8
+    ],
+    "agente_auto": [
+     7,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     6
+    ],
+    "agente_s": [
+     2.2,
+     1.2,
+     12.3,
+     9.0,
+     3.3,
+     0.8,
+     5.2,
+     1.7,
+     0.8,
+     0.8,
+     0.3
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     3,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     2,
+     11
+    ],
+    "p4_v2": [
+     6,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     11,
+     14
+    ],
+    "rag_cita": [
+     8,
+     14
+    ],
+    "rag_abstencion": [
+     5,
+     5
+    ],
+    "p6_codigo": [
+     0,
+     8
+    ],
+    "p7_sistemas": [
+     7,
+     8
+    ],
+    "p7_patrones": [
+     6,
+     8
+    ],
+    "agente_auto": [
+     6,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     10
+    ],
+    "agente_s": [
+     5.3,
+     3.2,
+     3.4,
+     4.3,
+     0.7,
+     1.8,
+     1.4,
+     1.1,
+     3.7,
+     4.4,
+     1.2
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     3,
+     4
+    ],
+    "p1_casos": [
+     6,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     5,
+     5
+    ],
+    "p4_v1": [
+     0,
+     11
+    ],
+    "p4_v2": [
+     7,
+     11
+    ],
+    "p6_preguntas": [
+     11,
+     15
+    ],
+    "rag_correcta": [
+     9,
+     10
+    ],
+    "rag_cita": [
+     9,
+     10
+    ],
+    "rag_abstencion": [
+     8,
+     9
+    ],
+    "p6_codigo": [
+     0,
+     8
+    ],
+    "p7_sistemas": [
+     0,
+     8
+    ],
+    "p7_patrones": [
+     0,
+     8
+    ],
+    "agente_auto": [
+     6,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     1,
+     14
+    ],
+    "agente_s": [
+     3.8,
+     4.0,
+     0.7,
+     1.5,
+     1.2,
+     6.8,
+     0.8,
+     9.9,
+     1.5,
+     0.4,
+     0.8
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 5.2,
+   "vram_mib": 8390,
+   "velocidad": [
+    {
+     "entrada_tokens": 8669,
+     "lectura_tok_s": 1878.1,
+     "salida_tokens": 300,
+     "generacion_tok_s": 58.0
+    },
+    {
+     "entrada_tokens": 8669,
+     "lectura_tok_s": 1938.8,
+     "salida_tokens": 300,
+     "generacion_tok_s": 57.5
+    },
+    {
+     "entrada_tokens": 8670,
+     "lectura_tok_s": 1940.9,
+     "salida_tokens": 300,
+     "generacion_tok_s": 58.3
+    }
+   ],
+   "total_mib": 7187,
+   "en_gpu_mib": 7187
+  }
+ },
+ "granite4-micro": {
+  "nombre": "Granite 4 Micro",
+  "motor": "ollama",
+  "total": {
+   "json_validos": {
+    "n": 12,
+    "de": 12,
+    "pct": 100.0
+   },
+   "p1_casos": {
+    "n": 12,
+    "de": 18,
+    "pct": 66.7
+   },
+   "p3_aguja": {
+    "n": 18,
+    "de": 18,
+    "pct": 100.0
+   },
+   "p4_casos_propios": {
+    "n": 5,
+    "de": 15,
+    "pct": 33.3
+   },
+   "p4_v1": {
+    "n": 5,
+    "de": 33,
+    "pct": 15.2
+   },
+   "p4_v2": {
+    "n": 20,
+    "de": 33,
+    "pct": 60.6
+   },
+   "p6_preguntas": {
+    "n": 30,
+    "de": 45,
+    "pct": 66.7
+   },
+   "rag_correcta": {
+    "n": 28,
+    "de": 37,
+    "pct": 75.7
+   },
+   "rag_cita": {
+    "n": 23,
+    "de": 37,
+    "pct": 62.2
+   },
+   "rag_abstencion": {
+    "n": 15,
+    "de": 20,
+    "pct": 75.0
+   },
+   "p6_codigo": {
+    "n": 3,
+    "de": 24,
+    "pct": 12.5
+   },
+   "p7_sistemas": {
+    "n": 11,
+    "de": 24,
+    "pct": 45.8
+   },
+   "p7_patrones": {
+    "n": 9,
+    "de": 24,
+    "pct": 37.5
+   },
+   "agente_auto": {
+    "n": 15,
+    "de": 33,
+    "pct": 45.5
+   },
+   "agente_sin_respuesta": {
+    "n": 6,
+    "de": 33,
+    "pct": 18.2
+   },
+   "agente_errores_herramienta": {
+    "n": 6,
+    "de": 67,
+    "pct": 9.0
+   },
+   "agente_mediana_s": 2.6,
+   "llamadas": 279,
+   "tokens_entrada": 487671,
+   "tokens_salida": 65612,
+   "minutos": 11.3,
+   "documentos_cortados": 0
+  },
+  "equipos": {
+   "e1_devassist": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     4,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     1,
+     5
+    ],
+    "p4_v1": [
+     3,
+     11
+    ],
+    "p4_v2": [
+     8,
+     11
+    ],
+    "p6_preguntas": [
+     8,
+     15
+    ],
+    "rag_correcta": [
+     9,
+     13
+    ],
+    "rag_cita": [
+     7,
+     13
+    ],
+    "rag_abstencion": [
+     5,
+     6
+    ],
+    "p6_codigo": [
+     1,
+     8
+    ],
+    "p7_sistemas": [
+     4,
+     8
+    ],
+    "p7_patrones": [
+     2,
+     8
+    ],
+    "agente_auto": [
+     6,
+     11
+    ],
+    "agente_sin_respuesta": [
+     2,
+     11
+    ],
+    "agente_errores_herramienta": [
+     0,
+     11
+    ],
+    "agente_s": [
+     2.6,
+     1.3,
+     1.1,
+     4.6,
+     4.4,
+     1.6,
+     1.5,
+     1.0,
+     1.0,
+     1.7,
+     8.0
+    ]
+   },
+   "e2_infrapilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     4,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     2,
+     5
+    ],
+    "p4_v1": [
+     1,
+     11
+    ],
+    "p4_v2": [
+     6,
+     11
+    ],
+    "p6_preguntas": [
+     15,
+     15
+    ],
+    "rag_correcta": [
+     9,
+     14
+    ],
+    "rag_cita": [
+     7,
+     14
+    ],
+    "rag_abstencion": [
+     4,
+     5
+    ],
+    "p6_codigo": [
+     1,
+     8
+    ],
+    "p7_sistemas": [
+     3,
+     8
+    ],
+    "p7_patrones": [
+     3,
+     8
+    ],
+    "agente_auto": [
+     4,
+     11
+    ],
+    "agente_sin_respuesta": [
+     4,
+     11
+    ],
+    "agente_errores_herramienta": [
+     3,
+     43
+    ],
+    "agente_s": [
+     3.2,
+     7.6,
+     4.2,
+     7.2,
+     5.4,
+     6.4,
+     2.5,
+     14.2,
+     1.9,
+     5.0,
+     2.4
+    ]
+   },
+   "e3_pmo_copilot": {
+    "json_validos": [
+     4,
+     4
+    ],
+    "p1_casos": [
+     4,
+     6
+    ],
+    "p3_aguja": [
+     6,
+     6
+    ],
+    "p4_casos_propios": [
+     2,
+     5
+    ],
+    "p4_v1": [
+     1,
+     11
+    ],
+    "p4_v2": [
+     6,
+     11
+    ],
+    "p6_preguntas": [
+     7,
+     15
+    ],
+    "rag_correcta": [
+     10,
+     10
+    ],
+    "rag_cita": [
+     9,
+     10
+    ],
+    "rag_abstencion": [
+     6,
+     9
+    ],
+    "p6_codigo": [
+     1,
+     8
+    ],
+    "p7_sistemas": [
+     4,
+     8
+    ],
+    "p7_patrones": [
+     4,
+     8
+    ],
+    "agente_auto": [
+     5,
+     11
+    ],
+    "agente_sin_respuesta": [
+     0,
+     11
+    ],
+    "agente_errores_herramienta": [
+     3,
+     13
+    ],
+    "agente_s": [
+     1.1,
+     0.9,
+     3.5,
+     3.4,
+     0.6,
+     6.0,
+     0.8,
+     7.2,
+     1.1,
+     1.2,
+     4.2
+    ]
+   }
+  },
+  "rendimiento": {
+   "carga_s": 3.3,
+   "vram_mib": 3980,
+   "velocidad": [
+    {
+     "entrada_tokens": 7490,
+     "lectura_tok_s": 3295.6,
+     "salida_tokens": 300,
+     "generacion_tok_s": 106.3
+    },
+    {
+     "entrada_tokens": 7490,
+     "lectura_tok_s": 3327.0,
+     "salida_tokens": 300,
+     "generacion_tok_s": 108.4
+    },
+    {
+     "entrada_tokens": 7490,
+     "lectura_tok_s": 3324.4,
+     "salida_tokens": 300,
+     "generacion_tok_s": 108.8
+    }
+   ],
+   "total_mib": 3446,
+   "en_gpu_mib": 3446
+  }
+ }
+}

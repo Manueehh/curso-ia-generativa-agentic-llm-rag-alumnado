@@ -1,0 +1,339 @@
+{
+  "equipo": "e3_pmo_copilot",
+  "modelo_redaccion": "granite4:micro",
+  "modelo_juez": "granite4:micro",
+  "huella_prompt": "39b895d53ef2",
+  "huella_rubrica": "0f400a646810",
+  "normativa": "datos/atlantica/documentos/09_metodologia_proyectos.md (ATL-PMO-009 v4.2)",
+  "segundos_total": 540.8,
+  "muestra_revision_20pct": [
+    "PMO-01_11-03"
+  ],
+  "documentos": [
+    {
+      "doc_id": "PMO-01_11-03",
+      "ruta": "salidas/PMO-01_11-03.md",
+      "sprint": 21,
+      "puntos": "26/31",
+      "semaforos": {
+        "General": "Verde",
+        "Plazo": "Verde",
+        "Coste": "Verde",
+        "Alcance": "Verde"
+      },
+      "riesgos_escalados": 0,
+      "historias_propuestas": 3,
+      "historias_preparadas": 3,
+      "avisos_trazabilidad_acta": [],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_pmo_009",
+          "ok": true,
+          "detalle": "8/8 secciones en orden"
+        },
+        {
+          "comprobacion": "semaforo_cuatro_columnas",
+          "ok": true,
+          "detalle": "| Verde | Verde | Verde | Verde |"
+        },
+        {
+          "comprobacion": "cifras_y_escalado",
+          "ok": true,
+          "detalle": "cifras=True, escalado=True, orden=True"
+        },
+        {
+          "comprobacion": "resumen_y_fechas_prosa",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        },
+        {
+          "comprobacion": "historias_validadas_dor",
+          "ok": true,
+          "detalle": "3 historias validadas con problemas_preparacion"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Cifras y semáforo correctos pero alguna imprecisión menor en la redacción del resumen.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Cálculo y escalado correctos pero falta detalle operativo en responsable o plan de respuesta.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "39b895d53ef2",
+      "huella_rubrica": "0f400a646810"
+    },
+    {
+      "doc_id": "PMO-02_11-10",
+      "ruta": "salidas/PMO-02_11-10.md",
+      "sprint": 22,
+      "puntos": "0/34",
+      "semaforos": {
+        "General": "Verde",
+        "Plazo": "Verde",
+        "Coste": "Verde",
+        "Alcance": "Verde"
+      },
+      "riesgos_escalados": 0,
+      "historias_propuestas": 0,
+      "historias_preparadas": 0,
+      "avisos_trazabilidad_acta": [],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_pmo_009",
+          "ok": true,
+          "detalle": "8/8 secciones en orden"
+        },
+        {
+          "comprobacion": "semaforo_cuatro_columnas",
+          "ok": true,
+          "detalle": "| Verde | Verde | Verde | Verde |"
+        },
+        {
+          "comprobacion": "cifras_y_escalado",
+          "ok": true,
+          "detalle": "cifras=True, escalado=True, orden=True"
+        },
+        {
+          "comprobacion": "resumen_y_fechas_prosa",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        },
+        {
+          "comprobacion": "historias_validadas_dor",
+          "ok": true,
+          "detalle": "0 historias validadas con problemas_preparacion"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+        "c3_puntuacion": 0,
+        "c3_motivo": "No propone historias desde las acciones o ignora los resultados de problemas_preparacion.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+        "cumple": true,
+        "total": 6
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "39b895d53ef2",
+      "huella_rubrica": "0f400a646810"
+    },
+    {
+      "doc_id": "PMO-03_11-17",
+      "ruta": "salidas/PMO-03_11-17.md",
+      "sprint": 22,
+      "puntos": "18/34",
+      "semaforos": {
+        "General": "Rojo",
+        "Plazo": "Rojo",
+        "Coste": "Verde",
+        "Alcance": "Ámbar"
+      },
+      "riesgos_escalados": 1,
+      "historias_propuestas": 3,
+      "historias_preparadas": 3,
+      "avisos_trazabilidad_acta": [],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_pmo_009",
+          "ok": true,
+          "detalle": "8/8 secciones en orden"
+        },
+        {
+          "comprobacion": "semaforo_cuatro_columnas",
+          "ok": true,
+          "detalle": "| Rojo | Rojo | Verde | Ámbar |"
+        },
+        {
+          "comprobacion": "cifras_y_escalado",
+          "ok": true,
+          "detalle": "cifras=True, escalado=True, orden=True"
+        },
+        {
+          "comprobacion": "resumen_y_fechas_prosa",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        },
+        {
+          "comprobacion": "historias_validadas_dor",
+          "ok": true,
+          "detalle": "3 historias validadas con problemas_preparacion"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "39b895d53ef2",
+      "huella_rubrica": "0f400a646810"
+    },
+    {
+      "doc_id": "PMO-04_11-24",
+      "ruta": "salidas/PMO-04_11-24.md",
+      "sprint": 22,
+      "puntos": "30/34",
+      "semaforos": {
+        "General": "Rojo",
+        "Plazo": "Rojo",
+        "Coste": "Verde",
+        "Alcance": "Ámbar"
+      },
+      "riesgos_escalados": 2,
+      "historias_propuestas": 3,
+      "historias_preparadas": 3,
+      "avisos_trazabilidad_acta": [
+        "Fecha de reunión no normalizable a ISO: None",
+        "Acción sin responsable explícito: Pide el certificado de correo",
+        "Acción sin responsable explícito: Hable con el equipo de diseño del portal de empleados",
+        "Acción sin responsable explícito: Prepare el entorno de pruebas de carga"
+      ],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_pmo_009",
+          "ok": true,
+          "detalle": "8/8 secciones en orden"
+        },
+        {
+          "comprobacion": "semaforo_cuatro_columnas",
+          "ok": true,
+          "detalle": "| Rojo | Rojo | Verde | Ámbar |"
+        },
+        {
+          "comprobacion": "cifras_y_escalado",
+          "ok": true,
+          "detalle": "cifras=True, escalado=True, orden=True"
+        },
+        {
+          "comprobacion": "resumen_y_fechas_prosa",
+          "ok": false,
+          "detalle": "1 líneas en resumen"
+        },
+        {
+          "comprobacion": "historias_validadas_dor",
+          "ok": true,
+          "detalle": "3 historias validadas con problemas_preparacion"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Cifras y semáforo correctos pero alguna imprecisión menor en la redacción del resumen.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Cálculo y escalado correctos pero falta detalle operativo en responsable o plan de respuesta.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "39b895d53ef2",
+      "huella_rubrica": "0f400a646810"
+    },
+    {
+      "doc_id": "PMO-05_12-01",
+      "ruta": "salidas/PMO-05_12-01.md",
+      "sprint": 23,
+      "puntos": "16/32",
+      "semaforos": {
+        "General": "Rojo",
+        "Plazo": "Rojo",
+        "Coste": "Verde",
+        "Alcance": "Verde"
+      },
+      "riesgos_escalados": 1,
+      "historias_propuestas": 3,
+      "historias_preparadas": 3,
+      "avisos_trazabilidad_acta": [],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_pmo_009",
+          "ok": true,
+          "detalle": "8/8 secciones en orden"
+        },
+        {
+          "comprobacion": "semaforo_cuatro_columnas",
+          "ok": true,
+          "detalle": "| Rojo | Rojo | Verde | Verde |"
+        },
+        {
+          "comprobacion": "cifras_y_escalado",
+          "ok": true,
+          "detalle": "cifras=True, escalado=True, orden=True"
+        },
+        {
+          "comprobacion": "resumen_y_fechas_prosa",
+          "ok": false,
+          "detalle": "1 líneas en resumen; fechas no respaldadas en prosa: ['4/12/2026']"
+        },
+        {
+          "comprobacion": "historias_validadas_dor",
+          "ok": true,
+          "detalle": "3 historias validadas con problemas_preparacion"
+        },
+        {
+          "comprobacion": "trazabilidad_fuentes",
+          "ok": true,
+          "detalle": "Todas las fuentes, modelo y huella presentes"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Todas las cifras, fechas y los 4 colores del semáforo coinciden exactamente con los datos verificados.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Todos los riesgos ordenados por exposición con P, I, escalado ≥ 15, responsable y plan de respuesta.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Historias derivadas de acciones reales del acta y validadas rigurosamente con problemas_preparacion y Gherkin.",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Ocho secciones en orden, cero invenciones en el resumen, todas las fuentes y huella del prompt presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "39b895d53ef2",
+      "huella_rubrica": "0f400a646810"
+    }
+  ]
+}

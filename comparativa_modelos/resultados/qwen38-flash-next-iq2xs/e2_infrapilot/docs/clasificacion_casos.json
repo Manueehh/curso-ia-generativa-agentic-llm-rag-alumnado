@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "regresión",
+    "justificacion": "Requiere datos históricos etiquetados (facturas pasadas) para aprender patrones temporales. El coste de entrenamiento es moderado y el riesgo es bajo al ser una estimación informativa sin impacto operativo directo.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La salida es una predicción numérica para planificación, no ejecuta acciones ni altera la infraestructura.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "detección de anomalías",
+    "justificacion": "Los picos anómalos no suelen tener etiquetas previas claras; el modelo debe identificar desviaciones estadísticas en series temporales de métricas. El coste es bajo y el riesgo es medio por posibles falsos positivos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una detección errónea podría generar alertas innecesarias o ignorar incidentes reales, afectando la disponibilidad.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "LLM (Large Language Model)",
+    "justificacion": "Traduce lenguaje natural a código estructurado (Terraform). El coste de inferencia es alto y el riesgo es alto debido a la posibilidad de alucinaciones o sintaxis inválida que podría romper la infraestructura si se aplicara.",
+    "riesgo": "alto",
+    "motivo_riesgo": "El código generado puede contener errores lógicos o de seguridad que, si se ejecutan, causan interrupciones o brechas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "algoritmo de scheduling",
+    "justificacion": "Se basa en restricciones deterministas (CPU, RAM, afinidad) y objetivos de eficiencia. El coste computacional es bajo y el riesgo es medio, controlable mediante políticas estrictas.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una mala asignación puede degradar el rendimiento de cargas críticas o desperdiciar recursos, pero es reversible.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "clasificación",
+    "justificacion": "Utiliza alertas históricas etiquetadas por servicio para entrenar un clasificador. El coste es moderado y el riesgo es bajo, ya que solo organiza información para el triaje.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La clasificación incorrecta solo afecta la prioridad de revisión humana, no ejecuta cambios automáticos.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "agente LLM con herramientas",
+    "justificacion": "Combina comprensión del lenguaje, consulta de catálogo, validación de políticas y generación de documentación. El coste es alto por la complejidad de la orquestación y el riesgo es alto por la autonomía en la preparación de cambios.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Aunque no aplica cambios, una solicitud mal preparada puede llevar a una aprobación errónea por parte del humano si la validación lógica falla.",
+    "supervision_humana": true
+  }
+]

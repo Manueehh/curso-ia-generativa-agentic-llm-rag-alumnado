@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para proceder con la petición, necesito aclarar algunos detalles según la política de infraestructura:\n\n1.  **Tipo de base de datos**: ¿Prefieres una instancia de base de datos gestionada (PostgreSQL) o una máquina virtual Linux donde instalarás tu propia base de datos?\n2.  **Si es PostgreSQL gestionada**:\n    *   ¿Qué clase de instancia necesitas (por ejemplo, `db.t3.medium`, `db.r5.large`, etc.)?\n    *   ¿Requieres alta disponibilidad (Multi-AZ)?\n    *   ¿Cuántos días de copia de seguridad deseas retener?\n3.  **Si es una VM Linux**:\n    *   ¿Qué tipo de instancia necesitas (por ejemplo, `t3.medium`, `m5.large`, etc.)?\n4.  **Etiquetas**: Necesito el **centro de coste** y el **responsable** del recurso para cumplir con las políticas de etiquetado.\n\nPor favor, proporciona estos detalles para que pueda validar la petición y generar el Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 7.1,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Despliega una base de datos en us-east-1 para faro pre."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para proceder con la petición, necesito aclarar algunos detalles según la política de infraestructura:\n\n1.  **Tipo de base de datos**: ¿Prefieres una instancia de base de datos gestionada (PostgreSQL) o una máquina virtual Linux donde instalarás tu propia base de datos?\n2.  **Si es PostgreSQL gestionada**:\n    *   ¿Qué clase de instancia necesitas (por ejemplo, `db.t3.medium`, `db.r5.large`, etc.)?\n    *   ¿Requieres alta disponibilidad (Multi-AZ)?\n    *   ¿Cuántos días de copia de seguridad deseas retener?\n3.  **Si es una VM Linux**:\n    *   ¿Qué tipo de instancia necesitas (por ejemplo, `t3.medium`, `m5.large`, etc.)?\n4.  **Etiquetas**: Necesito el **centro de coste** y el **responsable** del recurso para cumplir con las políticas de etiquetado.\n\nPor favor, proporciona estos detalles para que pueda validar la petición y generar el Terraform correspondiente."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para crear la historia, necesito más información sobre lo que pidió el cliente, como el título, criterios de aceptación, prioridad, puntos y sprint asociado. Por favor, proporciona estos detalles.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 0.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Crea la historia de lo que pidió el cliente."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para crear la historia, necesito más información sobre lo que pidió el cliente, como el título, criterios de aceptación, prioridad, puntos y sprint asociado. Por favor, proporciona estos detalles."
+  }
+ ]
+}

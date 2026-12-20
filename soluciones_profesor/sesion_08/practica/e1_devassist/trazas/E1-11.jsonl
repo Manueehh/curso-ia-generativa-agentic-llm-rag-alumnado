@@ -1,0 +1,3 @@
+{"paso": 1, "tipo": "entrada", "ms": 0, "texto": "Revisa mi código antes de la merge request.", "ocultos": {}, "alertas": []}
+{"paso": 2, "tipo": "plan", "ms": 0, "tareas": {"aclaracion": "¿Qué fichero y función o merge request debo revisar?"}}
+{"paso": 3, "tipo": "fin", "ms": 0, "salida": {"aclaracion": "¿Qué fichero y función o merge request debo revisar?"}}

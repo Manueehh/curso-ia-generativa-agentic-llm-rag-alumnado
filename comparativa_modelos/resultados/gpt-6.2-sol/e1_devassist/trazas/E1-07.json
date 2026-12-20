@@ -1,0 +1,26 @@
+{
+ "respuesta": "Una merge request necesita **una aprobación de otra persona del equipo** y tener el pipeline en verde para poder fusionarse.\n\nFuente `04_guia_estilo_python.md`, sección 7 «Control de versiones y revisión».",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 7.1,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuántas aprobaciones necesita una merge request?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Número de aprobaciones obligatorias para una merge request (MR) antes de fusionarla, política de revisión de código y excepciones\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[2] Fuente: 08_procedimiento_gestion_cambios.md › 2. Comité de Cambios (CAB)\nProcedimiento de gestión de cambios — 2. Comité de Cambios (CAB)\n\n- Se reúne los **jueves a las 10:00**.\n- Las solicitudes de cambio normal se registran antes del **martes a las 14:00** de la misma semana.\n- Toda solicitud incluye: descripción, motivo, sistemas afectados, plan de despliegue, **plan de marcha atrás (rollback)**, pruebas realizadas en preproducción, ventana propuesta y responsable.\n- Una solicitud sin plan de marcha atrás se rechaza sin evaluarla.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Una merge request necesita **una aprobación de otra persona del equipo** y tener el pipeline en verde para poder fusionarse.\n\nFuente `04_guia_estilo_python.md`, sección 7 «Control de versiones y revisión»."
+  }
+ ]
+}

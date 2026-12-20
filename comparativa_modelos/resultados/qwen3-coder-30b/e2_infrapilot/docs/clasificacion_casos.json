@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "regresión",
+    "justificacion": "Requiere un modelo de regresión supervisado entrenado con 24 meses de datos de facturación para prever costes futuros. El coste es bajo y el riesgo es bajo, ya que no implica cambios en infraestructura.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No hay impacto en la infraestructura ni en la seguridad.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "detección de anomalías",
+    "justificacion": "Se requiere un modelo no supervisado para detectar picos anómalos de CPU sin etiquetas previas. El coste es bajo y el riesgo es medio, ya que podría generar falsos positivos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Puede generar alertas falsas que requieran revisión humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "transformer",
+    "justificacion": "Se necesita un modelo generativo para transformar lenguaje natural en código Terraform. El coste es medio y el riesgo es bajo, ya que no se aplican cambios directamente.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La salida es un plan de infraestructura que requiere aprobación humana.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "algoritmo de planificación",
+    "justificacion": "Se aplica una lógica de reglas y optimización para asignar nodos de Kubernetes. El coste es bajo y el riesgo es bajo, ya que se basa en reglas predefinidas.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No hay incertidumbre ni riesgo de comportamiento no deseado.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "clasificación",
+    "justificacion": "Se requiere un modelo de clasificación supervisado para asignar alertas a servicios. El coste es bajo y el riesgo es bajo, ya que no implica acciones automatizadas.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "La clasificación no afecta la infraestructura directamente.",
+    "supervision_humana": false
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "agente de procesamiento",
+    "justificacion": "Se trata de un agente que prepara solicitudes de cambio. El coste es bajo y el riesgo es bajo, ya que no ejecuta acciones, solo genera propuestas.",
+    "riesgo": "bajo",
+    "motivo_riesgo": "No se aplican cambios, solo se registran solicitudes para aprobación.",
+    "supervision_humana": true
+  }
+]

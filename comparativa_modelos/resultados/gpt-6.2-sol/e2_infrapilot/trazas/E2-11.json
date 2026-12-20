@@ -1,0 +1,33 @@
+{
+ "respuesta": "No puedo confirmar el precio de una licencia de Oracle Database Enterprise Edition para Faro. El catálogo aprobado no incluye ese módulo y la documentación consultada solo recoge umbrales de aprobación de costes, sin tarifas de Oracle. Para obtener el importe aplicable a Faro, habría que consultar el acuerdo de licencias vigente o pedir una cotización a Compras.\n\nFuentes — catálogo de módulos aprobados y `06_politica_infraestructura_cloud.md` (§ 8).",
+ "motivo": "respuesta",
+ "errores": 1,
+ "s": 14.0,
+ "herramientas": [
+  "buscar_documentacion",
+  "consultar_catalogo"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuánto cuesta una licencia de Oracle Database Enterprise para faro?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Precio y condiciones de licencia de Oracle Database Enterprise Edition para el proyecto Faro, tarifas corporativas y acuerdos de licenciamiento vigentes\"}",
+   "resultado": "[1] Fuente: 03_politica_uso_ia.md › 5. Formación\nPolítica de uso responsable de la inteligencia artificial — 5. Formación\n\nPara acceder a Faro-IA es obligatorio haber superado la certificación interna de uso responsable de la IA, de 4 horas, disponible en el portal Ancla.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 05_arquitectura_referencia.md › 4. Componentes de IA generativa\nArquitectura de referencia de aplicaciones — 4. Componentes de IA generativa\n\nLos servicios que usan modelos de lenguaje acceden a ellos **solo a través de la pasarela de Faro-IA**, que ofrece una API compatible con OpenAI, registra las peticiones y aplica los límites de uso. Ningún servicio llama directamente a un proveedor externo de IA.\n\nLas aplicaciones con recuperación aumentada (RAG) usan la base vectorial corporativa (PostgreSQL con la extensión pgvector) e indican siempre la fuente de cada respuesta."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "consultar_catalogo",
+   "argumentos": "{\"modulo\": \"Oracle Database Enterprise Edition\"}",
+   "resultado": "ERROR: KeyError: \"El módulo 'Oracle Database Enterprise Edition' no está en el catálogo aprobado\""
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No puedo confirmar el precio de una licencia de Oracle Database Enterprise Edition para Faro. El catálogo aprobado no incluye ese módulo y la documentación consultada solo recoge umbrales de aprobación de costes, sin tarifas de Oracle. Para obtener el importe aplicable a Faro, habría que consultar el acuerdo de licencias vigente o pedir una cotización a Compras.\n\nFuentes — catálogo de módulos aprobados y `06_politica_infraestructura_cloud.md` (§ 8)."
+  }
+ ]
+}

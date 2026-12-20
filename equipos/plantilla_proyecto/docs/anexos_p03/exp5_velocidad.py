@@ -8,6 +8,7 @@ separar el efecto del hardware del efecto del modelo, y dos modelos mayores en e
 
 El prompt es genérico: no se envían actas ni datos del backlog. Resultados en exp5_velocidad.json.
 """
+import os
 import json, time
 from openai import OpenAI
 PROMPT = "Resume en unas 150 palabras qué debe contener el informe de estado semanal de un proyecto de software."
@@ -17,7 +18,7 @@ CASOS = [("Portátil de Manuel (CPU)", "http://localhost:11434/v1", "granite4:mi
          ("Servidor del curso", "http://100.126.85.25:11434/v1", "gemma4:12b")]
 salida = []
 for donde, url, modelo in CASOS:
-    c = OpenAI(base_url=url, api_key="ollama", timeout=600)
+    c = OpenAI(base_url=url, api_key=os.getenv("LLM_API_KEY", "ollama"), timeout=600)
     filas = []
     for i in range(4):
         t = time.perf_counter()

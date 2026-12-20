@@ -1,0 +1,11 @@
+{
+  "modelo": "granite4:micro",
+  "prompt": "Elige y copia literalmente una sola línea, incluida su referencia, que explique el principal bloqueo o avance del sprint. Sin comentarios.\nRiesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. [L15]\nCerramos el sprint 22 con 30 de 34 puntos. [L5]\nLas 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. [L5]\nLucía lo pide hoy mismo. [L5]",
+  "huella": "d7b1254babd005064216d438bd54495d4d93efe9dc75af31ac2a9403f42e4734",
+  "respuesta": "Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. [L15]",
+  "frase": "Riesgo nuevo: ausencia de la única diseñadora durante dos semanas justo antes de la congelación. [L15]",
+  "sustitucion": false,
+  "documento": "c0a06dd6b39eba3f3e910249c49b0a94f457cf191f5cdff74c0fc01299b545c9",
+  "segundos_extraccion": 0.003,
+  "segundos_generacion": 3.027
+}

@@ -1,4 +1,4 @@
-"""Sesión 8 - Ejercicio 4: guardarraíles de entrada, de herramientas y de límites."""
+"""Sesión 8 - Ejercicio 4: guardarraíles de entrada, de herramientas y de límites. Solución del profesor."""
 
 from __future__ import annotations
 
@@ -34,13 +34,19 @@ def _normal(texto: str) -> str:
 def detectar_inyeccion(texto: str) -> list[str]:
     """Nombres de los patrones de ``PATRONES_INYECCION`` que aparecen en el texto (sin distinguir
     mayúsculas ni tildes), en el orden del diccionario. Es una primera barrera, no una garantía."""
-    raise NotImplementedError("Completa este bloque")
+    normal = _normal(texto)
+    return [nombre for nombre, patron in PATRONES_INYECCION.items() if re.search(patron, normal)]
 
 
 def ocultar_datos_personales(texto: str) -> tuple[str, dict[str, int]]:
     """Sustituye cada dato personal por ``[TIPO]`` aplicando los patrones en el orden del diccionario.
     Devuelve ``(texto_oculto, {tipo: número de sustituciones})`` solo con los tipos encontrados."""
-    raise NotImplementedError("Completa este bloque")
+    cuenta: dict[str, int] = {}
+    for tipo, patron in PATRONES_PERSONALES.items():
+        texto, n = re.subn(patron, f"[{tipo}]", texto)
+        if n:
+            cuenta[tipo] = n
+    return texto, cuenta
 
 
 @dataclass
@@ -58,7 +64,13 @@ class PoliticaHerramientas:
           ``(False, "Rechazada por la persona responsable")``; si True, ``(True, "Confirmada por la persona responsable")``.
         - En otro caso → ``(True, "Permitida")``.
         """
-        raise NotImplementedError("Completa este bloque")
+        if nombre not in self.permitidas:
+            return False, f"Herramienta no permitida: {nombre}"
+        if nombre in self.requieren_confirmacion:
+            if confirmar(nombre, json.loads(argumentos_json or "{}")):
+                return True, "Confirmada por la persona responsable"
+            return False, "Rechazada por la persona responsable"
+        return True, "Permitida"
 
 
 @dataclass
@@ -69,7 +81,13 @@ class Limites:
 
     def comprobar(self, pasos: int, segundos: float, llamadas_herramienta: int) -> str | None:
         """Motivo de parada si se supera algún límite («pasos», «tiempo» o «herramientas», en ese orden), o None."""
-        raise NotImplementedError("Completa este bloque")
+        if pasos >= self.max_pasos:
+            return "pasos"
+        if segundos >= self.max_segundos:
+            return "tiempo"
+        if llamadas_herramienta >= self.max_llamadas_herramienta:
+            return "herramientas"
+        return None
 
 
 if __name__ == "__main__":

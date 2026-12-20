@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Qué versión de Python se recomienda para el código nuevo según la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "3.12"
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Qué herramienta se usa para formatear el código Python según la guía?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "black"
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué tipo de excepciones deben heredar de AtlanticaError?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Las excepciones propias"
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Qué porcentaje se usa para calcular el IVA en la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "21"
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la longitud máxima recomendada para las líneas de código?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "100"
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué norma debe seguirse para nombrar las funciones y variables en Python según la guía?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "snake_case"
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué se debe usar en lugar de float para representar valores monetarios?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "decimal.Decimal"
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cuál es el mínimo de cobertura que deben alcanzar las pruebas unitarias?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "80 %"
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué tipo de arquitectura se recomienda para los servicios según la arquitectura de referencia?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "hexagonal"
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué lenguaje se usa como estándar para los servicios en la pila tecnológica?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "Python 3.12"
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el identificador de la constante del IVA general en el código de tarifas?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "IVA_GENERAL"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué función se usa para calcular el descuento por cliente en el módulo descuentos?",
+    "fuente": "codigo/tarifas/descuentos.py",
+    "respuesta": "descuento_cliente"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Cuál es el nombre del módulo que contiene las funciones de cálculo de tarifas?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "tarifas.calculo"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué herramienta se usa para ejecutar las pruebas unitarias en el entorno de desarrollo?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el objetivo principal del procedimiento de gestión de cambios?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

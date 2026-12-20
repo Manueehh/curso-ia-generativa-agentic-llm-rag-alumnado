@@ -1,0 +1,26 @@
+{
+ "carga_s": 15.4,
+ "vram_mib": 10422,
+ "velocidad": [
+  {
+   "entrada_tokens": 8336,
+   "lectura_tok_s": 1253.3,
+   "salida_tokens": 300,
+   "generacion_tok_s": 57.5
+  },
+  {
+   "entrada_tokens": 8336,
+   "lectura_tok_s": 1280.2,
+   "salida_tokens": 300,
+   "generacion_tok_s": 56.2
+  },
+  {
+   "entrada_tokens": 8337,
+   "lectura_tok_s": 774.2,
+   "salida_tokens": 300,
+   "generacion_tok_s": 62.4
+  }
+ ],
+ "total_mib": 1418,
+ "en_gpu_mib": 1418
+}

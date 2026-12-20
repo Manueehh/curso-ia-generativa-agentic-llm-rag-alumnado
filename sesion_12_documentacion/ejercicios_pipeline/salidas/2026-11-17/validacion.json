@@ -1,0 +1,33 @@
+{
+  "reglas": {
+    "fuente": true,
+    "secciones": true,
+    "tres_lineas": true,
+    "resumen_fiel": true,
+    "semaforo": true,
+    "avance": true,
+    "acciones": true,
+    "hitos": true,
+    "riesgos": true,
+    "decisiones_y_fuente": true,
+    "version": true
+  },
+  "modelo": "granite4:micro",
+  "documento": "629d80edd322a569c81997321031ee4d4306f8d732459d27135bb33a27a3bbfc",
+  "prompt": "732f6e587d729ee74d6c9f8c8518f5073645541cc4db467ebfd951bc1f64f12a",
+  "juicio": {
+    "cifras": true,
+    "fidelidad": true,
+    "claridad": true,
+    "escalado": true,
+    "motivo": "Las cifras y porcentajes presentes en ambos documentos son consistentes entre sí. No hay hechos inventados ni tareas omitidas. El resumen ejecutivo en el informe es comprensible y claro. El escalado solo se aplica para exposiciones mayores a 15, lo cual es válido incluso si falta evidencia."
+  },
+  "nota": 5,
+  "estado": "REVISIÓN HUMANA",
+  "causas": [
+    "L21 · Confirmar plazo literal «del viernes».",
+    "Faltan desviaciones para calcular el semáforo.",
+    "Riesgo que requiere escalado."
+  ],
+  "segundos": 26.87
+}

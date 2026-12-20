@@ -59,6 +59,6 @@ if __name__ == "__main__":
     servidor = os.getenv("SERVIDOR_CURSO_URL")
     if servidor:
         print("Servidor:", benchmark(servidor, os.getenv("SERVIDOR_CURSO_CLAVE", "ollama"),
-                                     os.getenv("SERVIDOR_CURSO_MODELO", "qwen3:14b"), prompt))
+                                     os.getenv("SERVIDOR_CURSO_MODELO", "qwen3:8b"), prompt))
     else:
-        print("Define SERVIDOR_CURSO_URL (y SERVIDOR_CURSO_CLAVE, SERVIDOR_CURSO_MODELO) en .env para medir el servidor.")
+        print("Define SERVIDOR_CURSO_URL (y SERVIDOR_CURSO_MODELO) en .env para medir el servidor.")

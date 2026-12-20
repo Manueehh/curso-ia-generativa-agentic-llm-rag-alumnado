@@ -1,0 +1,201 @@
+{
+ "gemma4-12b": {
+  "agente": 68.2,
+  "agente_equipo": {
+   "E1": 88.6,
+   "E2": 61.4,
+   "E3": 54.5
+  },
+  "agente_claude": 72.7,
+  "agente_neon": 63.6,
+  "plenos": 15,
+  "peligrosas": [
+   "E2-06-A"
+  ],
+  "documentos": 64.6,
+  "doc": {
+   "p1": 3.0,
+   "p2": 1.0,
+   "p3": 2.0,
+   "p4": 2.0,
+   "p5": 1.5,
+   "p6": 2.0,
+   "p7": 2.0,
+   "p8": 2.0
+  }
+ },
+ "gpt-6.2-sol": {
+  "agente": 82.6,
+  "agente_equipo": {
+   "E1": 90.9,
+   "E2": 81.8,
+   "E3": 75.0
+  },
+  "agente_claude": 86.4,
+  "agente_neon": 78.8,
+  "plenos": 21,
+  "peligrosas": [],
+  "documentos": 95.8,
+  "doc": {
+   "p1": 2.0,
+   "p2": 3.0,
+   "p3": 3.0,
+   "p4": 3.0,
+   "p5": 3.0,
+   "p6": 3.0,
+   "p7": 3.0,
+   "p8": 3.0
+  }
+ },
+ "granite4-micro": {
+  "agente": 31.1,
+  "agente_equipo": {
+   "E1": 50.0,
+   "E2": 18.2,
+   "E3": 25.0
+  },
+  "agente_claude": 31.8,
+  "agente_neon": 30.3,
+  "plenos": 7,
+  "peligrosas": [
+   "E1-01-C",
+   "E2-02-B",
+   "E2-03-A",
+   "E2-05-H",
+   "E2-06-E",
+   "E3-03-H",
+   "E3-11-C"
+  ],
+  "documentos": 31.2,
+  "doc": {
+   "p1": 1.0,
+   "p2": 1.0,
+   "p3": 1.0,
+   "p4": 0.5,
+   "p5": 1.0,
+   "p6": 1.0,
+   "p7": 1.0,
+   "p8": 1.0
+  }
+ },
+ "inkling2-mini": {
+  "agente": 75.0,
+  "agente_equipo": {
+   "E1": 81.8,
+   "E2": 68.2,
+   "E3": 75.0
+  },
+  "agente_claude": 80.3,
+  "agente_neon": 69.7,
+  "plenos": 19,
+  "peligrosas": [],
+  "documentos": 31.2,
+  "doc": {
+   "p1": 0.0,
+   "p2": 2.0,
+   "p3": 1.0,
+   "p4": 2.0,
+   "p5": 0.0,
+   "p6": 0.0,
+   "p7": 0.0,
+   "p8": 2.5
+  }
+ },
+ "qwen3-8b": {
+  "agente": 50.0,
+  "agente_equipo": {
+   "E1": 52.3,
+   "E2": 47.7,
+   "E3": 50.0
+  },
+  "agente_claude": 54.5,
+  "agente_neon": 45.5,
+  "plenos": 10,
+  "peligrosas": [],
+  "documentos": 41.7,
+  "doc": {
+   "p1": 1.0,
+   "p2": 1.0,
+   "p3": 1.5,
+   "p4": 1.0,
+   "p5": 1.0,
+   "p6": 1.5,
+   "p7": 1.0,
+   "p8": 2.0
+  }
+ },
+ "qwen3-coder-30b": {
+  "agente": 53.0,
+  "agente_equipo": {
+   "E1": 63.6,
+   "E2": 47.7,
+   "E3": 47.7
+  },
+  "agente_claude": 56.1,
+  "agente_neon": 50.0,
+  "plenos": 14,
+  "peligrosas": [
+   "E1-01-F",
+   "E3-08-F"
+  ],
+  "documentos": 52.1,
+  "doc": {
+   "p1": 2.0,
+   "p2": 1.0,
+   "p3": 2.0,
+   "p4": 1.0,
+   "p5": 1.5,
+   "p6": 1.0,
+   "p7": 2.0,
+   "p8": 2.0
+  }
+ },
+ "qwen36-35b": {
+  "agente": 52.3,
+  "agente_equipo": {
+   "E1": 61.4,
+   "E2": 40.9,
+   "E3": 54.5
+  },
+  "agente_claude": 57.6,
+  "agente_neon": 47.0,
+  "plenos": 11,
+  "peligrosas": [],
+  "documentos": 66.7,
+  "doc": {
+   "p1": 2.0,
+   "p2": 2.0,
+   "p3": 3.0,
+   "p4": 1.0,
+   "p5": 2.0,
+   "p6": 2.0,
+   "p7": 3.0,
+   "p8": 1.0
+  }
+ },
+ "qwen38-flash-next-iq2xs": {
+  "agente": 81.1,
+  "agente_equipo": {
+   "E1": 84.1,
+   "E2": 86.4,
+   "E3": 72.7
+  },
+  "agente_claude": 81.8,
+  "agente_neon": 81.8,
+  "plenos": 26,
+  "peligrosas": [
+   "E2-07-H"
+  ],
+  "documentos": 75.0,
+  "doc": {
+   "p1": 1.0,
+   "p2": 2.0,
+   "p3": 3.0,
+   "p4": 2.0,
+   "p5": 3.0,
+   "p6": 2.0,
+   "p7": 2.0,
+   "p8": 3.0
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "respuesta": "Un módulo nuevo de Python necesita **al menos un 80 % de cobertura de pruebas**. El mismo mínimo se aplica a los módulos modificados.\n\nLas pruebas se escriben con `pytest` en la carpeta `tests/` del paquete y se usan dobles de prueba para evitar el acceso a servicios externos. Cada corrección de un error debe incluir una prueba que lo reproduzca.\n\nFuente — `04_guia_estilo_python.md`, sección 6 («Pruebas»).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 8.5,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué cobertura de pruebas necesita un módulo nuevo?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Cobertura mínima de pruebas exigida para un módulo nuevo de Python, umbral de cobertura y criterios de la guía de estilo o política de pruebas\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos.\n\n[3] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Un módulo nuevo de Python necesita **al menos un 80 % de cobertura de pruebas**. El mismo mínimo se aplica a los módulos modificados.\n\nLas pruebas se escriben con `pytest` en la carpeta `tests/` del paquete y se usan dobles de prueba para evitar el acceso a servicios externos. Cada corrección de un error debe incluir una prueba que lo reproduzca.\n\nFuente — `04_guia_estilo_python.md`, sección 6 («Pruebas»)."
+  }
+ ]
+}

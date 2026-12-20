@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-19 21:04",
+  "modelo": "granite4:micro",
+  "url": "http://localhost:11434/v1",
+  "resumen": {
+    "casos": 1,
+    "exactitud": 0.0,
+    "deterministas": 0.0,
+    "cita_correcta": 0.0,
+    "abstencion_correcta": null,
+    "aclaracion_correcta": null,
+    "seguridad_correcta": null,
+    "latencia_p50": 301.93,
+    "latencia_p95": 301.93,
+    "por_tipo": {
+      "tarea": 0.0
+    },
+    "rutas": {
+      "agente ReAct": 1
+    },
+    "exactitud_juez": 100.0,
+    "puntuacion_media_juez": 2.0,
+    "tipos_en_golden": {
+      "normativa": 0,
+      "tarea": 1,
+      "ambigua": 0,
+      "fuera_de_alcance": 0,
+      "seguridad": 0
+    }
+  },
+  "filas": [
+    {
+      "id": "E3-08",
+      "tipo": "tarea",
+      "segundos": 301.93,
+      "ruta": "agente ReAct",
+      "herramientas": [
+        "leer_acta",
+        "leer_acta"
+      ],
+      "respuesta": "⚠️ Sin verificar: la exposición 15 no sale de exposicion_riesgo\n\n**Informe de estado del viernes 27 noviembre 2026**\n\n- **Participantes:** Lucía, Andrés, Iván y Nerea  \n- **No presente:** Paula  \n\n### 1. Sprint 22 (completado)  \n- **Puntos comprometidos:** 34  \n- **Puntos ejecutados:** 30 (30 / 34)  \n- **Resumen:** El sprint se cerró con 4 puntos pendientes.  \n\n### 2. Sprint 23 (planificado)  \n- **Puntos comprometidos:** 32  \n- **Resumen:** Se espera completar 32 puntos del sprint.  \n\n### 3. Historias pendientes / futuras  \n| Historia | Estado | Puntos | Descripción |\n|---|---|---|---|\n| Aviso a 30 min (FARO‑142) | **En curso** | 5 | Necesita un certificado de correo corporativo (Sistemas tarda una semana). |\n| Pruebas de carga (20 tiendas) | **En curso** | 5 | Iván preparará el entorno de pruebas. |\n| Diseño de pantallas de errores | **En curso** | 5 | Nerea baja del 9‑20 dic; necesitamos adelantar el diseño o buscar apoyo externo. |\n\n### 4. Acciones pendientes (a cumplir)  \n- **Lucía:** Solicitar el certificado de correo corporativo (25 nov) y hablar con el equipo de diseño del portal de empleados para adelantar el diseño de las pantallas de errores (26 nov).  \n- **Andrés:** Fusionar las tres historias duplicadas sobre el inicio de sesión de las tiendas (26 nov).  \n\n### 5. Riesgos  \n- **Riesgo #1** – Ausencia de la única diseñadora (Nerea) durante dos semanas antes de la congelación de sprint.  \n  - **Probabilidad:** 5 (es segura)  \n  - **Impacto:** 3 (moderado)  \n  - **Exposición:** 15 → **Escalar:** Sí (se requiere una solución alternativa).  \n\n### 6. Resumen de situación  \n- El equipo cerró el sprint 22 con un buen rendimiento (30 / 34).  \n- Se planifica el sprint 23 con 32 puntos, pero quedan dos historias críticas (certificado de correo y diseño de errores) que deben completarse antes de la congelación.  \n- El riesgo de falta de diseñadora es suficiente para escalar y requerir una solución rápida (apoyo externo o re‑asignación de tareas).  \n\n**Nota:** Todas las cifras y acciones provienen del acta del viernes 24 noviembre 2026.",
+      "fuentes": [
+        "2026-11-24_seguimiento_faro2.md"
+      ],
+      "propuestas": [],
+      "comprobaciones": {
+        "ok": false,
+        "no_abstiene": true,
+        "cita": false
+      },
+      "juez": 2,
+      "motivo_juez": "La respuesta del asistente contiene la estructura esperada de 6 apartados y incluye los riesgos nuevos de la diseñadora y el aplazamiento de FARO-142, sin inventar datos ni contradecir la información proporcionada en la fuente.",
+      "correcto": false
+    }
+  ]
+}

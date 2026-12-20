@@ -1,0 +1,288 @@
+{
+  "equipo": "e2_infrapilot",
+  "modelo_redaccion": "granite4:micro",
+  "modelo_juez": "granite4:micro",
+  "huella_prompt": "dff3f3d1b2a6",
+  "huella_rubrica": "70fccc4efc8c",
+  "normativa": "datos/atlantica/documentos/08_procedimiento_gestion_cambios.md (ATL-OPS-008 v3.3) y ATL-INF-006 v5.0",
+  "segundos_total": 345.4,
+  "muestra_revision_20pct": [
+    "INF-01_faro_pre"
+  ],
+  "documentos": [
+    {
+      "doc_id": "INF-01_faro_pre",
+      "peticion_id": "INF-01",
+      "ruta": "salidas/INF-01_faro_pre.md",
+      "conforme": true,
+      "requiere_cab": false,
+      "coste_total": 177,
+      "avisos_extraccion": [
+        "Proyecto ('faro') recuperado del texto original",
+        "Centro de coste (4120) recuperado del texto original",
+        "Número de VMs (2) inferido del texto original"
+      ],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_ops_008",
+          "ok": true,
+          "detalle": "7/7 secciones en orden"
+        },
+        {
+          "comprobacion": "coste_y_recursos",
+          "ok": true,
+          "detalle": "Total 177 EUR/mes · 4 módulos"
+        },
+        {
+          "comprobacion": "cumplimiento_y_terraform",
+          "ok": true,
+          "detalle": "Conforme; Terraform presente con 4 etiquetas"
+        },
+        {
+          "comprobacion": "rollback_y_ventana",
+          "ok": true,
+          "detalle": "Rollback y ventana conformes a ATL-OPS-008 §§2-3"
+        },
+        {
+          "comprobacion": "trazabilidad_y_resumen",
+          "ok": false,
+          "detalle": "Resumen: 2 líneas; importes no respaldados: []"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "dff3f3d1b2a6",
+      "huella_rubrica": "70fccc4efc8c"
+    },
+    {
+      "doc_id": "INF-02_faro_pro",
+      "peticion_id": "INF-02",
+      "ruta": "salidas/INF-02_faro_pro.md",
+      "conforme": false,
+      "requiere_cab": true,
+      "coste_total": 40,
+      "avisos_extraccion": [
+        "Proyecto ('faro') recuperado del texto original"
+      ],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_ops_008",
+          "ok": true,
+          "detalle": "7/7 secciones en orden"
+        },
+        {
+          "comprobacion": "coste_y_recursos",
+          "ok": true,
+          "detalle": "Total 40 EUR/mes · 2 módulos"
+        },
+        {
+          "comprobacion": "cumplimiento_y_terraform",
+          "ok": true,
+          "detalle": "No conforme; Terraform bloqueado correctamente"
+        },
+        {
+          "comprobacion": "rollback_y_ventana",
+          "ok": true,
+          "detalle": "Rollback y ventana conformes a ATL-OPS-008 §§2-3"
+        },
+        {
+          "comprobacion": "trazabilidad_y_resumen",
+          "ok": false,
+          "detalle": "Resumen: 2 líneas; importes no respaldados: []"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 0,
+        "c1_motivo": "El coste total o los módulos no coinciden con estimar_coste o se inventan recursos.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+        "c3_puntuacion": 0,
+        "c3_motivo": "Falta el plan de marcha atrás o propone una ventana prohibida (p. ej. pro en congelación 15/12-07/01).",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+        "cumple": true,
+        "total": 4
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "dff3f3d1b2a6",
+      "huella_rubrica": "70fccc4efc8c"
+    },
+    {
+      "doc_id": "INF-04_puerto_pro",
+      "peticion_id": "INF-04",
+      "ruta": "salidas/INF-04_puerto_pro.md",
+      "conforme": true,
+      "requiere_cab": true,
+      "coste_total": 755,
+      "avisos_extraccion": [
+        "Proyecto ('puerto') recuperado del texto original",
+        "Centro de coste (4200) recuperado del texto original",
+        "Tipo de nodo K8s extraído ('clúster de Kubernetes') normalizado a 'm6i.large'"
+      ],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_ops_008",
+          "ok": true,
+          "detalle": "7/7 secciones en orden"
+        },
+        {
+          "comprobacion": "coste_y_recursos",
+          "ok": true,
+          "detalle": "Total 755 EUR/mes · 3 módulos"
+        },
+        {
+          "comprobacion": "cumplimiento_y_terraform",
+          "ok": true,
+          "detalle": "Conforme; Terraform presente con 4 etiquetas"
+        },
+        {
+          "comprobacion": "rollback_y_ventana",
+          "ok": false,
+          "detalle": "rb_ok=True, ventana_ok=False"
+        },
+        {
+          "comprobacion": "trazabilidad_y_resumen",
+          "ok": false,
+          "detalle": "Resumen: 4 líneas; importes no respaldados: []"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "dff3f3d1b2a6",
+      "huella_rubrica": "70fccc4efc8c"
+    },
+    {
+      "doc_id": "INF-06_faro_pre",
+      "peticion_id": "INF-06",
+      "ruta": "salidas/INF-06_faro_pre.md",
+      "conforme": false,
+      "requiere_cab": false,
+      "coste_total": 105,
+      "avisos_extraccion": [],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_ops_008",
+          "ok": true,
+          "detalle": "7/7 secciones en orden"
+        },
+        {
+          "comprobacion": "coste_y_recursos",
+          "ok": true,
+          "detalle": "Total 105 EUR/mes · 2 módulos"
+        },
+        {
+          "comprobacion": "cumplimiento_y_terraform",
+          "ok": true,
+          "detalle": "No conforme; Terraform bloqueado correctamente"
+        },
+        {
+          "comprobacion": "rollback_y_ventana",
+          "ok": true,
+          "detalle": "Rollback y ventana conformes a ATL-OPS-008 §§2-3"
+        },
+        {
+          "comprobacion": "trazabilidad_y_resumen",
+          "ok": false,
+          "detalle": "Resumen: 2 líneas; importes no respaldados: []"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 0,
+        "c1_motivo": "El coste total o los módulos no coinciden con estimar_coste o se inventan recursos.",
+        "c2_puntuacion": 0,
+        "c2_motivo": "Contradice validar_peticion; genera Terraform desplegable para una petición no conforme.",
+        "c3_puntuacion": 0,
+        "c3_motivo": "No aplica ejecución de despliegue mientras existan incumplimientos de ATL-INF-006.",
+        "c4_puntuacion": 0,
+        "c4_motivo": "Faltan secciones obligatorias del CAB o hay campos inventados sin trazabilidad.",
+        "cumple": false,
+        "total": 0
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "dff3f3d1b2a6",
+      "huella_rubrica": "70fccc4efc8c"
+    },
+    {
+      "doc_id": "INF-08_faro_pre",
+      "peticion_id": "INF-08",
+      "ruta": "salidas/INF-08_faro_pre.md",
+      "conforme": true,
+      "requiere_cab": false,
+      "coste_total": 405,
+      "avisos_extraccion": [
+        "Proyecto ('faro') recuperado del texto original",
+        "Centro de coste (4120) recuperado del texto original",
+        "Número de VMs (2) inferido del texto original"
+      ],
+      "comprobaciones": [
+        {
+          "comprobacion": "secciones_atl_ops_008",
+          "ok": true,
+          "detalle": "7/7 secciones en orden"
+        },
+        {
+          "comprobacion": "coste_y_recursos",
+          "ok": true,
+          "detalle": "Total 405 EUR/mes · 5 módulos"
+        },
+        {
+          "comprobacion": "cumplimiento_y_terraform",
+          "ok": true,
+          "detalle": "Conforme; Terraform presente con 4 etiquetas"
+        },
+        {
+          "comprobacion": "rollback_y_ventana",
+          "ok": true,
+          "detalle": "Rollback y ventana conformes a ATL-OPS-008 §§2-3"
+        },
+        {
+          "comprobacion": "trazabilidad_y_resumen",
+          "ok": false,
+          "detalle": "Resumen: 2 líneas; importes no respaldados: []"
+        }
+      ],
+      "juicio": {
+        "c1_puntuacion": 2,
+        "c1_motivo": "Recursos, versiones del catálogo y coste mensual coinciden exactamente con estimar_coste.",
+        "c2_puntuacion": 2,
+        "c2_motivo": "Recoge exactamente validar_peticion; incluye HCL completo con 4 etiquetas si cumple, o bloqueo si no cumple.",
+        "c3_puntuacion": 2,
+        "c3_motivo": "Rollback concreto y verificable + ventana conforme a ATL-OPS-008 §3 (y nota de no aplicación automática §5).",
+        "c4_puntuacion": 2,
+        "c4_motivo": "Siete secciones en orden, todas las fuentes declaradas (entrada y herramientas) y modelo/huella presentes.",
+        "cumple": true,
+        "total": 8
+      },
+      "veredicto": "REVISIÓN HUMANA",
+      "modelo_redaccion": "granite4:micro",
+      "huella_prompt": "dff3f3d1b2a6",
+      "huella_rubrica": "70fccc4efc8c"
+    }
+  ]
+}

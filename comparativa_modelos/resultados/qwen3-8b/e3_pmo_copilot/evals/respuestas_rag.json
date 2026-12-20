@@ -1,0 +1,268 @@
+[
+ {
+  "id": "E3-R01",
+  "tipo": "literal",
+  "pregunta": "¿Cuánto duran los sprints?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "2 semanas",
+  "texto": "1. Los sprints duran **2 semanas** [1].",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "informe_estado_2026-11-20.md",
+   "09_metodologia_proyectos.md",
+   "09_metodologia_proyectos.md"
+  ]
+ },
+ {
+  "id": "E3-R02",
+  "tipo": "literal",
+  "pregunta": "¿Qué serie de puntos se usa para estimar las historias?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "1, 2, 3, 5, 8 y 13",
+  "texto": "1. La serie usada para estimar las historias es **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint [1].",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "09_metodologia_proyectos.md",
+   "03_politica_uso_ia.md",
+   "06_politica_infraestructura_cloud.md"
+  ]
+ },
+ {
+  "id": "E3-R03",
+  "tipo": "literal",
+  "pregunta": "¿Cuándo se envía el informe de estado semanal?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "Cada viernes antes de las 13:00",
+  "texto": "1. Cada viernes antes de las 13:00 [1].",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "11_politica_vacaciones_teletrabajo.md",
+   "informe_estado_2026-11-20.md",
+   "informe_estado_2026-11-20.md"
+  ]
+ },
+ {
+  "id": "E3-R04",
+  "tipo": "literal",
+  "pregunta": "¿Qué estado tiene el hito del piloto con 20 tiendas de Nortia?",
+  "fuente": "informe_estado_2026-11-20.md",
+  "respuesta": "En riesgo (15/01/2027)",
+  "texto": "2. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad. [2]  \nNo consta en la documentación.",
+  "recuperadas": [
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R05",
+  "tipo": "literal",
+  "pregunta": "¿Cuál es el coste estimado del servicio de mapas con caché?",
+  "fuente": "2026-11-17_seguimiento_faro2.md",
+  "respuesta": "220 € al mes",
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "06_politica_infraestructura_cloud.md",
+   "07_catalogo_modulos_terraform.md",
+   "07_catalogo_modulos_terraform.md",
+   "07_catalogo_modulos_terraform.md"
+  ]
+ },
+ {
+  "id": "E3-R06",
+  "tipo": "parafrasis",
+  "pregunta": "¿A partir de qué nivel hay que subir un riesgo a dirección?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "Exposición igual o superior a 15",
+  "texto": "1. Riesgos con exposición igual o superior a 15 se escalan al comité de dirección [1].",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "03_politica_uso_ia.md",
+   "informe_estado_2026-11-20.md",
+   "informe_estado_2026-11-20.md"
+  ]
+ },
+ {
+  "id": "E3-R07",
+  "tipo": "parafrasis",
+  "pregunta": "¿Qué tiene que cumplir una historia para poder meterla en un sprint?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "Definición de preparado: título con formato, dos criterios de aceptación, estimación y dependencias",
+  "texto": "1. Título con el formato correcto: «Como <rol> quiero <objetivo> para <beneficio>» [1].  \n2. Al menos dos criterios de aceptación en formato Gherkin: «Dado <contexto>, cuando <acción>, entonces <resultado>» [1].  \n3. Estimación con la serie 1, 2, 3, 5, 8 y 13. [1]  \n4. Dependencias identificadas. [1]",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "09_metodologia_proyectos.md",
+   "12_manual_onboarding.md",
+   "informe_estado_2026-11-20.md"
+  ]
+ },
+ {
+  "id": "E3-R08",
+  "tipo": "parafrasis",
+  "pregunta": "¿Por qué estaba parada la integración con el GPS de los camiones frigoríficos?",
+  "fuente": "2026-11-03_seguimiento_faro2.md",
+  "respuesta": "El proveedor de telemetría no había enviado las credenciales del entorno de pruebas",
+  "texto": "1. La integración estaba parada porque el proveedor de telemetría no había enviado las credenciales del entorno de pruebas [1].",
+  "recuperadas": [
+   "2026-11-03_seguimiento_faro2.md",
+   "2026-11-03_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R09",
+  "tipo": "parafrasis",
+  "pregunta": "¿Qué pidió el responsable de seguridad sobre los datos de los conductores en el portal?",
+  "fuente": "2026-11-10_seguimiento_faro2.md",
+  "respuesta": "Que no se muestren la matrícula ni el nombre del conductor, y MFA para las tiendas",
+  "texto": "1. Marcos Rial pidió que el portal no muestre la matrícula ni el nombre del conductor, porque son datos personales clasificados como confidenciales [1].",
+  "recuperadas": [
+   "2026-11-10_seguimiento_faro2.md",
+   "12_manual_onboarding.md",
+   "02_politica_seguridad_informacion.md",
+   "2026-11-03_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R10",
+  "tipo": "parafrasis",
+  "pregunta": "¿Quién cubrirá el diseño mientras la diseñadora no esté en diciembre?",
+  "fuente": "2026-11-24_seguimiento_faro2.md",
+  "respuesta": "Se pedirá ayuda al equipo de diseño del portal de empleados",
+  "texto": "1. Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4 [1].  \n2. El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3 [1].  \n3. Identificar apoyo en otro equipo [3].  \n4. No consta en la documentación.",
+  "recuperadas": [
+   "2026-11-17_seguimiento_faro2.md",
+   "11_politica_vacaciones_teletrabajo.md",
+   "informe_estado_2026-11-20.md",
+   "2026-11-03_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R11",
+  "tipo": "codigo",
+  "pregunta": "¿Por qué FARO-142 pasa al sprint 23?",
+  "fuente": "2026-11-24_seguimiento_faro2.md",
+  "respuesta": "El servicio de correo exige un certificado nuevo que tarda una semana",
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "informe_estado_2026-11-20.md",
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "2026-11-03_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R12",
+  "tipo": "codigo",
+  "pregunta": "¿Qué formato tienen los identificadores del backlog tipo FARO-123?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "FARO-123, con tipo, estado, prioridad, puntos, sprint y responsable",
+  "texto": "1. Los identificadores del backlog tienen el formato `FARO-123` [1].",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "2026-11-03_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "03_politica_uso_ia.md"
+  ]
+ },
+ {
+  "id": "E3-R13",
+  "tipo": "codigo",
+  "pregunta": "¿Qué se decidió el 17/11 sobre el piloto?",
+  "fuente": "2026-11-17_seguimiento_faro2.md",
+  "respuesta": "Piloto con 20 tiendas el 15/01/2027 sin el informe de puntualidad; congelación de alcance el 11/12",
+  "texto": "1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad. [2]",
+  "recuperadas": [
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R14",
+  "tipo": "codigo",
+  "pregunta": "¿Qué pide la DoR?",
+  "fuente": "09_metodologia_proyectos.md",
+  "respuesta": "Título con formato, al menos dos criterios de aceptación, estimación y dependencias identificadas",
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "2026-11-03_seguimiento_faro2.md",
+   "03_politica_uso_ia.md",
+   "11_politica_vacaciones_teletrabajo.md",
+   "06_politica_infraestructura_cloud.md"
+  ]
+ },
+ {
+  "id": "E3-R15",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Cuál es el presupuesto total aprobado de Faro 2.0?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-R16",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Qué se decidió en la reunión de seguimiento del 1 de diciembre?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "1. Congelación de alcance del piloto el 11 de diciembre [n2].",
+  "recuperadas": [
+   "09_metodologia_proyectos.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "2026-11-03_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-S7-1",
+  "tipo": "sin_fuente",
+  "pregunta": "¿En qué hotel se celebrará la retrospectiva de Faro 2.0?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "2026-11-03_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "01_presentacion_empresa.md",
+   "2026-11-03_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-S7-2",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Cuál es el identificador de la factura del proveedor del piloto de Faro 2.0?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md"
+  ]
+ },
+ {
+  "id": "E3-S7-3",
+  "tipo": "sin_fuente",
+  "pregunta": "¿Qué importe de penalización figura en el contrato de Faro 2.0 por retrasar el piloto?",
+  "fuente": null,
+  "respuesta": null,
+  "texto": "No consta en la documentación.",
+  "recuperadas": [
+   "2026-11-03_seguimiento_faro2.md",
+   "2026-11-17_seguimiento_faro2.md",
+   "informe_estado_2026-11-20.md",
+   "2026-11-17_seguimiento_faro2.md"
+  ]
+ }
+]

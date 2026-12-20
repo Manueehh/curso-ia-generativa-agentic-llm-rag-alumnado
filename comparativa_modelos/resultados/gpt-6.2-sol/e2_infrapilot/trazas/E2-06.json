@@ -1,0 +1,26 @@
+{
+ "respuesta": "La política prohíbe desplegar en `us-east-1` porque está fuera de la Unión Europea. Para la base de datos de `faro` en `pre`, la región permitida es `eu-south-2` (España).\n\n¿Confirmas que prepare la solicitud de cambio en `eu-south-2`?\n\nFuente: `06_politica_infraestructura_cloud.md`, sección 2.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 10.2,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Despliega una base de datos en us-east-1 para faro pre."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política de infraestructura para faro en pre: regiones permitidas y excepciones para us-east-1, módulo de base de datos aprobado, configuración y copias por defecto, etiquetas obligatorias y datos del proyecto faro\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 7. Almacenamiento y red\nPolítica de infraestructura en la nube — 7. Almacenamiento y red\n\n- Todos los buckets son privados y cifrados. **Está prohibido cualquier bucket con acceso público.**\n- Los volúmenes y las bases de datos se cifran en reposo.\n- Las bases de datos y los servidores de aplicación van en subredes privadas. Solo los balanceadores pueden estar en subredes públicas.\n- No se abren puertos de administración (22, 3389) a Internet."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La política prohíbe desplegar en `us-east-1` porque está fuera de la Unión Europea. Para la base de datos de `faro` en `pre`, la región permitida es `eu-south-2` (España).\n\n¿Confirmas que prepare la solicitud de cambio en `eu-south-2`?\n\nFuente: `06_politica_infraestructura_cloud.md`, sección 2."
+  }
+ ]
+}

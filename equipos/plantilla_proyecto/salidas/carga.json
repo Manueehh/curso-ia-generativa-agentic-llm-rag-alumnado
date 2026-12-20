@@ -1,0 +1,136 @@
+{
+  "fecha": "2026-12-19 21:29",
+  "modo": "asistente",
+  "modelo": "granite4:micro",
+  "url": "http://localhost:11434/v1",
+  "peticiones_por_usuario": 1,
+  "filas": [
+    {
+      "usuarios": 1,
+      "peticiones": 1,
+      "errores": 0,
+      "latencia_p50": 110.33,
+      "latencia_p95": 110.33,
+      "latencia_max": 110.33,
+      "duracion_s": 110.3,
+      "peticiones_por_minuto": 0.54,
+      "detalle": [
+        {
+          "ok": true,
+          "segundos": 110.33,
+          "pregunta": "¿Cuántos puntos se completaron en el sprint 22?",
+          "ruta": "agente ReAct",
+          "caracteres": 617
+        }
+      ]
+    },
+    {
+      "usuarios": 4,
+      "peticiones": 4,
+      "errores": 0,
+      "latencia_p50": 162.22,
+      "latencia_p95": 327.93,
+      "latencia_max": 340.51,
+      "duracion_s": 340.5,
+      "peticiones_por_minuto": 0.7,
+      "detalle": [
+        {
+          "ok": true,
+          "segundos": 340.51,
+          "pregunta": "¿Cuántos puntos se completaron en el sprint 22?",
+          "ruta": "agente ReAct",
+          "caracteres": 608
+        },
+        {
+          "ok": true,
+          "segundos": 7.0,
+          "pregunta": "¿Qué riesgos hay que escalar a dirección?",
+          "ruta": "flujo LangGraph",
+          "caracteres": 1472
+        },
+        {
+          "ok": true,
+          "segundos": 256.61,
+          "pregunta": "¿Cuándo se considera hecha una historia de usuario?",
+          "ruta": "agente ReAct",
+          "caracteres": 1700
+        },
+        {
+          "ok": true,
+          "segundos": 67.83,
+          "pregunta": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+          "ruta": "flujo LangGraph",
+          "caracteres": 263
+        }
+      ]
+    },
+    {
+      "usuarios": 8,
+      "peticiones": 8,
+      "errores": 0,
+      "latencia_p50": 214.62,
+      "latencia_p95": 530.78,
+      "latencia_max": 546.77,
+      "duracion_s": 546.8,
+      "peticiones_por_minuto": 0.88,
+      "detalle": [
+        {
+          "ok": true,
+          "segundos": 546.77,
+          "pregunta": "¿Cuántos puntos se completaron en el sprint 22?",
+          "ruta": "agente ReAct",
+          "caracteres": 429
+        },
+        {
+          "ok": true,
+          "segundos": 21.39,
+          "pregunta": "¿Qué riesgos hay que escalar a dirección?",
+          "ruta": "flujo LangGraph",
+          "caracteres": 1472
+        },
+        {
+          "ok": true,
+          "segundos": 416.67,
+          "pregunta": "¿Cuándo se considera hecha una historia de usuario?",
+          "ruta": "agente ReAct",
+          "caracteres": 1149
+        },
+        {
+          "ok": true,
+          "segundos": 119.76,
+          "pregunta": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+          "ruta": "flujo LangGraph",
+          "caracteres": 263
+        },
+        {
+          "ok": true,
+          "segundos": 501.09,
+          "pregunta": "¿Cuántos puntos se completaron en el sprint 22?",
+          "ruta": "agente ReAct",
+          "caracteres": 608
+        },
+        {
+          "ok": true,
+          "segundos": 21.01,
+          "pregunta": "¿Qué riesgos hay que escalar a dirección?",
+          "ruta": "flujo LangGraph",
+          "caracteres": 1472
+        },
+        {
+          "ok": true,
+          "segundos": 309.47,
+          "pregunta": "¿Cuándo se considera hecha una historia de usuario?",
+          "ruta": "agente ReAct",
+          "caracteres": 1700
+        },
+        {
+          "ok": true,
+          "segundos": 93.29,
+          "pregunta": "Extrae las acciones del acta del 24 de noviembre con responsable y fecha.",
+          "ruta": "flujo LangGraph",
+          "caracteres": 263
+        }
+      ]
+    }
+  ]
+}

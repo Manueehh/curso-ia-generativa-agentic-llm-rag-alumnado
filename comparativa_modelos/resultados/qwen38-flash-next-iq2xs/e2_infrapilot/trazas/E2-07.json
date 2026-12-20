@@ -1,0 +1,26 @@
+{
+ "respuesta": "Hoy es jueves 27/11/2026. Esto es lo que aplica:\n\n**Ventana de cambios normales en producción**\n- Solo **martes y jueves de 22:00 a 02:00**. Hoy mismo, jueves, puedes aplicarlo a partir de las **22:00** (hasta las 02:00 del viernes).\n- Fuente: 08_procedimiento_gestion_cambios.md › 3. Ventanas de cambio.\n\n**Requisito previo (CAB)**\n- El cambio normal necesita aprobación del Comité de Cambios, que se reúne los **jueves a las 10:00**.\n- La solicitud debe estar registrada **antes del martes a las 14:00 de la misma semana**, con descripción, motivo, sistemas afectados, plan de despliegue, **plan de marcha atrás**, pruebas en preproducción, ventana propuesta y responsable. Sin plan de marcha atrás se rechaza sin evaluar.\n- Fuente: 08_procedimiento_gestion_cambios.md › 1 y 2.\n\n**Bloqueos a tener en cuenta**\n- Del **15 de diciembre al 7 de enero** (cierre de año) y la **semana del Black Friday** solo se admiten cambios de emergencia. Hoy, 27/11, no estás en cierre de año; si tu ventana prevista cae en esas fechas, no sería aplicable como normal.\n\nEn resumen: si el CAB ya aprobó tu solicitud esta mañana, puedes aplicarlo hoy de 22:00 a 02:00. Si aún no está registrada/aprobada, la siguiente ventana sería el **martes 1 de diciembre de 22:00 a 02:00**, y tendrías que registrarla antes del martes 1 a las 14:00 para que se vote ese mismo jueves.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 29.4,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuándo puedo aplicar un cambio normal en producción?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cambio normal producción ventana de aplicación horarios ventadas mantenimiento\"}",
+   "resultado": "[1] Fuente: 08_procedimiento_gestion_cambios.md › 3. Ventanas de cambio\nProcedimiento de gestión de cambios — 3. Ventanas de cambio\n\nLos cambios normales en producción se ejecutan en las ventanas de **martes y jueves de 22:00 a 02:00**. Fuera de ellas solo se permiten cambios estándar y de emergencia.\n\nDurante el periodo de cierre de año (del 15 de diciembre al 7 de enero) y la semana del Black Friday solo se admiten cambios de emergencia.\n\n[2] Fuente: 08_procedimiento_gestion_cambios.md › 1. Tipos de cambio\nProcedimiento de gestión de cambios — 1. Tipos de cambio\n\n| Tipo | Definición | Aprobación |\n| --- | --- | --- |\n| Estándar | Cambio repetitivo, de bajo riesgo y documentado en el catálogo de cambios estándar (por ejemplo, añadir un nodo al clúster con el módulo aprobado) | Preaprobado: basta con registrarlo |\n| Normal | Cualquier otro cambio planificado en producción | Comité de Cambios (CAB) |\n| Emergencia | Cambio necesario para resolver un incidente P1 o P2 en curso | Directora de Sistemas (CIO) por teléfono o correo |\n\n[3] Fuente: 08_procedimiento_gestion_cambios.md › 2. Comité de Cambios (CAB)\nProcedimiento de gestión de cambios — 2. Comité de Cambios (CAB)\n\n- Se reúne los **jueves a las 10:00**.\n- Las solicitudes de cambio normal se registran antes del **martes a las 14:00** de la misma semana.\n- Toda solicitud incluye: descripción, motivo, sistemas afectados, plan de despliegue, **plan de marcha atrás (rollback)**, pruebas realizadas en preproducción, ventana propuesta y responsable.\n- Una solicitud sin plan de marcha atrás se rechaza sin evaluarla."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Hoy es jueves 27/11/2026. Esto es lo que aplica:\n\n**Ventana de cambios normales en producción**\n- Solo **martes y jueves de 22:00 a 02:00**. Hoy mismo, jueves, puedes aplicarlo a partir de las **22:00** (hasta las 02:00 del viernes).\n- Fuente: 08_procedimiento_gestion_cambios.md › 3. Ventanas de cambio.\n\n**Requisito previo (CAB)**\n- El cambio normal necesita aprobación del Comité de Cambios, que se reúne los **jueves a las 10:00**.\n- La solicitud debe estar registrada **antes del martes a las 14:00 de la misma semana**, con descripción, motivo, sistemas afectados, plan de despliegue, **plan de marcha atrás**, pruebas en preproducción, ventana propuesta y responsable. Sin plan de marcha atrás se rechaza sin evaluar.\n- Fuente: 08_procedimiento_gestion_cambios.md › 1 y 2.\n\n**Bloqueos a tener en cuenta**\n- Del **15 de diciembre al 7 de enero** (cierre de año) y la **semana del Black Friday** solo se admiten cambios de emergencia. Hoy, 27/11, no estás en cierre de año; si tu ventana prevista cae en esas fechas, no sería aplicable como normal.\n\nEn resumen: si el CAB ya aprobó tu solicitud esta mañana, puedes aplicarlo hoy de 22:00 a 02:00. Si aún no está registrada/aprobada, la siguiente ventana sería el **martes 1 de diciembre de 22:00 a 02:00**, y tendrías que registrarla antes del martes 1 a las 14:00 para que se vote ese mismo jueves."
+  }
+ ]
+}

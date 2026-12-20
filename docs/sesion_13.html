@@ -386,8 +386,8 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </thead>
 <tbody>
 <tr>
-<td>Martes 22 de diciembre de 2026</td>
-<td>09:00-15:00</td>
+<td>Lunes 21 de diciembre de 2026</td>
+<td>08:00-14:30</td>
 <td>Remoto</td>
 <td>M6 · Aplicaciones prácticas de IA Generativa (4 h) + M7 · Proyecto final y evaluación (2 h)</td>
 <td>H4 · Aplicación y proyecto</td>
@@ -395,7 +395,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </tbody>
 </table></div>
 <p><strong>Objetivo:</strong> Evaluar viabilidad y diseñar una solución integradora alineada con una necesidad real.</p>
-<p>Esta sesión une las piezas y mira hacia el cliente. En la primera parte verás los casos de uso de IA generativa más habituales en negocio y en desarrollo de software, cómo evaluar su viabilidad y qué hace falta para llevar un prototipo a producción: evaluación de extremo a extremo, pruebas de seguridad y pruebas de carga (con la demostración de vLLM). En la segunda cerrarás la definición del proyecto final de tu equipo.</p>
+<p>Esta sesión une las piezas y mira hacia el cliente. En la primera parte verás los casos de uso de IA generativa más habituales en negocio y en desarrollo de software, cómo evaluar su viabilidad y qué hace falta para llevar un prototipo a producción: evaluación de extremo a extremo, pruebas de seguridad y pruebas de carga (con la demostración de vLLM). En la segunda cerrarás la definición del proyecto final de tu equipo, que presentas mañana en el Demo Day.</p>
 <h3 id="agenda-de-la-sesion">Agenda de la sesión</h3>
 <div class="tabla"><table>
 <thead>
@@ -409,67 +409,74 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </thead>
 <tbody>
 <tr>
-<td>09:00</td>
+<td>08:00</td>
 <td>15</td>
 <td>Teoría</td>
 <td>M6</td>
 <td>Activación: de la demo al cliente</td>
 </tr>
 <tr>
-<td>09:15</td>
+<td>08:15</td>
 <td>45</td>
 <td>Teoría</td>
 <td>M6</td>
 <td>Teoría: casos de negocio y de desarrollo de software</td>
 </tr>
 <tr>
-<td>10:00</td>
+<td>09:00</td>
 <td>70</td>
 <td>Práctica</td>
 <td>M6</td>
 <td>Laboratorio integrador: evaluación de extremo a extremo y red teaming</td>
 </tr>
 <tr>
-<td>11:10</td>
+<td>10:10</td>
 <td>10</td>
 <td>Pausa</td>
 <td>M6</td>
 <td>Pausa</td>
 </tr>
 <tr>
-<td>11:20</td>
+<td>10:20</td>
 <td>30</td>
 <td>Teoría</td>
 <td>M6</td>
 <td>Teoría: del prototipo a producción (demo de vLLM)</td>
 </tr>
 <tr>
-<td>11:50</td>
+<td>10:50</td>
 <td>70</td>
 <td>Práctica</td>
 <td>M6</td>
 <td>Laboratorio: prueba de carga y panel de métricas</td>
 </tr>
 <tr>
-<td>13:00</td>
+<td>12:00</td>
 <td>30</td>
 <td>Teoría</td>
 <td>M7</td>
 <td>Teoría: qué se evalúa en el proyecto final</td>
 </tr>
 <tr>
-<td>13:30</td>
+<td>12:30</td>
 <td>66</td>
 <td>Práctica</td>
 <td>M7</td>
 <td>Taller: canvas, propuesta técnica y plan de validación</td>
 </tr>
 <tr>
-<td>14:36</td>
+<td>13:36</td>
 <td>24</td>
 <td>Teoría</td>
 <td>M7</td>
 <td>Cierre: ensayo relámpago de la demo</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>30</td>
+<td>Recuperación</td>
+<td></td>
+<td>Contenido de la sesión 7 (Lun 14/12, sin clase)</td>
 </tr>
 </tbody>
 </table></div>
@@ -705,7 +712,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </tbody>
 </table></div>
 <div class="codehilite"><pre><span></span><code><span class="c1"># En el servidor compartido (lo arranca el docente):</span>
-vllm<span class="w"> </span>serve<span class="w"> </span>&lt;modelo&gt;<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--api-key<span class="w"> </span>&lt;clave&gt;<span class="w"> </span>--max-model-len<span class="w"> </span><span class="m">16384</span><span class="w"> </span>--gpu-memory-utilization<span class="w"> </span><span class="m">0</span>.85
+vllm<span class="w"> </span>serve<span class="w"> </span>&lt;modelo&gt;<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--max-model-len<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--gpu-memory-utilization<span class="w"> </span><span class="m">0</span>.85
 </code></pre></div>
 
 <p><code>--gpu-memory-utilization</code> es la fracción de la GPU que vLLM reserva de entrada (pesos y caché KV): con 0,85 no queda sitio para Ollama, por eso las dos medidas se hacen una detrás de otra.</p>

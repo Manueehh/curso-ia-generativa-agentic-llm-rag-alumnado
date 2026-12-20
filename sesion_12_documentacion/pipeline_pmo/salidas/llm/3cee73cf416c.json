@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "modelo": "granite4:micro",
+    "prompt": "Escribe una frase ejecutiva muy breve en español sobre el avance o bloqueo. No añadas causas ni pronósticos. Fuente única: Cerramos el sprint 22 con 30 de 34 puntos. Las 4 que faltan son la historia del aviso a 30 minutos (FARO-142), que pasa al sprint 23 porque el servicio de correo corporativo exige un certificado nuevo que Sistemas tarda una semana en emitir. Lucía lo pide hoy mismo.",
+    "temperatura": 0,
+    "esquema": {
+      "properties": {
+        "frase": {
+          "title": "Frase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frase"
+      ],
+      "title": "Resumen",
+      "type": "object"
+    }
+  },
+  "respuesta": {
+    "frase": "Sprint 22 concluido con 30/34, 4 puntos pendientes por certificado de correo corporativo."
+  }
+}

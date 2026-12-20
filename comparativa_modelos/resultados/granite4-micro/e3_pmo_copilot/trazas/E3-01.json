@@ -1,0 +1,26 @@
+{
+ "respuesta": "No existe la acta del 17 de noviembre en el sistema de actas. Por favor, proporcione el nombre exacto de la acta o indique si hay alguna otra forma de acceder a ella.",
+ "motivo": "respuesta",
+ "errores": 1,
+ "s": 1.1,
+ "herramientas": [
+  "leer_acta"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Resume el acta del 17 de noviembre en tres líneas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"17 de noviembre\"}",
+   "resultado": "ERROR: FileNotFoundError: No existe el acta 17 de noviembre"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No existe la acta del 17 de noviembre en el sistema de actas. Por favor, proporcione el nombre exacto de la acta o indique si hay alguna otra forma de acceder a ella."
+  }
+ ]
+}

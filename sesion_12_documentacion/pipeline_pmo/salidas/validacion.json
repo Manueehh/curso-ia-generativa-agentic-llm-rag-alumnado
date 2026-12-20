@@ -1,0 +1,180 @@
+[
+  {
+    "fecha": "2026-11-03",
+    "documento": "fceefcc87a859267ab6d33203805941e58b9e6a92fa6d868e160588852a33803",
+    "generacion": "9442c7b73ea6c4cd515aa06a7a2d62697ff7cd1980529f5ffbc418c5fe146b71",
+    "juez": "798b7701f50583b4bd1b68bde52cc5be6a3d8a1b613a86c21404f46fe251e084",
+    "fuentes": {
+      "2026-11-03_seguimiento_faro2.md": "c79977f049e218dfbc3fed669c535ca3a0c138fe5e957cfaa8af175aba528a14",
+      "backlog.json": "25ed1d3132c619697fe979fc820a39a8a92c6c6c13cbd981b20245e21bca0e3f"
+    },
+    "reglas": {
+      "Estructura": true,
+      "Resumen": true,
+      "Semáforo": true,
+      "Avance": true,
+      "Historias": true,
+      "Hitos": true,
+      "Riesgos": true,
+      "Fuentes": true
+    },
+    "juicio": {
+      "nota": 5,
+      "cifras": true,
+      "resumen": true,
+      "escalado": true,
+      "propuestas": true,
+      "motivo": "Los datos del backlog están consistentes con los de la acta, el resumen es claro y preciso, se ha escalado correctamente desde la fecha de la acta y las propuestas derivadas de las acciones están presentes y bien definidas."
+    },
+    "alertas": [
+      "Conciliar el corte del backlog con el acta.",
+      "Confirmar responsable y plan del riesgo.",
+      "Faltan indicadores del semáforo.",
+      "Confirmar dependencias y estimaciones antes de incorporar propuestas."
+    ],
+    "estado": "Revisión humana"
+  },
+  {
+    "fecha": "2026-11-10",
+    "documento": "1ba0ef20b7d5f1b2dfdcb55e5de5c346b0b3e72817b9108e566ca70b78208797",
+    "generacion": "c75508ad14bb630c6194015adfe0b0672ec963329033f34ba56f3408cf235dc0",
+    "juez": "5d3d60a7e9ec45964942487f67b6fa6fe3cf0ce12539b33d8a39e57fda28c206",
+    "fuentes": {
+      "2026-11-10_seguimiento_faro2.md": "dd8acff4cd3fba010e2f72e9f77e79a6a66fb977e6e780cceb5dd98b915832d1",
+      "backlog.json": "25ed1d3132c619697fe979fc820a39a8a92c6c6c13cbd981b20245e21bca0e3f"
+    },
+    "reglas": {
+      "Estructura": true,
+      "Resumen": true,
+      "Semáforo": true,
+      "Avance": true,
+      "Historias": true,
+      "Hitos": true,
+      "Riesgos": true,
+      "Fuentes": true
+    },
+    "juicio": {
+      "nota": 5,
+      "cifras": true,
+      "resumen": true,
+      "escalado": true,
+      "propuestas": true,
+      "motivo": "Los datos del backlog están consistentes con los de la acta, el resumen es claro y preciso, el escalado del servicio de mapas está correctamente identificado y las propuestas de trabajo derivadas de las acciones están en línea con las decisiones tomadas en la reunión."
+    },
+    "alertas": [
+      "Conciliar el corte del backlog con el acta.",
+      "Confirmar responsable y plan del riesgo.",
+      "Aclarar el plazo de Iván. El 17 de noviembre de 2026 no es lunes.",
+      "Faltan indicadores del semáforo.",
+      "Resumen sustituido por un extracto por falta de respaldo.",
+      "Confirmar dependencias y estimaciones antes de incorporar propuestas."
+    ],
+    "estado": "Revisión humana"
+  },
+  {
+    "fecha": "2026-11-17",
+    "documento": "e40a0527d92b42472c58236f265f0e9bcee392f8c64130557f6ab807aa8e5a49",
+    "generacion": "5e630b7c8e783b5374c5860a9a20c0354bef75185ecd17b86257c6fcebdd4400",
+    "juez": "af8faf949a72603d3f97012df7dd9d219c7eaa0d7a96cedbfc4247081a9922fa",
+    "fuentes": {
+      "2026-11-17_seguimiento_faro2.md": "c9a6a4eade667c56f78364629c35e12334abfffb327a02c40b3d691e88ef27fb",
+      "backlog.json": "25ed1d3132c619697fe979fc820a39a8a92c6c6c13cbd981b20245e21bca0e3f"
+    },
+    "reglas": {
+      "Estructura": true,
+      "Resumen": true,
+      "Semáforo": true,
+      "Avance": true,
+      "Historias": true,
+      "Hitos": true,
+      "Riesgos": true,
+      "Fuentes": true
+    },
+    "juicio": {
+      "nota": 5,
+      "cifras": true,
+      "resumen": true,
+      "escalado": true,
+      "propuestas": true,
+      "motivo": "Los datos del acta y el resumen están alineados con el documento de proyecto, el escalado del proyecto está definido y las propuestas derivadas de las acciones están presentes en el acta."
+    },
+    "alertas": [
+      "Conciliar el corte del backlog con el acta.",
+      "Confirmar responsable y plan del riesgo.",
+      "Faltan indicadores del semáforo.",
+      "Confirmar dependencias y estimaciones antes de incorporar propuestas."
+    ],
+    "estado": "Revisión humana"
+  },
+  {
+    "fecha": "2026-11-24",
+    "documento": "88247d73ce1c45391801c3fc4214958d14dfe29ae791647d98afaf7487aa1e70",
+    "generacion": "3cee73cf416c2bcd612a471bb989f772603667e2a8ffa7f6f4e395ad28db1af2",
+    "juez": "d5be1a8af304ab8653689fcf7366156edd753cca16f491f7a75f1f37c8bf3f8f",
+    "fuentes": {
+      "2026-11-24_seguimiento_faro2.md": "15abda1104b72ae4d4cc43fe2ec45d004bd1263d11d5bfdab8ae6b38b5ee209e",
+      "backlog.json": "25ed1d3132c619697fe979fc820a39a8a92c6c6c13cbd981b20245e21bca0e3f",
+      "informe_estado_2026-11-20.md": "e7575b6627288a3746300234fb0cfdf67eb4fbd2c81d4d13a9ada4517a5f43ca"
+    },
+    "reglas": {
+      "Estructura": true,
+      "Resumen": true,
+      "Semáforo": true,
+      "Avance": true,
+      "Historias": true,
+      "Hitos": true,
+      "Riesgos": true,
+      "Fuentes": true
+    },
+    "juicio": {
+      "nota": 5,
+      "cifras": true,
+      "resumen": true,
+      "escalado": true,
+      "propuestas": true,
+      "motivo": "Los datos del backlog pueden diferir del acta si se advierte."
+    },
+    "alertas": [
+      "Conciliar el corte del backlog con el acta.",
+      "Confirmar responsable y plan del riesgo.",
+      "FARO-145 · La estimación debe ser 1, 2, 3, 5, 8 o 13 puntos",
+      "Revalidar los estados del informe anterior.",
+      "Confirmar dependencias y estimaciones antes de incorporar propuestas."
+    ],
+    "estado": "Revisión humana"
+  },
+  {
+    "fecha": "2026-12-01",
+    "documento": "14eef599f5ffbcb0defc9ea6bf50d8e83e60ddb619c262e418a20d6b9efebca5",
+    "generacion": "ca56b6b999e07afe2498d42930be82f13e58bc94a3653ca254be34ff3fc79441",
+    "juez": "00fcb65ac0a8d882f8bcdadacf0d833aacb86ef41c2c727c488f01f2738b4ba6",
+    "fuentes": {
+      "simulacion.md": "6052d64dea752b4f8f28b296449aa5204dedebf570990fb61e0e8877a0a37137",
+      "backlog.json": "25ed1d3132c619697fe979fc820a39a8a92c6c6c13cbd981b20245e21bca0e3f"
+    },
+    "reglas": {
+      "Estructura": true,
+      "Resumen": true,
+      "Semáforo": true,
+      "Avance": true,
+      "Historias": true,
+      "Hitos": true,
+      "Riesgos": true,
+      "Fuentes": true
+    },
+    "juicio": {
+      "nota": 5,
+      "cifras": true,
+      "resumen": true,
+      "escalado": true,
+      "propuestas": true,
+      "motivo": "Los datos del backlog están reflejados en el acta y el resumen, se ha escalado correctamente desde 15, y las propuestas derivadas de acciones están presentes y están relacionadas con las acciones del acta."
+    },
+    "alertas": [
+      "Conciliar el corte del backlog con el acta.",
+      "Resumen sustituido por un extracto por falta de respaldo.",
+      "Confirmar dependencias y estimaciones antes de incorporar propuestas."
+    ],
+    "estado": "Revisión humana"
+  }
+]

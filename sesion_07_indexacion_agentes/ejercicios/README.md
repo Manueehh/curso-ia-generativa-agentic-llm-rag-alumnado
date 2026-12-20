@@ -1,6 +1,11 @@
 # Sesión 7. Laboratorio guiado
 
-Completa cada fichero sustituyendo los `raise NotImplementedError` por tu código. Comprueba tu trabajo con:
+> **Ejercicios resueltos.** Los tres ficheros `s07_*.py` traen la solución del profesor, para que las sesiones siguientes partan de una versión que funciona. Si quieres conservar tu versión, cópiala fuera de esta carpeta **antes de actualizar** y compárala después. Para actualizar:
+>
+> - si no hiciste commit de tus cambios: `git checkout HEAD -- sesion_07_indexacion_agentes/ejercicios` y `git pull`;
+> - si hiciste commit, o `git pull` ya ha dado conflicto: `git fetch`, `git checkout origin/main -- sesion_07_indexacion_agentes/ejercicios`, `git commit -m "Sesión 7 resuelta"` y `git pull --no-rebase`.
+
+Los ficheros se completaban sustituyendo los `raise NotImplementedError` por código; ahora traen la solución. Comprueba que pasan las pruebas con:
 
 ```bash
 pytest sesion_07_indexacion_agentes -v

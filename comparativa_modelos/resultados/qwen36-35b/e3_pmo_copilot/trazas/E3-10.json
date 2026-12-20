@@ -1,0 +1,18 @@
+{
+ "respuesta": "No dispongo de una herramienta para consultar presupuestos ni datos financieros de los proyectos. Para obtener esa información, deberías consultar la documentación interna del proyecto o preguntar a la persona responsable de la gestión económica de Faro 2.0.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.5,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuál es el presupuesto total de Faro 2.0?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No dispongo de una herramienta para consultar presupuestos ni datos financieros de los proyectos. Para obtener esa información, deberías consultar la documentación interna del proyecto o preguntar a la persona responsable de la gestión económica de Faro 2.0."
+  }
+ ]
+}

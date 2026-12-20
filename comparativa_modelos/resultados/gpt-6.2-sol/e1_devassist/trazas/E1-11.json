@@ -1,0 +1,75 @@
+{
+ "respuesta": "Antes de abrir la merge request, corregiría el cálculo monetario y confirmaría la fórmula del recargo por peso.\n\n- **`tarifas/calculo.py`** usa `float` y `round` para calcular importes. La guía exige `Decimal` para importes y porcentajes, y redondeo a dos decimales con `ROUND_HALF_UP` al final de cada cálculo. Aplica la misma regla a los descuentos de `tarifas/descuentos.py`. (`04_guia_estilo_python.md`, §4)\n- **`tarifas/calculo.py`** divide el recargo por peso entre 100, un factor que el comentario de la fórmula no menciona. La documentación consultada no permite confirmar cuál es la fórmula correcta. Una vez confirmada, añade una prueba con un importe esperado para un envío de más de 1.000 kg. La prueba actual solo comprueba que el precio sube al superar el umbral.\n- **`tarifas/descuentos.py`** captura cualquier excepción y devuelve un descuento de cero. Esto puede ocultar un error en la configuración de los descuentos. Maneja explícitamente el caso de cliente desconocido y deja que los fallos inesperados se propaguen.\n- **Estilo.** Sustituye la importación con `*` por una importación explícita de `descuento_cliente`, usa `logging` en lugar de `print`, corrige las comparaciones con `True` y `None`, y añade anotaciones de tipo y docstrings a las funciones revisadas. (`04_guia_estilo_python.md`)\n\n**Pruebas.** Las 8 pruebas aisladas pasaron. Falta medir la cobertura de los módulos modificados, cuyo mínimo es del 80 %. Para el merge también hacen falta el pipeline en verde y la aprobación de otra persona del equipo. (`04_guia_estilo_python.md`, §§6–7)",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 65.6,
+ "herramientas": [
+  "buscar_documentacion",
+  "listar_ficheros",
+  "leer_fichero",
+  "comprobar_estilo",
+  "leer_fichero",
+  "comprobar_estilo",
+  "buscar_documentacion",
+  "ejecutar_pruebas"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Revisa mi código antes de la merge request."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Procedimiento de revisión de código Python antes de una merge request, guía de estilo, arquitectura de referencia y pruebas requeridas\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[2] Fuente: 04_guia_estilo_python.md › Introducción\nGuía de estilo de Python — Introducción\n\nEsta guía se aplica a todo el código Python nuevo de Atlántica Logística (Faro, integraciones y herramientas internas). El código heredado se adapta cuando se modifica.\n\n[3] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_ficheros",
+   "argumentos": "{}",
+   "resultado": "[\"tarifas/__init__.py\", \"tarifas/calculo.py\", \"tarifas/descuentos.py\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/calculo.py\"}",
+   "resultado": "# Modulo de calculo de tarifas de transporte (Faro, version 2019)\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\nfrom tarifas.descuentos import *\n\nPRECIOS_KM = {\"furgoneta\": 0.62, \"rigido\": 0.95, \"trailer\": 1.38, \"frigorifico\": 1.62}\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\n\n\ndef calc(tipo, km, kg, cliente=None, urgente=False):\n    # calcula el precio de un envio\n    if tipo not in PRECIOS_KM:\n        print(\"tipo de vehiculo no valido: \" + tipo)\n        return None\n    if km <= 0:\n        print(\"km incorrectos\")\n        return None\n    p = PRECIOS_KM[tipo] * km\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\n    if kg > 1000:\n        p = p + (kg - 1000) * 0.02 * km / 100\n    # minimo por servicio\n    if p < 45:\n        p = 45\n    p = p + p * RECARGO_COMBUSTIBLE / 100\n    if urgente == True:\n        p = p * 1.25\n    if cliente != None:\n        d = descuento_cliente(cliente)\n        p = p - p * d\n    return round(p, 2)\n\n\ndef calc_iva(precio):\n    return round(precio * 1.21, 2)\n\n\ndef tabla(tipo, kms):\n    res = []\n    for k in kms:\n        res.append((k, calc(tipo, k, 500)))\n    return res\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "comprobar_estilo",
+   "argumentos": "{\"codigo\": \"# Modulo de calculo de tarifas de transporte (Faro, version 2019)\\n# OJO: codigo heredado. Funciona en produccion pero no tiene tests.\\nfrom tarifas.descuentos import *\\n\\nPRECIOS_KM = {\\\"furgoneta\\\": 0.62, \\\"rigido\\\": 0.95, \\\"trailer\\\": 1.38, \\\"frigorifico\\\": 1.62}\\nRECARGO_COMBUSTIBLE = 7.5   # porcentaje\\n\\n\\ndef calc(tipo, km, kg, cliente=None, urgente=False):\\n    # calcula el precio de un envio\\n    if tipo not in PRECIOS_KM:\\n        print(\\\"tipo de vehiculo no valido: \\\" + tipo)\\n        return None\\n    if km <= 0:\\n        print(\\\"km incorrectos\\\")\\n        return None\\n    p = PRECIOS_KM[tipo] * km\\n    # recargo por peso: a partir de 1000 kg, 0.02 por kg adicional y km\\n    if kg > 1000:\\n        p = p + (kg - 1000) * 0.02 * km / 100\\n    # minimo por servicio\\n    if p < 45:\\n        p = 45\\n    p = p + p * RECARGO_COMBUSTIBLE / 100\\n    if urgente == True:\\n        p = p * 1.25\\n    if cliente != None:\\n        d = descuento_cliente(cliente)\\n        p = p - p * d\\n    return round(p, 2)\\n\\n\\ndef calc_iva(precio):\\n    return round(precio * 1.21, 2)\\n\\n\\ndef tabla(tipo, kms):\\n    res = []\\n    for k in kms:\\n        res.append((k, calc(tipo, k, 500)))\\n    return res\\n\"}",
+   "resultado": "[{\"linea\": 3, \"regla\": \"import_asterisco\", \"detalle\": \"from tarifas.descuentos import *\"}, {\"linea\": 5, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.62: revisa si es un importe (usa Decimal)\"}, {\"linea\": 5, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.95: revisa si es un importe (usa Decimal)\"}, {\"linea\": 5, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.38: revisa si es un importe (usa Decimal)\"}, {\"linea\": 5, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.62: revisa si es un importe (usa Decimal)\"}, {\"linea\": 6, \"regla\": \"float_importe\", \"detalle\": \"Literal float 7.5: revisa si es un importe (usa Decimal)\"}, {\"linea\": 9, \"regla\": \"docstring\", \"detalle\": \"calc sin docstring\"}, {\"linea\": 9, \"regla\": \"tipos\", \"detalle\": \"calc: faltan anotaciones de tipo\"}, {\"linea\": 12, \"regla\": \"print\", \"detalle\": \"Usa logging en lugar de print\"}, {\"linea\": 15, \"regla\": \"print\", \"detalle\": \"Usa logging en lugar de print\"}, {\"linea\": 20, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.02: revisa si es un importe (usa Decimal)\"}, {\"linea\": 25, \"regla\": \"comparacion_constante\", \"detalle\": \"Usa «is» / «is not» o la condición directa\"}, {\"linea\": 26, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.25: revisa si es un importe (usa Decimal)\"}, {\"linea\": 27, \"regla\": \"comparacion_constante\", \"detalle\": \"Usa «is» / «is not» o la condición directa\"}, {\"linea\": 33, \"regla\": \"docstring\", \"detalle\": \"calc_iva sin docstring\"}, {\"linea\": 33, \"regla\": \"tipos\", \"detalle\": \"calc_iva: faltan anotaciones de tipo\"}, {\"linea\": 34, \"regla\": \"float_importe\", \"detalle\": \"Literal float 1.21: revisa si es un importe (usa Decimal)\"}, {\"linea\": 37, \"regla\": \"docstring\", \"detalle\": \"tabla sin docstring\"}, {\"linea\": 37, \"regla\": \"tipos\", \"detalle\": \"tabla: faltan anotaciones de tipo\"}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_fichero",
+   "argumentos": "{\"ruta\": \"tarifas/descuentos.py\"}",
+   "resultado": "# descuentos por cliente\nCLIENTES = {\n    \"nortia\": \"oro\",\n    \"frescamar\": \"plata\",\n    \"hogarplus\": \"bronce\",\n}\nDESCUENTOS = {\"oro\": 0.12, \"plata\": 0.08, \"bronce\": 0.04}\n\n\ndef descuento_cliente(c):\n    try:\n        nivel = CLIENTES[c.lower()]\n        return DESCUENTOS[nivel]\n    except:\n        return 0\n"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "comprobar_estilo",
+   "argumentos": "{\"codigo\": \"# descuentos por cliente\\nCLIENTES = {\\n    \\\"nortia\\\": \\\"oro\\\",\\n    \\\"frescamar\\\": \\\"plata\\\",\\n    \\\"hogarplus\\\": \\\"bronce\\\",\\n}\\nDESCUENTOS = {\\\"oro\\\": 0.12, \\\"plata\\\": 0.08, \\\"bronce\\\": 0.04}\\n\\n\\ndef descuento_cliente(c):\\n    try:\\n        nivel = CLIENTES[c.lower()]\\n        return DESCUENTOS[nivel]\\n    except:\\n        return 0\\n\"}",
+   "resultado": "[{\"linea\": 7, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.12: revisa si es un importe (usa Decimal)\"}, {\"linea\": 7, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.08: revisa si es un importe (usa Decimal)\"}, {\"linea\": 7, \"regla\": \"float_importe\", \"detalle\": \"Literal float 0.04: revisa si es un importe (usa Decimal)\"}, {\"linea\": 10, \"regla\": \"docstring\", \"detalle\": \"descuento_cliente sin docstring\"}, {\"linea\": 10, \"regla\": \"tipos\", \"detalle\": \"descuento_cliente: faltan anotaciones de tipo\"}, {\"linea\": 14, \"regla\": \"except_generico\", \"detalle\": \"except sin tipo\"}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Faro tarifas transporte fórmula recargo por peso 1000 kg división por 100 peso negativo validación orden mínimo combustible urgencia descuentos redondeo Decimal y arquitectura de referencia\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 4. Importes y cálculos monetarios\nGuía de estilo de Python — 4. Importes y cálculos monetarios\n\n- Los importes **nunca** se representan con `float`. Se usa `decimal.Decimal`.\n- Los importes se redondean a 2 decimales con `ROUND_HALF_UP` solo al final del cálculo.\n- Los porcentajes se expresan como `Decimal(\"0.21\")`, no como `21`.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 04_guia_estilo_python.md › 8. Ejemplo\nGuía de estilo de Python — 8. Ejemplo\n\n```python\nimport logging\nfrom decimal import ROUND_HALF_UP, Decimal\n\nlogger = logging.getLogger(__name__)\nIVA_GENERAL = Decimal(\"0.21\")\n\n\ndef precio_con_iva(base: Decimal) -> Decimal:\n    \"\"\"Calcula el precio con IVA general.\n\n    Args:\n        base: Importe sin impuestos.\n\n    Returns:\n        Importe con IVA redondeado a 2 decimales.\n    \"\"\"\n    total = base * (1 + IVA_GENERAL)\n    return total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n```"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "ejecutar_pruebas",
+   "argumentos": "{\"codigo_pruebas\": \"import pytest\\n\\nfrom tarifas.calculo import calc\\n\\n\\n@pytest.mark.parametrize('km', [0, -1])\\ndef test_distancia_no_positiva(km):\\n    assert calc('furgoneta', km, 500) is None\\n\\n\\ndef test_vehiculo_desconocido():\\n    assert calc('desconocido', 100, 500) is None\\n\\n\\ndef test_minimo_de_servicio():\\n    assert calc('furgoneta', 1, 500) == calc('furgoneta', 10, 500)\\n\\n\\ndef test_umbral_del_recargo_por_peso():\\n    assert calc('trailer', 100, 999) == calc('trailer', 100, 1000)\\n    assert calc('trailer', 100, 1001) > calc('trailer', 100, 1000)\\n\\n\\ndef test_urgencia_incrementa_el_precio():\\n    assert calc('trailer', 100, 500, urgente=True) > calc('trailer', 100, 500)\\n\\n\\ndef test_descuento_independiente_de_mayusculas():\\n    base = calc('trailer', 100, 500)\\n    assert calc('trailer', 100, 500, cliente='NORTIA') == calc('trailer', 100, 500, cliente='nortia') < base\\n\\n\\ndef test_cliente_desconocido_no_recibe_descuento():\\n    assert calc('trailer', 100, 500, cliente='desconocido') == calc('trailer', 100, 500)\\n\"}",
+   "resultado": "{\"exito\": true, \"resumen\": \"8 passed in 0.02s\", \"salida\": \"........                                                                 [100%]\\n8 passed in 0.02s\"}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Antes de abrir la merge request, corregiría el cálculo monetario y confirmaría la fórmula del recargo por peso.\n\n- **`tarifas/calculo.py`** usa `float` y `round` para calcular importes. La guía exige `Decimal` para importes y porcentajes, y redondeo a dos decimales con `ROUND_HALF_UP` al final de cada cálculo. Aplica la misma regla a los descuentos de `tarifas/descuentos.py`. (`04_guia_estilo_python.md`, §4)\n- **`tarifas/calculo.py`** divide el recargo por peso entre 100, un factor que el comentario de la fórmula no menciona. La documentación consultada no permite confirmar cuál es la fórmula correcta. Una vez confirmada, añade una prueba con un importe esperado para un envío de más de 1.000 kg. La prueba actual solo comprueba que el precio sube al superar el umbral.\n- **`tarifas/descuentos.py`** captura cualquier excepción y devuelve un descuento de cero. Esto puede ocultar un error en la configuración de los descuentos. Maneja explícitamente el caso de cliente desconocido y deja que los fallos inesperados se propaguen.\n- **Estilo.** Sustituye la importación con `*` por una importación explícita de `descuento_cliente`, usa `logging` en lugar de `print`, corrige las comparaciones con `True` y `None`, y añade anotaciones de tipo y docstrings a las funciones revisadas. (`04_guia_estilo_python.md`)\n\n**Pruebas.** Las 8 pruebas aisladas pasaron. Falta medir la cobertura de los módulos modificados, cuyo mínimo es del 80 %. Para el merge también hacen falta el pipeline en verde y la aprobación de otra persona del equipo. (`04_guia_estilo_python.md`, §§6–7)"
+  }
+ ]
+}

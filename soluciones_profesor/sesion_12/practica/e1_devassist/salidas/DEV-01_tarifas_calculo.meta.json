@@ -1,0 +1,176 @@
+{
+  "metadatos": {
+    "documento_id": "DEV-01_tarifas_calculo",
+    "reto": "R1 · DevAssist",
+    "normativa": "datos/atlantica/documentos/04_guia_estilo_python.md (ATL-DES-004 v3.2)",
+    "modelo_redaccion": "granite4:micro",
+    "huella_prompt": "0bf67f965e54",
+    "fecha_generacion": "2026-12-18T10:35:26",
+    "fuentes_entrada": [
+      "datos/atlantica/codigo/tarifas/calculo.py"
+    ]
+  },
+  "trazabilidad": [
+    {
+      "dato": "Tamaño del fichero",
+      "valor": "41 líneas",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §7",
+      "herramienta": "leer_fichero"
+    },
+    {
+      "dato": "Funciones públicas",
+      "valor": "calc, calc_iva, tabla",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3",
+      "herramienta": "ast.parse"
+    },
+    {
+      "dato": "Total de incumplimientos",
+      "valor": "19",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §§1-5",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Resultado de pruebas",
+      "valor": "PASS (4 passed in 0.01s)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §6",
+      "herramienta": "ejecutar_pruebas"
+    },
+    {
+      "dato": "Incumplimiento L3 (import_asterisco)",
+      "valor": "from tarifas.descuentos import *",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §1 (ruff F403)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L5 (float_importe)",
+      "valor": "Literal float 0.62: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L5 (float_importe)",
+      "valor": "Literal float 0.95: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L5 (float_importe)",
+      "valor": "Literal float 1.38: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L5 (float_importe)",
+      "valor": "Literal float 1.62: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L6 (float_importe)",
+      "valor": "Literal float 7.5: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L9 (docstring)",
+      "valor": "calc sin docstring",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3 (docstring estilo Google)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L9 (tipos)",
+      "valor": "calc: faltan anotaciones de tipo",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3 (anotaciones obligatorias)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L12 (print)",
+      "valor": "Usa logging en lugar de print",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §5 (logging obligatorio)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L15 (print)",
+      "valor": "Usa logging en lugar de print",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §5 (logging obligatorio)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L20 (float_importe)",
+      "valor": "Literal float 0.02: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L25 (comparacion_constante)",
+      "valor": "Usa «is» / «is not» o la condición directa",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §1 (ruff E711/E712)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L26 (float_importe)",
+      "valor": "Literal float 1.25: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L27 (comparacion_constante)",
+      "valor": "Usa «is» / «is not» o la condición directa",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §1 (ruff E711/E712)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L33 (docstring)",
+      "valor": "calc_iva sin docstring",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3 (docstring estilo Google)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L33 (tipos)",
+      "valor": "calc_iva: faltan anotaciones de tipo",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3 (anotaciones obligatorias)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L34 (float_importe)",
+      "valor": "Literal float 1.21: revisa si es un importe (usa Decimal)",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §4 (Decimal en importes)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L37 (docstring)",
+      "valor": "tabla sin docstring",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3 (docstring estilo Google)",
+      "herramienta": "comprobar_estilo"
+    },
+    {
+      "dato": "Incumplimiento L37 (tipos)",
+      "valor": "tabla: faltan anotaciones de tipo",
+      "fichero": "datos/atlantica/codigo/tarifas/calculo.py",
+      "seccion": "ATL-DES-004 §3 (anotaciones obligatorias)",
+      "herramienta": "comprobar_estilo"
+    }
+  ]
+}

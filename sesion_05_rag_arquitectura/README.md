@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Jueves 10 de diciembre de 2026 | 09:00-15:00 | Remoto | M4 · RAG (Retrieval-Augmented Generation) (6 h) | H2 · Sistema RAG |
+| Jueves 10 de diciembre de 2026 | 08:00-14:30 | Remoto | M4 · RAG (Retrieval-Augmented Generation) (6 h) | H2 · Sistema RAG |
 
 **Objetivo:** Describir los componentes de una solución RAG y decidir cuándo aporta valor.
 <!-- cabecera:fin -->
@@ -15,15 +15,16 @@ Al terminar esta sesión sabrás explicar qué es la generación aumentada por r
 
 | Hora | Min | Tipo | Bloque |
 | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | Activación: pregúntale al modelo por la política de vacaciones |
-| 09:15 | 55 | Teoría | Teoría I: concepto, arquitectura y flujo RAG |
-| 10:10 | 70 | Práctica | Laboratorio: un RAG mínimo desde cero |
-| 11:20 | 10 | Pausa | Pausa |
-| 11:30 | 50 | Teoría | Teoría II: casos de uso y criterios de adopción |
-| 12:20 | 70 | Práctica | Reto 1: arquitectura RAG del reto del equipo |
-| 13:30 | 10 | Pausa | Pausa |
-| 13:40 | 56 | Práctica | Reto 2: decisiones justificadas y revisión cruzada |
-| 14:36 | 24 | Teoría | Cierre: preguntas de repaso |
+| 08:00 | 15 | Teoría | Activación: pregúntale al modelo por la política de vacaciones |
+| 08:15 | 55 | Teoría | Teoría I: concepto, arquitectura y flujo RAG |
+| 09:10 | 70 | Práctica | Laboratorio: un RAG mínimo desde cero |
+| 10:20 | 10 | Pausa | Pausa |
+| 10:30 | 50 | Teoría | Teoría II: casos de uso y criterios de adopción |
+| 11:20 | 70 | Práctica | Reto 1: arquitectura RAG del reto del equipo |
+| 12:30 | 10 | Pausa | Pausa |
+| 12:40 | 56 | Práctica | Reto 2: decisiones justificadas y revisión cruzada |
+| 13:36 | 24 | Teoría | Cierre: preguntas de repaso |
+| 14:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

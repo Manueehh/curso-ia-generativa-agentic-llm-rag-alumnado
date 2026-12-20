@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Lunes 21 de diciembre de 2026 | 09:00-15:00 | Remoto | M6 · Aplicaciones prácticas de IA Generativa (6 h) | H4 · Aplicación y proyecto |
+| Viernes 18 de diciembre de 2026 | 08:00-14:30 | Remoto | M6 · Aplicaciones prácticas de IA Generativa (6 h) | H4 · Aplicación y proyecto |
 
 **Objetivo:** Aplicar GenAI a documentos con criterios de calidad, trazabilidad y revisión humana.
 <!-- cabecera:fin -->
@@ -15,15 +15,16 @@ Los documentos son el caso de uso de IA generativa más rentable en una consulto
 
 | Hora | Min | Tipo | Bloque |
 | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | Activación: 40 actas y un viernes por la tarde |
-| 09:15 | 55 | Teoría | Teoría I: análisis documental y extracción estructurada |
-| 10:10 | 70 | Práctica | Laboratorio: de las actas a JSON validado |
-| 11:20 | 10 | Pausa | Pausa |
-| 11:30 | 50 | Teoría | Teoría II: generación documental controlada y LLM como juez |
-| 12:20 | 70 | Práctica | Reto 1: pipeline documental del reto |
-| 13:30 | 10 | Pausa | Pausa |
-| 13:40 | 56 | Práctica | Reto 2: informe de validación y trazabilidad |
-| 14:36 | 24 | Teoría | Cierre: preguntas de repaso |
+| 08:00 | 15 | Teoría | Activación: 40 actas y un viernes por la tarde |
+| 08:15 | 55 | Teoría | Teoría I: análisis documental y extracción estructurada |
+| 09:10 | 70 | Práctica | Laboratorio: de las actas a JSON validado |
+| 10:20 | 10 | Pausa | Pausa |
+| 10:30 | 50 | Teoría | Teoría II: generación documental controlada y LLM como juez |
+| 11:20 | 70 | Práctica | Reto 1: pipeline documental del reto |
+| 12:30 | 10 | Pausa | Pausa |
+| 12:40 | 56 | Práctica | Reto 2: informe de validación y trazabilidad |
+| 13:36 | 24 | Teoría | Cierre: preguntas de repaso |
+| 14:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

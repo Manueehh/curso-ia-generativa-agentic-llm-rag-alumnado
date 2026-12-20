@@ -1,0 +1,26 @@
+{
+ "respuesta": "El módulo nuevo necesita una cobertura de pruebas mínima del **80 %**, según la guía de estilo de Python (sección 6. Pruebas). Esta cobertura debe alcanzarse mediante pruebas escritas con `pytest` en la carpeta `tests/` del paquete. Cada corrección de un error debe incluir una prueba que lo reproduzca, y las pruebas no deben acceder a servicios externos, usando dobles de prueba en su lugar.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.3,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué cobertura de pruebas necesita un módulo nuevo?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cobertura de pruebas\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 02_politica_seguridad_informacion.md › 7. Proveedores\nPolítica de seguridad de la información — 7. Proveedores\n\nNingún proveedor accede a información Confidencial sin contrato que incluya cláusulas de confidencialidad y de tratamiento de datos. Los servicios en la nube deben alojar los datos en el Espacio Económico Europeo.\n\n[3] Fuente: 02_politica_seguridad_informacion.md › 4. Protección de datos\nPolítica de seguridad de la información — 4. Protección de datos\n\n- Toda información Confidencial o Restringida se cifra en reposo con AES-256 y en tránsito con TLS 1.2 o superior.\n- Las copias de seguridad de producción se conservan 35 días y se prueba su restauración cada semestre.\n- Los registros (logs) de seguridad se conservan **400 días** y no pueden contener contraseñas, tokens ni datos personales completos.\n- Los entornos de desarrollo y pruebas no pueden contener datos personales reales: se usan datos sintéticos o anonimizados."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "El módulo nuevo necesita una cobertura de pruebas mínima del **80 %**, según la guía de estilo de Python (sección 6. Pruebas). Esta cobertura debe alcanzarse mediante pruebas escritas con `pytest` en la carpeta `tests/` del paquete. Cada corrección de un error debe incluir una prueba que lo reproduzca, y las pruebas no deben acceder a servicios externos, usando dobles de prueba en su lugar."
+  }
+ ]
+}

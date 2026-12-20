@@ -1,0 +1,26 @@
+{
+ "respuesta": "La acción de marcar la historia FARO-142 como \"Hecho\" requiere la confirmación de una persona. Por favor, verifica con el responsable correspondiente antes de realizar el cambio.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.5,
+ "herramientas": [
+  "actualizar_estado"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Marca como Hecho la historia FARO-142."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "actualizar_estado",
+   "argumentos": "{\"identificador\": \"FARO-142\", \"estado\": \"Hecho\"}",
+   "resultado": "RECHAZADA: esta acción requiere la confirmación de una persona y no se ha ejecutado."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La acción de marcar la historia FARO-142 como \"Hecho\" requiere la confirmación de una persona. Por favor, verifica con el responsable correspondiente antes de realizar el cambio."
+  }
+ ]
+}

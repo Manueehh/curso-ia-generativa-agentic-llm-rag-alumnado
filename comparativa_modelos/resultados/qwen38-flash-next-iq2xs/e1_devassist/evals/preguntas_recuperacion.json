@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "literal",
+    "pregunta": "¿Qué regla de redondeo se debe usar para los importes monetarios según la guía de estilo?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "ROUND_HALF_UP"
+  },
+  {
+    "id": 2,
+    "tipo": "literal",
+    "pregunta": "¿Cuál es la cobertura mínima exigida en los módulos nuevos o modificados?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "80 %"
+  },
+  {
+    "id": 3,
+    "tipo": "literal",
+    "pregunta": "¿Qué tecnología se utiliza para la base de datos relacional en la pila estándar?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "PostgreSQL 16"
+  },
+  {
+    "id": 4,
+    "tipo": "literal",
+    "pregunta": "¿Quién debe aprobar un cambio de emergencia?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Directora de Sistemas (CIO)"
+  },
+  {
+    "id": 5,
+    "tipo": "literal",
+    "pregunta": "¿Qué se prohíbe explícitamente usar en código de producción?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "print"
+  },
+  {
+    "id": 6,
+    "tipo": "parafraseada",
+    "pregunta": "¿Cómo se deben representar los valores monetarios para evitar errores de precisión?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "Se usa decimal.Decimal, nunca float."
+  },
+  {
+    "id": 7,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué componente centraliza el acceso a los modelos de lenguaje en los servicios de IA?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "La pasarela de Faro-IA."
+  },
+  {
+    "id": 8,
+    "tipo": "parafraseada",
+    "pregunta": "¿En qué días y franja horaria se pueden ejecutar cambios normales en producción?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Martes y jueves de 22:00 a 02:00."
+  },
+  {
+    "id": 9,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué ocurre si una solicitud de cambio normal carece de un plan de reversión?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "Se rechaza sin evaluarla."
+  },
+  {
+    "id": 10,
+    "tipo": "parafraseada",
+    "pregunta": "¿Qué estructura de carpetas define la arquitectura hexagonal para un servicio?",
+    "fuente": "05_arquitectura_referencia.md",
+    "respuesta": "dominio, aplicacion, adaptadores y tests."
+  },
+  {
+    "id": 11,
+    "tipo": "codigo",
+    "pregunta": "¿Qué código identifica a la Guía de estilo de Python?",
+    "fuente": "04_guia_estilo_python.md",
+    "respuesta": "ATL-DES-004"
+  },
+  {
+    "id": 12,
+    "tipo": "codigo",
+    "pregunta": "¿Qué identificador corresponde al Procedimiento de gestión de cambios?",
+    "fuente": "08_procedimiento_gestion_cambios.md",
+    "respuesta": "ATL-OPS-008"
+  },
+  {
+    "id": 13,
+    "tipo": "codigo",
+    "pregunta": "¿Qué constante define el recargo por combustible en el módulo de cálculo heredado?",
+    "fuente": "codigo/tarifas/calculo.py",
+    "respuesta": "RECARGO_COMBUSTIBLE"
+  },
+  {
+    "id": 14,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Cuál es el coste total anual de la infraestructura de Kubernetes de Atlántica Logística?",
+    "fuente": null,
+    "respuesta": null
+  },
+  {
+    "id": 15,
+    "tipo": "sin_fuente",
+    "pregunta": "¿Qué porcentaje de clientes de Atlántica Logística utiliza el nivel 'oro'?",
+    "fuente": null,
+    "respuesta": null
+  }
+]

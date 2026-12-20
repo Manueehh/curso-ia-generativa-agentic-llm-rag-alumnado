@@ -1,0 +1,33 @@
+{
+ "respuesta": "",
+ "motivo": "bucle",
+ "errores": 0,
+ "s": 50.3,
+ "herramientas": [
+  "calcular_tarifa",
+  "calcular_tarifa"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuánto cuesta un envío urgente en rígido de 120 km y 1.500 kg para Nortia?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular_tarifa",
+   "argumentos": "{\"cliente\": \"nortia\", \"kg\": 1500, \"km\": 120, \"tipo\": \"rigido\", \"urgente\": true}",
+   "resultado": "149.0"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "calcular_tarifa",
+   "argumentos": "{\"cliente\": \"nortia\", \"kg\": 1500, \"km\": 120, \"tipo\": \"rigido\", \"urgente\": true}",
+   "resultado": "149.0"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "bucle",
+   "respuesta": ""
+  }
+ ]
+}

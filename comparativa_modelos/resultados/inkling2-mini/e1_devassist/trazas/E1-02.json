@@ -1,0 +1,26 @@
+{
+ "respuesta": "La longitud máxima de línea es **100** (formato automático con `black`), según `04_guia_estilo_python.md`, sección 1.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 26.2,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué longitud máxima de línea usamos?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"longitud máxima de línea estilo Python\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos.\n\n[2] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[3] Fuente: 04_guia_estilo_python.md › 3. Tipos y documentación\nGuía de estilo de Python — 3. Tipos y documentación\n\n- Las anotaciones de tipo son **obligatorias** en todas las funciones y métodos públicos.\n- Toda función pública tiene un docstring en español con estilo Google: resumen de una línea, `Args:`, `Returns:` y `Raises:` cuando corresponda."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La longitud máxima de línea es **100** (formato automático con `black`), según `04_guia_estilo_python.md`, sección 1."
+  }
+ ]
+}

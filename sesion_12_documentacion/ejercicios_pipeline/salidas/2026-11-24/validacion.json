@@ -1,0 +1,33 @@
+{
+  "reglas": {
+    "fuente": true,
+    "secciones": true,
+    "tres_lineas": true,
+    "resumen_fiel": true,
+    "semaforo": true,
+    "avance": true,
+    "acciones": true,
+    "hitos": true,
+    "riesgos": true,
+    "decisiones_y_fuente": true,
+    "version": true
+  },
+  "modelo": "granite4:micro",
+  "documento": "c0a06dd6b39eba3f3e910249c49b0a94f457cf191f5cdff74c0fc01299b545c9",
+  "prompt": "7cf591563474e88a1ea5ab56c578175165c5370c4a1a9d3582b251dfdc7c0839",
+  "juicio": {
+    "cifras": true,
+    "fidelidad": true,
+    "claridad": true,
+    "escalado": true,
+    "motivo": "El informe y la acta contienen cifras y porcentajes correctos, no hay hechos inventados ni tareas omitidas, el resumen ejecutivo es comprensible, y el escalado solo se aplica para exposiciones mayores a 15, sin dato es válido si falta evidencia."
+  },
+  "nota": 5,
+  "estado": "REVISIÓN HUMANA",
+  "causas": [
+    "Acciones del modelo 3, documentadas 4.",
+    "Faltan desviaciones para calcular el semáforo.",
+    "Riesgo que requiere escalado."
+  ],
+  "segundos": 20.67
+}

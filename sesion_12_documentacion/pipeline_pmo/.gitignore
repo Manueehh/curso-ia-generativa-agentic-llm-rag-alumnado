@@ -1,0 +1,7 @@
+!salidas/
+!salidas/*.md
+!salidas/validacion.json
+!salidas/llm/
+!salidas/llm/*.json
+salidas/registro/
+

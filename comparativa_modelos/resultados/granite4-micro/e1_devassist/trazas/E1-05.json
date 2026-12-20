@@ -1,0 +1,26 @@
+{
+ "respuesta": "**Respuesta clave**\n\nUn módulo nuevo de Atlántica Logística debe incluir **al menos el 80 % de cobertura de pruebas** (pytest, ejecutadas en `tests/`). Además, cada corrección de un error debe tener una prueba que reproduzca ese error, y las pruebas no deben hacer llamadas a servicios externos (se usan dobles de prueba).\n\n**¿Por qué?**\n\n- **Guía de estilo (04_guia_estilo_python.md)**  \n  - Sección **6. Pruebas** establece que el **80 %** es la cuota mínima de cobertura para módulos nuevos o modificados.  \n  - Cada corrección de un error incluye una prueba que lo reproduce.  \n  - Las pruebas deben ejecutarse con **pytest** en la carpeta `tests/`.  \n\n- **Versión y herramientas**  \n  - Python 3.12 es la versión mínima.  \n  - El pipeline de CI falla si `ruff` o `mypy` detectan avisos o errores de tipos, lo que obliga a que las pruebas también sean estrictas.\n\n- **Práctica recomendada**  \n  - Las pruebas deben estar en `tests/` y usar `pytest`.  \n  - No deben acceder a servicios externos; se usan **doubles de prueba**.  \n\n**Referencias**\n\n1. **6. Pruebas** – Cobertura mínima del 80 % (Guía de estilo de Python).  \n2. **Introducción** – Aplicabilidad a código nuevo de Atlántica Logística.  \n3. **1. Versión y herramientas** – Python 3.12, ruff/EFI, mypy estricto.  \n\nCon estas normas aseguras que cualquier nuevo módulo esté validado tanto funcionalmente como de calidad de código antes de integrarse.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.4,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué cobertura de pruebas necesita un módulo nuevo?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cobertura de pruebas módulo nuevo guía estilo python\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 04_guia_estilo_python.md › Introducción\nGuía de estilo de Python — Introducción\n\nEsta guía se aplica a todo el código Python nuevo de Atlántica Logística (Faro, integraciones y herramientas internas). El código heredado se adapta cuando se modifica.\n\n[3] Fuente: 04_guia_estilo_python.md › 1. Versión y herramientas\nGuía de estilo de Python — 1. Versión y herramientas\n\n- Versión de Python: **3.12**.\n- Formato automático con `black`, longitud de línea **100**.\n- Análisis estático con `ruff` (reglas `E`, `F`, `I`, `B`, `UP`). El pipeline de integración continua falla si hay avisos.\n- Comprobación de tipos con `mypy` en modo estricto para los paquetes nuevos."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "**Respuesta clave**\n\nUn módulo nuevo de Atlántica Logística debe incluir **al menos el 80 % de cobertura de pruebas** (pytest, ejecutadas en `tests/`). Además, cada corrección de un error debe tener una prueba que reproduzca ese error, y las pruebas no deben hacer llamadas a servicios externos (se usan dobles de prueba).\n\n**¿Por qué?**\n\n- **Guía de estilo (04_guia_estilo_python.md)**  \n  - Sección **6. Pruebas** establece que el **80 %** es la cuota mínima de cobertura para módulos nuevos o modificados.  \n  - Cada corrección de un error incluye una prueba que lo reproduce.  \n  - Las pruebas deben ejecutarse con **pytest** en la carpeta `tests/`.  \n\n- **Versión y herramientas**  \n  - Python 3.12 es la versión mínima.  \n  - El pipeline de CI falla si `ruff` o `mypy` detectan avisos o errores de tipos, lo que obliga a que las pruebas también sean estrictas.\n\n- **Práctica recomendada**  \n  - Las pruebas deben estar en `tests/` y usar `pytest`.  \n  - No deben acceder a servicios externos; se usan **doubles de prueba**.  \n\n**Referencias**\n\n1. **6. Pruebas** – Cobertura mínima del 80 % (Guía de estilo de Python).  \n2. **Introducción** – Aplicabilidad a código nuevo de Atlántica Logística.  \n3. **1. Versión y herramientas** – Python 3.12, ruff/EFI, mypy estricto.  \n\nCon estas normas aseguras que cualquier nuevo módulo esté validado tanto funcionalmente como de calidad de código antes de integrarse."
+  }
+ ]
+}

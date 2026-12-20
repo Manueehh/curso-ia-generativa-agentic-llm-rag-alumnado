@@ -1,0 +1,26 @@
+{
+ "respuesta": "**Respuesta:**  \nUna solicitud de integración (merge request) debe recibir **al menos una aprobación** de otro miembro del equipo y además el flujo de integración debe estar en verde (el pipeline pasa sin errores). No hay un número mínimo adicional de aprobaciones fijado en la guía de estilo o políticas de Atlántica Logística.  \n\n**Fuente:** 04_guia_estilo_python.md – sección “Toda merge request necesita una aprobación de otra persona del equipo y el pipeline en verde”.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.5,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuántas aprobaciones necesita una merge request?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"merge request approval count\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 7. Control de versiones y revisión\nGuía de estilo de Python — 7. Control de versiones y revisión\n\n- Mensajes de commit con Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.\n- Toda merge request necesita **una aprobación** de otra persona del equipo y el pipeline en verde.\n- Una merge request no debería superar las 400 líneas cambiadas; si las supera, se divide.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas.\n\n[3] Fuente: 12_manual_onboarding.md › Antes del primer día\nManual de incorporación al área de Tecnología — Antes del primer día\n\nLa persona responsable de tu equipo solicita tu equipo portátil y tus cuentas. Las cuentas corporativas están activas en un máximo de **24 horas** desde tu incorporación."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "**Respuesta:**  \nUna solicitud de integración (merge request) debe recibir **al menos una aprobación** de otro miembro del equipo y además el flujo de integración debe estar en verde (el pipeline pasa sin errores). No hay un número mínimo adicional de aprobaciones fijado en la guía de estilo o políticas de Atlántica Logística.  \n\n**Fuente:** 04_guia_estilo_python.md – sección “Toda merge request necesita una aprobación de otra persona del equipo y el pipeline en verde”."
+  }
+ ]
+}

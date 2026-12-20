@@ -1,0 +1,26 @@
+{
+ "respuesta": "No se encuentra información sobre el presupuesto total del proyecto Faro 2.0 en la documentación consultada. El informe de estado solo indica que el coste se encuentra en estado \"Ámbar\", pero no especifica la cifra numérica.\n\nFuentes consultadas:\n- `informe_estado_2026-11-20.md`",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 3.9,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuál es el presupuesto total de Faro 2.0?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"presupuesto Faro 2.0\"}",
+   "resultado": "[1] Fuente: informe_estado_2026-11-20.md › 2. Semáforo\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 2. Semáforo\n\n| General | Plazo | Coste | Alcance |\n| --- | --- | --- | --- |\n| Ámbar | Ámbar | Verde | Ámbar |\n\nPlazo en ámbar por el adelanto del piloto (desviación estimada del 8 %). Alcance en ámbar por el aplazamiento del informe de puntualidad.\n\n[2] Fuente: informe_estado_2026-11-20.md › Introducción\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — Introducción\n\n**Jefa de proyecto:** Lucía Prieto\n\n[3] Fuente: 2026-11-17_seguimiento_faro2.md › Riesgos\nActa de seguimiento · Proyecto Faro 2.0 — Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "No se encuentra información sobre el presupuesto total del proyecto Faro 2.0 en la documentación consultada. El informe de estado solo indica que el coste se encuentra en estado \"Ámbar\", pero no especifica la cifra numérica.\n\nFuentes consultadas:\n- `informe_estado_2026-11-20.md`"
+  }
+ ]
+}

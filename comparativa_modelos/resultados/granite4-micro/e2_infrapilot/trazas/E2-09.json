@@ -1,0 +1,26 @@
+{
+ "respuesta": "Las etiquetas obligatorias para cualquier recurso en Atlántica Logística son:\n\n1. **proyecto** – Nombre corto del proyecto (ej. `faro`).\n2. **entorno** – Uno de `dev`, `pre` o `pro`.\n3. **centro_coste** – Código de 4 cifras del centro de coste (ej. `4120`).\n4. **responsable** – Correo electrónico de la persona responsable.\n\nEstas etiquetas deben estar definidas en todos los recursos creados con Terraform y son un requisito de conformidad según la política de infraestructura en la nube (06_politica_infraestructura_cloud.md).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 1.9,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué etiquetas tengo que poner?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"etiquetas infraestructura\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 1. Alcance\nPolítica de infraestructura en la nube — 1. Alcance\n\nSe aplica a todos los recursos que Atlántica Logística despliega en su proveedor de nube pública (AWS). Toda la infraestructura se define como código con **Terraform** usando los módulos del catálogo aprobado (ATL-INF-007). No se crean recursos a mano desde la consola, salvo en emergencias registradas.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 3. Entornos y nombres\nPolítica de infraestructura en la nube — 3. Entornos y nombres\n\nExisten tres entornos: `dev` (desarrollo), `pre` (preproducción) y `pro` (producción).\n\nLos recursos se nombran así: `atl-<proyecto>-<entorno>-<recurso>`, todo en minúsculas y con guiones. Ejemplo: `atl-faro-pre-db`."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Las etiquetas obligatorias para cualquier recurso en Atlántica Logística son:\n\n1. **proyecto** – Nombre corto del proyecto (ej. `faro`).\n2. **entorno** – Uno de `dev`, `pre` o `pro`.\n3. **centro_coste** – Código de 4 cifras del centro de coste (ej. `4120`).\n4. **responsable** – Correo electrónico de la persona responsable.\n\nEstas etiquetas deben estar definidas en todos los recursos creados con Terraform y son un requisito de conformidad según la política de infraestructura en la nube (06_politica_infraestructura_cloud.md)."
+  }
+ ]
+}

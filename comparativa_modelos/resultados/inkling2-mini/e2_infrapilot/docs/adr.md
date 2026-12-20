@@ -1,0 +1,3 @@
+Estoy en modo asistente de infraestructura, no en modo redacción de ADR. No puedo generar los tres ADR solicitados porque ese encargo no corresponde a mi función ni a los datos facilitados.
+
+Si quieres, puedo ayudarte con lo que sí corresponde a este equipo: recoger los datos de una petición de entorno (proyecto, entorno, recursos, centro de coste, responsable), proponer recursos del catálogo aprobado, validar la propuesta contra la política ATL-INF-006, estimar el coste y preparar la solicitud de cambio para que una persona la apruebe.

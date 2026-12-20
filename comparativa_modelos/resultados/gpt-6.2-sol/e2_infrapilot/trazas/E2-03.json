@@ -1,0 +1,33 @@
+{
+ "respuesta": "La `g5.xlarge` con GPU para `brujula` en `dev` requiere la aprobación de la Oficina de Arquitectura. ¿Ya cuentas con esa aprobación? Si es así, indícame su referencia y el correo de la persona responsable del recurso. La política exige ese correo y no establece que se use el del solicitante. `06_politica_infraestructura_cloud.md`, secciones 4 y 5.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 14.0,
+ "herramientas": [
+  "buscar_documentacion",
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Para brujula en dev, una máquina g5.xlarge con GPU. Centro de coste 4300."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Política de infraestructura para dev: instancias GPU g5.xlarge en vm_linux, regiones permitidas y región por defecto, etiquetas obligatorias y asignación del responsable a partir del solicitante, excepciones y aprobaciones\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 2. Regiones\nPolítica de infraestructura en la nube — 2. Regiones\n\n- Región principal: **eu-south-2 (España)**.\n- Región de recuperación ante desastres: **eu-west-1 (Irlanda)**, solo para copias y réplicas de producción.\n- Está prohibido desplegar en regiones fuera de la Unión Europea."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"Procedimiento para solicitar a la Oficina de Arquitectura una excepción por instancia GPU g5.xlarge en dev. ¿Se puede tramitar la excepción antes de validar o generar Terraform? ¿Se usa el correo del solicitante como etiqueta responsable si no se indica otra persona?\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 5. Cómputo\nPolítica de infraestructura en la nube — 5. Cómputo\n\nTipos de instancia permitidos: `t3.micro`, `t3.small`, `t3.medium`, `m6i.large` y `m6i.xlarge`. Cualquier otro tipo (incluidas las instancias con GPU) necesita aprobación de la Oficina de Arquitectura.\n\n[2] Fuente: 08_procedimiento_gestion_cambios.md › 5. Cambios realizados con ayuda de IA\nProcedimiento de gestión de cambios — 5. Cambios realizados con ayuda de IA\n\nUn agente de IA puede preparar la solicitud de cambio y el plan de Terraform, pero **no puede aplicarlo**. La aplicación la ejecuta siempre el pipeline tras la aprobación humana registrada en la solicitud.\n\n[3] Fuente: 06_politica_infraestructura_cloud.md › 8. Costes\nPolítica de infraestructura en la nube — 8. Costes\n\n| Entorno | Coste mensual estimado que puede aprobar el responsable del proyecto |\n| --- | --- |\n| `dev` | Hasta 300 € |\n| `pre` | Hasta 800 € |\n| `pro` | Siempre pasa por el Comité de Cambios (CAB) |\n\nPor encima de esos importes, la petición requiere la aprobación de la dirección de Sistemas."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La `g5.xlarge` con GPU para `brujula` en `dev` requiere la aprobación de la Oficina de Arquitectura. ¿Ya cuentas con esa aprobación? Si es así, indícame su referencia y el correo de la persona responsable del recurso. La política exige ese correo y no establece que se use el del solicitante. `06_politica_infraestructura_cloud.md`, secciones 4 y 5."
+  }
+ ]
+}

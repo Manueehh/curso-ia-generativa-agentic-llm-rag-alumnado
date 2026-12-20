@@ -1,0 +1,26 @@
+{
+ "respuesta": "Un módulo nuevo en Atlántica Logística necesita una **cobertura mínima del 80 %** en sus pruebas, escritas con `pytest` en la carpeta `tests/`. Esto se establece en la [Guía de estilo de Python](04_guia_estilo_python.md#6-pruebas).",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 8.4,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué cobertura de pruebas necesita un módulo nuevo?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cobertura de pruebas módulo nuevo\"}",
+   "resultado": "[1] Fuente: 04_guia_estilo_python.md › 6. Pruebas\nGuía de estilo de Python — 6. Pruebas\n\n- Las pruebas se escriben con `pytest` en la carpeta `tests/` del paquete.\n- Cobertura mínima del **80 %** en los módulos nuevos o modificados.\n- Cada corrección de un error incluye una prueba que lo reproduce.\n- Las pruebas no acceden a servicios externos: se usan dobles de prueba.\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Introducción\nCatálogo de módulos de Terraform aprobados — Introducción\n\nLos módulos se referencian siempre con una versión fija:\n\n```hcl\nsource = \"git::https://git.atlantica.example/infra/modulos.git//<modulo>?ref=v<version>\"\n```\n\nLos costes son estimaciones mensuales orientativas en la región eu-south-2.\n\n[3] Fuente: 04_guia_estilo_python.md › Introducción\nGuía de estilo de Python — Introducción\n\nEsta guía se aplica a todo el código Python nuevo de Atlántica Logística (Faro, integraciones y herramientas internas). El código heredado se adapta cuando se modifica."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Un módulo nuevo en Atlántica Logística necesita una **cobertura mínima del 80 %** en sus pruebas, escritas con `pytest` en la carpeta `tests/`. Esto se establece en la [Guía de estilo de Python](04_guia_estilo_python.md#6-pruebas)."
+  }
+ ]
+}

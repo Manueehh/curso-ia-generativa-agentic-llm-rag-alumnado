@@ -11,9 +11,9 @@
 <body class="alumnos">
 <div class="reveal">
 <div class="slides">
-<section class="especial inicio" id="portada" data-menu="Portada" data-transition="fade"><div class="portada"><div class="formas" aria-hidden="true"><i></i><i></i><i></i></div><p class="curso">Introducción a GenAI, Agentic AI, LLM y RAG</p><p class="modulo">Sesión 5 · Jueves 10 de diciembre de 2026 · 09:00-15:00 · Remoto</p><h1>RAG: concepto, arquitectura y criterios de adopción</h1><div class="objetivo"><p>Al terminar esta sesión sabrás explicar qué es la generación aumentada por recuperación (RAG), describir cada componente de su arquitectura, construir un RAG mínimo sin frameworks y, lo más importante para una consultora, decidir cuándo un RAG aporta valor y cuándo no.</p></div><div class="cifras"><div class="cifra"><b data-cuenta="6">6</b><span>horas</span></div><div class="cifra"><b data-cuenta="5">5</b><span>unidades</span></div><div class="cifra"><b data-cuenta="2">2</b><span>ejercicios</span></div></div><p class="navega">Avanza con <kbd>→</kbd> o <kbd>Espacio</kbd> · <kbd>M</kbd> índice · <kbd>Esc</kbd> vista general</p></div></section>
+<section class="especial inicio" id="portada" data-menu="Portada" data-transition="fade"><div class="portada"><div class="formas" aria-hidden="true"><i></i><i></i><i></i></div><p class="curso">Introducción a GenAI, Agentic AI, LLM y RAG</p><p class="modulo">Sesión 5 · Jueves 10 de diciembre de 2026 · 08:00-14:30 · Remoto</p><h1>RAG: concepto, arquitectura y criterios de adopción</h1><div class="objetivo"><p>Al terminar esta sesión sabrás explicar qué es la generación aumentada por recuperación (RAG), describir cada componente de su arquitectura, construir un RAG mínimo sin frameworks y, lo más importante para una consultora, decidir cuándo un RAG aporta valor y cuándo no.</p></div><div class="cifras"><div class="cifra"><b data-cuenta="6">6</b><span>horas</span></div><div class="cifra"><b data-cuenta="5">5</b><span>unidades</span></div><div class="cifra"><b data-cuenta="2">2</b><span>ejercicios</span></div></div><p class="navega">Avanza con <kbd>→</kbd> o <kbd>Espacio</kbd> · <kbd>M</kbd> índice · <kbd>Esc</kbd> vista general</p></div></section>
 <section class="agenda" id="agenda" data-menu="Contenido de la sesión"><header class="cabecera"><p class="antetitulo">Sesión 5 · M4 · RAG (Retrieval-Augmented Generation) (6 h)</p><h2>Contenido de la sesión</h2></header><div class="cuerpo"><div class="tarjetas n5"><a class="tarjeta" href="#/u5-1"><span class="n">5.1</span><span class="t">El problema que resuelve el RAG</span></a><a class="tarjeta" href="#/u5-2"><span class="n">5.2</span><span class="t">Arquitectura y flujo</span></a><a class="tarjeta" href="#/u5-3"><span class="n">5.3</span><span class="t">Lo que puede fallar en un RAG</span></a><a class="tarjeta" href="#/u5-4"><span class="n">5.4</span><span class="t">Cuándo usar RAG: criterios de adopción</span></a><a class="tarjeta" href="#/u5-5"><span class="n">5.5</span><span class="t">Registro de decisiones de arquitectura (ADR)</span></a></div></div></section>
-<section id="horario" data-menu="Agenda del día"><header class="cabecera"><p class="antetitulo">Sesión 5 · Jueves 10 de diciembre de 2026</p><h2>Agenda del día</h2></header><div class="cuerpo"><div class="tabla"><table>
+<section id="horario" data-menu="Agenda del día"><header class="cabecera"><p class="antetitulo">Sesión 5 · Jueves 10 de diciembre de 2026</p><h2>Agenda del día <span class="parte">1/2</span></h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>
 <th>Hora</th>
@@ -24,61 +24,68 @@
 </thead>
 <tbody>
 <tr>
-<td>09:00</td>
+<td>08:00</td>
 <td>15</td>
 <td>Teoría</td>
 <td>Activación: pregúntale al modelo por la política de vacaciones</td>
 </tr>
 <tr>
-<td>09:15</td>
+<td>08:15</td>
 <td>55</td>
 <td>Teoría</td>
 <td>Teoría I: concepto, arquitectura y flujo RAG</td>
 </tr>
 <tr>
-<td>10:10</td>
+<td>09:10</td>
 <td>70</td>
 <td>Práctica</td>
 <td>Laboratorio: un RAG mínimo desde cero</td>
 </tr>
 <tr>
-<td>11:20</td>
+<td>10:20</td>
 <td>10</td>
 <td>Pausa</td>
 <td>Pausa</td>
 </tr>
 <tr>
-<td>11:30</td>
+<td>10:30</td>
 <td>50</td>
 <td>Teoría</td>
 <td>Teoría II: casos de uso y criterios de adopción</td>
 </tr>
 <tr>
-<td>12:20</td>
+<td>11:20</td>
 <td>70</td>
 <td>Práctica</td>
 <td>Reto 1: arquitectura RAG del reto del equipo</td>
 </tr>
 <tr>
-<td>13:30</td>
+<td>12:30</td>
 <td>10</td>
 <td>Pausa</td>
 <td>Pausa</td>
 </tr>
 <tr>
-<td>13:40</td>
+<td>12:40</td>
 <td>56</td>
 <td>Práctica</td>
 <td>Reto 2: decisiones justificadas y revisión cruzada</td>
 </tr>
 <tr>
-<td>14:36</td>
+<td>13:36</td>
 <td>24</td>
 <td>Teoría</td>
 <td>Cierre: preguntas de repaso</td>
 </tr>
+<tr>
+<td>14:00</td>
+<td>30</td>
+<td>Recuperación</td>
+<td>Contenido de la sesión 7 (Lun 14/12, sin clase)</td>
+</tr>
 </tbody>
-</table></div><p>Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).</p></div></section>
+</table></div></div></section>
+<section><header class="cabecera"><p class="antetitulo">Sesión 5 · Jueves 10 de diciembre de 2026</p><h2>Agenda del día <span class="parte">2/2</span></h2></header><div class="cuerpo"><p>Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).</p></div></section>
 <section data-menu="Lo que entregas hoy"><header class="cabecera"><p class="antetitulo">Sesión 5</p><h2>Lo que entregas hoy</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>

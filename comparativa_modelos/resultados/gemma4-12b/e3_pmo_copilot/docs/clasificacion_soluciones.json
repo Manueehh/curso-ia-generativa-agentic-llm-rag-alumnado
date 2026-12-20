@@ -1,0 +1,52 @@
+```json
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Responde preguntas basadas en un documento estático (política de teletrabajo) recuperando fragmentos relevantes."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Proceso repetitivo y estructurado que sigue pasos fijos para transformar actas en un informe semanal."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere navegación autónoma por múltiples fuentes (logs, cambios, docs) para diagnosticar un problema variable."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Clasifica la entrada en categorías predefinidas y dirige la acción a un destino específico."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Debe evaluar condiciones, validar contra políticas y decidir si requiere intervención humana o aprobación."
+  },
+  {
+    "n": 6,
+    "sistema": "workflow",
+    "patron": "prompt_unico",
+    "justificacion": "Tarea de traducción directa que no requiere recuperación de datos ni razonamiento complejo."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Analiza tres criterios independientes simultáneamente y combina los resultados en una respuesta final."
+  },
+  {
+    "n": 8,
+    "sistema": "workflow",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Genera la historia de usuario y la valida iterativamente contra criterios hasta cumplir el estándar."
+  }
+]
+```

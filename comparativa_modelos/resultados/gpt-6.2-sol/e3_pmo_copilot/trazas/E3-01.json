@@ -1,0 +1,33 @@
+{
+ "respuesta": "Faro 2.0 cierra el riesgo de retraso de los frigoríficos y aprueba la caché de mapas, que reduce las peticiones un 80 % y deja el coste estimado en 220 €/mes. El sprint 22 lleva 18 de 34 puntos completados.  \nEl piloto de Nortia se adelanta al 15 de enero de 2027 con 20 tiendas. El alcance se congela el 11 de diciembre y el informe de puntualidad se entrega en febrero.  \nAndrés repriorizará el backlog, Iván preparará las pruebas de carga y Lucía informará a dirección. El calendario navideño y la falta de sustituta en diseño siguen siendo riesgos. Fuente `2026-11-17_seguimiento_faro2.md`.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 13.2,
+ "herramientas": [
+  "listar_actas",
+  "leer_acta"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Resume el acta del 17 de noviembre en tres líneas."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_actas",
+   "argumentos": "{}",
+   "resultado": "[\"2026-11-03_seguimiento_faro2.md\", \"2026-11-10_seguimiento_faro2.md\", \"2026-11-17_seguimiento_faro2.md\", \"2026-11-24_seguimiento_faro2.md\"]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "leer_acta",
+   "argumentos": "{\"nombre\": \"2026-11-17_seguimiento_faro2.md\"}",
+   "resultado": "# Acta de seguimiento · Proyecto Faro 2.0\n\n**17 de noviembre de 2026** · Asistentes: Lucía Prieto, Andrés Couto, Iván Seoane, Nerea Galdós, Paula Ferreiro (Nortia, por videoconferencia)\n\n## Resumen\n\n- El proveedor de telemetría entregó las credenciales el 13 de noviembre. El riesgo de retraso de los frigoríficos queda cerrado.\n- Iván presenta la caché de posiciones: reduce las peticiones al servicio de mapas un 80 %. Coste estimado del servicio de mapas con caché: 220 € al mes. Se aprueba.\n- El sprint 22 va según lo previsto: 18 de 34 puntos completados a mitad de sprint.\n- Paula comunica que Nortia quiere adelantar la puesta en marcha piloto en 20 tiendas al **15 de enero de 2027** en lugar de febrero. Lucía advierte de que eso obliga a reducir alcance: el informe mensual de puntualidad no estaría listo. Paula acepta que el informe llegue en febrero.\n\n## Decisiones\n\n1. Piloto con 20 tiendas de Nortia el 15 de enero de 2027, sin el informe de puntualidad.\n2. Congelación de alcance del piloto el 11 de diciembre.\n\n## Acciones\n\n- Andrés: repriorizar el backlog para el piloto antes del 19/11.\n- Iván: plan de pruebas de carga con 20 tiendas antes del 1/12.\n- Lucía: actualizar el plan del proyecto y comunicar el cambio de fecha a dirección en el informe del viernes.\n\n## Riesgos\n\n- Plazo muy ajustado para el piloto: coinciden las vacaciones de Navidad y la congelación de cambios del 15 de diciembre al 7 de enero. Probabilidad 4, impacto 4.\n- El equipo de diseño solo tiene una persona; si Nerea se ausenta no hay sustituta. Probabilidad 2, impacto 3.\n"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Faro 2.0 cierra el riesgo de retraso de los frigoríficos y aprueba la caché de mapas, que reduce las peticiones un 80 % y deja el coste estimado en 220 €/mes. El sprint 22 lleva 18 de 34 puntos completados.  \nEl piloto de Nortia se adelanta al 15 de enero de 2027 con 20 tiendas. El alcance se congela el 11 de diciembre y el informe de puntualidad se entrega en febrero.  \nAndrés repriorizará el backlog, Iván preparará las pruebas de carga y Lucía informará a dirección. El calendario navideño y la falta de sustituta en diseño siguen siendo riesgos. Fuente `2026-11-17_seguimiento_faro2.md`."
+  }
+ ]
+}

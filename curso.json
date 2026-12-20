@@ -49,6 +49,9 @@
     {"id": "H3", "nombre": "Sistema agéntico", "sesiones": "8-10", "entregables": "Especificación de agente, tool calling, trazas, workflow multiagente y selección de framework.", "resultado": "El sistema planifica, usa herramientas y tiene controles."},
     {"id": "H4", "nombre": "Aplicación y proyecto", "sesiones": "11-14", "entregables": "Prototipo, pipeline documental, canvas, MVP, documentación, presentación y evaluación.", "resultado": "Se entrega y defiende una solución integrada con valor de negocio."}
   ],
+  "dias_adicionales": [
+    {"fecha": "2026-12-23", "dia": "Miércoles", "horario": "08:00-14:30", "modalidad": "Remoto", "titulo": "Otros temas (por concretar)"}
+  ],
   "sesiones": [
     {"n": 1, "fecha": "2026-12-02", "dia": "Miércoles", "inicio": "09:00", "modalidad": "Presencial", "hito": "H1",
      "modulos": [["M1", 6]],
@@ -68,7 +71,7 @@
        {"min": 56, "tipo": "P", "mod": "M1", "titulo": "Reto 2: clasificación de 6 casos de uso"},
        {"min": 24, "tipo": "T", "mod": "M1", "titulo": "Cierre: puesta en común y presentación de los retos del curso"}
      ]},
-    {"n": 2, "fecha": "2026-12-03", "dia": "Jueves", "inicio": "08:00", "modalidad": "Por confirmar", "hito": "H1",
+    {"n": 2, "fecha": "2026-12-03", "dia": "Jueves", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H1",
      "modulos": [["M1", 2], ["M2", 4]],
      "titulo": "IA responsable, panorama de herramientas y fundamentos de la IA generativa",
      "temas": "Ética, privacidad, sesgos y uso responsable. Panorama de herramientas. Fundamentos de GenAI.",
@@ -85,7 +88,7 @@
        {"min": 80, "tipo": "P", "mod": "M2", "titulo": "Reto: comparación guiada de herramientas y modelos"},
        {"min": 24, "tipo": "T", "mod": "M2", "titulo": "Cierre: conclusiones y preguntas de repaso"}
      ]},
-    {"n": 3, "fecha": "2026-12-04", "dia": "Viernes", "inicio": "09:00", "modalidad": "Remoto", "hito": "H1",
+    {"n": 3, "fecha": "2026-12-04", "dia": "Viernes", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H1",
      "modulos": [["M2", 6]],
      "titulo": "Qué es un LLM: tokens, contexto y modelos fundacionales",
      "temas": "Qué es un LLM. Tokens, contexto y ventanas de contexto. Modelos fundacionales.",
@@ -103,7 +106,7 @@
        {"min": 56, "tipo": "P", "mod": "M2", "titulo": "Reto 2: instrucciones, muestreo y benchmark local frente a servidor"},
        {"min": 24, "tipo": "T", "mod": "M2", "titulo": "Cierre: conclusiones del cuaderno"}
      ]},
-    {"n": 4, "fecha": "2026-12-09", "dia": "Miércoles", "inicio": "09:00", "modalidad": "Remoto", "hito": "H1",
+    {"n": 4, "fecha": "2026-12-09", "dia": "Miércoles", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H1",
      "modulos": [["M2", 2], ["M3", 4]],
      "titulo": "Limitaciones y alucinaciones · Prompt engineering",
      "temas": "Limitaciones y alucinaciones. Zero-shot, One-shot, Few-shot, Chain of Thought y prompts estructurados.",
@@ -120,7 +123,7 @@
        {"min": 80, "tipo": "P", "mod": "M3", "titulo": "Reto: rediseño de prompts y evaluación con rúbrica"},
        {"min": 24, "tipo": "T", "mod": "M3", "titulo": "Cierre: Hito 1 y preguntas de repaso"}
      ]},
-    {"n": 5, "fecha": "2026-12-10", "dia": "Jueves", "inicio": "09:00", "modalidad": "Remoto", "hito": "H2",
+    {"n": 5, "fecha": "2026-12-10", "dia": "Jueves", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H2",
      "modulos": [["M4", 6]],
      "titulo": "RAG: concepto, arquitectura y criterios de adopción",
      "temas": "Concepto, arquitectura y flujo RAG. Casos de uso y criterios de adopción.",
@@ -138,7 +141,7 @@
        {"min": 56, "tipo": "P", "mod": "M4", "titulo": "Reto 2: decisiones justificadas y revisión cruzada"},
        {"min": 24, "tipo": "T", "mod": "M4", "titulo": "Cierre: preguntas de repaso"}
      ]},
-    {"n": 6, "fecha": "2026-12-11", "dia": "Viernes", "inicio": "09:00", "modalidad": "Remoto", "hito": "H2",
+    {"n": 6, "fecha": "2026-12-11", "dia": "Viernes", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H2",
      "modulos": [["M4", 6]],
      "titulo": "Embeddings, búsqueda semántica y bases de datos vectoriales",
      "temas": "Embeddings, similitud y búsqueda semántica. Bases vectoriales.",
@@ -156,7 +159,7 @@
        {"min": 56, "tipo": "P", "mod": "M4", "titulo": "Reto 2: base vectorial persistente con Chroma"},
        {"min": 24, "tipo": "T", "mod": "M4", "titulo": "Cierre: tabla comparativa y preguntas de repaso"}
      ]},
-    {"n": 7, "fecha": "2026-12-14", "dia": "Lunes", "inicio": "09:00", "modalidad": "Presencial", "hito": "H2",
+    {"n": 7, "fecha": "2026-12-14", "dia": "Lunes", "inicio": "09:00", "modalidad": "Sin clase", "sin_clase": "El lunes 14/12 no hay clase: sus 6 horas se recuperan con media hora más al final de las sesiones 2 a 6 y 8 a 14.", "hito": "H2",
      "modulos": [["M4", 2], ["M5", 4]],
      "titulo": "Indexación y evaluación RAG · Introducción a los agentes",
      "temas": "Indexación y evaluación RAG. Introducción a agentes: arquitectura, objetivos y bucles de acción.",
@@ -173,7 +176,7 @@
        {"min": 80, "tipo": "P", "mod": "M5", "titulo": "Reto: clasificación de soluciones y ficha de patrón del agente"},
        {"min": 24, "tipo": "T", "mod": "M5", "titulo": "Cierre: revisión intermedia presencial (8 min por equipo)"}
      ]},
-    {"n": 8, "fecha": "2026-12-15", "dia": "Martes", "inicio": "09:00", "modalidad": "Remoto", "hito": "H3",
+    {"n": 8, "fecha": "2026-12-15", "dia": "Martes", "inicio": "09:00", "modalidad": "Presencial", "recuperacion": 30, "hito": "H3",
      "modulos": [["M5", 6]],
      "titulo": "Agentes: planificación, memoria, estado y guardarraíles",
      "temas": "Planificación, memoria, estado y guardrails. Patrones ReAct y plan-ejecución.",
@@ -191,7 +194,7 @@
        {"min": 56, "tipo": "P", "mod": "M5", "titulo": "Reto 2: guardarraíles y registro de errores"},
        {"min": 24, "tipo": "T", "mod": "M5", "titulo": "Cierre: lectura de trazas en grupo"}
      ]},
-    {"n": 9, "fecha": "2026-12-16", "dia": "Miércoles", "inicio": "09:00", "modalidad": "Remoto", "hito": "H3",
+    {"n": 9, "fecha": "2026-12-16", "dia": "Miércoles", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H3",
      "modulos": [["M5", 6]],
      "titulo": "Herramientas y APIs: tool calling seguro y verificable",
      "temas": "Tool calling, APIs, validación de entradas/salidas y gestión de errores.",
@@ -209,7 +212,7 @@
        {"min": 56, "tipo": "P", "mod": "M5", "titulo": "Reto 2: casos de prueba con pytest"},
        {"min": 24, "tipo": "T", "mod": "M5", "titulo": "Cierre: revisión de contratos entre equipos"}
      ]},
-    {"n": 10, "fecha": "2026-12-17", "dia": "Jueves", "inicio": "09:00", "modalidad": "Remoto", "hito": "H3",
+    {"n": 10, "fecha": "2026-12-16", "dia": "Miércoles", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H3",
      "modulos": [["M5", 6]],
      "titulo": "Workflows multiagente y frameworks: LangChain, LlamaIndex y MCP",
      "temas": "Workflows multiagente. LangChain, LlamaIndex y MCP: propósito, diferencias y selección.",
@@ -227,7 +230,7 @@
        {"min": 56, "tipo": "P", "mod": "M5", "titulo": "Reto 2: comparativa y matriz de decisión tecnológica"},
        {"min": 24, "tipo": "T", "mod": "M5", "titulo": "Cierre: Hito 3"}
      ]},
-    {"n": 11, "fecha": "2026-12-18", "dia": "Viernes", "inicio": "09:00", "modalidad": "Remoto", "hito": "H4",
+    {"n": 11, "fecha": "2026-12-17", "dia": "Jueves", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H4",
      "modulos": [["M5", 2], ["M6", 4]],
      "titulo": "Automatización con agentes · Asistentes inteligentes y chatbots",
      "temas": "Automatización con agentes. Asistentes inteligentes y chatbots.",
@@ -244,7 +247,7 @@
        {"min": 80, "tipo": "P", "mod": "M6", "titulo": "Reto: primer incremento del asistente y backlog priorizado"},
        {"min": 24, "tipo": "T", "mod": "M6", "titulo": "Cierre: demo rápida de cada equipo"}
      ]},
-    {"n": 12, "fecha": "2026-12-21", "dia": "Lunes", "inicio": "09:00", "modalidad": "Remoto", "hito": "H4",
+    {"n": 12, "fecha": "2026-12-18", "dia": "Viernes", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H4",
      "modulos": [["M6", 6]],
      "titulo": "Generación de documentación, análisis documental y automatización de procesos",
      "temas": "Generación de documentación, análisis documental y automatización de procesos.",
@@ -262,7 +265,7 @@
        {"min": 56, "tipo": "P", "mod": "M6", "titulo": "Reto 2: informe de validación y trazabilidad"},
        {"min": 24, "tipo": "T", "mod": "M6", "titulo": "Cierre: preguntas de repaso"}
      ]},
-    {"n": 13, "fecha": "2026-12-22", "dia": "Martes", "inicio": "09:00", "modalidad": "Remoto", "hito": "H4",
+    {"n": 13, "fecha": "2026-12-21", "dia": "Lunes", "inicio": "08:00", "modalidad": "Remoto", "recuperacion": 30, "hito": "H4",
      "modulos": [["M6", 4], ["M7", 2]],
      "titulo": "Casos de negocio y desarrollo de software · Definición del proyecto final",
      "temas": "Casos en negocio y desarrollo software. Laboratorio integrador. Definición del proyecto final.",
@@ -280,7 +283,7 @@
        {"min": 66, "tipo": "P", "mod": "M7", "titulo": "Taller: canvas, propuesta técnica y plan de validación"},
        {"min": 24, "tipo": "T", "mod": "M7", "titulo": "Cierre: ensayo relámpago de la demo"}
      ]},
-    {"n": 14, "fecha": "2026-12-23", "dia": "Miércoles", "inicio": "09:00", "modalidad": "Presencial", "hito": "H4",
+    {"n": 14, "fecha": "2026-12-22", "dia": "Martes", "inicio": "09:00", "modalidad": "Presencial", "recuperacion": 30, "hito": "H4",
      "modulos": [["M7", 6]],
      "titulo": "Proyecto final: demo, defensa y evaluación",
      "temas": "Implementación del asistente LLM con RAG. Presentación, evaluación práctica y teórica.",
@@ -295,7 +298,7 @@
        {"min": 16, "tipo": "P", "mod": "M7", "titulo": "Evaluación entre pares"},
        {"min": 60, "tipo": "T", "mod": "M7", "titulo": "Prueba individual teórico-práctica"},
        {"min": 45, "tipo": "T", "mod": "M7", "titulo": "Defensa individual de decisiones"},
-       {"min": 24, "tipo": "T", "mod": "M7", "titulo": "Retrospectiva y cierre del curso"}
+       {"min": 24, "tipo": "T", "mod": "M7", "titulo": "Retrospectiva del curso"}
      ]}
   ]
 }

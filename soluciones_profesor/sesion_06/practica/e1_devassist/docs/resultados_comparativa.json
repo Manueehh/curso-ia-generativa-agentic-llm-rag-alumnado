@@ -1,0 +1,2478 @@
+{
+ "modelo_chat": "granite4:micro",
+ "resultados": {
+  "BM25": {
+   "hit@1": 0.786,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.839,
+   "fallos_hit1": [
+    "E1-R07",
+    "E1-R09",
+    "E1-R10"
+   ],
+   "fallos_hit3": [
+    "E1-R09",
+    "E1-R10"
+   ],
+   "latencia_ms": 1.17,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "10_procedimiento_incidencias.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 10.8898,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 22.3998,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 14.4423,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 14.5578,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 14.8142,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "08_procedimiento_gestion_cambios.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 8.7295,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "04_guia_estilo_python.md",
+      "11_politica_vacaciones_teletrabajo.md"
+     ],
+     "puntuacion_top1": 5.3595,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 14.6002,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 4.8451,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "09_metodologia_proyectos.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 3.9074,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 7.0423,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 7.6119,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 4.4306,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 11.7221,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 5.4394
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 3.5383
+    }
+   ]
+  },
+  "Semántica (`embeddinggemma`)": {
+   "hit@1": 0.786,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.85,
+   "fallos_hit1": [
+    "E1-R10",
+    "E1-R11",
+    "E1-R12"
+   ],
+   "fallos_hit3": [
+    "E1-R10",
+    "E1-R11"
+   ],
+   "latencia_ms": 42.42,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3715,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5078,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.6371,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.5651,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.7626,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5653,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3908,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4937,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.4346,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "10_procedimiento_incidencias.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3198,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "03_politica_uso_ia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4216,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.143
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.417,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5299,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4727,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.3843
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4519
+    }
+   ]
+  },
+  "Híbrida RRF (k=60, 20 candidatos)": {
+   "hit@1": 0.786,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.863,
+   "fallos_hit1": [
+    "E1-R09",
+    "E1-R10",
+    "E1-R11"
+   ],
+   "fallos_hit3": [
+    "E1-R09"
+   ],
+   "latencia_ms": 41.19,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "04_guia_estilo_python.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0292,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "12_manual_onboarding.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0312,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "05_arquitectura_referencia.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0325
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0323
+    }
+   ]
+  },
+  "Semántica con trozos de 500 caracteres (81 trozos frente a 76)": {
+   "hit@1": 0.786,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.85,
+   "fallos_hit1": [
+    "E1-R10",
+    "E1-R11",
+    "E1-R12"
+   ],
+   "fallos_hit3": [
+    "E1-R10",
+    "E1-R11"
+   ],
+   "latencia_ms": 42.15,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "09_metodologia_proyectos.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3715,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5078,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.6371,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.5651,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.7626,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5653,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3908,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4937,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.4346,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "10_procedimiento_incidencias.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3198,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "07_catalogo_modulos_terraform.md",
+      "03_politica_uso_ia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4216,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.143
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.417,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5299,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4727,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.3843
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4519
+    }
+   ]
+  },
+  "Variante: semántica con `bge-m3`": {
+   "hit@1": 0.786,
+   "hit@3": 0.857,
+   "hit@3_trozo": 0.857,
+   "mrr": 0.824,
+   "fallos_hit1": [
+    "E1-R09",
+    "E1-R10",
+    "E1-R11"
+   ],
+   "fallos_hit3": [
+    "E1-R09",
+    "E1-R11"
+   ],
+   "latencia_ms": 75.61,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.5333,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.5381,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.6259,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.6469,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.7754,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.6142,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "09_metodologia_proyectos.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.4849,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "12_manual_onboarding.md"
+     ],
+     "puntuacion_top1": 0.5755,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "12_manual_onboarding.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.4825,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "12_manual_onboarding.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.539,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4298,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.2
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5315,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4866,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "08_procedimiento_gestion_cambios.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.6518,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5098
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.4161
+    }
+   ]
+  },
+  "Variante: híbrida RRF con `bge-m3`": {
+   "hit@1": 0.786,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.845,
+   "fallos_hit1": [
+    "E1-R09",
+    "E1-R10",
+    "E1-R11"
+   ],
+   "fallos_hit3": [
+    "E1-R09"
+   ],
+   "latencia_ms": 72.88,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "01_presentacion_empresa.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "03_politica_uso_ia.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "03_politica_uso_ia.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "04_guia_estilo_python.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0276,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "09_metodologia_proyectos.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.333
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "12_manual_onboarding.md",
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0323
+    }
+   ]
+  },
+  "Mejora: semántica con código en el prefijo": {
+   "hit@1": 0.929,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.964,
+   "fallos_hit1": [
+    "E1-R10"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 42.57,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3488,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.506,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.6025,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.5577,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.7438,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5558,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3791,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4897,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4049,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.32,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "03_politica_uso_ia.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4959,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5839,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4991,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4593,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.3806
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4084
+    }
+   ]
+  },
+  "Mejora: semántica 500 caracteres con código en el prefijo": {
+   "hit@1": 0.929,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.964,
+   "fallos_hit1": [
+    "E1-R10"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 39.67,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "09_metodologia_proyectos.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.3488,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.506,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.6025,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.5577,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.7438,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.5558,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3791,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4897,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4049,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.32,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "03_politica_uso_ia.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4959,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5839,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4991,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4593,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.3806
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4084
+    }
+   ]
+  },
+  "Mejora: híbrida RRF con código en el prefijo": {
+   "hit@1": 0.857,
+   "hit@3": 0.929,
+   "hit@3_trozo": 0.929,
+   "mrr": 0.911,
+   "fallos_hit1": [
+    "E1-R09",
+    "E1-R10"
+   ],
+   "fallos_hit3": [
+    "E1-R09"
+   ],
+   "latencia_ms": 39.81,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "08_procedimiento_gestion_cambios.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.0323,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "03_politica_uso_ia.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.0295,
+     "hit1": false,
+     "hit3": false,
+     "hit3_trozo": false,
+     "rr": 0.25
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "01_presentacion_empresa.md"
+     ],
+     "puntuacion_top1": 0.0325,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "05_arquitectura_referencia.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md"
+     ],
+     "puntuacion_top1": 0.0328
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "08_procedimiento_gestion_cambios.md",
+      "06_politica_infraestructura_cloud.md",
+      "05_arquitectura_referencia.md"
+     ],
+     "puntuacion_top1": 0.0323
+    }
+   ]
+  },
+  "Sesión 7: ganadora deduplicada (1 trozo por documento)": {
+   "hit@1": 0.929,
+   "hit@3": 1.0,
+   "hit@3_trozo": 1.0,
+   "mrr": 0.964,
+   "fallos_hit1": [
+    "E1-R10"
+   ],
+   "fallos_hit3": [],
+   "latencia_ms": 39.92,
+   "filas": [
+    {
+     "id": "E1-R01",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3488,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R02",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.506,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R03",
+     "tipo": "literal",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "02_politica_seguridad_informacion.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.6025,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R04",
+     "tipo": "literal",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.5577,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R05",
+     "tipo": "literal",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "02_politica_seguridad_informacion.md",
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.7438,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R06",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.5558,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R07",
+     "tipo": "parafrasis",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "11_politica_vacaciones_teletrabajo.md",
+      "09_metodologia_proyectos.md"
+     ],
+     "puntuacion_top1": 0.3791,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R08",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "08_procedimiento_gestion_cambios.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4897,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R09",
+     "tipo": "parafrasis",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4049,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R10",
+     "tipo": "parafrasis",
+     "fuente": "02_politica_seguridad_informacion.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "02_politica_seguridad_informacion.md",
+      "10_procedimiento_incidencias.md"
+     ],
+     "puntuacion_top1": 0.32,
+     "hit1": false,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 0.5
+    },
+    {
+     "id": "E1-R11",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "03_politica_uso_ia.md",
+      "02_politica_seguridad_informacion.md"
+     ],
+     "puntuacion_top1": 0.4959,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R12",
+     "tipo": "codigo",
+     "fuente": "05_arquitectura_referencia.md",
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "12_manual_onboarding.md",
+      "03_politica_uso_ia.md"
+     ],
+     "puntuacion_top1": 0.5839,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R13",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4991,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R14",
+     "tipo": "codigo",
+     "fuente": "04_guia_estilo_python.md",
+     "top3": [
+      "04_guia_estilo_python.md",
+      "07_catalogo_modulos_terraform.md",
+      "06_politica_infraestructura_cloud.md"
+     ],
+     "puntuacion_top1": 0.4593,
+     "hit1": true,
+     "hit3": true,
+     "hit3_trozo": true,
+     "rr": 1.0
+    },
+    {
+     "id": "E1-R15",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "04_guia_estilo_python.md"
+     ],
+     "puntuacion_top1": 0.3806
+    },
+    {
+     "id": "E1-R16",
+     "tipo": "sin_fuente",
+     "fuente": null,
+     "top3": [
+      "05_arquitectura_referencia.md",
+      "06_politica_infraestructura_cloud.md",
+      "08_procedimiento_gestion_cambios.md"
+     ],
+     "puntuacion_top1": 0.4084
+    }
+   ]
+  }
+ }
+}

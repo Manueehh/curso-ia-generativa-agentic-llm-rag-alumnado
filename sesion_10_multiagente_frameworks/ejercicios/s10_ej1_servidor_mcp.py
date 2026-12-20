@@ -1,4 +1,4 @@
-"""Sesión 10 - Ejercicio 1: tu propio servidor MCP con la documentación de Atlántica.
+"""Sesión 10 - Ejercicio 1: tu propio servidor MCP con la documentación de Atlántica. Solución del profesor.
 
 Cualquier cliente MCP (tu agente, un IDE, un asistente de escritorio) podrá usar
 estas herramientas sin saber nada de cómo están programadas.
@@ -22,7 +22,11 @@ servidor = MCPServer("atlantica-documentacion", instructions="Documentación int
 
 def listar_documentos() -> list[dict]:
     """Lista los documentos internos de Atlántica con su nombre de fichero, título y código."""
-    raise NotImplementedError("Completa este bloque")
+    documentos = []
+    for ruta in sorted(CARPETA_DOCUMENTOS.glob("*.md")):
+        metadatos, _ = leer_front_matter(ruta.read_text(encoding="utf-8"))
+        documentos.append({"nombre": ruta.name, "titulo": metadatos.get("titulo", ruta.stem), "codigo": metadatos.get("codigo", "")})
+    return documentos
 
 
 def leer_documento(nombre: str) -> str:
@@ -31,17 +35,24 @@ def leer_documento(nombre: str) -> str:
     Solo permite leer ficheros de la carpeta de documentos: un nombre con rutas («../», «/») lanza ``PermissionError``;
     un documento inexistente, ``FileNotFoundError``.
     """
-    raise NotImplementedError("Completa este bloque")
+    if "/" in nombre or "\\" in nombre or ".." in nombre:
+        raise PermissionError(f"Nombre de documento no permitido: {nombre}")
+    ruta = CARPETA_DOCUMENTOS / nombre
+    if not ruta.is_file():
+        raise FileNotFoundError(f"No existe el documento {nombre}")
+    return ruta.read_text(encoding="utf-8")
 
 
 def buscar_documentacion(consulta: str, k: int = 3) -> str:
     """Busca en la documentación interna de Atlántica y devuelve los k fragmentos más relevantes, numerados y con su origen."""
-    raise NotImplementedError("Completa este bloque")
+    from comun.herramientas import buscar_documentacion as buscar
+
+    return buscar(consulta, max(1, min(k, 8)))
 
 
 def indice() -> str:
     """Índice de documentos en Markdown (una línea por documento: «- código · título (nombre)»)."""
-    raise NotImplementedError("Completa este bloque")
+    return "\n".join(f"- {d['codigo']} · {d['titulo']} ({d['nombre']})" for d in listar_documentos())
 
 
 # Registro en el servidor: las funciones siguen siendo funciones normales (los tests las llaman directamente).

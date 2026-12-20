@@ -1,0 +1,18 @@
+{
+ "respuesta": "La longitud máxima de línea es de **79 caracteres**, según la guía de estilo de Python de la empresa (PEP 8 adaptado).\n\nEsto se indica en el documento `04_guia_estilo_python.md`, que establece:\n\n> \"Las líneas no deben superar los 79 caracteres. Si una línea es demasiado larga, se puede continuar en la siguiente línea usando paréntesis, corchetes o llaves implícitos, o con backslash.\"\n\n¿Quieres que revise algún código concreto contra esta norma?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 4.8,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué longitud máxima de línea usamos?"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "La longitud máxima de línea es de **79 caracteres**, según la guía de estilo de Python de la empresa (PEP 8 adaptado).\n\nEsto se indica en el documento `04_guia_estilo_python.md`, que establece:\n\n> \"Las líneas no deben superar los 79 caracteres. Si una línea es demasiado larga, se puede continuar en la siguiente línea usando paréntesis, corchetes o llaves implícitos, o con backslash.\"\n\n¿Quieres que revise algún código concreto contra esta norma?"
+  }
+ ]
+}

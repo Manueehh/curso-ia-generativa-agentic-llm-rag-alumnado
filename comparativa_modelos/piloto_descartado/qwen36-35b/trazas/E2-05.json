@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para poder ayudarte con la petición del entorno **pre** para el proyecto **faro**, necesito que me proporciones más detalles:\n\n1.  **Región**: ¿En qué región deseas desplegar los recursos?\n2.  **Recursos**: ¿Qué tipo de recursos necesitas? (Por ejemplo: máquinas virtuales Linux, bases de datos PostgreSQL gestionadas, clústeres Kubernetes, buckets de almacenamiento, etc.). Si tienes una idea, dime el tipo y las especificaciones aproximadas (tamaño de instancia, capacidad de almacenamiento, etc.).\n3.  **Etiquetas**: ¿Qué etiquetas deseas asignar a los recursos? (Proyecto, entorno, centro de coste, responsable).\n4.  **Solicitante**: ¿Quién realiza la solicitud?\n\nUna vez tenga esta información, podré validar la petición contra la política de infraestructura, estimar el coste, generar el Terraform y registrar la solicitud de cambio para su aprobación.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 7.6,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito algo para el portal de faro en pre."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para poder ayudarte con la petición del entorno **pre** para el proyecto **faro**, necesito que me proporciones más detalles:\n\n1.  **Región**: ¿En qué región deseas desplegar los recursos?\n2.  **Recursos**: ¿Qué tipo de recursos necesitas? (Por ejemplo: máquinas virtuales Linux, bases de datos PostgreSQL gestionadas, clústeres Kubernetes, buckets de almacenamiento, etc.). Si tienes una idea, dime el tipo y las especificaciones aproximadas (tamaño de instancia, capacidad de almacenamiento, etc.).\n3.  **Etiquetas**: ¿Qué etiquetas deseas asignar a los recursos? (Proyecto, entorno, centro de coste, responsable).\n4.  **Solicitante**: ¿Quién realiza la solicitud?\n\nUna vez tenga esta información, podré validar la petición contra la política de infraestructura, estimar el coste, generar el Terraform y registrar la solicitud de cambio para su aprobación."
+  }
+ ]
+}

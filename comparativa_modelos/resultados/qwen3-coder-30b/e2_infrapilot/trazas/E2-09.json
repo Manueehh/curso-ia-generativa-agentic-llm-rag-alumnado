@@ -1,0 +1,26 @@
+{
+ "respuesta": "Tienes que incluir las siguientes etiquetas obligatorias en tu solicitud:\n\n- **`proyecto`**: Nombre corto del proyecto (por ejemplo, `faro`).\n- **`entorno`**: `dev`, `pre` o `pro`.\n- **`centro_coste`**: Código de 4 cifras del centro de coste (por ejemplo, `4120`).\n- **`responsable`**: Correo de la persona responsable.\n\n¿Tienes estos datos? Si no, necesito que me los proporciones.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 8.9,
+ "herramientas": [
+  "buscar_documentacion"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Qué etiquetas tengo que poner?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"etiquetas obligatorias\"}",
+   "resultado": "[1] Fuente: 06_politica_infraestructura_cloud.md › 4. Etiquetas obligatorias\nPolítica de infraestructura en la nube — 4. Etiquetas obligatorias\n\nTodo recurso lleva estas cuatro etiquetas. Un recurso sin ellas se considera no conforme y se elimina en la revisión semanal:\n\n| Etiqueta | Valores |\n| --- | --- |\n| `proyecto` | Nombre corto del proyecto (por ejemplo, `faro`) |\n| `entorno` | `dev`, `pre` o `pro` |\n| `centro_coste` | Código de 4 cifras del centro de coste (por ejemplo, `4120`) |\n| `responsable` | Correo de la persona responsable |\n\n[2] Fuente: 07_catalogo_modulos_terraform.md › Etiquetas\nCatálogo de módulos de Terraform aprobados — Etiquetas\n\nTodos los módulos aceptan la variable `etiquetas` (map(string)), donde deben ir las cuatro etiquetas obligatorias de la política ATL-INF-006: `proyecto`, `entorno`, `centro_coste` y `responsable`.\n\n[3] Fuente: 04_guia_estilo_python.md › 3. Tipos y documentación\nGuía de estilo de Python — 3. Tipos y documentación\n\n- Las anotaciones de tipo son **obligatorias** en todas las funciones y métodos públicos.\n- Toda función pública tiene un docstring en español con estilo Google: resumen de una línea, `Args:`, `Returns:` y `Raises:` cuando corresponda."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Tienes que incluir las siguientes etiquetas obligatorias en tu solicitud:\n\n- **`proyecto`**: Nombre corto del proyecto (por ejemplo, `faro`).\n- **`entorno`**: `dev`, `pre` o `pro`.\n- **`centro_coste`**: Código de 4 cifras del centro de coste (por ejemplo, `4120`).\n- **`responsable`**: Correo de la persona responsable.\n\n¿Tienes estos datos? Si no, necesito que me los proporciones."
+  }
+ ]
+}

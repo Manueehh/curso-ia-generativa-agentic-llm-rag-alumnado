@@ -1,0 +1,18 @@
+{
+ "respuesta": "Para completar la petición del entorno de preproducción para el proyecto **faro**, necesito aclarar algunos detalles según la política de infraestructura:\n\n1.  **Recursos de la API**: Has indicado \"dos máquinas t3.medium\". ¿Son instancias Linux (`vm_linux`)?\n2.  **Base de datos PostgreSQL**: Necesito especificar los detalles del módulo `postgres_gestionado`:\n    *   ¿Qué **clase** de instancia deseas (ej. db.t3.medium, db.r5.large, etc.)?\n    *   ¿Requieres **Multi-AZ** (alta disponibilidad)?\n    *   ¿Cuántos **días de copia de seguridad** deseas conservar?\n3.  **Región**: ¿En qué región deseas desplegar este entorno (ej. `es-north-1`, `eu-west-1`)?\n4.  **Responsable**: ¿Quién es el responsable técnico del proyecto para las etiquetas?\n\nUna vez me facilites estos datos, podré validar la petición contra la política, estimar el coste y generar el Terraform correspondiente.",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 13.6,
+ "herramientas": [],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "Necesito un entorno de preproducción para el proyecto faro con dos máquinas t3.medium para la API y una base de datos PostgreSQL. Centro de coste 4120."
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Para completar la petición del entorno de preproducción para el proyecto **faro**, necesito aclarar algunos detalles según la política de infraestructura:\n\n1.  **Recursos de la API**: Has indicado \"dos máquinas t3.medium\". ¿Son instancias Linux (`vm_linux`)?\n2.  **Base de datos PostgreSQL**: Necesito especificar los detalles del módulo `postgres_gestionado`:\n    *   ¿Qué **clase** de instancia deseas (ej. db.t3.medium, db.r5.large, etc.)?\n    *   ¿Requieres **Multi-AZ** (alta disponibilidad)?\n    *   ¿Cuántos **días de copia de seguridad** deseas conservar?\n3.  **Región**: ¿En qué región deseas desplegar este entorno (ej. `es-north-1`, `eu-west-1`)?\n4.  **Responsable**: ¿Quién es el responsable técnico del proyecto para las etiquetas?\n\nUna vez me facilites estos datos, podré validar la petición contra la política, estimar el coste y generar el Terraform correspondiente."
+  }
+ ]
+}

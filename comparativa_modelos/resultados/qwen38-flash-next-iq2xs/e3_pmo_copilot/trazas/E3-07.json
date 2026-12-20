@@ -1,0 +1,61 @@
+{
+ "respuesta": "Según el backlog, en el sprint 22 se completaron **3 puntos de los 18 comprometidos (16,7 %)**.\n\nDetalle de los 4 elementos del sprint:\n\n| Elemento | Estado | Puntos |\n|---|---|---|\n| FARO-140 · Caché de posiciones (Iván Seoane) | Hecho | 3 |\n| FARO-133 · Hora estimada de llegada (Ana Vilas) | En curso | 8 |\n| FARO-134 · Telemetría camiones frigoríficos (Ana Vilas) | En curso | 5 |\n| FARO-141 · Ocultar matrícula y conductor (Marta Ríos) | En revisión | 2 |\n\nSolo FARO-140 está en estado «Hecho», que es lo que computa como completado (09_metodologia_proyectos.md, §3).\n\nDos apuntes que conviene revisar:\n- El informe anterior (informe_estado_2026-11-20.md, §3) hablaba de «18 de 34 puntos a mitad de sprint», cifras que no cuadran con el backlog actual; no consta de dónde salieron.\n- FARO-141 está «En revisión» con criterios Gherkin, pero FARO-134 y FARO-140 (tareas) no tienen criterios definidos.\n\n¿Quieres que prepare el informe de estado de esta semana con estos datos?",
+ "motivo": "respuesta",
+ "errores": 0,
+ "s": 56.6,
+ "herramientas": [
+  "metricas_sprint",
+  "listar_backlog",
+  "metricas_sprint",
+  "obtener_historia",
+  "buscar_documentacion",
+  "metricas_sprint"
+ ],
+ "traza": [
+  {
+   "tipo": "entrada",
+   "texto": "¿Cuántos puntos se completaron en el sprint 22?"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "metricas_sprint",
+   "argumentos": "{\"sprint\": 22}",
+   "resultado": "{\"sprint\": 22, \"elementos\": 4, \"comprometidos\": 18, \"completados\": 3, \"porcentaje\": 16.7}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "listar_backlog",
+   "argumentos": "{\"sprint\": 22}",
+   "resultado": "[{\"id\": \"FARO-133\", \"tipo\": \"historia\", \"titulo\": \"Como tienda quiero conocer la hora estimada de llegada para organizar la descarga\", \"estado\": \"En curso\", \"prioridad\": \"Alta\", \"puntos\": 8, \"sprint\": 22, \"responsable\": \"Ana Vilas\", \"criterios\": [\"Dado un envío en ruta, cuando consulto su detalle, entonces veo la hora estimada con un margen de ±15 minutos\"]}, {\"id\": \"FARO-134\", \"tipo\": \"tarea\", \"titulo\": \"Integrar la telemetría de los camiones frigoríficos\", \"estado\": \"En curso\", \"prioridad\": \"Alta\", \"puntos\": 5, \"sprint\": 22, \"responsable\": \"Ana Vilas\", \"criterios\": []}, {\"id\": \"FARO-140\", \"tipo\": \"tarea\", \"titulo\": \"Caché de posiciones para reducir peticiones al servicio de mapas\", \"estado\": \"Hecho\", \"prioridad\": \"Alta\", \"puntos\": 3, \"sprint\": 22, \"responsable\": \"Iván Seoane\", \"criterios\": []}, {\"id\": \"FARO-141\", \"tipo\": \"historia\", \"titulo\": \"Ocultar la matrícula y el nombre del conductor en el portal\", \"estado\": \"En revisión\", \"prioridad\": \"Alta\", \"puntos\": 2, \"sprint\": 22, \"responsable\": \"Marta Ríos\", \"criterios\": [\"Dado cualquier usuario de tienda, cuando ve un envío, entonces no aparece ni la matrícula ni el nombre del conductor\"]}]"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "metricas_sprint",
+   "argumentos": "{\"sprint\": 22}",
+   "resultado": "{\"sprint\": 22, \"elementos\": 4, \"comprometidos\": 18, \"completados\": 3, \"porcentaje\": 16.7}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "obtener_historia",
+   "argumentos": "{\"identificador\": \"FARO-140\"}",
+   "resultado": "{\"id\": \"FARO-140\", \"tipo\": \"tarea\", \"titulo\": \"Caché de posiciones para reducir peticiones al servicio de mapas\", \"estado\": \"Hecho\", \"prioridad\": \"Alta\", \"puntos\": 3, \"sprint\": 22, \"responsable\": \"Iván Seoane\", \"criterios\": []}"
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "buscar_documentacion",
+   "argumentos": "{\"consulta\": \"cómo se calculan los puntos completados del sprint, elementos Hecho\"}",
+   "resultado": "[1] Fuente: 09_metodologia_proyectos.md › 2. Historias de usuario\nMetodología de gestión de proyectos de Tecnología — 2. Historias de usuario\n\n- Formato del título: «Como <rol> quiero <objetivo> para <beneficio>».\n- Cada historia tiene criterios de aceptación en formato Gherkin: «Dado <contexto>, cuando <acción>, entonces <resultado>».\n- Se estiman en puntos con la serie **1, 2, 3, 5, 8 y 13**. Una historia de más de 13 puntos se divide antes de entrar en un sprint.\n\n**Definición de preparado (DoR).** Una historia entra en un sprint si tiene título con el formato correcto, al menos dos criterios de aceptación, estimación y dependencias identificadas.\n\n**Definición de hecho (DoD).** Una historia está hecha cuando el código está revisado e integrado, las pruebas automáticas pasan, la documentación está actualizada y el responsable de producto la ha aceptado en la revisión del sprint.\n\n[2] Fuente: informe_estado_2026-11-20.md › 3. Avance del sprint 22\nInforme de estado · Faro 2.0 · Semana del 16 al 20 de noviembre de 2026 — 3. Avance del sprint 22\n\n18 de 34 puntos completados a mitad de sprint (53 %).\n\n[3] Fuente: 09_metodologia_proyectos.md › 3. Backlog\nMetodología de gestión de proyectos de Tecnología — 3. Backlog\n\nEl backlog se gestiona en la herramienta de seguimiento corporativa. Cada elemento tiene identificador (`FARO-123`), tipo (historia, tarea, error), estado (`Por hacer`, `En curso`, `En revisión`, `Hecho`), prioridad (`Alta`, `Media`, `Baja`), puntos, sprint y responsable."
+  },
+  {
+   "tipo": "herramienta",
+   "nombre": "metricas_sprint",
+   "argumentos": "{\"sprint\": 21}",
+   "resultado": "{\"sprint\": 21, \"elementos\": 1, \"comprometidos\": 8, \"completados\": 8, \"porcentaje\": 100.0}"
+  },
+  {
+   "tipo": "fin",
+   "motivo": "respuesta",
+   "respuesta": "Según el backlog, en el sprint 22 se completaron **3 puntos de los 18 comprometidos (16,7 %)**.\n\nDetalle de los 4 elementos del sprint:\n\n| Elemento | Estado | Puntos |\n|---|---|---|\n| FARO-140 · Caché de posiciones (Iván Seoane) | Hecho | 3 |\n| FARO-133 · Hora estimada de llegada (Ana Vilas) | En curso | 8 |\n| FARO-134 · Telemetría camiones frigoríficos (Ana Vilas) | En curso | 5 |\n| FARO-141 · Ocultar matrícula y conductor (Marta Ríos) | En revisión | 2 |\n\nSolo FARO-140 está en estado «Hecho», que es lo que computa como completado (09_metodologia_proyectos.md, §3).\n\nDos apuntes que conviene revisar:\n- El informe anterior (informe_estado_2026-11-20.md, §3) hablaba de «18 de 34 puntos a mitad de sprint», cifras que no cuadran con el backlog actual; no consta de dónde salieron.\n- FARO-141 está «En revisión» con criterios Gherkin, pero FARO-134 y FARO-140 (tareas) no tienen criterios definidos.\n\n¿Quieres que prepare el informe de estado de esta semana con estos datos?"
+  }
+ ]
+}

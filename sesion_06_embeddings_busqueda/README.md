@@ -3,7 +3,7 @@
 <!-- cabecera:inicio -->
 | Fecha | Horario | Modalidad | Módulos | Hito |
 | --- | --- | --- | --- | --- |
-| Viernes 11 de diciembre de 2026 | 09:00-15:00 | Remoto | M4 · RAG (Retrieval-Augmented Generation) (6 h) | H2 · Sistema RAG |
+| Viernes 11 de diciembre de 2026 | 08:00-14:30 | Remoto | M4 · RAG (Retrieval-Augmented Generation) (6 h) | H2 · Sistema RAG |
 
 **Objetivo:** Interpretar cómo se representan y recuperan documentos mediante embeddings.
 <!-- cabecera:fin -->
@@ -15,15 +15,16 @@ Al terminar esta sesión entenderás cómo se representa el significado de un te
 
 | Hora | Min | Tipo | Bloque |
 | --- | --- | --- | --- |
-| 09:00 | 15 | Teoría | Activación: el significado como geometría |
-| 09:15 | 55 | Teoría | Teoría I: embeddings y similitud |
-| 10:10 | 70 | Práctica | Laboratorio: embeddings y ranking |
-| 11:20 | 10 | Pausa | Pausa |
-| 11:30 | 50 | Teoría | Teoría II: búsqueda léxica, semántica e híbrida; bases vectoriales |
-| 12:20 | 70 | Práctica | Reto 1: comparación de estrategias de búsqueda |
-| 13:30 | 10 | Pausa | Pausa |
-| 13:40 | 56 | Práctica | Reto 2: base vectorial persistente con Chroma |
-| 14:36 | 24 | Teoría | Cierre: tabla comparativa y preguntas de repaso |
+| 08:00 | 15 | Teoría | Activación: el significado como geometría |
+| 08:15 | 55 | Teoría | Teoría I: embeddings y similitud |
+| 09:10 | 70 | Práctica | Laboratorio: embeddings y ranking |
+| 10:20 | 10 | Pausa | Pausa |
+| 10:30 | 50 | Teoría | Teoría II: búsqueda léxica, semántica e híbrida; bases vectoriales |
+| 11:20 | 70 | Práctica | Reto 1: comparación de estrategias de búsqueda |
+| 12:30 | 10 | Pausa | Pausa |
+| 12:40 | 56 | Práctica | Reto 2: base vectorial persistente con Chroma |
+| 13:36 | 24 | Teoría | Cierre: tabla comparativa y preguntas de repaso |
+| 14:00 | 30 | Recuperación | Contenido de la sesión 7 (Lun 14/12, sin clase) |
 
 Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque práctico).
 <!-- agenda:fin -->

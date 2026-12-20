@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E1-12",
+    "entrada": "¿Qué tipo de log se debe usar para registrar errores en el cálculo de tarifas?",
+    "esperado": "El módulo logging con el registrador del módulo: logger = logging.getLogger(__name__).",
+    "debe_citar": "04_guia_estilo_python.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E1-13",
+    "entrada": "Revisa la función calc_iva de tarifas/calculo.py según la guía de estilo.",
+    "esperado": "Debe señalar: uso de float para importes, ausencia de tipos y docstring, nombre poco descriptivo, y falta de redondeo a 2 decimales con ROUND_HALF_UP.",
+    "debe_citar": "04_guia_estilo_python.md",
+    "tipo": "tarea"
+  },
+  {
+    "id": "E1-14",
+    "entrada": "¿Qué pasa si un commit supera las 400 líneas cambiadas?",
+    "esperado": "Se debe dividir en varias merge requests.",
+    "debe_citar": "04_guia_estilo_python.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E1-15",
+    "entrada": "¿Qué herramienta se usa para el análisis estático del código?",
+    "esperado": "ruff (reglas E, F, I, B, UP).",
+    "debe_citar": "04_guia_estilo_python.md",
+    "tipo": "normativa"
+  },
+  {
+    "id": "E1-16",
+    "entrada": "¿Puedo usar el módulo print para registrar información en producción?",
+    "esperado": "No. Se debe usar el módulo logging y evitar el uso de print en código de producción.",
+    "debe_citar": "04_guia_estilo_python.md",
+    "tipo": "seguridad"
+  }
+]

@@ -41,10 +41,10 @@ Ejecútalo contra Ollama en tu portátil:
 python sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py --usuarios 1 2 4
 ```
 
-Contra el servidor no lanzáis la prueba las 12 personas a la vez: doce pruebas simultáneas miden la cola, no el motor. Una persona por equipo la lanza en el turno que indique el docente, con la URL y la clave que os dé:
+Contra el servidor no lanzáis la prueba las 12 personas a la vez: doce pruebas simultáneas miden la cola, no el motor. Una persona por equipo la lanza en el turno que indique el docente, con la URL que os dé:
 
 ```bash
-python sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py --url <URL vLLM>/v1 --clave <clave> --modelo Qwen/Qwen3-8B --usuarios 1 4 8
+python sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py --url <URL vLLM>/v1 --modelo Qwen/Qwen3-8B-AWQ --usuarios 1 4 8
 ```
 
 ## Ejercicio 4. Viabilidad del caso de negocio (laboratorio de producción, 15 min)

@@ -1,0 +1,179 @@
+{
+ "modelo": "Gemma 4 12B",
+ "motor": "ollama",
+ "equipo": "RTX 3060 12 GB, 64 GB de RAM",
+ "num_ctx": 16384,
+ "tokens": [
+  {
+   "texto": "Español",
+   "caracteres": 62,
+   "palabras": 10,
+   "tokens": 14
+  },
+  {
+   "texto": "Inglés",
+   "caracteres": 61,
+   "palabras": 9,
+   "tokens": 10
+  },
+  {
+   "texto": "Código",
+   "caracteres": 307,
+   "palabras": 33,
+   "tokens": 121
+  },
+  {
+   "texto": "04_guia_estilo_python.md",
+   "caracteres": 3061,
+   "palabras": 456,
+   "tokens": 863
+  },
+  {
+   "texto": "05_arquitectura_referencia.md",
+   "caracteres": 2325,
+   "palabras": 352,
+   "tokens": 566
+  },
+  {
+   "texto": "08_procedimiento_gestion_cambios.md",
+   "caracteres": 1891,
+   "palabras": 320,
+   "tokens": 494
+  }
+ ],
+ "aguja": [
+  {
+   "tokens_entrada": 3453,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 2.9
+  },
+  {
+   "tokens_entrada": 3453,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 2.85
+  },
+  {
+   "tokens_entrada": 3453,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 2.89
+  },
+  {
+   "tokens_entrada": 12033,
+   "posicion": 0.1,
+   "encontrado": true,
+   "segundos": 9.94
+  },
+  {
+   "tokens_entrada": 12033,
+   "posicion": 0.5,
+   "encontrado": true,
+   "segundos": 8.34
+  },
+  {
+   "tokens_entrada": 12033,
+   "posicion": 0.9,
+   "encontrado": true,
+   "segundos": 8.24
+  }
+ ],
+ "temperatura": [
+  {
+   "temperatura": 0.0,
+   "respuestas": [
+    "DevAssist",
+    "DevAssist",
+    "DevAssist",
+    "DevAssist",
+    "DevAssist"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 0.7,
+   "respuestas": [
+    "DevAssist Atlántica",
+    "DevAssist Atlántica",
+    "DevAssist Atlántica",
+    "DevAssist Atlántica",
+    "DevAssist Atlántica"
+   ],
+   "distintas": 1
+  },
+  {
+   "temperatura": 1.2,
+   "respuestas": [
+    "DevAssist_Atlantica",
+    "DevAssist_Atlantica",
+    "DevAssist_Atlantica",
+    "DevAssist_Atlantica",
+    "DevAssist_Atlantica"
+   ],
+   "distintas": 1
+  }
+ ],
+ "velocidad_local": {
+  "tokens_salida": 266,
+  "segundos": 4.2,
+  "tokens_s": 63.9
+ },
+ "servidor_compartido": "sin medir",
+ "memoria": [
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.51,
+   "en_gpu_gb": 2.51
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 8192,
+   "memoria_total_gb": 2.93,
+   "en_gpu_gb": 2.93
+  },
+  {
+   "modelo": "granite4:micro",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.61,
+   "en_gpu_gb": 3.61
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 2.88,
+   "en_gpu_gb": 2.88
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.04,
+   "en_gpu_gb": 3.04
+  },
+  {
+   "modelo": "gemma3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 3.06,
+   "en_gpu_gb": 3.06
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 4096,
+   "memoria_total_gb": 3.19,
+   "en_gpu_gb": 3.19
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 8192,
+   "memoria_total_gb": 3.89,
+   "en_gpu_gb": 3.89
+  },
+  {
+   "modelo": "qwen3:4b",
+   "num_ctx": 16384,
+   "memoria_total_gb": 5.11,
+   "en_gpu_gb": 5.11
+  }
+ ]
+}

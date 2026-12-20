@@ -1,0 +1,3 @@
+{"paso": 1, "tipo": "entrada", "ms": 0, "texto": "¿Cuál es el presupuesto total de Faro 2.0?", "ocultos": {}, "alertas": []}
+{"paso": 2, "tipo": "plan", "ms": 0, "tareas": {"abstencion": "No consta el presupuesto total en las actas."}}
+{"paso": 3, "tipo": "fin", "ms": 0, "salida": {"abstencion": "No consta el presupuesto total en las actas."}}

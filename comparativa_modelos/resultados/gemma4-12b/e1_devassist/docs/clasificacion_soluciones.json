@@ -1,0 +1,52 @@
+```json
+[
+  {
+    "n": 1,
+    "sistema": "chatbot_rag",
+    "patron": "recuperar_y_responder",
+    "justificacion": "Responde preguntas basadas en un documento estático (política de teletrabajo) mediante recuperación de información."
+  },
+  {
+    "n": 2,
+    "sistema": "workflow",
+    "patron": "encadenamiento",
+    "justificacion": "Proceso repetitivo con estructura fija y entrada de datos predecible cada viernes."
+  },
+  {
+    "n": 3,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Requiere navegación autónoma entre múltiples fuentes de datos (logs, cambios, docs) para resolver un problema."
+  },
+  {
+    "n": 4,
+    "sistema": "workflow",
+    "patron": "enrutador",
+    "justificacion": "Clasifica entradas y dirige cada una a un destino específico basado en reglas."
+  },
+  {
+    "n": 5,
+    "sistema": "agente",
+    "patron": "agente_con_herramientas",
+    "justificacion": "Maneja entradas incompletas, valida contra políticas y gestiona aprobaciones externas dinámicas."
+  },
+  {
+    "n": 6,
+    "sistema": "workflow",
+    "patron": "prompt_unico",
+    "justificacion": "Tarea de transformación directa de texto sin necesidad de recuperación o razonamiento complejo."
+  },
+  {
+    "n": 7,
+    "sistema": "workflow",
+    "patron": "paralelizacion",
+    "justificacion": "Realiza tres revisiones independientes simultáneas y combina los resultados finales."
+  },
+  {
+    "n": 8,
+    "sistema": "agente",
+    "patron": "evaluador_optimizador",
+    "justificacion": "Genera y refina iterativamente la historia de usuario hasta cumplir con los criterios de aceptación."
+  }
+]
+```

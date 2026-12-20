@@ -1,0 +1,56 @@
+[
+  {
+    "caso": 1,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Regresión para series temporales",
+    "justificacion": "Los importes de los 24 meses de facturas son los valores objetivo. Un modelo sencillo limita el coste de entrenamiento y el riesgo de sobreajuste con este historial.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una previsión errónea puede afectar a la planificación presupuestaria.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 2,
+    "paradigma": "ml_no_supervisado",
+    "tipo_modelo": "Detección de anomalías en series temporales",
+    "justificacion": "Las métricas de CPU permiten aprender el patrón habitual sin etiquetar cada pico, lo que evita el coste de etiquetado. Las desviaciones pueden generar falsos avisos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Un pico relevante puede pasar inadvertido y los falsos avisos pueden distraer al equipo.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 3,
+    "paradigma": "ia_generativa",
+    "tipo_modelo": "Modelo de lenguaje para generación de código",
+    "justificacion": "La petición y el catálogo aprobado dan contexto para generar Terraform. El coste incluye la inferencia y la validación del código, que puede contener errores de configuración.",
+    "riesgo": "alto",
+    "motivo_riesgo": "Si se aprobara y aplicara una configuración incorrecta, podría afectar a la infraestructura o al gasto.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 4,
+    "paradigma": "reglas_optimizacion",
+    "tipo_modelo": "Planificador por filtrado y puntuación de nodos",
+    "justificacion": "Las restricciones de las cargas y los recursos disponibles permiten evaluar nodos sin entrenar un modelo. El coste de decisión está en evaluar los nodos candidatos y una asignación deficiente puede concentrar carga.",
+    "riesgo": "alto",
+    "motivo_riesgo": "La asignación automática puede afectar al rendimiento y a la disponibilidad de las cargas.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 5,
+    "paradigma": "ml_supervisado",
+    "tipo_modelo": "Clasificador multiclase por servicio",
+    "justificacion": "El entrenamiento requiere ejemplos de alertas etiquetadas con el servicio afectado. El coste depende de disponer de esas etiquetas y un error de clasificación puede desviar la atención al servicio equivocado.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Identificar el servicio equivocado puede retrasar el diagnóstico.",
+    "supervision_humana": true
+  },
+  {
+    "caso": 6,
+    "paradigma": "agente",
+    "tipo_modelo": "Agente basado en un modelo de lenguaje con herramientas",
+    "justificacion": "Usa la petición, los datos recabados, el catálogo y la política para validar la propuesta, estimar el coste, generar Terraform y registrar la solicitud. El coste operativo incluye la inferencia y las consultas a herramientas. Los errores pueden propagarse entre pasos.",
+    "riesgo": "medio",
+    "motivo_riesgo": "Una solicitud incorrecta puede inducir a una aprobación errónea. El agente prepara y registra la solicitud, y una persona decide si la aprueba.",
+    "supervision_humana": true
+  }
+]
