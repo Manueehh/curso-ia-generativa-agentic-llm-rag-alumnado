@@ -1,0 +1,175 @@
+{
+  "fecha": "2026-12-20 19:35",
+  "modo": "motor",
+  "modelo": "qwen3:8b",
+  "url": "http://ia-network.tail863ab0.ts.net:8080/v1",
+  "peticiones_por_usuario": 2,
+  "filas": [
+    {
+      "usuarios": 1,
+      "peticiones": 2,
+      "errores": 0,
+      "latencia_p50": 13.96,
+      "latencia_p95": 14.01,
+      "latencia_max": 14.02,
+      "duracion_s": 27.9,
+      "peticiones_por_minuto": 4.3,
+      "detalle": [
+        {
+          "ok": true,
+          "segundos": 13.9,
+          "tokens": 220
+        },
+        {
+          "ok": true,
+          "segundos": 14.02,
+          "tokens": 220
+        }
+      ]
+    },
+    {
+      "usuarios": 4,
+      "peticiones": 8,
+      "errores": 0,
+      "latencia_p50": 9.86,
+      "latencia_p95": 15.59,
+      "latencia_max": 15.59,
+      "duracion_s": 20.5,
+      "peticiones_por_minuto": 23.45,
+      "detalle": [
+        {
+          "ok": true,
+          "segundos": 14.84,
+          "tokens": 214
+        },
+        {
+          "ok": true,
+          "segundos": 4.39,
+          "tokens": 228
+        },
+        {
+          "ok": true,
+          "segundos": 15.59,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 4.87,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 15.58,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 4.8,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 15.58,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 4.88,
+          "tokens": 245
+        }
+      ]
+    },
+    {
+      "usuarios": 8,
+      "peticiones": 16,
+      "errores": 0,
+      "latencia_p50": 11.54,
+      "latencia_p95": 19.21,
+      "latencia_max": 19.22,
+      "duracion_s": 28.4,
+      "peticiones_por_minuto": 33.84,
+      "detalle": [
+        {
+          "ok": true,
+          "segundos": 13.88,
+          "tokens": 214
+        },
+        {
+          "ok": true,
+          "segundos": 9.15,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 14.61,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 9.2,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 14.61,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 9.19,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 14.61,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 9.19,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 18.34,
+          "tokens": 234
+        },
+        {
+          "ok": true,
+          "segundos": 9.17,
+          "tokens": 245
+        },
+        {
+          "ok": true,
+          "segundos": 19.21,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 9.14,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 19.22,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 9.14,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 19.21,
+          "tokens": 246
+        },
+        {
+          "ok": true,
+          "segundos": 9.14,
+          "tokens": 246
+        }
+      ]
+    }
+  ]
+}
