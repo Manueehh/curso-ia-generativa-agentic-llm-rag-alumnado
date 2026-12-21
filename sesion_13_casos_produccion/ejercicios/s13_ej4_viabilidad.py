@@ -19,23 +19,31 @@ class CasoNegocio:
 
 def beneficio_mensual(c: CasoNegocio) -> float:
     """Ahorro (horas × coste hora) menos coste de operación, con 2 decimales."""
-    raise NotImplementedError("Completa este bloque")
+    return round(c.horas_ahorradas_mes * c.coste_hora - c.coste_operacion_mes, 2)
 
 
 def meses_recuperacion(c: CasoNegocio) -> float:
     """Meses para recuperar la implantación (redondeado hacia arriba a 1 decimal). ``math.inf`` si el beneficio ≤ 0."""
-    raise NotImplementedError("Completa este bloque")
+    beneficio = beneficio_mensual(c)
+    if beneficio <= 0:
+        return math.inf
+    return math.ceil(round(c.coste_implantacion / beneficio * 10, 6)) / 10
 
 
 def roi_primer_anio(c: CasoNegocio) -> float:
     """(12 × beneficio mensual − implantación) / implantación × 100, con 1 decimal."""
-    raise NotImplementedError("Completa este bloque")
+    return round((12 * beneficio_mensual(c) - c.coste_implantacion) / c.coste_implantacion * 100, 1)
 
 
 def recomendacion(c: CasoNegocio) -> str:
     """«Adelante» si recupera en ≤ 12 meses, riesgo ≤ 3 y madurez ≥ 3; «Piloto acotado» si recupera en ≤ 24 meses
     y madurez ≥ 2; «No recomendado» en otro caso."""
-    raise NotImplementedError("Completa este bloque")
+    meses = meses_recuperacion(c)
+    if meses <= 12 and c.riesgo <= 3 and c.madurez_datos >= 3:
+        return "Adelante"
+    if meses <= 24 and c.madurez_datos >= 2:
+        return "Piloto acotado"
+    return "No recomendado"
 
 
 def resumen(c: CasoNegocio) -> str:
