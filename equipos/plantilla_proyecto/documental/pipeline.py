@@ -61,7 +61,8 @@ de producto con un beneficio claro para un usuario. Omite tareas administrativas
 sin resultado de usuario definido. No conviertas una acción en una funcionalidad distinta: el objetivo del
 título debe conservar palabras clave de la acción de origen. Devuelve el índice de la acción de origen,
 empezando en 0 y usando exclusivamente los índices indicados. No inventes alcance: son borradores pendientes
-de aprobación. El título debe seguir «Como <rol> quiero <objetivo> para <beneficio>». Incluye al menos dos
+de aprobación. El título debe seguir «Como <rol> quiero <objetivo> para <beneficio>», donde el rol es
+quien usa el producto (por ejemplo, una tienda o el responsable de Nortia), nunca el equipo de desarrollo. Incluye al menos dos
 criterios independientes, cada uno en el formato completo «Dado ..., cuando ..., entonces ...». Usa puntos
 1, 2, 3, 5, 8 o 13 y omite historias duplicadas del backlog. No incluyas información de salud."""
 
@@ -101,7 +102,7 @@ PATRON_FECHA_RELATIVA = re.compile(
     re.IGNORECASE,
 )
 PATRON_CAMBIO_PRODUCTO = re.compile(
-    r"\b(?:añadir|agregar|autenticar|crear|descargar|editar|exportar|"
+    r"\b(?:adaptar|ajustar|añadir|agregar|autenticar|crear|descargar|editar|exportar|"
     r"generar|incorporar|integrar|mostrar|notificar|ocultar|permitir|"
     r"recibir|consultar|visualizar)\b",
     re.IGNORECASE,
@@ -1189,7 +1190,7 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
             Resumen,
             sistema=SISTEMA_RESUMEN,
             temperatura=0,
-            max_tokens=700,
+            max_tokens=2500,  # Qwen3 razona antes de responder: con 700 puede quedarse sin JSON
         )
         try:
             _validar_citas(
@@ -1269,19 +1270,37 @@ def extraer(fuentes: list[Fuente]) -> tuple[Extraccion, str]:
             )
         break
 
+    # Solo se ofrecen al modelo las acciones que describen un cambio de producto (las administrativas
+    # no pueden dar historias), con las palabras clave que el título debe conservar.
+    aptas = [
+        (indice, accion) for indice, accion in enumerate(acciones)
+        if PATRON_CAMBIO_PRODUCTO.search(accion.descripcion)
+    ]
     prompt_historias = (
         "ACCIONES DE ORIGEN:\n"
         + json.dumps(
-            [{"indice": indice, **accion.model_dump()} for indice, accion in enumerate(acciones)],
+            [
+                {
+                    "indice": indice,
+                    **accion.model_dump(),
+                    "palabras_clave_obligatorias_en_el_titulo": sorted(
+                        palabra
+                        for palabra in re.findall(r"[a-záéíóúüñ0-9]+", accion.descripcion.casefold())
+                        if len(palabra) >= 5 and palabra not in PALABRAS_VACIAS_HISTORIA
+                    ),
+                }
+                for indice, accion in aptas
+            ],
             ensure_ascii=False,
         )
         + "\n\nBACKLOG ACTUAL:\n"
         + json.dumps(_resumen_backlog(), ensure_ascii=False)
-        + f"\n\nÍndices válidos: {list(range(len(acciones)))}."
-        + "\nPropón solo historias con beneficio de usuario explícito en el alcance de la acción."
+        + f"\n\nÍndices válidos: {[indice for indice, _ in aptas]}."
+        + "\nPropón una historia por acción, con beneficio de usuario explícito en el alcance de la acción;"
+        + " el título debe contener al menos dos de sus palabras clave obligatorias."
     )
     borradores: list[HistoriaBorrador] = []
-    if acciones:
+    if aptas:
         for intento in range(2):
             respuesta = llm.estructurado(
                 prompt_historias,
@@ -1688,7 +1707,7 @@ def comprobaciones(informe: str, fuentes: list[Fuente], extraccion: Extraccion) 
 def juzgar(informe: str, fuentes: list[Fuente]) -> tuple[Juicio, str]:
     material = _texto_para_modelo(fuentes)
     prompt = f"{RUBRICA}\n\nFUENTES:\n{material}\n\nINFORME:\n{informe}"
-    juicio = llm.estructurado(prompt, Juicio, temperatura=0, max_tokens=700)
+    juicio = llm.estructurado(prompt, Juicio, temperatura=0, max_tokens=2500)  # margen para el razonamiento de Qwen3
     if not re.search(r"^### Propuesta \d+ ·", informe, re.MULTILINE):
         criterios = list(juicio.criterios)
         criterios[3] = False

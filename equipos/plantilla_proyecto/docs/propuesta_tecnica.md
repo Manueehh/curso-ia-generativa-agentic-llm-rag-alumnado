@@ -111,10 +111,21 @@ Medido hoy (`python -m evals.carga`, `salidas/carga.json` y `salidas/carga_motor
 El motor en CPU da unas 4,5 respuestas por minuto haya los usuarios que haya, y el agente hace varias llamadas por
 pregunta: el umbral de 10 s con 4 usuarios queda muy lejos. **El portátil sirve para desarrollar, no para el piloto.**
 
+Contra el servidor compartido del curso (Ollama con GPU, `qwen3:8b`; `salidas/carga_ollama_servidor.json` y
+`salidas/carga_motor_ollama_servidor.json`):
+
+| Modo | 1 usuario p95 | 4 usuarios p95 | 8 usuarios p95 | Errores |
+| --- | --- | --- | --- | --- |
+| Asistente completo (RAG, herramientas, flujo) | 10,6 s | 20,0 s | 35,6 s | 0 |
+| Solo motor (`max_tokens` 600) | 14,0 s | 15,6 s | 19,2 s | 0 |
+
+Con GPU, 4 usuarios esperan 16 veces menos que en el portátil y el servidor atiende más peticiones por minuto cuanto
+más usuarios hay (de 5,6 a 13,4 en el asistente). Aún no llega a los 10 s con 4 usuarios: es lo que debe cerrar vLLM.
+
 | Entorno | Hardware | Motor y modelo | Uso |
 | --- | --- | --- | --- |
 | Desarrollo | Portátil de 16 GB, sin GPU | Ollama · `granite4:micro` + `embeddinggemma` | Una persona; pruebas y evaluación |
-| Piloto (Faro 2.0) | Servidor compartido de Faro-IA con GPU, por Tailscale | vLLM · `Qwen/Qwen3-8B-AWQ` (4 bits, 8 192 de contexto) | 2 personas; la prueba de carga de vLLM se hace en el turno del equipo (21/12, 11:51) y se añade al informe de evaluación |
+| Piloto (Faro 2.0) | Servidor compartido de Faro-IA con GPU, por Tailscale | vLLM · `Qwen/Qwen3-8B-AWQ` (4 bits, 8 192 de contexto) | 2 personas. Medido con el Ollama del mismo servidor (tabla de arriba); la prueba con vLLM queda pendiente porque el 21/12 se paró antes de medir |
 | PMO (6 jefes de proyecto) | El mismo servidor, con cuota | vLLM; Ollama del servidor (`OLLAMA_NUM_PARALLEL=4`) como respaldo | Hasta 8 usuarios a la vez; si el p95 con 4 usuarios supera 10 s, más GPU o un modelo menor |
 
 Despliegue: la interfaz Streamlit, la API del backlog y el índice Chroma en una máquina de la red interna de

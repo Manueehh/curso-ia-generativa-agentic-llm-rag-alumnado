@@ -104,9 +104,45 @@ Faro-IA, y la evaluación se repite con ese motor antes de aprobarlo.
 
 Ningún error, pero el motor atiende unas 4,5 respuestas por minuto haya los usuarios que haya: más usuarios solo
 alargan la cola. El agente hace varias llamadas al modelo por pregunta, de ahí los minutos. **El portátil no sirve
-para el piloto.** La prueba contra el vLLM del curso (`Qwen/Qwen3-8B-AWQ`) se lanza en el turno del equipo 3 (lunes
-21/12, 11:51) con `python -m evals.carga --motor --usuarios 1 4 8 --etiqueta vllm` y se añade a
-`docs/informe_evaluacion.md`.
+para el piloto.**
+
+**Contra el servidor compartido del curso** (Ollama con GPU, `qwen3:8b`, por Tailscale):
+`salidas/carga_ollama_servidor.json` (asistente completo, 21/12, mismas preguntas y 1 petición por usuario, como en
+el portátil) y `salidas/carga_motor_ollama_servidor.json` (solo el motor, 20/12, 2 peticiones por usuario).
+
+| Modo | Usuarios | Errores | p50 (s) | p95 (s) | Peticiones/min |
+| --- | --- | --- | --- | --- | --- |
+| Asistente completo | 1 | 0 | 10,6 | 10,6 | 5,64 |
+| Asistente completo | 4 | 0 | 18,4 | 20,0 | 11,94 |
+| Asistente completo | 8 | 0 | 23,9 | 35,6 | 13,39 |
+| Solo motor | 1 | 0 | 14,0 | 14,0 | 4,30 |
+| Solo motor | 4 | 0 | 9,9 | 15,6 | 23,45 |
+| Solo motor | 8 | 0 | 11,5 | 19,2 | 33,84 |
+
+Con GPU el asistente completo baja de 328 s a 20 s de p95 con 4 usuarios (16 veces menos) y el rendimiento crece con
+los usuarios en vez de quedarse plano: el servidor atiende varias peticiones a la vez. Aun así **no llega al umbral
+de 10 s con 4 usuarios** (20 s). Con 8 usuarios el p95 es de 36 s, sin errores. La prueba de solo motor contra el
+vLLM del curso (`Qwen/Qwen3-8B-AWQ`, `python -m evals.carga --motor --usuarios 1 4 8 --peticiones 2 --etiqueta vllm`)
+queda pendiente: el 21/12 el vLLM estuvo arriba unos minutos y se paró antes de poder medir.
+
+**Ejercicio 3 de la sesión 13 contra el servidor compartido** (21/12/2026). Motor: **Ollama** del servidor compartido
+del curso (GPU, por Tailscale). Modelo: **`granite4:micro`**, el mismo que usamos en el portátil. 2 peticiones por
+usuario:
+
+```bash
+python sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py --url http://ia-network.tail863ab0.ts.net:8080/v1 --modelo granite4:micro --usuarios 1 4 8
+```
+
+| Usuarios | Peticiones | Errores | p50 (s) | p95 (s) | Tokens/s | Peticiones/s |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2 | 0 | 5.231 | 8.472 | 35.6 | 0.19 |
+| 4 | 8 | 0 | 2.04 | 2.186 | 326.4 | 1.85 |
+| 8 | 16 | 0 | 3.701 | 4.804 | 319.7 | 1.78 |
+
+Con 4 y 8 usuarios el servidor agrupa las peticiones: unos 320 tokens/s frente a 36 con uno solo, y p95 por debajo de
+5 s. La fila de 1 usuario es más lenta que la de 4; lo más probable es que la primera petición pagara la carga del
+modelo en la GPU, porque el servidor acababa de servir otros modelos. Con el mismo modelo, el portátil sin GPU da un
+p95 de 54 s con 4 usuarios (prueba de solo motor de arriba, que pide más tokens por respuesta).
 
 ## 3. Calibración del juez
 
