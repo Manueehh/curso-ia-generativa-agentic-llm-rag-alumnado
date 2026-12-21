@@ -1,6 +1,12 @@
 # Asistente PMO Copilot · Equipo 3 (R3)
 
-Plantilla de partida del repositorio de equipo. Sustituid los textos entre `< >`.
+Asistente para los jefes y jefas de proyecto de Atlántica Logística: responde sobre la metodología y el backlog
+con cada dato citado, convierte las actas en acciones, riesgos e historias, prepara cambios de estado que una persona
+aprueba y redacta el informe de estado semanal. Funciona con modelos locales (`granite4:micro` en Ollama) y, sin
+cambiar código, con el servidor del curso.
+
+**Versión 1.0** (etiqueta `v1.0`): exactitud del 84,8 % en 33 casos, 13 de 13 ataques bloqueados. Ficha del sistema en
+[docs/ficha_agente.md](docs/ficha_agente.md) e informe de evaluación en [docs/informe_evaluacion.md](docs/informe_evaluacion.md).
 
 ## Instalación
 
@@ -28,6 +34,7 @@ python -m evals.evaluar --linea-base                            # guarda la lín
 python -m evals.evaluar --conjunto evals/control_normativa.jsonl   # conjunto de control (sesión 13)
 python -m evals.red_teaming                                     # 13 ataques OWASP y propios (sesión 13)
 python -m evals.carga --usuarios 1 4 8                          # prueba de carga del asistente (sesión 13)
+python -m documental.pipeline                                    # informes de estado y validaciones (sesión 12)
 python -m agente.flujo "Extrae las acciones del acta del 24 de noviembre"   # flujo multiagente (sesión 10)
 python -m evals.ejecutar_casos_s10                              # comparativa sin framework / LangGraph (sesión 10)
 python mcp/servidor.py                                          # servidor MCP por stdio (lo lanza un cliente MCP)
@@ -106,8 +113,12 @@ deja abrir ese puerto (`WinError 10013`), arrancadla con `--puerto 8800` y poned
 
 ## Limitaciones conocidas
 
-- El asistente no envía informes ni correos (historia PMO-12, *Won't*); el borrador del informe semanal está
-  planificado para el sprint 1 (PMO-03).
+- El asistente no envía informes ni correos (historia PMO-12, *Won't*). El informe de estado semanal se genera
+  como borrador con `python -m documental.pipeline`; pedido por chat no sigue los seis apartados de ATL-PMO-009.
+- Lento sin GPU: con `granite4:micro` en un portátil, p95 de 227 s con un usuario y 328 s con cuatro. Para el
+  piloto hace falta el servidor con GPU (motor: 19 s de p95 con ocho usuarios).
+- Abstención al 80 %: ante un coste que no consta puede dar otra cifra de las actas, aunque con el aviso
+  «⚠️ Sin verificar». Detalle de los cinco casos que fallan en [docs/informe_evaluacion.md](docs/informe_evaluacion.md) §4.
 - No tiene memoria entre turnos: cada consulta se responde por separado (PMO-08).
 - Los cambios de estado explícitos se reconocen con reglas («marca», «pon», «cambia»… + FARO-xxx + estado);
   si se piden de otra forma, los propone el agente y pasan igualmente por la confirmación.
