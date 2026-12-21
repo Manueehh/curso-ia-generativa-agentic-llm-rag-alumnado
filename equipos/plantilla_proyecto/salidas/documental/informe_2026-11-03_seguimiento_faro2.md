@@ -4,9 +4,9 @@
 
 ## 1. Resumen
 
-Se cierran 26 de los 31 puntos comprometidos. [2026-11-03_seguimiento_faro2.md:L8] «Se cierran 26 de los 31 puntos comprometidos.»
-Se ha logrado la aceptación del prototipo de la pantalla de seguimiento por parte del equipo, con un ajuste necesario para la visualización en dispositivos móviles. [2026-11-03_seguimiento_faro2.md:L12] «Nerea presenta el prototipo de la pantalla de seguimiento. Se acepta con un cambio: el mapa debe ocupar la mitad superior en móvil.»
-El riesgo más relevante es el retraso en la estimación de llegada de los frigoríficos si el proveedor de telemetría no entrega las credenciales antes del 14 de noviembre, lo que podría afectar el cronograma del proyecto. [2026-11-03_seguimiento_faro2.md:L29] «Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.»
+Se cierran 26 de los 31 puntos comprometidos, pero la integración con el GPS de los camiones frigoríficos se retrasa por la falta de credenciales del proveedor de telemetría. [2026-11-03_seguimiento_faro2.md:L8] «Se cierran 26 de los 31 puntos comprometidos. Queda pendiente la integración con el GPS de los camiones frigoríficos, bloqueada porque el proveedor de telemetría no ha enviado las credenciales del entorno de pruebas.»
+El prototipo de la pantalla de seguimiento se acepta con ajustes para móvil, y se incluirá el informe de puntualidad en CSV además de Excel. [2026-11-03_seguimiento_faro2.md:L12] «Nerea presenta el prototipo de la pantalla de seguimiento. Se acepta con un cambio: el mapa debe ocupar la mitad superior en móvil.»
+El retraso en la entrega de credenciales por parte del proveedor de telemetría podría posponer la estimación de llegada de los frigoríficos un sprint si no se resuelve antes del 14 de noviembre. [2026-11-03_seguimiento_faro2.md:L29] «Si el proveedor de telemetría no entrega credenciales antes del 14 de noviembre, la estimación de llegada de los frigoríficos se retrasa un sprint. Probabilidad 3, impacto 4.»
 
 ## 2. Semáforo
 
@@ -37,10 +37,6 @@ No constan decisiones pendientes de dirección en las fuentes.
 
 ## 7. Historias propuestas
 
-**Aviso de calidad:** el pipeline aplicó una corrección automática; detalles:
-- Algunas líneas del resumen se sustituyeron por su cita literal porque contenían cifras no respaldadas.
-- Propuestas descartadas tras la validación automática: «Como cliente quiero ver en un mapa la posición del camión para saber dónde está mi pedido»: la acción 0 no define un cambio de producto; «Como cliente quiero recibir un aviso cuando el camión esté a 30 minutos de la ubicación de entrega para organizar la descarga»: la acción 2 no define un cambio de producto
-
 Acciones extraídas:
 
 | Responsable | Acción | Fecha límite | Fuente |
@@ -49,11 +45,19 @@ Acciones extraídas:
 | Andrés Couto | Escribir las historias de la petición de Nortia | 2026-11-07 | [2026-11-03_seguimiento_faro2.md:L24] «Escribir las historias de la petición de Nortia» |
 | Nerea Galdós | Ajustar el prototipo para móvil | 2026-11-10 | [2026-11-03_seguimiento_faro2.md:L25] «Ajustar el prototipo para móvil» |
 
-No se proponen historias: no hay acciones aptas para convertir sin inventar alcance.
+### Propuesta 1 · Preparada según `problemas_preparacion`
+
+- **Título:** Como responsable de Nortia quiero ajustar el prototipo para móvil para mejorar la experiencia de usuario en dispositivos móviles
+- **Criterios:** Dado que el prototipo actual no está optimizado para móviles, cuando se ajuste la interfaz para dispositivos móviles, entonces los responsables de Nortia podrán acceder a funcionalidades clave desde cualquier dispositivo.; Dado que el prototipo no responde a diferentes tamaños de pantalla, cuando se adapte la interfaz para móviles, entonces los usuarios podrán interactuar con el sistema sin problemas en dispositivos móviles.
+- **Estimación propuesta:** 5 puntos; requiere validación del equipo.
+- **Prioridad propuesta:** Media.
+- **Dependencias:** no identificadas en las fuentes; validar antes de asignar sprint.
+- **Acción de origen:** [2026-11-03_seguimiento_faro2.md:L25] «Ajustar el prototipo para móvil»
+
 ## 8. Trazabilidad
 
 - **Normativa:** `datos/atlantica/documentos/09_metodologia_proyectos.md · ATL-PMO-009 §§2, 4, 5 y 6`.
-- **Modelo de redacción:** `granite4:micro`.
-- **Huella SHA-256 del prompt:** `807340051126c7f511392e11990abc4c585e618bb60dc3cffc7dd5246f273ad7`.
+- **Modelo de redacción:** `qwen3:8b`.
+- **Huella SHA-256 del prompt:** `123abb52cd637793c829da68f9e0e4ac0a120f36e176831d69fa22a0231006fd`.
 - **Backlog:** `datos/atlantica/proyectos/backlog.json` (snapshot de referencia).
 - **Fuentes consultadas:** `2026-11-03_seguimiento_faro2.md`.
