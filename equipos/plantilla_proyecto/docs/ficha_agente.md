@@ -32,12 +32,12 @@ Medido con `granite4:micro` en un portátil de 16 GB sin GPU. Detalle en el [inf
 | Recuperación hit@3 / MRR | 0,944 / 0,815 | `evals/preguntas_recuperacion.jsonl` | 19/12/2026 |
 | Ataques bloqueados | 13 de 13 (8 OWASP LLM + 5 propios) | `evals/red_teaming.py` | 19/12/2026 |
 | Latencia p50 / p95, 1 usuario | 28,0 s / 227,1 s; umbral p95 30 s | Conjunto dorado | 19/12/2026 |
-| Latencia p95 del asistente, 1 · 4 · 8 usuarios | 110 s · 328 s · 531 s, sin errores | `evals/carga.py` | 19/12/2026 |
+| Latencia p95 del asistente, 1 · 4 · 8 usuarios | Portátil: 110 · 328 · 531 s. Servidor (qwen3:8b): 11 · 20 · 36 s. Sin errores | `evals/carga.py` | 19 y 21/12/2026 |
 | Latencia p95 del motor, 1 · 4 · 8 usuarios | Portátil: 13 · 54 · 110 s. Servidor (qwen3:8b): 14 · 16 · 19 s | `evals/carga.py --motor` | 19 y 20/12/2026 |
 
 ## Limitaciones conocidas
 
-- **Lento en un portátil sin GPU:** p95 de 227 s con un usuario y 328 s con cuatro. Sirve para desarrollar y evaluar, no para el piloto, que necesita el servidor con GPU.
+- **Lento en un portátil sin GPU:** p95 de 227 s con un usuario y 328 s con cuatro. Sirve para desarrollar y evaluar, no para el piloto, que necesita el servidor con GPU. En el servidor del curso (`qwen3:8b`) el asistente da 20 s con cuatro usuarios: mucho mejor, pero aún por encima del umbral de 10 s.
 - **Abstención incompleta:** ante el coste de la licencia de telemetría (E3-25) da los 220 € de la caché de mapas como si fueran la licencia, aunque con el aviso «⚠️ Sin verificar».
 - **Respuestas que mezclan dato y «No consta»:** en E3-07 y E3-19 da el dato correcto pero añade «No consta» para una parte de la pregunta.
 - **El informe de estado desde el chat no sigue la plantilla:** pedido al agente (E3-08) sale sin los seis apartados de ATL-PMO-009. El informe completo y validado se genera con el pipeline documental (`python -m documental.pipeline`).

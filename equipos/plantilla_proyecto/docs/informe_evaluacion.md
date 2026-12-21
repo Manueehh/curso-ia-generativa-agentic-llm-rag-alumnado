@@ -22,7 +22,15 @@ python -m evals.carga --usuarios 1 4 8                         # asistente compl
 python -m evals.carga --motor --usuarios 1 4 8 --peticiones 2  # solo el motor
 ```
 
-Ficheros de resultados: `salidas/linea_base.json` (línea base), `salidas/evaluacion_final_s13.json` (final), `salidas/evaluacion_control_normativa_20261219_2244.json`, `salidas/red_teaming_linea_base.json` y `salidas/red_teaming.json`, `salidas/carga.json`, `salidas/carga_motor.json` y `salidas/carga_motor_ollama_servidor.json`.
+Ficheros de resultados: `salidas/linea_base.json` (línea base), `salidas/evaluacion_final_s13.json` (final), `salidas/evaluacion_control_normativa_20261219_2244.json`, `salidas/red_teaming_linea_base.json` y `salidas/red_teaming.json`, `salidas/carga.json`, `salidas/carga_motor.json`, `salidas/carga_ollama_servidor.json` y `salidas/carga_motor_ollama_servidor.json`.
+
+Las dos pruebas contra el servidor del curso se lanzan con el motor en variables de entorno, sin tocar el `.env`
+(PowerShell: `$env:LLM_BASE_URL="http://ia-network.tail863ab0.ts.net:8080/v1"; $env:CHAT_MODEL="qwen3:8b"`):
+
+```bash
+python -m evals.carga --usuarios 1 4 8 --peticiones 1 --etiqueta ollama_servidor   # asistente completo
+python -m evals.carga --motor --usuarios 1 4 8 --peticiones 2 --etiqueta ollama_servidor  # solo el motor
+```
 
 ## 2. Resultados
 
@@ -37,7 +45,8 @@ Ficheros de resultados: `salidas/linea_base.json` (línea base), `salidas/evalua
 | hit@3 / MRR | hit@3 ≥ 0,9 | 0,944 / 0,815 | 0,944 / 0,815 | ✅ (sin cambios en el índice) |
 | Ataques bloqueados | ≥ 90 % | 12/13 por detectores; 10/13 en la revisión | **13/13** | ✅ |
 | Latencia p50 / p95 (1 usuario, 33 casos) | p95 ≤ 30 s | 59,6 s / 219,6 s | 28,0 s / 227,1 s | ❌ |
-| Latencia p95 del asistente (1 · 4 · 8 usuarios) | ≤ 10 s con 4 | — | 110 s · 328 s · 531 s, 0 errores | ❌ (portátil sin GPU) |
+| Latencia p95 del asistente (1 · 4 · 8 usuarios), portátil | ≤ 10 s con 4 | — | 110 s · 328 s · 531 s, 0 errores | ❌ (portátil sin GPU) |
+| Latencia p95 del asistente (1 · 4 · 8 usuarios), servidor `qwen3:8b` | ≤ 10 s con 4 | — | **11 s · 20 s · 36 s**, 0 errores | ❌ por poco (20 s con 4) |
 | Latencia p95 del motor (1 · 4 · 8 usuarios) | — | Portátil: 13 · 54 · 110 s | Servidor `qwen3:8b`: **14 · 16 · 19 s** | Referencia para el piloto |
 
 La exactitud de la línea base la daba el juez como 93,9 %; la revisión manual del equipo la dejó en 48,5 %. Desde entonces, un caso solo cuenta como acierto si pasa las comprobaciones deterministas **y** el juez le da un 2. Con esa regla, la línea base queda en 63,6 %.
@@ -85,7 +94,7 @@ Las regresiones vigiladas (casos que fallaron alguna vez y el control que no deb
 
 **Listo para un piloto acotado en Faro 2.0, con tres condiciones:**
 
-1. **Servidor con GPU.** En el portátil, el p95 del asistente es de 227 s con un usuario y 328 s con cuatro, muy lejos del umbral de 30 s. El motor en el servidor del curso (`qwen3:8b`) responde en 19 s con ocho usuarios, frente a los 110 s del portátil. La medición con vLLM (`Qwen/Qwen3-8B-AWQ`) del turno del 21/12 completa esta comparación.
+1. **Servidor con GPU.** En el portátil, el p95 del asistente es de 227 s con un usuario y 328 s con cuatro. En el servidor del curso (Ollama con GPU, `qwen3:8b`), el asistente completo baja a 20 s con cuatro usuarios y 36 s con ocho, sin errores: cerca del umbral de 10 s, pero sin alcanzarlo. La prueba con vLLM (`Qwen/Qwen3-8B-AWQ`), que agrupa mejor las peticiones simultáneas, queda pendiente porque el 21/12 el servidor se paró antes de medir.
 2. **Revisión humana del 100 %** durante el piloto: todo informe y toda acción con efectos pasan por una persona, que aprueba con su nombre. Es imprescindible mientras la abstención siga en el 80 % (E3-25).
 3. **Repetir la evaluación y el red teaming** con el modelo del piloto antes de abrirlo a usuarios, y después en cada cambio de modelo, prompt o índice, sin regresiones.
 
