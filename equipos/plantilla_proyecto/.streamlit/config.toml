@@ -1,0 +1,13 @@
+# Tema Soft UI de PMO Copilot: colores pastel, violeta como color principal y bordes muy redondeados.
+# Streamlit lo lee al lanzar `streamlit run app.py` desde equipos/plantilla_proyecto.
+[theme]
+base = "light"
+primaryColor = "#7C5CFF"
+backgroundColor = "#F6F4FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B2550"
+baseRadius = "full"
+
+[client]
+# Sin el botón «Deploy» ni el menú de desarrollo: la interfaz es para la persona usuaria.
+toolbarMode = "viewer"
