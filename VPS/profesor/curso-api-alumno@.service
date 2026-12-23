@@ -1,0 +1,16 @@
+# Plan C: una API por alumno en el servidor del profesor.
+# alumno NN -> usuario alumnoNN, puerto 80NN.  Ej.: sudo systemctl enable --now curso-api-alumno@03
+[Unit]
+Description=API del curso del alumno %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=alumno%i
+WorkingDirectory=/home/alumno%i/app
+Environment=AUTOR_PRACTICA=alumno%i
+ExecStart=/home/alumno%i/app/.venv/bin/uvicorn main:app --host 0.0.0.0 --port 80%i
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

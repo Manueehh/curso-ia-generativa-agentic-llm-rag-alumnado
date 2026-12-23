@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica final. Desplegar una API de Python en la nube</title>
+<style>
+:root {
+  --fondo: #fbfaf7; --panel: #ffffff; --texto: #1f2328; --suave: #5b6470;
+  --borde: #e2ddd3; --acento: #2f6f9f; --acento-suave: #e8f1f8;
+  --codigo: #f4f1ea; --tabla: #f7f4ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+    --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+    --codigo: #22272e; --tabla: #20252b;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+  --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+  --codigo: #22272e; --tabla: #20252b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--acento); }
+header.barra {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem;
+  align-items: center; padding: .7rem 1.25rem; background: var(--panel);
+  border-bottom: 1px solid var(--borde);
+}
+header.barra .curso { font-weight: 650; text-decoration: none; color: var(--texto); }
+header.barra nav { margin-left: auto; display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+header.barra button {
+  font: inherit; font-size: .85rem; padding: .25rem .6rem; cursor: pointer;
+  background: transparent; color: var(--suave); border: 1px solid var(--borde); border-radius: 6px;
+}
+.pagina { display: grid; grid-template-columns: 17rem minmax(0, 1fr); max-width: 78rem; margin: 0 auto; }
+aside.indice {
+  position: sticky; top: 3.4rem; align-self: start; max-height: calc(100vh - 3.4rem);
+  overflow: auto; padding: 1.5rem 1rem 2rem 1.25rem; font-size: .9rem;
+}
+aside.indice .rotulo { text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; color: var(--suave); }
+aside.indice ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+aside.indice ul ul { padding-left: .9rem; margin: 0; }
+aside.indice a { display: block; padding: .18rem 0; color: var(--suave); text-decoration: none; }
+aside.indice a:hover { color: var(--acento); }
+main { padding: 2rem 1.5rem 5rem; min-width: 0; max-width: 52rem; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; margin: 2.8rem 0 .8rem; padding-top: .6rem; border-top: 1px solid var(--borde); }
+h3 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+hr { display: none; }
+p, li { text-wrap: pretty; }
+code { font: .88em/1.5 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; background: var(--codigo); padding: .12em .35em; border-radius: 4px; }
+.codehilite, pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; }
+.codehilite pre { border: 0; margin: 0; }
+pre { padding: .9rem 1rem; margin: 1rem 0; }
+pre code { background: none; padding: 0; font-size: .9rem; }
+.tabla { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { background: var(--tabla); font-weight: 600; }
+.pie { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--borde); font-size: .95rem; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1.1rem 1.2rem; }
+.tarjeta .num { color: var(--acento); font-weight: 650; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.tarjeta h3 { margin: .2rem 0 .5rem; }
+.tarjeta .enlaces { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+.tarjeta.pendiente { opacity: .6; }
+.portada { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.portada .entrada { color: var(--suave); max-width: 44rem; }
+@media (max-width: 860px) {
+  .pagina { grid-template-columns: 1fr; }
+  aside.indice { display: none; }
+  main { padding: 1.5rem 1rem 4rem; }
+  body { font-size: 16px; }
+}
+@media print {
+  header.barra, aside.indice, .pie { display: none; }
+  .pagina { display: block; }
+  body { font-size: 11pt; background: #fff; color: #000; }
+  h2 { break-after: avoid; } pre, table { break-inside: avoid; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) pre { line-height: 125%; }
+:root:not([data-theme="light"]) td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .codehilite .hll { background-color: #6e7681 }
+:root:not([data-theme="light"]) .codehilite { background: #0d1117; color: #E6EDF3 }
+:root:not([data-theme="light"]) .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root:not([data-theme="light"]) .codehilite .err { color: #F85149 } /* Error */
+:root:not([data-theme="light"]) .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root:not([data-theme="light"]) .codehilite .g { color: #E6EDF3 } /* Generic */
+:root:not([data-theme="light"]) .codehilite .k { color: #FF7B72 } /* Keyword */
+:root:not([data-theme="light"]) .codehilite .l { color: #A5D6FF } /* Literal */
+:root:not([data-theme="light"]) .codehilite .n { color: #E6EDF3 } /* Name */
+:root:not([data-theme="light"]) .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root:not([data-theme="light"]) .codehilite .x { color: #E6EDF3 } /* Other */
+:root:not([data-theme="light"]) .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root:not([data-theme="light"]) .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root:not([data-theme="light"]) .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root:not([data-theme="light"]) .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root:not([data-theme="light"]) .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root:not([data-theme="light"]) .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root:not([data-theme="light"]) .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root:not([data-theme="light"]) .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root:not([data-theme="light"]) .codehilite .go { color: #8B949E } /* Generic.Output */
+:root:not([data-theme="light"]) .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root:not([data-theme="light"]) .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root:not([data-theme="light"]) .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root:not([data-theme="light"]) .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root:not([data-theme="light"]) .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root:not([data-theme="light"]) .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root:not([data-theme="light"]) .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root:not([data-theme="light"]) .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root:not([data-theme="light"]) .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root:not([data-theme="light"]) .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root:not([data-theme="light"]) .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root:not([data-theme="light"]) .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root:not([data-theme="light"]) .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root:not([data-theme="light"]) .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root:not([data-theme="light"]) .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root:not([data-theme="light"]) .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root:not([data-theme="light"]) .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root:not([data-theme="light"]) .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root:not([data-theme="light"]) .codehilite .py { color: #79C0FF } /* Name.Property */
+:root:not([data-theme="light"]) .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root:not([data-theme="light"]) .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root:not([data-theme="light"]) .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root:not([data-theme="light"]) .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root:not([data-theme="light"]) .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root:not([data-theme="light"]) .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root:not([data-theme="light"]) .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root:not([data-theme="light"]) .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre { line-height: 125%; }
+:root[data-theme="dark"] td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .codehilite .hll { background-color: #6e7681 }
+:root[data-theme="dark"] .codehilite { background: #0d1117; color: #E6EDF3 }
+:root[data-theme="dark"] .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root[data-theme="dark"] .codehilite .err { color: #F85149 } /* Error */
+:root[data-theme="dark"] .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root[data-theme="dark"] .codehilite .g { color: #E6EDF3 } /* Generic */
+:root[data-theme="dark"] .codehilite .k { color: #FF7B72 } /* Keyword */
+:root[data-theme="dark"] .codehilite .l { color: #A5D6FF } /* Literal */
+:root[data-theme="dark"] .codehilite .n { color: #E6EDF3 } /* Name */
+:root[data-theme="dark"] .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root[data-theme="dark"] .codehilite .x { color: #E6EDF3 } /* Other */
+:root[data-theme="dark"] .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root[data-theme="dark"] .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root[data-theme="dark"] .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root[data-theme="dark"] .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root[data-theme="dark"] .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root[data-theme="dark"] .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root[data-theme="dark"] .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root[data-theme="dark"] .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root[data-theme="dark"] .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root[data-theme="dark"] .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root[data-theme="dark"] .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root[data-theme="dark"] .codehilite .go { color: #8B949E } /* Generic.Output */
+:root[data-theme="dark"] .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root[data-theme="dark"] .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root[data-theme="dark"] .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root[data-theme="dark"] .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root[data-theme="dark"] .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root[data-theme="dark"] .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root[data-theme="dark"] .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root[data-theme="dark"] .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root[data-theme="dark"] .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root[data-theme="dark"] .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root[data-theme="dark"] .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root[data-theme="dark"] .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root[data-theme="dark"] .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root[data-theme="dark"] .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root[data-theme="dark"] .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root[data-theme="dark"] .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root[data-theme="dark"] .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root[data-theme="dark"] .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root[data-theme="dark"] .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root[data-theme="dark"] .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root[data-theme="dark"] .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root[data-theme="dark"] .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root[data-theme="dark"] .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root[data-theme="dark"] .codehilite .py { color: #79C0FF } /* Name.Property */
+:root[data-theme="dark"] .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root[data-theme="dark"] .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root[data-theme="dark"] .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root[data-theme="dark"] .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root[data-theme="dark"] .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root[data-theme="dark"] .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root[data-theme="dark"] .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root[data-theme="dark"] .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root[data-theme="dark"] .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root[data-theme="dark"] .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root[data-theme="dark"] .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root[data-theme="dark"] .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root[data-theme="dark"] .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root[data-theme="dark"] .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root[data-theme="dark"] .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root[data-theme="dark"] .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root[data-theme="dark"] .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root[data-theme="dark"] .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root[data-theme="dark"] .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root[data-theme="dark"] .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root[data-theme="dark"] .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+.codehilite { background: var(--codigo) !important; }</style>
+<style>
+.aviso { border-left: 4px solid var(--acento); background: var(--acento-suave); padding: .7rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+.aviso.peligro { border-left-color: #c0392b; background: color-mix(in srgb, #c0392b 10%, var(--panel)); }
+.aviso.ok { border-left-color: #2e8b57; background: color-mix(in srgb, #2e8b57 10%, var(--panel)); }
+.aviso p { margin: .3rem 0; }
+.flujo { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1rem 0; font-size: .92rem; }
+.flujo span { background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; }
+.flujo b { color: var(--suave); font-weight: 400; }
+.datos { font-size: .88rem; color: var(--suave); }
+kbd { font: .85em ui-monospace, Consolas, monospace; border: 1px solid var(--borde); border-bottom-width: 2px; border-radius: 4px; padding: .05em .35em; background: var(--panel); }
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="curso" href="#">Práctica final: despliegue en la nube</a>
+  <nav><a href="#top">Inicio</a></nav>
+  <button type="button" data-cambiar-tema>Claro / oscuro</button>
+</header>
+<div class="pagina">
+<aside class="indice"><div class="rotulo">En esta página</div><div class="toc">
+<ul>
+<li><a href="#antes-de-clase">0. Antes de clase</a></li>
+<li><a href="#paso-1-la-cuenta">1. Crear la cuenta de Oracle Cloud</a></li>
+<li><a href="#paso-2-claves-ssh">2. Generar tus claves SSH</a></li>
+<li><a href="#paso-3-la-instancia">3. Crear el servidor (instancia)</a></li>
+<li><a href="#paso-4-red-oracle">4. Abrir el puerto 8000 en la red de Oracle</a></li>
+<li><a href="#paso-5-vscode">5. Conectar con Visual Studio Code</a></li>
+<li><a href="#paso-6-preparar">6. Preparar el servidor</a></li>
+<li><a href="#paso-7-desplegar">7. Subir la aplicación y ejecutarla</a></li>
+<li><a href="#paso-8-exterior">8. Abrir el cortafuegos de Ubuntu y probar desde fuera</a></li>
+<li><a href="#paso-9-servicio">9. Dejarla funcionando como servicio</a></li>
+<li><a href="#plan-b-memoria">Si tu servidor es el de 1 GB (plan B)</a></li>
+<li><a href="#entrega">10. Qué entregar</a></li>
+<li><a href="#paso-11-borrar">11. Borrar los recursos</a></li>
+<li><a href="#problemas">Problemas frecuentes</a></li>
+<li><a href="#ampliaciones">Ampliaciones</a></li>
+</ul>
+</div>
+</aside>
+<main id="top">
+<h1>Práctica final. Desplegar una API de Python en un servidor gratuito en la nube</h1>
+<p>Hasta ahora todo lo que has programado se ejecutaba en tu portátil. En una consultora, el código acaba casi siempre en un servidor: una máquina Linux en la nube a la que nadie se sienta delante y que se administra a distancia. En esta práctica vas a recorrer ese camino completo con una cuenta propia en <strong>Oracle Cloud Infrastructure (OCI)</strong>, que ofrece servidores virtuales <em>Always Free</em>, gratuitos sin fecha de caducidad.</p>
+<div class="flujo"><span>Cuenta OCI</span><b>→</b><span>Claves SSH</span><b>→</b><span>Servidor Ubuntu</span><b>→</b><span>Reglas de red</span><b>→</b><span>VS Code Remote-SSH</span><b>→</b><span>API FastAPI</span><b>→</b><span>Servicio systemd</span><b>→</b><span>Prueba desde fuera</span><b>→</b><span>Borrado</span></div>
+<p>Duración aproximada: <strong>3 horas</strong>, sin contar el alta de la cuenta, que conviene hacer antes de clase.</p>
+<p>Material: carpeta <code>app</code> (junto a este guion) con <code>main.py</code> (la API), <code>test_main.py</code> (sus tests), <code>requirements.txt</code> y <code>curso-api.service</code> (el servicio del sistema).</p>
+<div class="aviso"><p>La consola de Oracle cambia de aspecto con frecuencia. Si un botón no se llama exactamente como aquí, busca el equivalente: los conceptos (instancia, VCN, lista de seguridad, IP pública) son siempre los mismos.</p></div>
+
+<h2 id="antes-de-clase">0. Antes de clase</h2>
+<p>Comprueba que tienes:</p>
+<ul>
+<li><strong>Una tarjeta de crédito o de débito normal</strong> a tu nombre. Oracle no admite tarjetas prepago, virtuales ni de un solo uso. Solo la usa para verificar tu identidad: puede aparecer una retención temporal que el banco anula en unos días, pero no se cobra nada mientras uses recursos <em>Always Free</em>.</li>
+<li>Un correo y un móvil a los que tengas acceso en ese momento.</li>
+<li><strong>Visual Studio Code</strong> con la extensión <strong>Remote - SSH</strong> de Microsoft (identificador <code>ms-vscode-remote.remote-ssh</code>).</li>
+<li>El cliente SSH de Windows. Abre PowerShell y escribe <code>ssh -V</code>: debe responder con una versión de OpenSSH. Si no, instálalo en <em>Configuración → Sistema → Características opcionales → Cliente OpenSSH</em>.</li>
+</ul>
+<div class="aviso peligro"><p><strong>Una cuenta por persona.</strong> Las condiciones de Oracle solo permiten una cuenta gratuita por persona. No crees varias ni compartas la tuya.</p></div>
+
+<h2 id="paso-1-la-cuenta">1. Crear la cuenta de Oracle Cloud</h2>
+<ol>
+<li>Entra en <a href="https://www.oracle.com/cloud/free/">oracle.com/cloud/free</a> y pulsa <em>Start for free</em>.</li>
+<li>Elige el país, escribe tu nombre y tu correo y verifica el correo con el enlace que recibes.</li>
+<li>Elige una contraseña y un <strong>nombre de cuenta en la nube</strong> (<em>Cloud Account Name</em>, también llamado <em>tenancy</em>). Apúntalo: lo pide cada vez que inicias sesión.</li>
+<li>Elige la <strong>región de origen</strong> (<em>Home Region</em>). Para España lo natural es <em>Spain Central (Madrid)</em>; <em>Germany Central (Frankfurt)</em> es una alternativa con más centros de datos.</li>
+<li>Añade la dirección y la tarjeta y acepta las condiciones.</li>
+<li>Espera al correo que dice que la cuenta está lista (puede tardar desde unos minutos hasta algo más) y entra en la consola desde <a href="https://cloud.oracle.com">cloud.oracle.com</a>.</li>
+</ol>
+<div class="aviso peligro"><p><strong>La región de origen no se puede cambiar después</strong>, y los servidores gratuitos solo se pueden crear en ella. Piénsala antes de pulsar.</p></div>
+<h3>Qué entra gratis</h3>
+<p>Según la documentación oficial de Oracle, consultada el 21 de diciembre de 2026:</p>
+<div class="tabla"><table>
+<thead><tr><th>Recurso</th><th>Límite Always Free</th></tr></thead>
+<tbody>
+<tr><td>Servidores Arm (Ampere A1, forma <code>VM.Standard.A1.Flex</code>)</td><td><strong>2 OCPU y 12 GB de memoria en total</strong> (1.500 horas OCPU y 9.000 GB-hora al mes), repartibles en una o dos máquinas</td></tr>
+<tr><td>Servidores AMD (forma <code>VM.Standard.E2.1.Micro</code>)</td><td>Hasta 2 máquinas de 1/8 de OCPU y 1 GB de memoria cada una</td></tr>
+<tr><td>Disco (arranque + volúmenes)</td><td>200 GB en total; cada servidor reserva unos 50 GB de disco de arranque</td></tr>
+<tr><td>Tráfico de salida</td><td>10 TB al mes</td></tr>
+<tr><td>Redes virtuales (VCN)</td><td>2</td></tr>
+</tbody></table></div>
+<p>Durante los primeros 30 días la cuenta incluye además 300 dólares de crédito de prueba. Eso significa que el asistente te dejará elegir máquinas de pago. <strong>Elige solo opciones con la etiqueta <em>Always Free-eligible</em></strong> y no tendrás sorpresas cuando acabe la prueba.</p>
+<p class="datos">Fuentes: <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Always Free Resources</a> y <a href="https://www.oracle.com/cloud/free/faq/">FAQ del Free Tier</a>.</p>
+
+<h2 id="paso-2-claves-ssh">2. Generar tus claves SSH</h2>
+<p>El servidor no tendrá contraseña: entrarás con un <strong>par de claves</strong>. La clave privada se queda en tu PC y nunca se comparte; la pública se copia al servidor y es la que dice «a esta persona la dejo pasar».</p>
+<p>En PowerShell:</p>
+<pre><code>ssh-keygen -t ed25519 -C "curso-vps" -f "$env:USERPROFILE\.ssh\oci_curso"</code></pre>
+<p>Pulsa <kbd>Intro</kbd> dos veces para dejarla sin frase de paso (o pon una, si quieres practicar con <code>ssh-agent</code>). Se crean dos ficheros:</p>
+<ul>
+<li><code>oci_curso</code>: la clave <strong>privada</strong>. No la subas a ningún sitio, ni a GitHub.</li>
+<li><code>oci_curso.pub</code>: la clave <strong>pública</strong>. Es la que pegarás en Oracle.</li>
+</ul>
+<pre><code>Get-Content "$env:USERPROFILE\.ssh\oci_curso.pub"</code></pre>
+<p>Verás una línea que empieza por <code>ssh-ed25519</code>. Déjala a mano.</p>
+
+<h2 id="paso-3-la-instancia">3. Crear el servidor (instancia)</h2>
+<ol>
+<li>En la consola, menú <strong>☰ → Compute → Instances → Create instance</strong>.</li>
+<li><strong>Name</strong>: <code>curso-vps</code>. <strong>Compartment</strong>: deja el raíz.</li>
+<li><strong>Placement</strong>: deja el dominio de disponibilidad que venga (AD-1).</li>
+<li><strong>Image and shape</strong>:
+  <ul>
+  <li><em>Change image</em> → <strong>Ubuntu</strong> → <strong>Canonical Ubuntu 24.04</strong>.</li>
+  <li><em>Change shape</em> → <strong>Ampere</strong> → <strong>VM.Standard.A1.Flex</strong>, con <strong>1 OCPU y 6 GB</strong> de memoria. Así queda la otra mitad del cupo libre por si necesitas una segunda máquina.</li>
+  </ul></li>
+<li><strong>Networking</strong>: <em>Create new virtual cloud network</em> y <em>Create new public subnet</em>, con los nombres que propone. Comprueba que está marcado <strong>Assign a public IPv4 address</strong>.</li>
+<li><strong>Add SSH keys</strong>: <em>Paste public keys</em> y pega la línea <code>ssh-ed25519 …</code> del paso anterior (o <em>Upload</em> el fichero <code>.pub</code>). No uses la opción de que Oracle genere las claves: queremos que sean las tuyas.</li>
+<li><strong>Boot volume</strong>: deja el tamaño por defecto.</li>
+<li>Revisa el resumen y pulsa <strong>Create</strong>.</li>
+</ol>
+<p>En uno o dos minutos el estado pasa de <em>Provisioning</em> a <strong>Running</strong>. Copia la <strong>Public IP address</strong> de la página de la instancia: en el resto del guion la llamaremos <code>IP_PUBLICA</code>.</p>
+<div class="aviso"><p><strong>¿Error <em>Out of capacity for shape VM.Standard.A1.Flex</em>?</strong> Es frecuente: Oracle se queda a veces sin máquinas Arm gratuitas en una región. Prueba otro dominio de disponibilidad si tu región tiene varios, inténtalo de nuevo pasados unos minutos o, si no hay manera, usa el plan B: forma <strong>VM.Standard.E2.1.Micro</strong> (AMD, 1 GB) con la imagen <strong>Canonical Ubuntu 24.04 Minimal</strong>, y haz el paso <a href="#plan-b-memoria">«Si tu servidor es el de 1 GB»</a> antes de conectar VS Code.</p></div>
+
+<h2 id="paso-4-red-oracle">4. Abrir el puerto 8000 en la red de Oracle</h2>
+<p>La red virtual que acabas de crear solo deja entrar SSH (puerto 22). La API escuchará en el puerto 8000, así que hay que añadir una regla en la <strong>lista de seguridad</strong>, que funciona como un cortafuegos delante del servidor.</p>
+<ol>
+<li>En la página de la instancia, pulsa el nombre de la <strong>subnet</strong> (o ve a <em>☰ → Networking → Virtual cloud networks → tu VCN → Subnets</em>).</li>
+<li>Abre <strong>Security Lists → Default Security List for …</strong>.</li>
+<li><strong>Add Ingress Rules</strong> con estos valores:
+<div class="tabla"><table><tbody>
+<tr><th>Source Type</th><td>CIDR</td></tr>
+<tr><th>Source CIDR</th><td><code>0.0.0.0/0</code> (cualquier origen)</td></tr>
+<tr><th>IP Protocol</th><td>TCP</td></tr>
+<tr><th>Destination Port Range</th><td><code>8000</code></td></tr>
+<tr><th>Description</th><td>API del curso</td></tr>
+</tbody></table></div></li>
+</ol>
+<p>Esto abre la puerta de la <em>red</em>. Ubuntu tiene además su propio cortafuegos dentro de la máquina, que abrirás en el paso 8. Son dos capas y hacen falta las dos.</p>
+
+<h2 id="paso-5-vscode">5. Conectar con Visual Studio Code</h2>
+<p>Primero prueba la conexión desde PowerShell, que da mensajes de error más claros:</p>
+<pre><code>ssh -i "$env:USERPROFILE\.ssh\oci_curso" ubuntu@IP_PUBLICA</code></pre>
+<p>La primera vez pregunta si te fías de la huella del servidor: escribe <code>yes</code>. Si ves el indicador <code>ubuntu@curso-vps:~$</code>, todo va bien. Sal con <code>exit</code>.</p>
+<p>Ahora registra el servidor en VS Code para no escribir la IP cada vez. Pulsa <kbd>F1</kbd> → <strong>Remote-SSH: Open SSH Configuration File…</strong> → elige <code>C:\Users\&lt;tu usuario&gt;\.ssh\config</code> y añade:</p>
+<pre><code>Host curso-vps
+    HostName IP_PUBLICA
+    User ubuntu
+    IdentityFile ~/.ssh/oci_curso</code></pre>
+<p>Guarda, pulsa <kbd>F1</kbd> → <strong>Remote-SSH: Connect to Host…</strong> → <code>curso-vps</code>. Si pregunta el sistema, elige <strong>Linux</strong>. La primera conexión tarda un poco porque VS Code instala su parte de servidor en la máquina. Cuando termine, la esquina inferior izquierda dirá <strong>SSH: curso-vps</strong>.</p>
+<p>Abre un terminal (<kbd>Ctrl</kbd>+<kbd>ñ</kbd>): ese terminal ya es el del servidor. Compruébalo:</p>
+<pre><code>uname -m        # aarch64 en Ampere A1, x86_64 en el plan B
+free -h         # memoria
+python3 --version</code></pre>
+
+<h2 id="paso-6-preparar">6. Preparar el servidor</h2>
+<pre><code>sudo apt update
+sudo apt install -y python3-venv python3-pip</code></pre>
+<p>Ubuntu 24.04 trae Python 3.12, suficiente para la API. Recuerda: <code>sudo</code> ejecuta como administrador, y en este servidor el usuario <code>ubuntu</code> puede usarlo sin contraseña.</p>
+
+<h2 id="paso-7-desplegar">7. Subir la aplicación y ejecutarla</h2>
+<p>Crea la carpeta y ábrela en VS Code (<em>File → Open Folder…</em> → <code>/home/ubuntu/app</code>):</p>
+<pre><code>mkdir -p ~/app</code></pre>
+<p>Lleva los ficheros de la carpeta <code>app</code> al servidor. Tienes dos maneras:</p>
+<ul>
+<li><strong>Arrastrar</strong> los cuatro ficheros desde el Explorador de Windows al panel de archivos de VS Code: los copia por SSH.</li>
+<li><strong>Clonar</strong> tu repositorio con <code>git clone</code>, si ya lo has subido a GitHub. Es lo que se hace en un proyecto real.</li>
+</ul>
+<p>Después, en el terminal del servidor:</p>
+<pre><code>cd ~/app
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q                      # deben pasar los 5 tests
+uvicorn main:app --host 0.0.0.0 --port 8000</code></pre>
+<p>VS Code detecta el puerto y ofrece <strong>Open in Browser</strong>. Ábrelo y añade <code>/docs</code> a la dirección: es la documentación interactiva de FastAPI, desde la que puedes crear y listar incidencias.</p>
+<div class="aviso"><p>Fíjate en que el navegador abre <code>localhost:8000</code>, no la IP pública. VS Code ha creado un <strong>túnel</strong> por la conexión SSH (pestaña <em>Ports</em>). Funciona aunque nada esté abierto al exterior. Es muy útil para desarrollar, pero no demuestra que la API sea accesible desde Internet. Eso es el paso siguiente.</p></div>
+
+<h2 id="paso-8-exterior">8. Abrir el cortafuegos de Ubuntu y probar desde fuera</h2>
+<p>Las imágenes de Ubuntu de Oracle traen reglas de <code>iptables</code> que rechazan todo lo que no sea SSH. Para el servidor con <kbd>Ctrl</kbd>+<kbd>C</kbd>, abre el 8000 y guarda la regla para que sobreviva a un reinicio:</p>
+<pre><code>sudo iptables -I INPUT -p tcp --dport 8000 -m state --state NEW -j ACCEPT
+sudo netfilter-persistent save
+sudo iptables -L INPUT -n --line-numbers | head   # la regla del 8000 debe salir arriba</code></pre>
+<p>Vuelve a arrancar <code>uvicorn</code> como antes y prueba desde fuera del servidor:</p>
+<ul>
+<li>Desde el <strong>móvil con datos</strong> (no la wifi del aula): <code>http://IP_PUBLICA:8000/docs</code></li>
+<li>Desde PowerShell en tu PC (ojo: <code>curl.exe</code>, no <code>curl</code>, que en PowerShell es otra cosa):
+<pre><code>curl.exe http://IP_PUBLICA:8000/salud
+Invoke-RestMethod -Method Post -Uri http://IP_PUBLICA:8000/incidencias `
+  -ContentType "application/json" -Body '{"titulo": "Prueba desde mi PC", "prioridad": 1}'</code></pre></li>
+</ul>
+<p>Si no responde, repasa las dos capas: la regla de la lista de seguridad (paso 4) y la de <code>iptables</code> (este paso), y comprueba que <code>uvicorn</code> escucha en <code>0.0.0.0</code> y no en <code>127.0.0.1</code>.</p>
+
+<h2 id="paso-9-servicio">9. Dejarla funcionando como servicio</h2>
+<p>Si cierras VS Code, <code>uvicorn</code> se para con él. En un servidor de verdad las aplicaciones se ejecutan como <strong>servicios del sistema</strong>: arrancan solas al encender la máquina y se reinician si fallan. En Ubuntu eso lo hace <code>systemd</code>.</p>
+<ol>
+<li>Para <code>uvicorn</code> (<kbd>Ctrl</kbd>+<kbd>C</kbd>).</li>
+<li>Abre <code>curso-api.service</code> y cambia <code>Tu Nombre</code> por tu nombre en la línea <code>Environment=AUTOR_PRACTICA=…</code>.</li>
+<li>Instálalo y arráncalo:
+<pre><code>sudo cp ~/app/curso-api.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now curso-api
+systemctl status curso-api          # debe decir active (running); sal con q
+journalctl -u curso-api -f          # registro en directo; sal con Ctrl+C</code></pre></li>
+<li>Cierra VS Code por completo y vuelve a abrir <code>http://IP_PUBLICA:8000/</code> desde el móvil. Debe saludarte con tu nombre.</li>
+</ol>
+<p>Si cambias el código, reinicia el servicio con <code>sudo systemctl restart curso-api</code>.</p>
+
+<h2 id="plan-b-memoria">Si tu servidor es el de 1 GB (plan B)</h2>
+<p>Con 1 GB de memoria, la parte de servidor de VS Code y <code>pip</code> pueden quedarse sin memoria. Antes del paso 5, conéctate por SSH desde PowerShell y crea 2 GB de memoria de intercambio (<em>swap</em>):</p>
+<pre><code>sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+free -h                               # debe aparecer Swap: 2.0Gi</code></pre>
+<p>Con la imagen <em>Minimal</em> puede faltar algún paquete. Si <code>netfilter-persistent</code> no existe, instálalo con <code>sudo apt install -y iptables-persistent</code>. El resto del guion es igual.</p>
+
+<h2 id="entrega">10. Qué entregar</h2>
+<p>Antes de borrar nada, avisa al profesor con:</p>
+<ol>
+<li>La dirección <code>http://IP_PUBLICA:8000</code> para que la compruebe desde su equipo.</li>
+<li>Una captura de <code>/docs</code> abierta en el móvil con al menos dos incidencias creadas.</li>
+<li>La salida de <code>systemctl status curso-api</code> y de <code>uname -m</code>.</li>
+</ol>
+<div class="tabla"><table>
+<thead><tr><th>Criterio</th><th>Peso</th></tr></thead>
+<tbody>
+<tr><td>Servidor creado con recursos <em>Always Free</em> y acceso solo con clave SSH</td><td>20 %</td></tr>
+<tr><td>Conexión y trabajo desde VS Code con Remote-SSH</td><td>20 %</td></tr>
+<tr><td>API accesible desde Internet (las dos capas de cortafuegos bien configuradas)</td><td>30 %</td></tr>
+<tr><td>API como servicio <code>systemd</code>, sigue viva al cerrar VS Code</td><td>20 %</td></tr>
+<tr><td>Recursos borrados al terminar</td><td>10 %</td></tr>
+</tbody></table></div>
+
+<h2 id="paso-11-borrar">11. Borrar los recursos</h2>
+<p>Un buen profesional no deja máquinas olvidadas, aunque sean gratis: esta API acepta peticiones de cualquiera sin autenticación. Cuando el profesor haya comprobado tu entrega:</p>
+<ol>
+<li><strong>Instancia</strong>: en su página, <em>Actions</em> (o <em>More actions</em>) <em>→ Terminate</em>. Marca <strong>Permanently delete the attached boot volume</strong> y confirma. Espera a que el estado sea <em>Terminated</em>.</li>
+<li><strong>Red</strong>: <em>☰ → Networking → Virtual cloud networks</em> → tu VCN → <strong>Delete</strong>. La consola borra con ella la subred, la puerta de enlace a Internet, las tablas de rutas y las listas de seguridad.</li>
+<li><strong>Comprueba</strong> que no queda nada: <em>☰ → Storage → Block Storage → Boot volumes</em> debe estar vacío, y en <em>☰ → Billing &amp; Cost Management → Cost analysis</em> el coste debe ser 0.</li>
+<li>En tu PC, borra la entrada <code>curso-vps</code> de <code>~/.ssh/config</code> y la línea de la IP en <code>~/.ssh/known_hosts</code>. Las claves <code>oci_curso</code> puedes conservarlas o borrarlas.</li>
+</ol>
+<p>La cuenta puedes conservarla: mientras solo uses recursos <em>Always Free</em> no genera cargos. Dos cosas a saber si lo haces: Oracle puede recuperar servidores gratuitos que pasen siete días casi sin uso, y una cuenta sin actividad durante 30 días o más puede suspenderse.</p>
+
+<h2 id="problemas">Problemas frecuentes</h2>
+<div class="tabla"><table>
+<thead><tr><th>Síntoma</th><th>Causa probable y solución</th></tr></thead>
+<tbody>
+<tr><td><code>Out of capacity for shape VM.Standard.A1.Flex</code></td><td>No hay máquinas Arm libres en tu región. Otro dominio de disponibilidad, reintentar más tarde o plan B (E2.1.Micro).</td></tr>
+<tr><td><code>Permission denied (publickey)</code></td><td>Usuario o clave equivocados. El usuario es <code>ubuntu</code> (en Oracle Linux sería <code>opc</code>) y hay que indicar <code>-i …\oci_curso</code>, la privada, no la <code>.pub</code>.</td></tr>
+<tr><td><code>Connection timed out</code> al hacer SSH</td><td>IP mal copiada, la instancia no está en <em>Running</em> o la red del aula bloquea el puerto 22. Prueba compartiendo datos del móvil.</td></tr>
+<tr><td><code>WARNING: UNPROTECTED PRIVATE KEY FILE</code></td><td>La clave privada está fuera de tu carpeta <code>.ssh</code> o tiene permisos para otros usuarios. Muévela a <code>C:\Users\&lt;tú&gt;\.ssh\</code>.</td></tr>
+<tr><td><code>REMOTE HOST IDENTIFICATION HAS CHANGED</code></td><td>Has recreado el servidor con la misma IP. <code>ssh-keygen -R IP_PUBLICA</code> y vuelve a conectar.</td></tr>
+<tr><td>VS Code se queda en «Setting up SSH Host» o se cae</td><td>Falta memoria (servidor de 1 GB): crea el <em>swap</em>. Si persiste, <kbd>F1</kbd> → <em>Remote-SSH: Kill VS Code Server on Host…</em> y reconecta.</td></tr>
+<tr><td>Funciona en <code>localhost</code> pero no con la IP pública</td><td>Falta una de las dos capas: la regla de la lista de seguridad o la de <code>iptables</code>. O <code>uvicorn</code> arrancado sin <code>--host 0.0.0.0</code>.</td></tr>
+<tr><td><code>systemctl status</code> dice <em>failed</em></td><td>Lee el motivo con <code>journalctl -u curso-api -n 30</code>. Lo habitual: rutas de <code>WorkingDirectory</code> o <code>ExecStart</code> que no coinciden, o no haber creado el entorno virtual en <code>~/app/.venv</code>.</td></tr>
+<tr><td><code>[Errno 98] Address already in use</code></td><td>Ya hay algo en el 8000, normalmente el servicio. <code>sudo systemctl stop curso-api</code> antes de arrancar <code>uvicorn</code> a mano.</td></tr>
+</tbody></table></div>
+
+<h2 id="ampliaciones">Ampliaciones</h2>
+<ol>
+<li>Pon <strong>Nginx</strong> delante como proxy inverso para servir la API en el puerto 80 sin escribir <code>:8000</code>. Necesitarás abrir el 80 en las dos capas y cerrar el 8000.</li>
+<li>Haz que los datos sobrevivan a un reinicio: guarda las incidencias en un fichero JSON o en SQLite con lo que viste en el módulo de ficheros.</li>
+<li>Despliega con <code>git pull</code> en lugar de copiar ficheros, y escribe un pequeño script <code>desplegar.sh</code> que actualice, pase los tests y reinicie el servicio solo si pasan.</li>
+<li>Protege la API: añade una cabecera con una clave (<code>X-API-Key</code>) que se lea de una variable de entorno del servicio y sea obligatoria para crear o cerrar incidencias.</li>
+</ol>
+
+</main>
+</div>
+<script>
+(function () {
+  var raiz = document.documentElement, guardado = null;
+  try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  if (guardado) raiz.setAttribute("data-theme", guardado);
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.matches("[data-cambiar-tema]")) return;
+    var oscuro = raiz.getAttribute("data-theme") === "dark" ||
+      (!raiz.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var nuevo = oscuro ? "light" : "dark";
+    raiz.setAttribute("data-theme", nuevo);
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

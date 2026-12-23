@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion del profesor. Práctica de despliegue en la nube</title>
+<style>
+:root {
+  --fondo: #fbfaf7; --panel: #ffffff; --texto: #1f2328; --suave: #5b6470;
+  --borde: #e2ddd3; --acento: #2f6f9f; --acento-suave: #e8f1f8;
+  --codigo: #f4f1ea; --tabla: #f7f4ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+    --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+    --codigo: #22272e; --tabla: #20252b;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+  --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+  --codigo: #22272e; --tabla: #20252b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--acento); }
+header.barra {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem;
+  align-items: center; padding: .7rem 1.25rem; background: var(--panel);
+  border-bottom: 1px solid var(--borde);
+}
+header.barra .curso { font-weight: 650; text-decoration: none; color: var(--texto); }
+header.barra nav { margin-left: auto; display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+header.barra button {
+  font: inherit; font-size: .85rem; padding: .25rem .6rem; cursor: pointer;
+  background: transparent; color: var(--suave); border: 1px solid var(--borde); border-radius: 6px;
+}
+.pagina { display: grid; grid-template-columns: 17rem minmax(0, 1fr); max-width: 78rem; margin: 0 auto; }
+aside.indice {
+  position: sticky; top: 3.4rem; align-self: start; max-height: calc(100vh - 3.4rem);
+  overflow: auto; padding: 1.5rem 1rem 2rem 1.25rem; font-size: .9rem;
+}
+aside.indice .rotulo { text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; color: var(--suave); }
+aside.indice ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+aside.indice ul ul { padding-left: .9rem; margin: 0; }
+aside.indice a { display: block; padding: .18rem 0; color: var(--suave); text-decoration: none; }
+aside.indice a:hover { color: var(--acento); }
+main { padding: 2rem 1.5rem 5rem; min-width: 0; max-width: 52rem; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; margin: 2.8rem 0 .8rem; padding-top: .6rem; border-top: 1px solid var(--borde); }
+h3 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+hr { display: none; }
+p, li { text-wrap: pretty; }
+code { font: .88em/1.5 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; background: var(--codigo); padding: .12em .35em; border-radius: 4px; }
+.codehilite, pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; }
+.codehilite pre { border: 0; margin: 0; }
+pre { padding: .9rem 1rem; margin: 1rem 0; }
+pre code { background: none; padding: 0; font-size: .9rem; }
+.tabla { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { background: var(--tabla); font-weight: 600; }
+.pie { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--borde); font-size: .95rem; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1.1rem 1.2rem; }
+.tarjeta .num { color: var(--acento); font-weight: 650; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.tarjeta h3 { margin: .2rem 0 .5rem; }
+.tarjeta .enlaces { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+.tarjeta.pendiente { opacity: .6; }
+.portada { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.portada .entrada { color: var(--suave); max-width: 44rem; }
+@media (max-width: 860px) {
+  .pagina { grid-template-columns: 1fr; }
+  aside.indice { display: none; }
+  main { padding: 1.5rem 1rem 4rem; }
+  body { font-size: 16px; }
+}
+@media print {
+  header.barra, aside.indice, .pie { display: none; }
+  .pagina { display: block; }
+  body { font-size: 11pt; background: #fff; color: #000; }
+  h2 { break-after: avoid; } pre, table { break-inside: avoid; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) pre { line-height: 125%; }
+:root:not([data-theme="light"]) td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .codehilite .hll { background-color: #6e7681 }
+:root:not([data-theme="light"]) .codehilite { background: #0d1117; color: #E6EDF3 }
+:root:not([data-theme="light"]) .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root:not([data-theme="light"]) .codehilite .err { color: #F85149 } /* Error */
+:root:not([data-theme="light"]) .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root:not([data-theme="light"]) .codehilite .g { color: #E6EDF3 } /* Generic */
+:root:not([data-theme="light"]) .codehilite .k { color: #FF7B72 } /* Keyword */
+:root:not([data-theme="light"]) .codehilite .l { color: #A5D6FF } /* Literal */
+:root:not([data-theme="light"]) .codehilite .n { color: #E6EDF3 } /* Name */
+:root:not([data-theme="light"]) .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root:not([data-theme="light"]) .codehilite .x { color: #E6EDF3 } /* Other */
+:root:not([data-theme="light"]) .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root:not([data-theme="light"]) .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root:not([data-theme="light"]) .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root:not([data-theme="light"]) .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root:not([data-theme="light"]) .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root:not([data-theme="light"]) .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root:not([data-theme="light"]) .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root:not([data-theme="light"]) .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root:not([data-theme="light"]) .codehilite .go { color: #8B949E } /* Generic.Output */
+:root:not([data-theme="light"]) .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root:not([data-theme="light"]) .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root:not([data-theme="light"]) .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root:not([data-theme="light"]) .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root:not([data-theme="light"]) .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root:not([data-theme="light"]) .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root:not([data-theme="light"]) .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root:not([data-theme="light"]) .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root:not([data-theme="light"]) .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root:not([data-theme="light"]) .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root:not([data-theme="light"]) .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root:not([data-theme="light"]) .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root:not([data-theme="light"]) .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root:not([data-theme="light"]) .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root:not([data-theme="light"]) .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root:not([data-theme="light"]) .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root:not([data-theme="light"]) .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root:not([data-theme="light"]) .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root:not([data-theme="light"]) .codehilite .py { color: #79C0FF } /* Name.Property */
+:root:not([data-theme="light"]) .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root:not([data-theme="light"]) .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root:not([data-theme="light"]) .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root:not([data-theme="light"]) .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root:not([data-theme="light"]) .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root:not([data-theme="light"]) .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root:not([data-theme="light"]) .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root:not([data-theme="light"]) .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre { line-height: 125%; }
+:root[data-theme="dark"] td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .codehilite .hll { background-color: #6e7681 }
+:root[data-theme="dark"] .codehilite { background: #0d1117; color: #E6EDF3 }
+:root[data-theme="dark"] .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root[data-theme="dark"] .codehilite .err { color: #F85149 } /* Error */
+:root[data-theme="dark"] .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root[data-theme="dark"] .codehilite .g { color: #E6EDF3 } /* Generic */
+:root[data-theme="dark"] .codehilite .k { color: #FF7B72 } /* Keyword */
+:root[data-theme="dark"] .codehilite .l { color: #A5D6FF } /* Literal */
+:root[data-theme="dark"] .codehilite .n { color: #E6EDF3 } /* Name */
+:root[data-theme="dark"] .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root[data-theme="dark"] .codehilite .x { color: #E6EDF3 } /* Other */
+:root[data-theme="dark"] .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root[data-theme="dark"] .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root[data-theme="dark"] .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root[data-theme="dark"] .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root[data-theme="dark"] .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root[data-theme="dark"] .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root[data-theme="dark"] .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root[data-theme="dark"] .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root[data-theme="dark"] .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root[data-theme="dark"] .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root[data-theme="dark"] .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root[data-theme="dark"] .codehilite .go { color: #8B949E } /* Generic.Output */
+:root[data-theme="dark"] .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root[data-theme="dark"] .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root[data-theme="dark"] .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root[data-theme="dark"] .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root[data-theme="dark"] .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root[data-theme="dark"] .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root[data-theme="dark"] .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root[data-theme="dark"] .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root[data-theme="dark"] .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root[data-theme="dark"] .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root[data-theme="dark"] .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root[data-theme="dark"] .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root[data-theme="dark"] .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root[data-theme="dark"] .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root[data-theme="dark"] .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root[data-theme="dark"] .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root[data-theme="dark"] .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root[data-theme="dark"] .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root[data-theme="dark"] .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root[data-theme="dark"] .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root[data-theme="dark"] .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root[data-theme="dark"] .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root[data-theme="dark"] .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root[data-theme="dark"] .codehilite .py { color: #79C0FF } /* Name.Property */
+:root[data-theme="dark"] .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root[data-theme="dark"] .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root[data-theme="dark"] .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root[data-theme="dark"] .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root[data-theme="dark"] .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root[data-theme="dark"] .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root[data-theme="dark"] .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root[data-theme="dark"] .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root[data-theme="dark"] .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root[data-theme="dark"] .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root[data-theme="dark"] .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root[data-theme="dark"] .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root[data-theme="dark"] .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root[data-theme="dark"] .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root[data-theme="dark"] .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root[data-theme="dark"] .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root[data-theme="dark"] .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root[data-theme="dark"] .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root[data-theme="dark"] .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root[data-theme="dark"] .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root[data-theme="dark"] .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+.codehilite { background: var(--codigo) !important; }</style>
+<style>
+.aviso { border-left: 4px solid var(--acento); background: var(--acento-suave); padding: .7rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+.aviso.peligro { border-left-color: #c0392b; background: color-mix(in srgb, #c0392b 10%, var(--panel)); }
+.aviso.ok { border-left-color: #2e8b57; background: color-mix(in srgb, #2e8b57 10%, var(--panel)); }
+.aviso p { margin: .3rem 0; }
+.flujo { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1rem 0; font-size: .92rem; }
+.flujo span { background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; }
+.flujo b { color: var(--suave); font-weight: 400; }
+.datos { font-size: .88rem; color: var(--suave); }
+kbd { font: .85em ui-monospace, Consolas, monospace; border: 1px solid var(--borde); border-bottom-width: 2px; border-radius: 4px; padding: .05em .35em; background: var(--panel); }
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="curso" href="#">Práctica de despliegue: guion del profesor</a>
+  <nav><a href="#top">Inicio</a></nav>
+  <button type="button" data-cambiar-tema>Claro / oscuro</button>
+</header>
+<div class="pagina">
+<aside class="indice"><div class="rotulo">En esta página</div><div class="toc">
+<ul>
+<li><a href="#material">Material</a></li>
+<li><a href="#preparacion">Preparación (2 o 3 días antes)</a></li>
+<li><a href="#temporizacion">Temporización (unas 3 horas)</a></li>
+<li><a href="#plan-b">Plan B: falta capacidad Arm</a></li>
+<li><a href="#plan-c">Plan C: alojar al alumno en tu servidor</a></li>
+<li><a href="#problemas">Solución de problemas</a></li>
+<li><a href="#comprobacion">Comprobación y resultado esperado</a></li>
+<li><a href="#rubrica">Rúbrica</a></li>
+<li><a href="#preguntas">Preguntas que suelen salir</a></li>
+<li><a href="#fuentes">Fuentes (consultadas el 21/12/2026)</a></li>
+</ul>
+</div>
+</aside>
+<main id="top">
+<h1>Guion del profesor. Práctica de despliegue en un servidor gratuito</h1>
+<p>Esta guía acompaña al guion del alumno (<code>Oracle\alumnos\practica_vps.html</code>). Añade la preparación previa, la temporización, los puntos de control, la solución de problemas y los planes B y C para que nadie se quede sin desplegar. <strong>No se comparte con los alumnos.</strong></p>
+<p>La práctica es independiente de los módulos: sirve como última sesión tanto del curso de Python como del de IA, porque solo necesita saber ejecutar un programa de Python y usar un terminal.</p>
+<div class="aviso"><p><strong>Límites verificados el 21/12/2026</strong> en la documentación oficial de Oracle: Ampere A1 <strong>2 OCPU y 12 GB en total</strong> por cuenta (antes eran 4 OCPU y 24 GB; Oracle lo redujo en 2026), hasta dos AMD E2.1.Micro de 1 GB, 200 GB de disco en total, 10 TB de salida al mes. Si la clase es dentro de varios meses, vuelve a mirar la página <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Always Free Resources</a>.</p></div>
+
+<h2 id="material">Material</h2>
+<div class="tabla"><table>
+<thead><tr><th>Fichero</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td><code>alumnos/practica_vps.html</code></td><td>Guion paso a paso del alumno, con tabla de problemas frecuentes</td></tr>
+<tr><td><code>alumnos/app/</code></td><td>API FastAPI (<code>main.py</code>), 5 tests, <code>requirements.txt</code> y el servicio <code>curso-api.service</code>. Probada en local con Python 3.13, FastAPI 0.168 y Uvicorn 0.58 (Ubuntu 24.04 trae Python 3.12, compatible)</td></tr>
+<tr><td><code>profesor/comprobar_despliegues.py</code></td><td>Comprueba desde tu PC todas las APIs de los alumnos a partir de un CSV <code>nombre,ip</code></td></tr>
+<tr><td><code>profesor/curso-api-alumno@.service</code></td><td>Plantilla de servicio para el plan C (alumnos alojados en tu servidor)</td></tr>
+</tbody></table></div>
+<p>Al pasar los tests aparece un aviso <code>StarletteDeprecationWarning</code> sobre <code>httpx</code>. Es de la librería, no del código del alumno: se puede ignorar.</p>
+
+<h2 id="preparacion">Preparación (2 o 3 días antes)</h2>
+<ol>
+<li><strong>Crea tu propia instancia de prueba</strong> siguiendo el guion del alumno de principio a fin, pero con <strong>2 OCPU y 12 GB</strong> (todo el cupo A1 de tu cuenta). Así compruebas que la consola no ha cambiado y la dejas preparada para el plan C. No la borres hasta después de la clase.</li>
+<li><strong>Prueba la red del aula</strong>. Desde un equipo del aula, en PowerShell:
+<pre><code>Test-NetConnection TU_IP_PUBLICA -Port 22
+Test-NetConnection TU_IP_PUBLICA -Port 8000</code></pre>
+Si <code>TcpTestSucceeded</code> sale <code>False</code> con el servidor encendido, el cortafuegos de la red corporativa bloquea la salida: pide que la abran o prevé que los alumnos compartan datos desde el móvil.</li>
+<li><strong>Manda el aviso a los alumnos</strong> para que den de alta la cuenta antes de clase (texto propuesto más abajo). La verificación de la tarjeta y la activación de la cuenta pueden tardar, y es lo que más tiempo se come en el aula.</li>
+<li>Comprueba que en los equipos está VS Code con la extensión <strong>Remote - SSH</strong> y que <code>ssh -V</code> responde.</li>
+<li>Abre en tu servidor los puertos del plan C (ver más abajo) para no improvisarlo en clase.</li>
+</ol>
+<h3>Aviso para los alumnos</h3>
+<pre><code>Para la última clase vamos a desplegar una aplicación en un servidor gratuito de Oracle Cloud.
+Antes de venir, por favor:
+1. Crea una cuenta en https://www.oracle.com/cloud/free/ (pide una tarjeta de crédito o débito
+   normal, no prepago ni virtual; solo la verifica, no cobra nada).
+2. Como región de origen elige Spain Central (Madrid). No se puede cambiar después.
+3. Espera al correo de "cuenta lista" y comprueba que puedes entrar en https://cloud.oracle.com.
+4. Instala en VS Code la extensión "Remote - SSH" de Microsoft.
+Si algo falla con la tarjeta o la cuenta no se activa, avísame antes de la clase.</code></pre>
+
+<h2 id="temporizacion">Temporización (unas 3 horas)</h2>
+<div class="tabla"><table>
+<thead><tr><th>Tiempo</th><th>Bloque</th><th>Punto de control</th></tr></thead>
+<tbody>
+<tr><td>0:00 – 0:15</td><td>Introducción: qué es un VPS, IaaS, SSH con claves, las dos capas de cortafuegos. Enseña tu servidor funcionando</td><td>—</td></tr>
+<tr><td>0:15 – 0:35</td><td>Pasos 1 y 2: entrar en la consola (rescatar a quien no tenga cuenta) y generar claves</td><td>Todos tienen consola abierta y <code>oci_curso.pub</code></td></tr>
+<tr><td>0:35 – 1:05</td><td>Pasos 3 y 4: crear la instancia y la regla del 8000</td><td><strong>Instancia en <em>Running</em> con IP pública.</strong> Aquí decides plan B o C para quien no la tenga</td></tr>
+<tr><td>1:05 – 1:30</td><td>Paso 5: SSH desde PowerShell y luego VS Code</td><td>Barra inferior con <em>SSH: curso-vps</em> y <code>uname -m</code></td></tr>
+<tr><td>1:30 – 1:45</td><td>Descanso (las instalaciones de <code>apt</code> pueden ir corriendo)</td><td>—</td></tr>
+<tr><td>1:45 – 2:15</td><td>Pasos 6 y 7: preparar Python, subir la app, tests y túnel</td><td>5 tests en verde y <code>/docs</code> en <code>localhost</code></td></tr>
+<tr><td>2:15 – 2:35</td><td>Paso 8: <code>iptables</code> y prueba desde el móvil</td><td><strong><code>/docs</code> abierto desde el móvil con datos</strong></td></tr>
+<tr><td>2:35 – 2:50</td><td>Paso 9: servicio <code>systemd</code>. Pasa <code>comprobar_despliegues.py</code> con las IP de todos</td><td>Todo el aula en OK en el script</td></tr>
+<tr><td>2:50 – 3:00</td><td>Paso 11: borrado guiado y cierre</td><td>Coste 0 y <em>Boot volumes</em> vacío</td></tr>
+</tbody></table></div>
+<p>Si sobra tiempo, la ampliación más vistosa es Nginx en el puerto 80; la más útil para el día a día de la consultora es el script <code>desplegar.sh</code> con tests antes de reiniciar.</p>
+
+<h2 id="plan-b">Plan B: falta capacidad Arm</h2>
+<p>El error <code>Out of capacity for shape VM.Standard.A1.Flex in availability domain AD-1</code> es el problema más probable. La propia documentación de Oracle lo describe como falta temporal de máquinas gratuitas en la región. En orden:</p>
+<ol>
+<li><strong>Otro dominio de disponibilidad</strong> en <em>Placement</em>, si la región tiene varios (Madrid tiene uno; Frankfurt, tres).</li>
+<li><strong>Reintentar</strong> cada pocos minutos mientras se sigue con la explicación. A veces entra al segundo o tercer intento.</li>
+<li><strong>Forma AMD <code>VM.Standard.E2.1.Micro</code></strong> (1/8 OCPU, 1 GB) con <strong>Canonical Ubuntu 24.04 Minimal</strong>. Es x86, también <em>Always Free</em>, y la API funciona igual. Obligatorio crear el <em>swap</em> de 2 GB por SSH <em>antes</em> de conectar VS Code (está en el guion del alumno). Con <em>Minimal</em> puede faltar <code>netfilter-persistent</code>: <code>sudo apt install -y iptables-persistent</code>.</li>
+<li>Si tampoco hay Micro, o el alumno no tiene cuenta: <strong>plan C</strong>.</li>
+</ol>
+<div class="aviso peligro"><p><strong>No recomiendes pasar la cuenta a pago</strong> (<em>Upgrade to Pay As You Go</em>) para conseguir capacidad. Hay usuarios que dicen que ayuda, pero no lo garantiza la documentación, no se puede deshacer y a partir de ahí cualquier recurso fuera del cupo gratuito se cobra en la tarjeta del alumno.</p></div>
+
+<h2 id="plan-c">Plan C: alojar al alumno en tu servidor</h2>
+<p>Para quien no tenga cuenta (sin tarjeta válida, cuenta sin activar, sin capacidad). Cada alumno recibe un usuario Linux propio en tu instancia de 2 OCPU y 12 GB y un puerto propio (<code>8001</code>, <code>8002</code>…). Hace todo el guion menos los pasos 1, 3, 4 y el borrado, que le enseñas en tu consola. Con 12 GB caben holgadamente una docena de sesiones de VS Code.</p>
+<h3>Una vez: abrir el rango de puertos</h3>
+<p>En tu lista de seguridad, una regla de entrada TCP desde <code>0.0.0.0/0</code> con <em>Destination Port Range</em> <code>8001-8015</code>. En el servidor:</p>
+<pre><code>sudo iptables -I INPUT -p tcp --dport 8001:8015 -m state --state NEW -j ACCEPT
+sudo netfilter-persistent save
+sudo cp curso-api-alumno@.service /etc/systemd/system/
+sudo systemctl daemon-reload</code></pre>
+<h3>Por cada alumno (ejemplo: número 03)</h3>
+<p>El alumno genera sus claves (paso 2) y te pasa el contenido de su <code>.pub</code>. Tú ejecutas:</p>
+<pre><code>N=03
+sudo adduser --disabled-password --gecos "" alumno$N
+sudo install -d -m 700 -o alumno$N -g alumno$N /home/alumno$N/.ssh
+echo "ssh-ed25519 AAAA...clave del alumno..." | sudo tee /home/alumno$N/.ssh/authorized_keys
+sudo chown alumno$N: /home/alumno$N/.ssh/authorized_keys
+sudo chmod 600 /home/alumno$N/.ssh/authorized_keys</code></pre>
+<p>En su <code>~/.ssh/config</code> el alumno pone <code>HostName TU_IP_PUBLICA</code> y <code>User alumno03</code>, y sigue el guion desde el paso 5 con estas diferencias:</p>
+<ul>
+<li>No tiene <code>sudo</code>: se salta el paso 6 (ya lo hiciste tú en tu servidor) y el 8 (ya está abierto el rango).</li>
+<li>Arranca con <code>--port 8003</code> en lugar de 8000 y prueba en <code>http://TU_IP_PUBLICA:8003/docs</code>.</li>
+<li>Paso 9: cuando tenga <code>~/app/.venv</code> creado, lo activas tú: <code>sudo systemctl enable --now curso-api-alumno@03</code>.</li>
+</ul>
+<p>Limpieza al terminar la clase: <code>sudo systemctl disable --now curso-api-alumno@03</code> y <code>sudo deluser --remove-home alumno03</code>, o directamente termina la instancia.</p>
+
+<h3>Otros proveedores (si Oracle falla en bloque)</h3>
+<div class="tabla"><table>
+<thead><tr><th>Proveedor</th><th>Qué hay gratis (verificado el 21/12/2026)</th><th>Pega para esta práctica</th></tr></thead>
+<tbody>
+<tr><td>Google Cloud</td><td>1 <code>e2-micro</code> al mes en <code>us-west1</code>, <code>us-central1</code> o <code>us-east1</code>; 30 GB de disco estándar; 1 GB de salida al mes. Prueba con 300 $ durante 90 días</td><td>Solo regiones de EE. UU. (más latencia) y 1 GB de memoria: necesita el mismo <em>swap</em>. El cortafuegos se configura en <em>VPC firewall rules</em> y la imagen de Ubuntu no trae el bloqueo de <code>iptables</code></td></tr>
+<tr><td>AWS</td><td>Cuentas nuevas: plan gratuito de 6 meses con hasta 200 $ en créditos (100 $ al darse de alta)</td><td>No es gratuito indefinidamente: al acabar el plan la cuenta se suspende si no pasa a pago. Puerto en <em>Security groups</em>; usuario <code>ubuntu</code></td></tr>
+<tr><td>Azure</td><td>Tiene cuenta gratuita con crédito inicial</td><td>No verificada para este guion; mirar las condiciones antes de usarla</td></tr>
+</tbody></table></div>
+
+<h2 id="problemas">Solución de problemas</h2>
+<h3>Alta de la cuenta</h3>
+<div class="tabla"><table>
+<thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td>La tarjeta se rechaza al verificar</td><td>Prepago, virtual o de un solo uso no valen. Probar otra tarjeta; desactivar bloqueadores de anuncios o VPN; que el nombre y la dirección coincidan con los del banco. Si no sale: plan C.</td></tr>
+<tr><td>La cuenta se queda «en revisión» o no llega el correo de activación</td><td>Mirar spam. No crear otra cuenta (solo se permite una por persona y puede bloquear las dos). Plan C para esa clase.</td></tr>
+<tr><td>Pide configurar verificación en dos pasos al entrar</td><td>Es normal. Instalar Oracle Mobile Authenticator (u otra app de códigos) en el móvil y seguir el asistente.</td></tr>
+<tr><td>No encuentra cómo entrar</td><td><a href="https://cloud.oracle.com">cloud.oracle.com</a> → <em>Cloud Account Name</em> (el nombre de la cuenta, no el correo) → usuario y contraseña.</td></tr>
+<tr><td>Eligió mal la región de origen</td><td>No se cambia. Funciona igual desde cualquier región europea; solo cambia la latencia.</td></tr>
+</tbody></table></div>
+<h3>Creación de la instancia</h3>
+<div class="tabla"><table>
+<thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td><code>Out of capacity / Out of host capacity</code></td><td>Plan B.</td></tr>
+<tr><td>Error de límite de servicio o cuota con A1</td><td>Ya tiene instancias A1 que suman 2 OCPU (por ejemplo, una prueba anterior). Terminarlas o reducir la nueva.</td></tr>
+<tr><td>No aparece la imagen Ubuntu en la forma A1</td><td>Elegir primero la forma Ampere y después la imagen: la consola filtra las compilaciones <code>aarch64</code>.</td></tr>
+<tr><td>La instancia no tiene IP pública</td><td>Se creó en subred privada o sin marcar la IP. Lo más rápido es terminar y crear de nuevo con <em>public subnet</em> y <em>Assign a public IPv4 address</em>.</td></tr>
+<tr><td>Ya tiene dos VCN (límite de cuentas gratuitas)</td><td>En la creación, elegir <em>Select existing virtual cloud network</em> y su subred pública, o borrar una VCN que no use.</td></tr>
+</tbody></table></div>
+<h3>Conexión</h3>
+<div class="tabla"><table>
+<thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td><code>Permission denied (publickey)</code></td><td>Usuario <code>ubuntu</code> (<code>opc</code> si eligió Oracle Linux por error). Pasar la clave privada con <code>-i</code>. Comprobar que la <code>.pub</code> pegada es la de esa privada: <code>ssh-keygen -y -f $env:USERPROFILE\.ssh\oci_curso</code> debe dar la misma línea.</td></tr>
+<tr><td>Pegó la clave mal en la consola</td><td>No se puede cambiar desde la consola en una instancia ya creada. Si no puede entrar, terminar y recrear (5 minutos).</td></tr>
+<tr><td><code>Connection timed out</code></td><td>Probar <code>Test-NetConnection IP -Port 22</code>. Si falla desde el aula y funciona con datos del móvil, es la red corporativa.</td></tr>
+<tr><td><code>UNPROTECTED PRIVATE KEY FILE</code> en Windows</td><td>Mover la clave a <code>%USERPROFILE%\.ssh</code>. Si sigue: <code>icacls oci_curso /inheritance:r /grant:r "$($env:USERNAME):R"</code>.</td></tr>
+<tr><td>VS Code: «Could not establish connection» o se queda instalando</td><td>Ver <em>Output → Remote - SSH</em>. Si es memoria (Micro), crear el <em>swap</em>. Si está corrupto: <em>Remote-SSH: Kill VS Code Server on Host…</em>. Si VS Code usa otro <code>ssh</code>, poner en ajustes <code>remote.SSH.path</code> a <code>C:\Windows\System32\OpenSSH\ssh.exe</code>.</td></tr>
+<tr><td>VS Code pregunta la plataforma en bucle</td><td>Añadir en ajustes <code>"remote.SSH.remotePlatform": {"curso-vps": "linux"}</code>.</td></tr>
+</tbody></table></div>
+<h3>Despliegue</h3>
+<div class="tabla"><table>
+<thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td><code>The virtual environment was not created successfully</code></td><td>Falta <code>python3-venv</code>: paso 6.</td></tr>
+<tr><td><code>error: externally-managed-environment</code> al hacer <code>pip install</code></td><td>No ha activado el entorno virtual. <code>source .venv/bin/activate</code> y repetir.</td></tr>
+<tr><td><code>pip</code> se queda parado o «Killed»</td><td>Sin memoria en Micro: <em>swap</em>.</td></tr>
+<tr><td>Funciona en <code>localhost</code> (túnel) pero no por IP</td><td>Comprobar en este orden: <code>ss -ltnp | grep 8000</code> debe mostrar <code>0.0.0.0:8000</code>; <code>sudo iptables -L INPUT -n</code> debe tener el ACCEPT del 8000 <em>antes</em> del REJECT; regla de la lista de seguridad con TCP y destino 8000 (error típico: ponerlo en <em>Source Port</em>).</td></tr>
+<tr><td>Funcionaba y tras reiniciar ya no</td><td>No guardó <code>iptables</code>: <code>sudo netfilter-persistent save</code>. O el servicio no está <code>enable</code>.</td></tr>
+<tr><td>El servicio falla con <code>status=203/EXEC</code></td><td>La ruta de <code>ExecStart</code> no existe: el entorno virtual no está en <code>/home/ubuntu/app/.venv</code>.</td></tr>
+<tr><td>El servicio falla con <code>status=200/CHDIR</code></td><td>La carpeta no es <code>/home/ubuntu/app</code> (por ejemplo, la clonó como <code>~/curso-python-ia</code>). Ajustar <code>WorkingDirectory</code> y <code>ExecStart</code>, <code>daemon-reload</code> y <code>restart</code>.</td></tr>
+<tr><td>El saludo no muestra su nombre</td><td>Cambió el fichero en <code>~/app</code> pero no lo volvió a copiar a <code>/etc/systemd/system/</code>, o falta <code>daemon-reload</code> + <code>restart</code>.</td></tr>
+</tbody></table></div>
+
+<h2 id="comprobacion">Comprobación y resultado esperado</h2>
+<p>Recoge las IP en un CSV (<code>nombre,ip</code>) y pásalo desde tu PC:</p>
+<pre><code>python comprobar_despliegues.py alumnos_vps.csv</code></pre>
+<pre><code>Ana     158.101.x.x     OK                            aarch64   Hola desde el servidor de Ana
+Luis    130.61.x.x      NO ACCESIBLE (URLError)
+...
+11 de 12 accesibles</code></pre>
+<p>«NO ACCESIBLE» con el servicio activo casi siempre es una de las dos capas de cortafuegos. En el plan C, pon la IP con el puerto no estándar editando la constante <code>PUERTO</code> o lanzando el script una vez por puerto.</p>
+<p>Lo que debe devolver la API de un alumno bien desplegado:</p>
+<pre><code>GET /        → {"mensaje": "Hola desde el servidor de Ana", "docs": "/docs"}
+GET /salud   → {"estado": "ok", "servidor": "curso-vps", "arquitectura": "aarch64",
+                "python": "3.12.x", "hora_utc": "..."}
+systemctl status curso-api → Active: active (running)</code></pre>
+<p>Las incidencias se guardan en memoria, así que desaparecen al reiniciar el servicio: es intencionado y da pie a la ampliación 2.</p>
+
+<h2 id="rubrica">Rúbrica</h2>
+<div class="tabla"><table>
+<thead><tr><th>Criterio</th><th>Peso</th><th>Cómo se comprueba</th></tr></thead>
+<tbody>
+<tr><td>Servidor <em>Always Free</em>, acceso solo con clave</td><td>20 %</td><td>Forma A1 o E2.1.Micro en su consola; entra con <code>-i</code> sin contraseña</td></tr>
+<tr><td>Trabajo desde VS Code Remote-SSH</td><td>20 %</td><td>Barra <em>SSH: curso-vps</em>, tests ejecutados en el servidor</td></tr>
+<tr><td>API accesible desde Internet</td><td>30 %</td><td>OK en <code>comprobar_despliegues.py</code> y captura desde el móvil</td></tr>
+<tr><td>Servicio <code>systemd</code></td><td>20 %</td><td>Sigue OK con VS Code cerrado; saludo con su nombre</td></tr>
+<tr><td>Borrado de recursos</td><td>10 %</td><td>Instancia <em>Terminated</em>, sin VCN ni volúmenes de arranque</td></tr>
+</tbody></table></div>
+<p>Alumnos en plan C: los criterios 1 y 5 se valoran por haber seguido la creación y el borrado en tu pantalla, o se reparte su peso entre los otros tres.</p>
+
+<h2 id="preguntas">Preguntas que suelen salir</h2>
+<ul>
+<li><strong>¿Por qué dos cortafuegos?</strong> La lista de seguridad protege la red (como el cortafuegos del centro de datos) y <code>iptables</code> protege la máquina. Defensa en profundidad: si una regla se abre por error, la otra sigue ahí.</li>
+<li><strong>¿Por qué <code>0.0.0.0</code>?</strong> <code>127.0.0.1</code> solo acepta conexiones desde la propia máquina (por eso el túnel de VS Code funciona igual). <code>0.0.0.0</code> escucha en todas las interfaces, incluida la de la IP pública.</li>
+<li><strong>¿Por qué no ejecutar como root?</strong> Si la aplicación tiene un fallo, el atacante obtiene los permisos del usuario que la ejecuta. Por eso el servicio lleva <code>User=ubuntu</code>.</li>
+<li><strong>¿Esto es como se despliega en producción?</strong> Es la base. En un cliente habría además proxy inverso con HTTPS, despliegue automático desde el repositorio (CI/CD), contenedores y monitorización. Las ampliaciones apuntan en esa dirección.</li>
+<li><strong>¿Qué es una OCPU?</strong> En Ampere A1, un núcleo físico Arm. En AMD x86, un núcleo físico con dos hilos.</li>
+</ul>
+
+<h2 id="fuentes">Fuentes (consultadas el 21/12/2026)</h2>
+<ul>
+<li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle: Always Free Resources</a> (límites, capacidad, recuperación de instancias inactivas)</li>
+<li><a href="https://community.oracle.com/customerconnect/discussion/970310/oci-always-free-updated-ampere-a1-compute-allocation">Oracle Customer Connect: cambio del cupo A1 a 2 OCPU y 12 GB</a></li>
+<li><a href="https://www.oracle.com/cloud/free/faq/">Oracle: FAQ del Free Tier</a> (tarjeta, una cuenta por persona, fin de la prueba)</li>
+<li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingkeypairs.htm">Oracle: claves SSH en instancias Linux</a> (Ed25519 admitida)</li>
+<li><a href="https://blogs.oracle.com/developers/post/enabling-network-traffic-to-ubuntu-images-in-oracle-cloud-infrastructure">Oracle: tráfico de red en imágenes Ubuntu</a> (reglas de <code>iptables</code>)</li>
+<li><a href="https://docs.cloud.google.com/free/docs/free-cloud-features">Google Cloud: Free Program</a></li>
+<li><a href="https://aws.amazon.com/free/free-tier-faqs/">AWS: Free Tier FAQs</a></li>
+</ul>
+
+</main>
+</div>
+<script>
+(function () {
+  var raiz = document.documentElement, guardado = null;
+  try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  if (guardado) raiz.setAttribute("data-theme", guardado);
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.matches("[data-cambiar-tema]")) return;
+    var oscuro = raiz.getAttribute("data-theme") === "dark" ||
+      (!raiz.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var nuevo = oscuro ? "light" : "dark";
+    raiz.setAttribute("data-theme", nuevo);
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
